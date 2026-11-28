@@ -7,15 +7,45 @@ import 'package:image_picker/image_picker.dart';
 import '../../Common_Screens/session_manager.dart';
 import '../Vendor_API_Routes/vendor_outfits_api_routes.dart';
 
-class AddMenOutfitLogic extends ChangeNotifier {
+class VMenOutfitLogic  extends ChangeNotifier {
   // Form controllers
   final nameController = TextEditingController();
   final descriptionController = TextEditingController();
   final brandController = TextEditingController();
 
-  final rentalPriceController = TextEditingController();
   final mrpController = TextEditingController();
-  final securityDepositController = TextEditingController();
+
+  int rentalPercentage = 15;
+  int securityDepositPercentage = 40;
+
+  VMenOutfitLogic () {
+    mrpController.addListener(_handlePricingChanged);
+  }
+
+  void _handlePricingChanged() {
+    notifyListeners();
+  }
+
+  double? get mrpValue =>
+      double.tryParse(mrpController.text.trim());
+
+  double get calculatedRentalPrice =>
+      (mrpValue ?? 0) * rentalPercentage / 100;
+
+  double get calculatedSecurityDeposit =>
+      (mrpValue ?? 0) * securityDepositPercentage / 100;
+
+  void setRentalPercentage(int? value) {
+    if (value == null) return;
+    rentalPercentage = value;
+    notifyListeners();
+  }
+
+  void setSecurityDepositPercentage(int? value) {
+    if (value == null) return;
+    securityDepositPercentage = value;
+    notifyListeners();
+  }
 
   // Measurement controllers
   final chestController = TextEditingController();
@@ -319,30 +349,20 @@ class AddMenOutfitLogic extends ChangeNotifier {
       return 'Please enter chest, waist and garment length.';
     }
 
-    final price = double.tryParse(
-      rentalPriceController.text.trim(),
+    final mrp = double.tryParse(
+      mrpController.text.trim(),
     );
 
-    if (price == null || price <= 0) {
-      return 'Enter a valid rental price.';
+    if (mrp == null || mrp <= 0) {
+      return 'Enter a valid MRP greater than zero.';
     }
 
-    final deposit = double.tryParse(
-      securityDepositController.text.trim(),
-    );
-
-    if (deposit == null || deposit < 0) {
-      return 'Enter a valid security deposit.';
+    if (![15, 20, 25].contains(rentalPercentage)) {
+      return 'Select a valid rental percentage.';
     }
 
-    final mrpText = mrpController.text.trim();
-
-    if (mrpText.isNotEmpty) {
-      final mrp = double.tryParse(mrpText);
-
-      if (mrp == null || mrp <= 0 || mrp < price) {
-        return 'Enter a valid MRP equal to or above rental price.';
-      }
+    if (![40, 45, 50].contains(securityDepositPercentage)) {
+      return 'Select a valid security deposit percentage.';
     }
 
     return null;
@@ -412,15 +432,9 @@ class AddMenOutfitLogic extends ChangeNotifier {
         fit: fit,
         pattern: pattern,
         collar: collar,
-        rentalPrice: double.parse(
-          rentalPriceController.text.trim(),
-        ),
-        mrp: mrpController.text.trim().isEmpty
-            ? null
-            : double.parse(mrpController.text.trim()),
-        securityDeposit: double.parse(
-          securityDepositController.text.trim(),
-        ),
+        mrp: double.parse(mrpController.text.trim()),
+        rentalPercentage: rentalPercentage,
+        securityDepositPercentage: securityDepositPercentage,
         colorName: selectedColorName ?? '',
         colorHex: '#$colorHex',
         sizeType: sizeMode == 'Standard sizes'
@@ -444,13 +458,13 @@ class AddMenOutfitLogic extends ChangeNotifier {
 
   @override
   void dispose() {
+    mrpController.removeListener(_handlePricingChanged);
+
     for (final controller in [
       nameController,
       descriptionController,
       brandController,
-      rentalPriceController,
       mrpController,
-      securityDepositController,
       chestController,
       waistController,
       shoulderController,

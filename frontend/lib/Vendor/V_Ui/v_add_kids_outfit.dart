@@ -160,37 +160,69 @@ class _VAddKidsOutfitPageState extends State<VAddKidsOutfitPage> {
                         _sectionTitle(
                           '03',
                           'Rental & pricing',
-                          'Set the rental price and refundable deposit',
+                          'Set MRP and choose your rental and deposit rates',
                         ),
 
                         const SizedBox(height: 15),
 
-                        _label('Rental price (₹)', required: true),
-                        _field(
-                          logic.rentalController,
-                          'E.g. 750',
-                          keyboard: TextInputType.number,
-                        ),
-
-                        const SizedBox(height: 15),
-
-                        _label('MRP (₹)'),
+                        _label('MRP (₹)', required: true),
                         _field(
                           logic.mrpController,
                           'E.g. 3500',
                           keyboard: TextInputType.number,
                         ),
 
-                        const SizedBox(height: 15),
+                        const SizedBox(height: 17),
+
+                        _label('Rental percentage', required: true),
+                        _dropdown(
+                          '${logic.rentalPercentage}%',
+                          'Select rental percentage',
+                          const ['15%', '20%', '25%'],
+                              (value) {
+                            if (value != null) {
+                              logic.setRentalPercentage(
+                                int.parse(value.replaceAll('%', '')),
+                              );
+                            }
+                          },
+                        ),
+
+                        const SizedBox(height: 12),
+
+                        _calculatedPriceCard(
+                          title: 'Calculated rental price',
+                          subtitle: 'Amount charged for renting this outfit',
+                          amount: logic.calculatedRentalPrice,
+                          icon: Icons.shopping_bag_outlined,
+                        ),
+
+                        const SizedBox(height: 18),
 
                         _label(
-                          'Refundable security deposit (₹)',
+                          'Security deposit percentage',
                           required: true,
                         ),
-                        _field(
-                          logic.depositController,
-                          'E.g. 1500',
-                          keyboard: TextInputType.number,
+                        _dropdown(
+                          '${logic.securityDepositPercentage}%',
+                          'Select security deposit percentage',
+                          const ['40%', '45%', '50%'],
+                              (value) {
+                            if (value != null) {
+                              logic.setSecurityDepositPercentage(
+                                int.parse(value.replaceAll('%', '')),
+                              );
+                            }
+                          },
+                        ),
+
+                        const SizedBox(height: 12),
+
+                        _calculatedPriceCard(
+                          title: 'Refundable security deposit',
+                          subtitle: 'Refundable amount after successful return',
+                          amount: logic.calculatedSecurityDeposit,
+                          icon: Icons.verified_outlined,
                         ),
 
                         const SizedBox(height: 28),
@@ -552,6 +584,81 @@ class _VAddKidsOutfitPageState extends State<VAddKidsOutfitPage> {
         );
       }).toList(),
       onChanged: onChanged,
+    );
+  }
+
+  // Calculated pricing display
+  Widget _calculatedPriceCard({
+    required String title,
+    required String subtitle,
+    required double amount,
+    required IconData icon,
+  }) {
+    final hasMrp = logic.mrpValue != null && logic.mrpValue! > 0;
+
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.symmetric(
+        horizontal: 14,
+        vertical: 13,
+      ),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(
+          color: burgundy.withValues(alpha: 0.18),
+        ),
+      ),
+      child: Row(
+        children: [
+          Container(
+            width: 37,
+            height: 37,
+            decoration: BoxDecoration(
+              color: burgundy.withValues(alpha: 0.07),
+              borderRadius: BorderRadius.circular(10),
+            ),
+            child: Icon(
+              icon,
+              color: burgundy,
+              size: 19,
+            ),
+          ),
+          const SizedBox(width: 11),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  title,
+                  style: const TextStyle(
+                    color: Color(0xFF292323),
+                    fontSize: 12,
+                    fontWeight: FontWeight.w800,
+                  ),
+                ),
+                const SizedBox(height: 3),
+                Text(
+                  subtitle,
+                  style: const TextStyle(
+                    color: Colors.black54,
+                    fontSize: 10,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(width: 8),
+          Text(
+            hasMrp ? '₹${amount.toStringAsFixed(0)}' : '₹—',
+            style: const TextStyle(
+              color: burgundy,
+              fontSize: 17,
+              fontWeight: FontWeight.w900,
+            ),
+          ),
+        ],
+      ),
     );
   }
 

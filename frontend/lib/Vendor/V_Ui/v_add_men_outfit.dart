@@ -1,6 +1,8 @@
 
 import 'package:flutter/material.dart';
-import '../V_UI_Logic/v_men_outfit_logic.dart';
+
+import '../V_Ui_Logic/v_men_outfit_logic.dart';
+
 
 class VAddMenOutfitPage extends StatefulWidget {
   const VAddMenOutfitPage({super.key});
@@ -10,8 +12,7 @@ class VAddMenOutfitPage extends StatefulWidget {
 }
 
 class _VAddMenOutfitPageState extends State<VAddMenOutfitPage> {
-  late final AddMenOutfitLogic logic;
-
+  late final VMenOutfitLogic logic;
   static const burgundy = Color(0xFF800020);
   static const background = Color(0xFFFFF9F5);
   static const border = Color(0xFFE5DCD7);
@@ -20,8 +21,7 @@ class _VAddMenOutfitPageState extends State<VAddMenOutfitPage> {
   @override
   void initState() {
     super.initState();
-    logic = AddMenOutfitLogic();
-  }
+    logic = VMenOutfitLogic();  }
 
   @override
   void dispose() {
@@ -218,41 +218,136 @@ class _VAddMenOutfitPageState extends State<VAddMenOutfitPage> {
                       _sectionTitle(
                         '05',
                         'Rental pricing',
-                        'Keep the rental value and deposit transparent',
+                        'Set your outfit value and choose your rental percentages',
                       ),
                       const SizedBox(height: 14),
+
+                      _label('Maximum Retail Price / MRP (₹)', required: true),
+                      TextField(
+                        controller: logic.mrpController,
+                        keyboardType: const TextInputType.numberWithOptions(
+                          decimal: true,
+                        ),
+                        style: const TextStyle(
+                          color: Colors.black87,
+                          fontSize: 13,
+                        ),
+                        decoration: InputDecoration(
+                          hintText: 'Enter original outfit price',
+                          filled: true,
+                          fillColor: Colors.white,
+                          contentPadding: const EdgeInsets.symmetric(
+                            horizontal: 14,
+                            vertical: 14,
+                          ),
+                          border: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(12),
+                            borderSide: const BorderSide(color: border),
+                          ),
+                          enabledBorder: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(12),
+                            borderSide: const BorderSide(color: border),
+                          ),
+                          focusedBorder: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(12),
+                            borderSide: const BorderSide(
+                              color: burgundy,
+                              width: 1.4,
+                            ),
+                          ),
+                        ),
+                      ),
+
+                      const SizedBox(height: 16),
 
                       Row(
                         children: [
                           Expanded(
-                            child: _priceField(
-                              'Rental price (₹)',
-                              logic.rentalPriceController,
-                              '2500',
-                              required: true,
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                _label('Rental percentage'),
+                                DropdownButtonFormField<int>(
+                                  value: logic.rentalPercentage,
+                                  isExpanded: true,
+                                  decoration: InputDecoration(
+                                    filled: true,
+                                    fillColor: Colors.white,
+                                    contentPadding: const EdgeInsets.symmetric(
+                                      horizontal: 12,
+                                      vertical: 12,
+                                    ),
+                                    border: OutlineInputBorder(
+                                      borderRadius: BorderRadius.circular(12),
+                                      borderSide: const BorderSide(color: border),
+                                    ),
+                                  ),
+                                  items: const [15, 20, 25].map((value) {
+                                    return DropdownMenuItem<int>(
+                                      value: value,
+                                      child: Text('$value%'),
+                                    );
+                                  }).toList(),
+                                  onChanged: logic.setRentalPercentage,
+                                ),
+                              ],
                             ),
                           ),
                           const SizedBox(width: 12),
                           Expanded(
-                            child: _priceField(
-                              'MRP (₹)',
-                              logic.mrpController,
-                              '8000',
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                _label('Security deposit percentage'),
+                                DropdownButtonFormField<int>(
+                                  value: logic.securityDepositPercentage,
+                                  isExpanded: true,
+                                  decoration: InputDecoration(
+                                    filled: true,
+                                    fillColor: Colors.white,
+                                    contentPadding: const EdgeInsets.symmetric(
+                                      horizontal: 12,
+                                      vertical: 12,
+                                    ),
+                                    border: OutlineInputBorder(
+                                      borderRadius: BorderRadius.circular(12),
+                                      borderSide: const BorderSide(color: border),
+                                    ),
+                                  ),
+                                  items: const [40, 45, 50].map((value) {
+                                    return DropdownMenuItem<int>(
+                                      value: value,
+                                      child: Text('$value%'),
+                                    );
+                                  }).toList(),
+                                  onChanged: logic.setSecurityDepositPercentage,
+                                ),
+                              ],
                             ),
                           ),
                         ],
                       ),
-                      const SizedBox(height: 14),
 
-                      _label(
-                        'Refundable security deposit (₹)',
-                        required: true,
+                      const SizedBox(height: 16),
+
+                      Row(
+                        children: [
+                          Expanded(
+                            child: _calculatedPriceField(
+                              'Rental price',
+                              '₹ ${logic.calculatedRentalPrice.toStringAsFixed(2)}',
+                            ),
+                          ),
+                          const SizedBox(width: 12),
+                          Expanded(
+                            child: _calculatedPriceField(
+                              'Refundable security deposit',
+                              '₹ ${logic.calculatedSecurityDeposit.toStringAsFixed(2)}',
+                            ),
+                          ),
+                        ],
                       ),
-                      _field(
-                        logic.securityDepositController,
-                        'E.g. 5000',
-                        keyboard: TextInputType.number,
-                      ),
+
                       const SizedBox(height: 26),
 
                       _publishButton(),
@@ -419,7 +514,7 @@ class _VAddMenOutfitPageState extends State<VAddMenOutfitPage> {
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
       InkWell(
-        onTap: logic.photos.length < AddMenOutfitLogic.maxPhotos
+        onTap: logic.photos.length < VMenOutfitLogic.maxPhotos
             ? logic.pickPhotos
             : null,
         borderRadius: BorderRadius.circular(14),
@@ -967,6 +1062,35 @@ class _VAddMenOutfitPageState extends State<VAddMenOutfitPage> {
         ],
       );
 
+
+  Widget _calculatedPriceField(String label, String value) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        _label(label),
+        Container(
+          width: double.infinity,
+          padding: const EdgeInsets.symmetric(
+            horizontal: 12,
+            vertical: 15,
+          ),
+          decoration: BoxDecoration(
+            color: const Color(0xFFF8F2EF),
+            borderRadius: BorderRadius.circular(12),
+            border: Border.all(color: border),
+          ),
+          child: Text(
+            value,
+            style: const TextStyle(
+              color: burgundy,
+              fontSize: 13,
+              fontWeight: FontWeight.w800,
+            ),
+          ),
+        ),
+      ],
+    );
+  }
   // PRICE FIELD
 
   Widget _priceField(

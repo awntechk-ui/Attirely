@@ -77,6 +77,38 @@ def get_uploader(user_id: str):
         detail="User profile not found. You cannot upload outfits as a User.",
     )
 
+ALLOWED_RENTAL_PERCENTAGES = {15, 20, 25}
+ALLOWED_DEPOSIT_PERCENTAGES = {40, 45, 50}
+
+
+def calculate_outfit_pricing(
+    mrp: float,
+    rental_percentage: int,
+    security_deposit_percentage: int,
+):
+    if mrp <= 0:
+        raise HTTPException(
+            status_code=400,
+            detail="MRP must be greater than zero.",
+        )
+
+    if rental_percentage not in ALLOWED_RENTAL_PERCENTAGES:
+        raise HTTPException(
+            status_code=400,
+            detail="Invalid rental percentage. Allowed values: 15, 20, 25.",
+        )
+
+    if security_deposit_percentage not in ALLOWED_DEPOSIT_PERCENTAGES:
+        raise HTTPException(
+            status_code=400,
+            detail="Invalid security deposit percentage. Allowed values: 40, 45, 50.",
+        )
+
+    rental_price = round(mrp * rental_percentage / 100, 2)
+    security_deposit = round(mrp * security_deposit_percentage / 100, 2)
+
+    return rental_price, security_deposit
+
 
 
 @router.post("")
@@ -95,9 +127,9 @@ async def create_outfit(
     collar: str | None = Form(None),
     age_group: str | None = Form(None),
 
-    rental_price: float = Form(...),
-    mrp: float | None = Form(None),
-    security_deposit: float = Form(...),
+    mrp: float = Form(...),
+    rental_percentage: int = Form(15),
+    security_deposit_percentage: int = Form(40),
 
     color_name: str | None = Form(None),
     color_hex: str | None = Form(None),
@@ -157,23 +189,11 @@ async def create_outfit(
             detail="Outfit name must contain at least 2 characters.",
         )
 
-    if rental_price <= 0:
-        raise HTTPException(
-            status_code=400,
-            detail="Rental price must be greater than zero.",
-        )
-
-    if mrp is not None and mrp < rental_price:
-        raise HTTPException(
-            status_code=400,
-            detail="MRP cannot be lower than rental price.",
-        )
-
-    if security_deposit < 0:
-        raise HTTPException(
-            status_code=400,
-            detail="Security deposit cannot be negative.",
-        )
+    rental_price, security_deposit = calculate_outfit_pricing(
+        mrp=mrp,
+        rental_percentage=rental_percentage,
+        security_deposit_percentage=security_deposit_percentage,
+    )
 
     if not photos or len(photos) > MAX_IMAGES:
         raise HTTPException(
@@ -518,9 +538,9 @@ async def update_outfit(
     brand: str | None = Form(None),
     occasion: str = Form(...),
     category: str = Form(...),
-    rental_price: float = Form(...),
-    mrp: float | None = Form(None),
-    security_deposit: float = Form(...),
+    mrp: float = Form(...),
+    rental_percentage: int = Form(15),
+    security_deposit_percentage: int = Form(40),
         color_name: str | None = Form(None),
     color_hex: str | None = Form(None),
 
@@ -590,14 +610,11 @@ async def update_outfit(
     if len(name.strip()) < 2:
         raise HTTPException(status_code=400, detail="Outfit name must contain at least 2 characters.")
 
-    if rental_price <= 0:
-        raise HTTPException(status_code=400, detail="Rental price must be greater than zero.")
-
-    if mrp is not None and mrp < rental_price:
-        raise HTTPException(status_code=400, detail="MRP cannot be lower than rental price.")
-
-    if security_deposit < 0:
-        raise HTTPException(status_code=400, detail="Security deposit cannot be negative.")
+    rental_price, security_deposit = calculate_outfit_pricing(
+        mrp=mrp,
+        rental_percentage=rental_percentage,
+        security_deposit_percentage=security_deposit_percentage,
+    )
 
     if size_type not in {"standard", "measurements"}:
         raise HTTPException(status_code=400, detail="Invalid size type.")
