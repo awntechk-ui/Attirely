@@ -2,13 +2,10 @@
 
 import 'package:flutter/material.dart';
 import '../../Common_Screens/session_manager.dart';
+import '../../app_colors.dart';
 import '../../app_routes.dart';
 import '../Vendor_API_Routes/vendor_subscription_api_routes.dart';
-import 'vendor_dashboard.dart';
 
-const Color burgundy = Color(0xFF800020);
-const Color burgundyDark = Color(0xFF6B1E2E);
-const Color gold = Color(0xFFC9A227);
 const Color ivory = Color(0xFFFFF8F5);
 const Color textColor = Color(0xFF30202A);
 
@@ -88,7 +85,7 @@ class _VendorUpgradeState extends State<VendorUpgrade> {
         Icon(
           completed ? Icons.check_circle : Icons.circle,
           size: 16,
-          color: active || completed ? gold : Colors.grey.shade400,
+          color: active || completed ? AppColors.gold : Colors.grey.shade400,
         ),
         const SizedBox(width: 5),
         Text(
@@ -96,7 +93,7 @@ class _VendorUpgradeState extends State<VendorUpgrade> {
           style: TextStyle(
             fontSize: 11,
             fontWeight: active ? FontWeight.bold : FontWeight.w500,
-            color: active ? burgundy : Colors.grey.shade600,
+            color: active ? AppColors.darkBurgundy : Colors.grey.shade600,
           ),
         ),
       ],
@@ -111,7 +108,7 @@ class _VendorUpgradeState extends State<VendorUpgrade> {
         children: [
           const Icon(
             Icons.check_circle,
-            color: gold,
+            color: AppColors.gold,
             size: 15,
           ),
           const SizedBox(width: 9),
@@ -148,7 +145,7 @@ class _VendorUpgradeState extends State<VendorUpgrade> {
           );
         },
         style: ElevatedButton.styleFrom(
-          backgroundColor: isFree ? burgundy : const Color(0xFF7D354B),
+          backgroundColor: isFree ? AppColors.darkBurgundy : const Color(0xFF7D354B),
           foregroundColor: Colors.white,
           elevation: 2,
           shape: RoundedRectangleBorder(
@@ -211,7 +208,7 @@ class _VendorUpgradeState extends State<VendorUpgrade> {
             borderRadius: BorderRadius.circular(13),
             border: Border.all(
               color: highlighted
-                  ? gold.withOpacity(0.75)
+                  ? AppColors.gold.withOpacity(0.75)
                   : const Color(0xFFECE2DF),
               width: highlighted ? 1.7 : 0.8,
             ),
@@ -232,7 +229,7 @@ class _VendorUpgradeState extends State<VendorUpgrade> {
                   Text(
                     label.toUpperCase(),
                     style: const TextStyle(
-                      color: burgundy,
+                      color: AppColors.darkBurgundy,
                       fontSize: 9,
                       fontWeight: FontWeight.bold,
                       letterSpacing: 0.8,
@@ -252,7 +249,7 @@ class _VendorUpgradeState extends State<VendorUpgrade> {
                         priceNote,
                         style: const TextStyle(
                           fontSize: 9,
-                          color: burgundy,
+                          color: AppColors.darkBurgundy,
                         ),
                       ),
                     ),
@@ -265,7 +262,7 @@ class _VendorUpgradeState extends State<VendorUpgrade> {
                 name,
                 style: const TextStyle(
                   fontSize: 21,
-                  color: burgundy,
+                  color: AppColors.darkBurgundy,
                   fontWeight: FontWeight.w600,
                   fontFamily: 'Georgia',
                 ),
@@ -291,7 +288,7 @@ class _VendorUpgradeState extends State<VendorUpgrade> {
                     price,
                     style: const TextStyle(
                       fontSize: 25,
-                      color: burgundy,
+                      color: AppColors.darkBurgundy,
                       fontWeight: FontWeight.bold,
                       fontFamily: 'Georgia',
                     ),
@@ -320,7 +317,7 @@ class _VendorUpgradeState extends State<VendorUpgrade> {
                   fontSize: 9,
                   fontWeight: FontWeight.bold,
                   letterSpacing: 0.6,
-                  color: burgundy,
+                  color: AppColors.darkBurgundy,
                 ),
               ),
 
@@ -362,7 +359,7 @@ class _VendorUpgradeState extends State<VendorUpgrade> {
                 vertical: 5,
               ),
               decoration: BoxDecoration(
-                color: gold,
+                color: AppColors.gold,
                 borderRadius: BorderRadius.circular(20),
               ),
               child: Text(
@@ -401,7 +398,7 @@ class _VendorUpgradeState extends State<VendorUpgrade> {
                 children: [
                   const Icon(
                     Icons.compare_arrows,
-                    color: burgundy,
+                    color: AppColors.darkBurgundy,
                   ),
                   const SizedBox(width: 10),
                   const Expanded(
@@ -411,7 +408,7 @@ class _VendorUpgradeState extends State<VendorUpgrade> {
                         Text(
                           'Compare All Plans',
                           style: TextStyle(
-                            color: burgundy,
+                            color: AppColors.darkBurgundy,
                             fontWeight: FontWeight.bold,
                             fontFamily: 'Georgia',
                             fontSize: 15,
@@ -431,7 +428,7 @@ class _VendorUpgradeState extends State<VendorUpgrade> {
                     showComparison
                         ? Icons.keyboard_arrow_up
                         : Icons.keyboard_arrow_down,
-                    color: gold,
+                    color: AppColors.gold,
                   ),
                 ],
               ),
@@ -516,7 +513,7 @@ class _VendorUpgradeState extends State<VendorUpgrade> {
                         onPressed: () => Navigator.pop(context),
                         icon: const Icon(
                           Icons.arrow_back,
-                          color: burgundy,
+                          color: AppColors.darkBurgundy,
                         ),
                       ),
                       const Spacer(),
@@ -527,7 +524,7 @@ class _VendorUpgradeState extends State<VendorUpgrade> {
                             style: TextStyle(
                               fontSize: 16,
                               fontWeight: FontWeight.bold,
-                              color: burgundy,
+                              color: AppColors.darkBurgundy,
                               letterSpacing: 2,
                               fontFamily: 'Georgia',
                             ),
@@ -536,7 +533,7 @@ class _VendorUpgradeState extends State<VendorUpgrade> {
                             'VENDOR ONBOARDING',
                             style: TextStyle(
                               fontSize: 8,
-                              color: gold,
+                              color: AppColors.gold,
                               fontWeight: FontWeight.bold,
                               letterSpacing: 1,
                             ),
@@ -581,7 +578,7 @@ class _VendorUpgradeState extends State<VendorUpgrade> {
                             vertical: 6,
                           ),
                           decoration: BoxDecoration(
-                            color: burgundy,
+                            color: AppColors.darkBurgundy,
                             borderRadius: BorderRadius.circular(20),
                           ),
                           child: const Text(
@@ -607,7 +604,7 @@ class _VendorUpgradeState extends State<VendorUpgrade> {
 
                   const Icon(
                     Icons.checkroom_outlined,
-                    color: gold,
+                    color: AppColors.gold,
                     size: 28,
                   ),
 
@@ -619,7 +616,7 @@ class _VendorUpgradeState extends State<VendorUpgrade> {
                     style: TextStyle(
                       fontSize: 23,
                       fontWeight: FontWeight.bold,
-                      color: burgundy,
+                      color: AppColors.darkBurgundy,
                       fontFamily: 'Georgia',
                     ),
                   ),
@@ -730,7 +727,7 @@ class _VendorUpgradeState extends State<VendorUpgrade> {
                       children: [
                         Icon(
                           Icons.verified_user_outlined,
-                          color: gold,
+                          color: AppColors.gold,
                           size: 18,
                         ),
                         SizedBox(width: 10),
@@ -759,21 +756,21 @@ class _VendorUpgradeState extends State<VendorUpgrade> {
                         child: const Text(
                           'Terms & Conditions',
                           style: TextStyle(
-                            color: burgundy,
+                            color: AppColors.darkBurgundy,
                             fontSize: 10,
                           ),
                         ),
                       ),
                       const Text(
                         ' • ',
-                        style: TextStyle(color: gold),
+                        style: TextStyle(color: AppColors.gold),
                       ),
                       TextButton(
                         onPressed: () {},
                         child: const Text(
                           'Partner Desk',
                           style: TextStyle(
-                            color: burgundy,
+                            color: AppColors.darkBurgundy,
                             fontSize: 10,
                           ),
                         ),

@@ -1,6 +1,7 @@
 
 import 'package:flutter/material.dart';
 
+import '../../app_colors.dart';
 import '../V_UI_Logic/v_kids_outfit_logic.dart';
 
 
@@ -14,9 +15,7 @@ class VAddKidsOutfitPage extends StatefulWidget {
 class _VAddKidsOutfitPageState extends State<VAddKidsOutfitPage> {
   late final VAddKidsOutfitLogic logic;
 
-  static const burgundy = Color(0xFF800020);
-  static const background = Color(0xFFFFF9F5);
-  static const gold = Color(0xFFD4AF37);
+
   static const border = Color(0xFFE5DCD7);
 
   @override
@@ -34,7 +33,7 @@ class _VAddKidsOutfitPageState extends State<VAddKidsOutfitPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: background,
+      backgroundColor: AppColors.cream,
       body: SafeArea(
         child: AnimatedBuilder(
           animation: logic,
@@ -262,7 +261,7 @@ class _VAddKidsOutfitPageState extends State<VAddKidsOutfitPage> {
             onPressed: () => Navigator.pop(context),
             icon: const Icon(
               Icons.arrow_back_ios_new,
-              color: burgundy,
+              color: AppColors.darkBurgundy,
               size: 19,
             ),
           ),
@@ -271,7 +270,7 @@ class _VAddKidsOutfitPageState extends State<VAddKidsOutfitPage> {
               child: Text(
                 'Add Kids Outfit',
                 style: TextStyle(
-                  color: burgundy,
+                  color: AppColors.darkBurgundy,
                   fontSize: 17,
                   fontWeight: FontWeight.w800,
                 ),
@@ -309,7 +308,7 @@ class _VAddKidsOutfitPageState extends State<VAddKidsOutfitPage> {
                 Text(
                   'THE LITTLE EDIT',
                   style: TextStyle(
-                    color: gold,
+                    color: AppColors.gold,
                     fontSize: 10,
                     letterSpacing: 1.8,
                     fontWeight: FontWeight.w800,
@@ -339,7 +338,7 @@ class _VAddKidsOutfitPageState extends State<VAddKidsOutfitPage> {
           ),
           const Icon(
             Icons.child_care_outlined,
-            color: gold,
+            color: AppColors.gold,
             size: 52,
           ),
         ],
@@ -361,13 +360,13 @@ class _VAddKidsOutfitPageState extends State<VAddKidsOutfitPage> {
           height: 31,
           alignment: Alignment.center,
           decoration: BoxDecoration(
-            color: burgundy.withValues(alpha: 0.08),
+            color: AppColors.darkBurgundy.withValues(alpha: 0.08),
             borderRadius: BorderRadius.circular(9),
           ),
           child: Text(
             number,
             style: const TextStyle(
-              color: burgundy,
+              color: AppColors.darkBurgundy,
               fontWeight: FontWeight.w800,
               fontSize: 11,
             ),
@@ -424,7 +423,7 @@ class _VAddKidsOutfitPageState extends State<VAddKidsOutfitPage> {
               children: [
                 Icon(
                   Icons.add_photo_alternate_outlined,
-                  color: burgundy,
+                  color: AppColors.darkBurgundy,
                   size: 32,
                 ),
                 SizedBox(height: 9),
@@ -489,7 +488,7 @@ class _VAddKidsOutfitPageState extends State<VAddKidsOutfitPage> {
                         bottom: 4,
                         child: DecoratedBox(
                           decoration: BoxDecoration(
-                            color: burgundy,
+                            color: AppColors.darkBurgundy,
                             borderRadius: BorderRadius.all(
                               Radius.circular(4),
                             ),
@@ -538,7 +537,7 @@ class _VAddKidsOutfitPageState extends State<VAddKidsOutfitPage> {
             const Text(
               ' *',
               style: TextStyle(
-                color: burgundy,
+                color: AppColors.darkBurgundy,
                 fontWeight: FontWeight.w800,
               ),
             ),
@@ -606,7 +605,7 @@ class _VAddKidsOutfitPageState extends State<VAddKidsOutfitPage> {
         color: Colors.white,
         borderRadius: BorderRadius.circular(12),
         border: Border.all(
-          color: burgundy.withValues(alpha: 0.18),
+          color: AppColors.darkBurgundy.withValues(alpha: 0.18),
         ),
       ),
       child: Row(
@@ -615,12 +614,12 @@ class _VAddKidsOutfitPageState extends State<VAddKidsOutfitPage> {
             width: 37,
             height: 37,
             decoration: BoxDecoration(
-              color: burgundy.withValues(alpha: 0.07),
+              color: AppColors.darkBurgundy.withValues(alpha: 0.07),
               borderRadius: BorderRadius.circular(10),
             ),
             child: Icon(
               icon,
-              color: burgundy,
+              color: AppColors.darkBurgundy,
               size: 19,
             ),
           ),
@@ -652,7 +651,7 @@ class _VAddKidsOutfitPageState extends State<VAddKidsOutfitPage> {
           Text(
             hasMrp ? '₹${amount.toStringAsFixed(0)}' : '₹—',
             style: const TextStyle(
-              color: burgundy,
+              color: AppColors.darkBurgundy,
               fontSize: 17,
               fontWeight: FontWeight.w900,
             ),
@@ -687,7 +686,7 @@ class _VAddKidsOutfitPageState extends State<VAddKidsOutfitPage> {
       focusedBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(12),
         borderSide: const BorderSide(
-          color: burgundy,
+          color: AppColors.darkBurgundy,
           width: 1.3,
         ),
       ),
@@ -702,14 +701,14 @@ class _VAddKidsOutfitPageState extends State<VAddKidsOutfitPage> {
       child: ElevatedButton(
         onPressed: logic.isPublishing ? null : _publish,
         style: ElevatedButton.styleFrom(
-          backgroundColor: burgundy,
+          backgroundColor: AppColors.darkBurgundy,
           foregroundColor: Colors.white,
-          disabledBackgroundColor: burgundy.withOpacity(0.6),
+          disabledBackgroundColor: AppColors.darkBurgundy.withOpacity(0.6),
           elevation: 0,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(13),
             side: const BorderSide(
-              color: gold,
+              color: AppColors.gold,
               width: 1,
             ),
           ),

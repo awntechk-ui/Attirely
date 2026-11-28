@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:attirely/User/U_Ui/user_bottom_navigation.dart';
+import '../../app_colors.dart';
 import '../../app_routes.dart';
 
 import 'package:attirely/User/U_Ui/rent_outfit_details.dart';
@@ -23,11 +24,7 @@ class _UserRentalsState extends State<UserRentals> {
   late final UserRentalsLogic logic;
   final TextEditingController _searchController = TextEditingController();
 
-  static const Color burgundy = Color(0xFF52051F);
-  static const Color burgundyLight = Color(0xFF76243A);
-  static const Color background = Color(0xFFFCFAF7);
   static const Color muted = Color(0xFF81716F);
-  static const Color gold = Color(0xFFC49A55);
 
   String _searchQuery = '';
 
@@ -118,7 +115,7 @@ class _UserRentalsState extends State<UserRentals> {
     await showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
-      backgroundColor: background,
+      backgroundColor: AppColors.cream,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(26)),
       ),
@@ -132,7 +129,7 @@ class _UserRentalsState extends State<UserRentals> {
                 children: [
                   Text(title,
                       style: const TextStyle(
-                          color: burgundy,
+                          color: AppColors.darkBurgundy,
                           fontSize: 15,
                           fontWeight: FontWeight.w700)),
                   const SizedBox(height: 10),
@@ -145,14 +142,14 @@ class _UserRentalsState extends State<UserRentals> {
                         label: Text(value),
                         selected: active,
                         onSelected: (_) => onSelect(value),
-                        selectedColor: burgundy,
+                        selectedColor: AppColors.darkBurgundy,
                         backgroundColor: Colors.white,
                         labelStyle: TextStyle(
-                          color: active ? Colors.white : burgundy,
+                          color: active ? Colors.white : AppColors.darkBurgundy,
                           fontWeight: FontWeight.w600,
                         ),
                         side: BorderSide(
-                            color: active ? burgundy : const Color(0xFFE7DCD6)),
+                            color: active ? AppColors.darkBurgundy : const Color(0xFFE7DCD6)),
                       );
                     }).toList(),
                   ),
@@ -185,7 +182,7 @@ class _UserRentalsState extends State<UserRentals> {
                               style: TextStyle(
                                   fontSize: 21,
                                   fontWeight: FontWeight.w700,
-                                  color: burgundy)),
+                                  color: AppColors.darkBurgundy)),
                         ),
                         TextButton(
                           onPressed: () {
@@ -195,7 +192,7 @@ class _UserRentalsState extends State<UserRentals> {
                             });
                           },
                           child: const Text('Reset',
-                              style: TextStyle(color: burgundy)),
+                              style: TextStyle(color: AppColors.darkBurgundy)),
                         )
                       ],
                     ),
@@ -211,7 +208,7 @@ class _UserRentalsState extends State<UserRentals> {
                       height: 52,
                       child: ElevatedButton(
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: burgundy,
+                          backgroundColor: AppColors.darkBurgundy,
                           foregroundColor: Colors.white,
                           shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(30)),
@@ -239,7 +236,7 @@ class _UserRentalsState extends State<UserRentals> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: background,
+      backgroundColor: AppColors.cream,
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
@@ -247,7 +244,7 @@ class _UserRentalsState extends State<UserRentals> {
         leading: IconButton(
           icon: const Icon(
             Icons.arrow_back_ios_new_rounded,
-            color: burgundy,
+            color: AppColors.darkBurgundy,
             size: 20,
           ),
           onPressed: widget.onBackToHome,
@@ -255,7 +252,7 @@ class _UserRentalsState extends State<UserRentals> {
         title: const Text(
           'Discover Rentals',
           style: TextStyle(
-            color: burgundy,
+            color: AppColors.darkBurgundy,
             fontSize: 20,
             fontWeight: FontWeight.w700,
             letterSpacing: -0.4,
@@ -268,7 +265,7 @@ class _UserRentalsState extends State<UserRentals> {
         width: double.infinity,
         height: double.infinity,
         decoration: const BoxDecoration(
-          color: background,
+          color: AppColors.cream,
           image: DecorationImage(
             image: AssetImage('assets/background/login_bg.png'),
             fit: BoxFit.cover,
@@ -279,7 +276,7 @@ class _UserRentalsState extends State<UserRentals> {
           builder: (context, _) {
             if (logic.isLoading && logic.outfits.isEmpty) {
               return const Center(
-                  child: CircularProgressIndicator(color: burgundy));
+                  child: CircularProgressIndicator(color: AppColors.darkBurgundy));
             }
 
             if (logic.errorMessage != null && logic.outfits.isEmpty) {
@@ -305,7 +302,7 @@ class _UserRentalsState extends State<UserRentals> {
             final outfits = _visibleOutfits();
 
             return RefreshIndicator(
-                color: burgundy,
+                color: AppColors.darkBurgundy,
                 onRefresh: () => logic.loadOutfits(refresh: true),
                 child: SafeArea(
                   child: CustomScrollView(
@@ -338,7 +335,7 @@ class _UserRentalsState extends State<UserRentals> {
                                   children: [
                                     const Text('Explore All Outfits',
                                         style: TextStyle(
-                                            color: burgundy,
+                                            color: AppColors.darkBurgundy,
                                             fontSize: 19,
                                             fontWeight: FontWeight.w700,
                                             letterSpacing: -0.4)),
@@ -423,7 +420,7 @@ class _UserRentalsState extends State<UserRentals> {
               child: TextField(
                 controller: _searchController,
                 onChanged: (value) => setState(() => _searchQuery = value),
-                style: const TextStyle(fontSize: 13, color: burgundy),
+                style: const TextStyle(fontSize: 13, color: AppColors.darkBurgundy),
                 decoration: const InputDecoration(
                   hintText: 'Search outfits, styles, designers...',
                   hintStyle: TextStyle(color: muted, fontSize: 14),
@@ -456,11 +453,11 @@ class _UserRentalsState extends State<UserRentals> {
       child: Container(
         height: 210,
         decoration: BoxDecoration(
-          color: burgundy,
+          color: AppColors.darkBurgundy,
           borderRadius: BorderRadius.circular(19),
           boxShadow: [
             BoxShadow(
-                color: burgundy.withValues(alpha: 0.14),
+                color: AppColors.darkBurgundy.withValues(alpha: 0.14),
                 blurRadius: 15,
                 offset: const Offset(0, 7))
           ],
@@ -479,7 +476,7 @@ class _UserRentalsState extends State<UserRentals> {
                   fit: BoxFit.cover,
                   alignment: Alignment.topCenter,
                   errorBuilder: (_, __, ___) =>
-                  const ColoredBox(color: burgundyLight),
+                  const ColoredBox(color: AppColors.burgundy),
                 ),
               )
             else
@@ -488,7 +485,7 @@ class _UserRentalsState extends State<UserRentals> {
                   top: 0,
                   bottom: 0,
                   width: 155,
-                  child: ColoredBox(color: burgundyLight)),
+                  child: ColoredBox(color: AppColors.burgundy)),
             Positioned.fill(
               child: DecoratedBox(
                 decoration: BoxDecoration(
@@ -496,10 +493,10 @@ class _UserRentalsState extends State<UserRentals> {
                     begin: Alignment.centerLeft,
                     end: Alignment.centerRight,
                     colors: [
-                      burgundy,
-                      burgundy.withValues(alpha: 0.98),
-                      burgundy.withValues(alpha: 0.88),
-                      burgundy.withValues(alpha: 0.12),
+                      AppColors.darkBurgundy,
+                      AppColors.darkBurgundy.withValues(alpha: 0.98),
+                      AppColors.darkBurgundy.withValues(alpha: 0.88),
+                      AppColors.darkBurgundy.withValues(alpha: 0.12),
                     ],
                     stops: const [0, 0.48, 0.69, 1],
                   ),
@@ -518,7 +515,7 @@ class _UserRentalsState extends State<UserRentals> {
                     padding:
                     const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
                     decoration: BoxDecoration(
-                      color: burgundyLight,
+                      color: AppColors.burgundy,
                       borderRadius: BorderRadius.circular(20),
                       border: Border.all(color: const Color(0xFFB8787C)),
                     ),
@@ -567,11 +564,11 @@ class _UserRentalsState extends State<UserRentals> {
                       children: [
                         Text('View Outfit',
                             style: TextStyle(
-                                color: burgundy,
+                                color: AppColors.darkBurgundy,
                                 fontSize: 12,
                                 fontWeight: FontWeight.w700)),
                         SizedBox(width: 8),
-                        Icon(Icons.arrow_forward, color: burgundy, size: 16),
+                        Icon(Icons.arrow_forward, color: AppColors.darkBurgundy, size: 16),
                       ],
                     ),
                   ),
@@ -591,10 +588,10 @@ class _UserRentalsState extends State<UserRentals> {
       child: ElevatedButton(
         onPressed: _showFilters,
         style: ElevatedButton.styleFrom(
-          backgroundColor: burgundy,
+          backgroundColor: AppColors.darkBurgundy,
           foregroundColor: Colors.white,
           elevation: 4,
-          shadowColor: burgundy.withValues(alpha: 0.2),
+          shadowColor: AppColors.darkBurgundy.withValues(alpha: 0.2),
           shape:
           RoundedRectangleBorder(borderRadius: BorderRadius.circular(30)),
         ),
@@ -615,7 +612,7 @@ class _UserRentalsState extends State<UserRentals> {
                     borderRadius: BorderRadius.circular(20)),
                 child: Text('$_activeFilterCount Active',
                     style: const TextStyle(
-                        color: burgundy,
+                        color: AppColors.darkBurgundy,
                         fontSize: 10,
                         fontWeight: FontWeight.w700)),
               ),
@@ -632,9 +629,7 @@ class _UserRentalsState extends State<UserRentals> {
     final brand = outfit['brand']?.toString().trim() ?? '';
     final price = _price(outfit['rental_price']);
     final mrp = _price(outfit['mrp']);
-    final discount = mrp > price && mrp > 0
-        ? (((mrp - price) / mrp) * 100).round()
-        : 0;
+
 
     return Material(
       color: Colors.white,
@@ -709,7 +704,7 @@ class _UserRentalsState extends State<UserRentals> {
                               Text(
                                 '₹${price.toStringAsFixed(0)}',
                                 style: const TextStyle(
-                                  color: burgundy,
+                                  color: AppColors.darkBurgundy,
                                   fontSize: 18,
                                   fontWeight: FontWeight.w900,
                                 ),
@@ -750,7 +745,7 @@ class _UserRentalsState extends State<UserRentals> {
       return const ColoredBox(
         color: Color(0xFFF0E5E1),
         child: Center(
-          child: Icon(Icons.checkroom_outlined, size: 48, color: burgundy),
+          child: Icon(Icons.checkroom_outlined, size: 48, color: AppColors.darkBurgundy),
         ),
       );
     }
@@ -761,7 +756,7 @@ class _UserRentalsState extends State<UserRentals> {
       errorBuilder: (_, __, ___) => const ColoredBox(
         color: Color(0xFFF0E5E1),
         child: Center(
-          child: Icon(Icons.broken_image_outlined, size: 42, color: burgundy),
+          child: Icon(Icons.broken_image_outlined, size: 42, color: AppColors.darkBurgundy),
         ),
       ),
       loadingBuilder: (context, child, progress) {
@@ -770,7 +765,7 @@ class _UserRentalsState extends State<UserRentals> {
           color: Color(0xFFF0E5E1),
           child: Center(
               child: CircularProgressIndicator(
-                  color: burgundy, strokeWidth: 2)),
+                  color: AppColors.darkBurgundy, strokeWidth: 2)),
         );
       },
     );
@@ -789,20 +784,20 @@ class _UserRentalsState extends State<UserRentals> {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(icon, size: 58, color: burgundy),
+            Icon(icon, size: 58, color: AppColors.darkBurgundy),
             const SizedBox(height: 16),
             Text(title,
                 textAlign: TextAlign.center,
                 style: const TextStyle(
                     fontSize: 19,
                     fontWeight: FontWeight.bold,
-                    color: burgundy)),
+                    color: AppColors.darkBurgundy)),
             const SizedBox(height: 8),
             Text(subtitle, textAlign: TextAlign.center),
             const SizedBox(height: 18),
             FilledButton(
               onPressed: onPressed,
-              style: FilledButton.styleFrom(backgroundColor: burgundy),
+              style: FilledButton.styleFrom(backgroundColor: AppColors.darkBurgundy),
               child: Text(buttonText),
             ),
           ],
@@ -879,8 +874,8 @@ class _GuaranteeBanner extends StatelessWidget {
 //   late final UserRentalsLogic logic;
 //   final TextEditingController _searchController = TextEditingController();
 //
-//   static const Color burgundy = Color(0xFF52051F);
-//   static const Color burgundyLight = Color(0xFF76243A);
+//   static const Color AppColors.darkBurgundy = Color(0xFF52051F);
+//   static const Color AppColors.burgundy = Color(0xFF76243A);
 //   static const Color background = Color(0xFFFCFAF7);
 //   static const Color muted = Color(0xFF81716F);
 //   static const Color gold = Color(0xFFC49A55);
@@ -970,7 +965,7 @@ class _GuaranteeBanner extends StatelessWidget {
 //                 children: [
 //                   Text(title,
 //                       style: const TextStyle(
-//                           color: burgundy,
+//                           color: AppColors.darkBurgundy,
 //                           fontSize: 15,
 //                           fontWeight: FontWeight.w700)),
 //                   const SizedBox(height: 10),
@@ -983,14 +978,14 @@ class _GuaranteeBanner extends StatelessWidget {
 //                         label: Text(value),
 //                         selected: active,
 //                         onSelected: (_) => onSelect(value),
-//                         selectedColor: burgundy,
+//                         selectedColor: AppColors.darkBurgundy,
 //                         backgroundColor: Colors.white,
 //                         labelStyle: TextStyle(
-//                           color: active ? Colors.white : burgundy,
+//                           color: active ? Colors.white : AppColors.darkBurgundy,
 //                           fontWeight: FontWeight.w600,
 //                         ),
 //                         side: BorderSide(
-//                             color: active ? burgundy : const Color(0xFFE7DCD6)),
+//                             color: active ? AppColors.darkBurgundy : const Color(0xFFE7DCD6)),
 //                       );
 //                     }).toList(),
 //                   ),
@@ -1023,7 +1018,7 @@ class _GuaranteeBanner extends StatelessWidget {
 //                               style: TextStyle(
 //                                   fontSize: 21,
 //                                   fontWeight: FontWeight.w700,
-//                                   color: burgundy)),
+//                                   color: AppColors.darkBurgundy)),
 //                         ),
 //                         TextButton(
 //                           onPressed: () {
@@ -1033,7 +1028,7 @@ class _GuaranteeBanner extends StatelessWidget {
 //                             });
 //                           },
 //                           child: const Text('Reset',
-//                               style: TextStyle(color: burgundy)),
+//                               style: TextStyle(color: AppColors.darkBurgundy)),
 //                         )
 //                       ],
 //                     ),
@@ -1049,7 +1044,7 @@ class _GuaranteeBanner extends StatelessWidget {
 //                       height: 52,
 //                       child: ElevatedButton(
 //                         style: ElevatedButton.styleFrom(
-//                           backgroundColor: burgundy,
+//                           backgroundColor: AppColors.darkBurgundy,
 //                           foregroundColor: Colors.white,
 //                           shape: RoundedRectangleBorder(
 //                               borderRadius: BorderRadius.circular(30)),
@@ -1085,7 +1080,7 @@ class _GuaranteeBanner extends StatelessWidget {
 //         leading: IconButton(
 //           icon: const Icon(
 //             Icons.arrow_back_ios_new_rounded,
-//             color: burgundy,
+//             color: AppColors.darkBurgundy,
 //             size: 20,
 //           ),
 //           onPressed: widget.onBackToHome,
@@ -1093,7 +1088,7 @@ class _GuaranteeBanner extends StatelessWidget {
 //         title: const Text(
 //           'Discover Rentals',
 //           style: TextStyle(
-//             color: burgundy,
+//             color: AppColors.darkBurgundy,
 //             fontSize: 20,
 //             fontWeight: FontWeight.w700,
 //             letterSpacing: -0.4,
@@ -1107,7 +1102,7 @@ class _GuaranteeBanner extends StatelessWidget {
 //         builder: (context, _) {
 //           if (logic.isLoading && logic.outfits.isEmpty) {
 //             return const Center(
-//                 child: CircularProgressIndicator(color: burgundy));
+//                 child: CircularProgressIndicator(color: AppColors.darkBurgundy));
 //           }
 //
 //           if (logic.errorMessage != null && logic.outfits.isEmpty) {
@@ -1133,7 +1128,7 @@ class _GuaranteeBanner extends StatelessWidget {
 //           final outfits = _visibleOutfits();
 //
 //           return RefreshIndicator(
-//             color: burgundy,
+//             color: AppColors.darkBurgundy,
 //             onRefresh: () => logic.loadOutfits(refresh: true),
 //             child: SafeArea(
 //               child: CustomScrollView(
@@ -1166,7 +1161,7 @@ class _GuaranteeBanner extends StatelessWidget {
 //                               children: [
 //                                 const Text('Explore All Outfits',
 //                                     style: TextStyle(
-//                                         color: burgundy,
+//                                         color: AppColors.darkBurgundy,
 //                                         fontSize: 19,
 //                                         fontWeight: FontWeight.w700,
 //                                         letterSpacing: -0.4)),
@@ -1246,7 +1241,7 @@ class _GuaranteeBanner extends StatelessWidget {
 //               child: TextField(
 //                 controller: _searchController,
 //                 onChanged: (value) => setState(() => _searchQuery = value),
-//                 style: const TextStyle(fontSize: 13, color: burgundy),
+//                 style: const TextStyle(fontSize: 13, color: AppColors.darkBurgundy),
 //                 decoration: const InputDecoration(
 //                   hintText: 'Search outfits, styles, designers...',
 //                   hintStyle: TextStyle(color: muted, fontSize: 14),
@@ -1279,11 +1274,11 @@ class _GuaranteeBanner extends StatelessWidget {
 //       child: Container(
 //         height: 210,
 //         decoration: BoxDecoration(
-//           color: burgundy,
+//           color: AppColors.darkBurgundy,
 //           borderRadius: BorderRadius.circular(19),
 //           boxShadow: [
 //             BoxShadow(
-//                 color: burgundy.withValues(alpha: 0.14),
+//                 color: AppColors.darkBurgundy.withValues(alpha: 0.14),
 //                 blurRadius: 15,
 //                 offset: const Offset(0, 7))
 //           ],
@@ -1302,7 +1297,7 @@ class _GuaranteeBanner extends StatelessWidget {
 //                   fit: BoxFit.cover,
 //                   alignment: Alignment.topCenter,
 //                   errorBuilder: (_, __, ___) =>
-//                   const ColoredBox(color: burgundyLight),
+//                   const ColoredBox(color: AppColors.burgundy),
 //                 ),
 //               )
 //             else
@@ -1311,7 +1306,7 @@ class _GuaranteeBanner extends StatelessWidget {
 //                   top: 0,
 //                   bottom: 0,
 //                   width: 155,
-//                   child: ColoredBox(color: burgundyLight)),
+//                   child: ColoredBox(color: AppColors.burgundy)),
 //             Positioned.fill(
 //               child: DecoratedBox(
 //                 decoration: BoxDecoration(
@@ -1319,10 +1314,10 @@ class _GuaranteeBanner extends StatelessWidget {
 //                     begin: Alignment.centerLeft,
 //                     end: Alignment.centerRight,
 //                     colors: [
-//                       burgundy,
-//                       burgundy.withValues(alpha: 0.98),
-//                       burgundy.withValues(alpha: 0.88),
-//                       burgundy.withValues(alpha: 0.12),
+//                       AppColors.darkBurgundy,
+//                       AppColors.darkBurgundy.withValues(alpha: 0.98),
+//                       AppColors.darkBurgundy.withValues(alpha: 0.88),
+//                       AppColors.darkBurgundy.withValues(alpha: 0.12),
 //                     ],
 //                     stops: const [0, 0.48, 0.69, 1],
 //                   ),
@@ -1341,7 +1336,7 @@ class _GuaranteeBanner extends StatelessWidget {
 //                     padding:
 //                     const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
 //                     decoration: BoxDecoration(
-//                       color: burgundyLight,
+//                       color: AppColors.burgundy,
 //                       borderRadius: BorderRadius.circular(20),
 //                       border: Border.all(color: const Color(0xFFB8787C)),
 //                     ),
@@ -1390,11 +1385,11 @@ class _GuaranteeBanner extends StatelessWidget {
 //                       children: [
 //                         Text('View Outfit',
 //                             style: TextStyle(
-//                                 color: burgundy,
+//                                 color: AppColors.darkBurgundy,
 //                                 fontSize: 12,
 //                                 fontWeight: FontWeight.w700)),
 //                         SizedBox(width: 8),
-//                         Icon(Icons.arrow_forward, color: burgundy, size: 16),
+//                         Icon(Icons.arrow_forward, color: AppColors.darkBurgundy, size: 16),
 //                       ],
 //                     ),
 //                   ),
@@ -1414,10 +1409,10 @@ class _GuaranteeBanner extends StatelessWidget {
 //       child: ElevatedButton(
 //         onPressed: _showFilters,
 //         style: ElevatedButton.styleFrom(
-//           backgroundColor: burgundy,
+//           backgroundColor: AppColors.darkBurgundy,
 //           foregroundColor: Colors.white,
 //           elevation: 4,
-//           shadowColor: burgundy.withValues(alpha: 0.2),
+//           shadowColor: AppColors.darkBurgundy.withValues(alpha: 0.2),
 //           shape:
 //           RoundedRectangleBorder(borderRadius: BorderRadius.circular(30)),
 //         ),
@@ -1438,7 +1433,7 @@ class _GuaranteeBanner extends StatelessWidget {
 //                     borderRadius: BorderRadius.circular(20)),
 //                 child: Text('$_activeFilterCount Active',
 //                     style: const TextStyle(
-//                         color: burgundy,
+//                         color: AppColors.darkBurgundy,
 //                         fontSize: 10,
 //                         fontWeight: FontWeight.w700)),
 //               ),
@@ -1532,7 +1527,7 @@ class _GuaranteeBanner extends StatelessWidget {
 //                               Text(
 //                                 '₹${price.toStringAsFixed(0)}',
 //                                 style: const TextStyle(
-//                                   color: burgundy,
+//                                   color: AppColors.darkBurgundy,
 //                                   fontSize: 18,
 //                                   fontWeight: FontWeight.w900,
 //                                 ),
@@ -1573,7 +1568,7 @@ class _GuaranteeBanner extends StatelessWidget {
 //       return const ColoredBox(
 //         color: Color(0xFFF0E5E1),
 //         child: Center(
-//           child: Icon(Icons.checkroom_outlined, size: 48, color: burgundy),
+//           child: Icon(Icons.checkroom_outlined, size: 48, color: AppColors.darkBurgundy),
 //         ),
 //       );
 //     }
@@ -1584,7 +1579,7 @@ class _GuaranteeBanner extends StatelessWidget {
 //       errorBuilder: (_, __, ___) => const ColoredBox(
 //         color: Color(0xFFF0E5E1),
 //         child: Center(
-//           child: Icon(Icons.broken_image_outlined, size: 42, color: burgundy),
+//           child: Icon(Icons.broken_image_outlined, size: 42, color: AppColors.darkBurgundy),
 //         ),
 //       ),
 //       loadingBuilder: (context, child, progress) {
@@ -1593,7 +1588,7 @@ class _GuaranteeBanner extends StatelessWidget {
 //           color: Color(0xFFF0E5E1),
 //           child: Center(
 //               child: CircularProgressIndicator(
-//                   color: burgundy, strokeWidth: 2)),
+//                   color: AppColors.darkBurgundy, strokeWidth: 2)),
 //         );
 //       },
 //     );
@@ -1612,20 +1607,20 @@ class _GuaranteeBanner extends StatelessWidget {
 //         child: Column(
 //           mainAxisSize: MainAxisSize.min,
 //           children: [
-//             Icon(icon, size: 58, color: burgundy),
+//             Icon(icon, size: 58, color: AppColors.darkBurgundy),
 //             const SizedBox(height: 16),
 //             Text(title,
 //                 textAlign: TextAlign.center,
 //                 style: const TextStyle(
 //                     fontSize: 19,
 //                     fontWeight: FontWeight.bold,
-//                     color: burgundy)),
+//                     color: AppColors.darkBurgundy)),
 //             const SizedBox(height: 8),
 //             Text(subtitle, textAlign: TextAlign.center),
 //             const SizedBox(height: 18),
 //             FilledButton(
 //               onPressed: onPressed,
-//               style: FilledButton.styleFrom(backgroundColor: burgundy),
+//               style: FilledButton.styleFrom(backgroundColor: AppColors.darkBurgundy),
 //               child: Text(buttonText),
 //             ),
 //           ],

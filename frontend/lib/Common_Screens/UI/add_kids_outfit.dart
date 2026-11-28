@@ -1,6 +1,7 @@
 
 import 'package:flutter/material.dart';
 
+import '../../app_colors.dart';
 import '../UI_Logic/add_kid_outfit_logic.dart';
 
 
@@ -14,10 +15,6 @@ class AddKidsOutfitPage extends StatefulWidget {
 class _AddKidsOutfitPageState extends State<AddKidsOutfitPage> {
   late final AddKidsOutfitLogic logic;
 
-  static const burgundy = Color(0xFF800020);
-  static const background = Color(0xFFFFF9F5);
-  static const gold = Color(0xFFD4AF37);
-  static const border = Color(0xFFE5DCD7);
 
   @override
   void initState() {
@@ -34,7 +31,7 @@ class _AddKidsOutfitPageState extends State<AddKidsOutfitPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: background,
+      backgroundColor: AppColors.cream,
       body: SafeArea(
         child: AnimatedBuilder(
           animation: logic,
@@ -230,7 +227,7 @@ class _AddKidsOutfitPageState extends State<AddKidsOutfitPage> {
             onPressed: () => Navigator.pop(context),
             icon: const Icon(
               Icons.arrow_back_ios_new,
-              color: burgundy,
+              color: AppColors.darkBurgundy,
               size: 19,
             ),
           ),
@@ -239,7 +236,7 @@ class _AddKidsOutfitPageState extends State<AddKidsOutfitPage> {
               child: Text(
                 'Add Kids Outfit',
                 style: TextStyle(
-                  color: burgundy,
+                  color: AppColors.darkBurgundy,
                   fontSize: 17,
                   fontWeight: FontWeight.w800,
                 ),
@@ -277,7 +274,7 @@ class _AddKidsOutfitPageState extends State<AddKidsOutfitPage> {
                 Text(
                   'THE LITTLE EDIT',
                   style: TextStyle(
-                    color: gold,
+                    color: AppColors.gold,
                     fontSize: 10,
                     letterSpacing: 1.8,
                     fontWeight: FontWeight.w800,
@@ -307,7 +304,7 @@ class _AddKidsOutfitPageState extends State<AddKidsOutfitPage> {
           ),
           const Icon(
             Icons.child_care_outlined,
-            color: gold,
+            color: AppColors.gold,
             size: 52,
           ),
         ],
@@ -329,13 +326,13 @@ class _AddKidsOutfitPageState extends State<AddKidsOutfitPage> {
           height: 31,
           alignment: Alignment.center,
           decoration: BoxDecoration(
-            color: burgundy.withValues(alpha: 0.08),
+            color: AppColors.darkBurgundy.withValues(alpha: 0.08),
             borderRadius: BorderRadius.circular(9),
           ),
           child: Text(
             number,
             style: const TextStyle(
-              color: burgundy,
+              color: AppColors.darkBurgundy,
               fontWeight: FontWeight.w800,
               fontSize: 11,
             ),
@@ -385,14 +382,14 @@ class _AddKidsOutfitPageState extends State<AddKidsOutfitPage> {
             decoration: BoxDecoration(
               color: Colors.white,
               borderRadius: BorderRadius.circular(14),
-              border: Border.all(color: border),
+              border: Border.all(color: AppColors.gold),
             ),
             child: const Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 Icon(
                   Icons.add_photo_alternate_outlined,
-                  color: burgundy,
+                  color: AppColors.darkBurgundy,
                   size: 32,
                 ),
                 SizedBox(height: 9),
@@ -457,7 +454,7 @@ class _AddKidsOutfitPageState extends State<AddKidsOutfitPage> {
                         bottom: 4,
                         child: DecoratedBox(
                           decoration: BoxDecoration(
-                            color: burgundy,
+                            color: AppColors.darkBurgundy,
                             borderRadius: BorderRadius.all(
                               Radius.circular(4),
                             ),
@@ -506,7 +503,7 @@ class _AddKidsOutfitPageState extends State<AddKidsOutfitPage> {
             const Text(
               ' *',
               style: TextStyle(
-                color: burgundy,
+                color: AppColors.darkBurgundy,
                 fontWeight: FontWeight.w800,
               ),
             ),
@@ -571,16 +568,16 @@ class _AddKidsOutfitPageState extends State<AddKidsOutfitPage> {
       ),
       border: OutlineInputBorder(
         borderRadius: BorderRadius.circular(12),
-        borderSide: const BorderSide(color: border),
+        borderSide: const BorderSide(color: AppColors.gold),
       ),
       enabledBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(12),
-        borderSide: const BorderSide(color: border),
+        borderSide: const BorderSide(color: AppColors.gold),
       ),
       focusedBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(12),
         borderSide: const BorderSide(
-          color: burgundy,
+          color: AppColors.darkBurgundy,
           width: 1.3,
         ),
       ),
@@ -595,14 +592,14 @@ class _AddKidsOutfitPageState extends State<AddKidsOutfitPage> {
       child: ElevatedButton(
         onPressed: logic.isPublishing ? null : _publish,
         style: ElevatedButton.styleFrom(
-          backgroundColor: burgundy,
+          backgroundColor: AppColors.darkBurgundy,
           foregroundColor: Colors.white,
-          disabledBackgroundColor: burgundy.withOpacity(0.6),
+          disabledBackgroundColor: AppColors.darkBurgundy.withOpacity(0.6),
           elevation: 0,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(13),
             side: const BorderSide(
-              color: gold,
+              color: AppColors.gold,
               width: 1,
             ),
           ),

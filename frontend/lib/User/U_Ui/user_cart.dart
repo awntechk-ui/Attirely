@@ -2,11 +2,10 @@ import 'package:attirely/User/U_Ui/rent_out.dart';
 import 'package:attirely/User/U_Ui/user_bottom_navigation.dart';
 import 'package:attirely/User/U_Ui/user_rentals.dart';
 import 'package:flutter/material.dart';
-// import 'package:attirely/User/U_Ui/user_bottom_navigation.dart';
 
 import '../../User/U_Ui_Logic/user_cart_logic.dart';
 import '../../User/U_Ui/rent_outfit_details.dart';
-import '../../app_routes.dart';
+import '../../app_colors.dart';
 import 'book_trial.dart';
 import 'outfits.dart';
 
@@ -20,14 +19,9 @@ class UserCartPage extends StatefulWidget {
 class _UserCartPageState extends State<UserCartPage> {
   final UserCartLogic cart = UserCartLogic.instance;
 
-  static const Color burgundy = Color(0xFF65001D);
-  static const Color deepBurgundy = Color(0xFF570018);
-  static const Color cream = Color(0xFFFBF7F5);
+  
   static const Color mutedRose = Color(0xFFFCE9E9);
-  static const Color gold = Color(0xFF79621B);
   static const Color mutedText = Color(0xFF796B6B);
-
-  static const double trialFee = 200;
 
   @override
   void initState() {
@@ -143,7 +137,7 @@ class _UserCartPageState extends State<UserCartPage> {
             child: const Text('Keep Cart'),
           ),
           FilledButton(
-            style: FilledButton.styleFrom(backgroundColor: burgundy),
+            style: FilledButton.styleFrom(backgroundColor: AppColors.burgundy),
             onPressed: () => Navigator.pop(dialogContext, true),
             child: const Text('Clear All'),
           ),
@@ -259,11 +253,11 @@ class _UserCartPageState extends State<UserCartPage> {
       animation: cart,
       builder: (context, _) {
         return Scaffold(
-          backgroundColor: cream,
+          backgroundColor: AppColors.cream,
           appBar: _buildAppBar(),
           body: DecoratedBox(
             decoration: const BoxDecoration(
-              color: cream,
+              color: AppColors.cream,
               image: DecorationImage(
                 image: AssetImage('assets/background/login_bg.png'),
                 fit: BoxFit.cover,
@@ -301,7 +295,7 @@ class _UserCartPageState extends State<UserCartPage> {
             },
             icon: const Icon(
               Icons.arrow_back,
-              color: deepBurgundy,
+              color: AppColors.darkBurgundy,
               size: 27,
             ),
           ),
@@ -344,7 +338,7 @@ class _UserCartPageState extends State<UserCartPage> {
                       child: Text(
                         '${cart.itemCount} ${cart.itemCount == 1 ? 'Outfit' : 'Outfits'}',
                         style: const TextStyle(
-                          color: deepBurgundy,
+                          color: AppColors.darkBurgundy,
                           fontSize: 12,
                           fontWeight: FontWeight.w600,
                         ),
@@ -375,7 +369,7 @@ class _UserCartPageState extends State<UserCartPage> {
                 ? null
                 : _clearCart,
             style: TextButton.styleFrom(
-              foregroundColor: deepBurgundy,
+              foregroundColor: AppColors.darkBurgundy,
               padding: const EdgeInsets.symmetric(horizontal: 5),
               minimumSize: Size.zero,
               tapTargetSize: MaterialTapTargetSize.shrinkWrap,
@@ -396,7 +390,7 @@ class _UserCartPageState extends State<UserCartPage> {
 
   Widget _buildBody() {
     if (cart.isLoading && cart.items.isEmpty) {
-      return const Center(child: CircularProgressIndicator(color: burgundy));
+      return const Center(child: CircularProgressIndicator(color: AppColors.burgundy));
     }
 
     if (cart.errorMessage != null && cart.items.isEmpty) {
@@ -422,7 +416,7 @@ class _UserCartPageState extends State<UserCartPage> {
     return Stack(
       children: [
         RefreshIndicator(
-          color: burgundy,
+          color: AppColors.burgundy,
           onRefresh: _initializeCart,
           child: ListView(
             padding: const EdgeInsets.fromLTRB(16, 15, 16, 150),
@@ -442,7 +436,7 @@ class _UserCartPageState extends State<UserCartPage> {
             left: 0,
             right: 0,
             child: LinearProgressIndicator(
-              color: burgundy,
+              color: AppColors.burgundy,
               backgroundColor: mutedRose,
             ),
           ),
@@ -528,7 +522,7 @@ class _UserCartPageState extends State<UserCartPage> {
                 //       child: Text(
                 //         period.toUpperCase(),
                 //         style: const TextStyle(
-                //           color: deepBurgundy,
+                //           color: AppColors.darkBurgundy,
                 //           fontSize: 10,
                 //           fontWeight: FontWeight.bold,
                 //           letterSpacing: .5,
@@ -557,7 +551,7 @@ class _UserCartPageState extends State<UserCartPage> {
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: const TextStyle(
-                                color: gold,
+                                color: AppColors.gold,
                                 fontSize: 10,
                                 letterSpacing: 1.15,
                                 fontWeight: FontWeight.w700,
@@ -613,7 +607,7 @@ class _UserCartPageState extends State<UserCartPage> {
 //     maxLines: 1,
 //     overflow: TextOverflow.ellipsis,
 //     style: const TextStyle(
-//       color: deepBurgundy,
+//       color: AppColors.darkBurgundy,
 //       fontSize: 10,
 //       fontWeight: FontWeight.w500,
 //     ),
@@ -629,7 +623,7 @@ class _UserCartPageState extends State<UserCartPage> {
                     Text(
                       _money(rental),
                       style: const TextStyle(
-                        color: deepBurgundy,
+                        color: AppColors.darkBurgundy,
                         fontSize: 20,
                         fontWeight: FontWeight.w800,
                       ),
@@ -677,7 +671,7 @@ class _UserCartPageState extends State<UserCartPage> {
                           child: Text(
                             '$discount% Off MRP',
                             style: const TextStyle(
-                              color: deepBurgundy,
+                              color: AppColors.darkBurgundy,
                               fontSize: 9,
                               fontWeight: FontWeight.bold,
                               letterSpacing: .4,
@@ -714,7 +708,7 @@ class _UserCartPageState extends State<UserCartPage> {
         height: height,
         color: const Color(0xFFF5ECE9),
         alignment: Alignment.center,
-        child: const Icon(Icons.checkroom_outlined, size: 36, color: burgundy),
+        child: const Icon(Icons.checkroom_outlined, size: 36, color: AppColors.burgundy),
       );
     }
     return Image.network(
@@ -727,7 +721,7 @@ class _UserCartPageState extends State<UserCartPage> {
         height: height,
         color: const Color(0xFFF5ECE9),
         alignment: Alignment.center,
-        child: const Icon(Icons.broken_image_outlined, color: burgundy, size: 30),
+        child: const Icon(Icons.broken_image_outlined, color: AppColors.burgundy, size: 30),
       ),
       loadingBuilder: (context, child, progress) {
         if (progress == null) return child;
@@ -736,7 +730,7 @@ class _UserCartPageState extends State<UserCartPage> {
           height: height,
           color: const Color(0xFFF5ECE9),
           alignment: Alignment.center,
-          child: const CircularProgressIndicator(color: burgundy, strokeWidth: 2),
+          child: const CircularProgressIndicator(color: AppColors.burgundy, strokeWidth: 2),
         );
       },
     );
@@ -768,8 +762,8 @@ class _UserCartPageState extends State<UserCartPage> {
                       icon: const Icon(Icons.calendar_month_outlined, size: 19),
                       label: const Text('Book a Trail'),
                       style: OutlinedButton.styleFrom(
-                        foregroundColor: deepBurgundy,
-                        side: const BorderSide(color: deepBurgundy, width: 1.5),
+                        foregroundColor: AppColors.darkBurgundy,
+                        side: const BorderSide(color: AppColors.darkBurgundy, width: 1.5),
                         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(9)),
                         textStyle: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700),
                       ),
@@ -785,7 +779,7 @@ class _UserCartPageState extends State<UserCartPage> {
                       icon: const Icon(Icons.shopping_bag_outlined, size: 19),
                       label: const Text('Rent Outfits'),
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: burgundy,
+                        backgroundColor: AppColors.burgundy,
                         foregroundColor: Colors.white,
                         elevation: 2,
                         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(9)),
@@ -830,7 +824,7 @@ class _UserCartPageState extends State<UserCartPage> {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(icon, size: 65, color: burgundy),
+            Icon(icon, size: 65, color: AppColors.burgundy),
             const SizedBox(height: 17),
             Text(
               title,
@@ -839,7 +833,7 @@ class _UserCartPageState extends State<UserCartPage> {
                 fontFamily: 'serif',
                 fontSize: 22,
                 fontWeight: FontWeight.w600,
-                color: deepBurgundy,
+                color: AppColors.darkBurgundy,
               ),
             ),
             const SizedBox(height: 9),
@@ -849,7 +843,7 @@ class _UserCartPageState extends State<UserCartPage> {
             ElevatedButton(
               onPressed: onPressed,
               style: ElevatedButton.styleFrom(
-                backgroundColor: burgundy,
+                backgroundColor: AppColors.burgundy,
                 foregroundColor: Colors.white,
               ),
               child: Text(buttonText),

@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:attirely/Common_Screens/session_manager.dart';
 import 'package:attirely/app_routes.dart';
 
+import '../../app_colors.dart';
 import '../profile_widgets/about_attirely.dart';
 import '../profile_widgets/delete_vendor_account_page.dart';
 import '../profile_widgets/manage_store_information.dart';
@@ -24,10 +25,7 @@ class VendorProfile extends StatefulWidget {
 
 class _VendorProfileState extends State<VendorProfile> {
   // Attirely brand palette
-  static const Color burgundy = Color(0xFF8E2945);
-  static const Color darkBurgundy = Color(0xFF4C1026);
-  static const Color gold = Color(0xFFE9D8B0);
-  static const Color cream = Color(0xFFFFFCF8);
+
   static const Color textColor = Color(0xFF321D25);
   static const Color muted = Color(0xFF8C747B);
 
@@ -35,9 +33,9 @@ class _VendorProfileState extends State<VendorProfile> {
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
     colors: [
-      Color(0xFF4C1026),
-      Color(0xFF64172F),
-      Color(0xFF4C1026),
+      AppColors.darkBurgundy,
+      AppColors.gradientMiddle,
+      AppColors.darkBurgundy,
     ],
   );
 
@@ -71,7 +69,7 @@ class _VendorProfileState extends State<VendorProfile> {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text('$page will be connected soon'),
-        backgroundColor: darkBurgundy,
+        backgroundColor: AppColors.darkBurgundy,
       ),
     );
   }
@@ -85,14 +83,14 @@ class _VendorProfileState extends State<VendorProfile> {
       context: context,
       builder: (dialogContext) {
         return AlertDialog(
-          backgroundColor: cream,
+          backgroundColor: AppColors.cream,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(20),
           ),
           title: const Text(
             'Logout?',
             style: TextStyle(
-              color: burgundy,
+              color: AppColors.burgundy,
               fontWeight: FontWeight.bold,
             ),
           ),
@@ -118,7 +116,7 @@ class _VendorProfileState extends State<VendorProfile> {
                 Navigator.pop(dialogContext, true);
               },
               style: ElevatedButton.styleFrom(
-                backgroundColor: burgundy,
+                backgroundColor: AppColors.burgundy,
                 foregroundColor: Colors.white,
               ),
               child: const Text('Logout'),
@@ -156,7 +154,7 @@ class _VendorProfileState extends State<VendorProfile> {
               'assets/background/login_bg.png',
               fit: BoxFit.cover,
               errorBuilder: (context, error, stackTrace) {
-                return const ColoredBox(color: cream);
+                return const ColoredBox(color: AppColors.cream);
               },
             ),
           ),
@@ -170,7 +168,7 @@ class _VendorProfileState extends State<VendorProfile> {
           SafeArea(
             bottom: false,
             child: RefreshIndicator(
-              color: burgundy,
+              color: AppColors.burgundy,
               onRefresh: () async {
                 // Vendor profile refresh can be connected to API logic later.
               },
@@ -338,7 +336,7 @@ class _VendorProfileState extends State<VendorProfile> {
             decoration: BoxDecoration(
               shape: BoxShape.circle,
               border: Border.all(
-                color: gold,
+                color: AppColors.gold,
                 width: 2,
               ),
             ),
@@ -347,7 +345,7 @@ class _VendorProfileState extends State<VendorProfile> {
                 color: const Color(0xFFF4E9E9),
                 child: const Icon(
                   Icons.storefront_outlined,
-                  color: burgundy,
+                  color: AppColors.burgundy,
                   size: 43,
                 ),
               ),
@@ -395,7 +393,7 @@ class _VendorProfileState extends State<VendorProfile> {
               children: [
                 Icon(
                   Icons.verified_outlined,
-                  color: gold,
+                  color: AppColors.gold,
                   size: 16,
                 ),
 
@@ -496,7 +494,7 @@ class _VendorProfileState extends State<VendorProfile> {
                 onPressed: _openManageStoreInformation,
                 icon: const Icon(
                   Icons.arrow_forward_ios,
-                  color: burgundy,
+                  color: AppColors.burgundy,
                   size: 17,
                 ),
               ),
@@ -521,8 +519,8 @@ class _VendorProfileState extends State<VendorProfile> {
             child: OutlinedButton(
               onPressed: _openManageStoreInformation,
               style: OutlinedButton.styleFrom(
-                foregroundColor: burgundy,
-                side: const BorderSide(color: gold),
+                foregroundColor: AppColors.burgundy,
+                side: const BorderSide(color: AppColors.gold),
                 padding: const EdgeInsets.symmetric(vertical: 12),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(11),
@@ -549,12 +547,12 @@ class _VendorProfileState extends State<VendorProfile> {
         gradient: topGradient,
         borderRadius: BorderRadius.circular(20),
         border: Border.all(
-          color: gold.withOpacity(0.75),
+          color: AppColors.gold.withOpacity(0.75),
           width: 1.2,
         ),
         boxShadow: [
           BoxShadow(
-            color: darkBurgundy.withOpacity(0.15),
+            color: AppColors.darkBurgundy.withOpacity(0.15),
             blurRadius: 15,
             offset: const Offset(0, 6),
           ),
@@ -572,12 +570,12 @@ class _VendorProfileState extends State<VendorProfile> {
                   color: Colors.white.withOpacity(0.12),
                   borderRadius: BorderRadius.circular(13),
                   border: Border.all(
-                    color: gold.withOpacity(0.6),
+                    color: AppColors.gold.withOpacity(0.6),
                   ),
                 ),
                 child: const Icon(
                   Icons.workspace_premium_outlined,
-                  color: gold,
+                  color: AppColors.gold,
                   size: 25,
                 ),
               ),
@@ -591,7 +589,7 @@ class _VendorProfileState extends State<VendorProfile> {
                     Text(
                       'GROW WITH ATTIRELY',
                       style: TextStyle(
-                        color: gold,
+                        color: AppColors.gold,
                         fontSize: 9,
                         fontWeight: FontWeight.w800,
                         letterSpacing: 1.3,
@@ -613,7 +611,7 @@ class _VendorProfileState extends State<VendorProfile> {
 
               const Icon(
                 Icons.auto_awesome,
-                color: gold,
+                color: AppColors.gold,
                 size: 25,
               ),
             ],
@@ -645,9 +643,9 @@ class _VendorProfileState extends State<VendorProfile> {
                 );
               },
               style: OutlinedButton.styleFrom(
-                foregroundColor: gold,
+                foregroundColor: AppColors.gold,
                 side: const BorderSide(
-                  color: gold,
+                  color: AppColors.gold,
                   width: 1.4,
                 ),
                 backgroundColor: Colors.white.withOpacity(0.04),
@@ -743,7 +741,7 @@ class _VendorProfileState extends State<VendorProfile> {
             ),
             child: Icon(
               icon,
-              color: burgundy,
+              color: AppColors.burgundy,
               size: 21,
             ),
           ),
@@ -755,7 +753,7 @@ class _VendorProfileState extends State<VendorProfile> {
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             style: const TextStyle(
-              color: burgundy,
+              color: AppColors.burgundy,
               fontSize: 21,
               fontWeight: FontWeight.bold,
             ),
@@ -973,7 +971,7 @@ class _VendorProfileState extends State<VendorProfile> {
         Text(
           title,
           style: const TextStyle(
-            color: burgundy,
+            color: AppColors.burgundy,
             fontSize: 14,
             fontWeight: FontWeight.bold,
             letterSpacing: 0.8,
@@ -1029,7 +1027,7 @@ class _VendorProfileState extends State<VendorProfile> {
       ),
       child: Icon(
         icon,
-        color: burgundy,
+        color: AppColors.burgundy,
         size: 22,
       ),
     );
@@ -1113,19 +1111,19 @@ class _VendorProfileState extends State<VendorProfile> {
         onPressed: _confirmLogout,
         icon: const Icon(
           Icons.logout,
-          color: burgundy,
+          color: AppColors.burgundy,
         ),
         label: const Text(
           'Logout',
           style: TextStyle(
-            color: burgundy,
+            color: AppColors.burgundy,
             fontSize: 16,
             fontWeight: FontWeight.w600,
           ),
         ),
         style: OutlinedButton.styleFrom(
           side: const BorderSide(
-            color: gold,
+            color: AppColors.gold,
             width: 1.5,
           ),
           backgroundColor: Colors.white.withOpacity(0.80),

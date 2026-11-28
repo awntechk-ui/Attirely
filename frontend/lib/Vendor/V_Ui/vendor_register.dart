@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../Common_Screens/API_Routes/location_api_routes.dart';
+import '../../app_colors.dart';
 import '../../app_routes.dart';
 import '../V_Ui_Logic/vendor_register_logic.dart';
 
@@ -17,9 +18,6 @@ class _VendorRegisterPageState
     extends State<VendorRegisterPage> {
   late VendorRegisterLogic logic;
   bool _vendorProfileCreated = false;
-
-  static const Color burgundy = Color(0xFF800020);
-  static const Color gold = Color(0xFFD4AF37);
 
   @override
   void initState() {
@@ -85,13 +83,13 @@ class _VendorRegisterPageState
                         color: Colors.white.withOpacity(0.82),
                         shape: BoxShape.circle,
                         border: Border.all(
-                          color: gold,
+                          color: AppColors.gold,
                           width: 1,
                         ),
                       ),
                       child: const Icon(
                         Icons.arrow_back,
-                        color: burgundy,
+                        color: AppColors.darkBurgundy,
                         size: 21,
                       ),
                     ),
@@ -110,7 +108,7 @@ class _VendorRegisterPageState
                       color: Colors.white.withOpacity(0.78),
                       borderRadius: BorderRadius.circular(24),
                       border: Border.all(
-                        color: gold,
+                        color: AppColors.gold,
                         width: 1.2,
                       ),
                     ),
@@ -121,7 +119,7 @@ class _VendorRegisterPageState
                         const Text(
                           'Become an Owner',
                           style: TextStyle(
-                            color: burgundy,
+                            color: AppColors.darkBurgundy,
                             fontSize: 28,
                             fontWeight: FontWeight.w700,
                           ),
@@ -133,7 +131,7 @@ class _VendorRegisterPageState
                           'Create your owner profile and start '
                               'sharing your style on Attirely.',
                           style: TextStyle(
-                            color: burgundy.withOpacity(0.72),
+                            color: AppColors.darkBurgundy.withOpacity(0.72),
                             fontSize: 14,
                             height: 1.4,
                           ),
@@ -199,7 +197,7 @@ class _VendorRegisterPageState
                         Text(
                           'Choose how you want to list on Attirely.',
                           style: TextStyle(
-                            color: burgundy.withOpacity(0.65),
+                            color: AppColors.darkBurgundy.withOpacity(0.65),
                             fontSize: 13,
                           ),
                         ),
@@ -395,14 +393,14 @@ class _VendorRegisterPageState
                         }
                       },
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: burgundy,
+                        backgroundColor: AppColors.darkBurgundy,
                         foregroundColor: Colors.white,
                         elevation: 0,
                         shape: RoundedRectangleBorder(
                           borderRadius:
                           BorderRadius.circular(16),
                           side: const BorderSide(
-                            color: gold,
+                            color: AppColors.gold,
                             width: 1.5,
                           ),
                         ),
@@ -423,7 +421,7 @@ class _VendorRegisterPageState
                     child: Text(
                       'You can update your profile later.',
                       style: TextStyle(
-                        color: burgundy.withOpacity(0.6),
+                        color: AppColors.darkBurgundy.withOpacity(0.6),
                         fontSize: 12,
                       ),
                     ),
@@ -452,11 +450,11 @@ class _VendorRegisterPageState
         color: Colors.white.withOpacity(0.78),
         borderRadius: BorderRadius.circular(22),
         border: Border.all(
-          color: burgundy.withOpacity(0.12),
+          color: AppColors.darkBurgundy.withOpacity(0.12),
         ),
         boxShadow: [
           BoxShadow(
-            color: burgundy.withOpacity(0.07),
+            color: AppColors.darkBurgundy.withOpacity(0.07),
             blurRadius: 14,
             offset: const Offset(0, 6),
           ),
@@ -469,7 +467,7 @@ class _VendorRegisterPageState
           Text(
             title,
             style: const TextStyle(
-              color: burgundy,
+              color: AppColors.darkBurgundy,
               fontSize: 18,
               fontWeight: FontWeight.w700,
             ),
@@ -503,17 +501,17 @@ class _VendorRegisterPageState
       maxLines: maxLines,
       textCapitalization: textCapitalization,
       style: const TextStyle(
-        color: burgundy,
+        color: AppColors.darkBurgundy,
         fontSize: 14,
       ),
       decoration: InputDecoration(
         labelText: label,
         hintText: hint,
         labelStyle: TextStyle(
-          color: burgundy.withOpacity(0.72),
+          color: AppColors.darkBurgundy.withOpacity(0.72),
         ),
         hintStyle: TextStyle(
-          color: burgundy.withOpacity(0.38),
+          color: AppColors.darkBurgundy.withOpacity(0.38),
           fontSize: 13,
         ),
         filled: true,
@@ -526,19 +524,19 @@ class _VendorRegisterPageState
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(14),
           borderSide: BorderSide(
-            color: burgundy.withOpacity(0.15),
+            color: AppColors.darkBurgundy.withOpacity(0.15),
           ),
         ),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(14),
           borderSide: BorderSide(
-            color: burgundy.withOpacity(0.15),
+            color: AppColors.darkBurgundy.withOpacity(0.15),
           ),
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(14),
           borderSide: const BorderSide(
-            color: gold,
+            color: AppColors.gold,
             width: 1.5,
           ),
         ),
@@ -572,13 +570,13 @@ class _VendorRegisterPageState
         ),
         decoration: BoxDecoration(
           color: isSelected
-              ? burgundy.withOpacity(0.08)
+              ? AppColors.darkBurgundy.withOpacity(0.08)
               : Colors.white.withOpacity(0.82),
           borderRadius: BorderRadius.circular(14),
           border: Border.all(
             color: isSelected
-                ? gold
-                : burgundy.withOpacity(0.15),
+                ? AppColors.gold
+                : AppColors.darkBurgundy.withOpacity(0.15),
             width: isSelected ? 1.5 : 1,
           ),
         ),
@@ -591,8 +589,8 @@ class _VendorRegisterPageState
                 shape: BoxShape.circle,
                 border: Border.all(
                   color: isSelected
-                      ? burgundy
-                      : burgundy.withOpacity(0.35),
+                      ? AppColors.darkBurgundy
+                      : AppColors.darkBurgundy.withOpacity(0.35),
                   width: 1.5,
                 ),
               ),
@@ -603,7 +601,7 @@ class _VendorRegisterPageState
                   height: 10,
                   decoration:
                   const BoxDecoration(
-                    color: burgundy,
+                    color: AppColors.darkBurgundy,
                     shape: BoxShape.circle,
                   ),
                 ),
@@ -617,7 +615,7 @@ class _VendorRegisterPageState
               child: Text(
                 title,
                 style: const TextStyle(
-                  color: burgundy,
+                  color: AppColors.darkBurgundy,
                   fontSize: 13,
                   fontWeight: FontWeight.w600,
                 ),

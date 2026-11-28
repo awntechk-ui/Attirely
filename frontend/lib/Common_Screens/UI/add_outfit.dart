@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../app_colors.dart';
 import '../UI_Logic/add_outfit_logic.dart';
 
 class AddOutfit extends StatefulWidget {
@@ -20,8 +21,6 @@ class _AddOutfitState
     extends State<AddOutfit> {
   late final AddOutfitLogic logic;
 
-  static const Color burgundy = Color(0xFF800020);
-  static const Color background = Color(0xFFFFF9F5);
   static const Color softBorder = Color(0xFFE5DCD7);
 
   @override
@@ -42,7 +41,7 @@ class _AddOutfitState
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: background,
+      backgroundColor: AppColors.cream,
       body: SafeArea(
         child: AnimatedBuilder(
           animation: logic,
@@ -50,7 +49,7 @@ class _AddOutfitState
             if (logic.isLoadingOutfit) {
               return const Center(
                 child: CircularProgressIndicator(
-                  color: burgundy,
+                  color: AppColors.darkBurgundy,
                 ),
               );
             }
@@ -365,7 +364,7 @@ class _AddOutfitState
               ? const [
             TextSpan(
               text: ' *',
-              style: TextStyle(color: burgundy),
+              style: TextStyle(color: AppColors.darkBurgundy),
             ),
           ]
               : null,
@@ -408,7 +407,7 @@ class _AddOutfitState
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(10),
           borderSide: const BorderSide(
-            color: burgundy,
+            color: AppColors.darkBurgundy,
             width: 1.3,
           ),
         ),
@@ -455,7 +454,7 @@ class _AddOutfitState
           focusedBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(10),
             borderSide: const BorderSide(
-              color: burgundy,
+              color: AppColors.darkBurgundy,
               width: 1.3,
             ),
           ),
@@ -619,7 +618,7 @@ class _AddOutfitState
                             vertical: 2,
                           ),
                           decoration: BoxDecoration(
-                            color: burgundy,
+                            color: AppColors.darkBurgundy,
                             borderRadius: BorderRadius.circular(4),
                           ),
                           child: const Text(
@@ -768,7 +767,7 @@ class _AddOutfitState
                           shape: BoxShape.circle,
                           border: Border.all(
                             color: isSelected
-                                ? burgundy
+                                ? AppColors.darkBurgundy
                                 : Colors.grey.shade300,
                             width: isSelected ? 3 : 1,
                           ),
@@ -838,10 +837,10 @@ class _AddOutfitState
           vertical: 12,
         ),
         decoration: BoxDecoration(
-          color: selected ? burgundy : Colors.white,
+          color: selected ? AppColors.darkBurgundy : Colors.white,
           borderRadius: BorderRadius.circular(10),
           border: Border.all(
-            color: selected ? burgundy : softBorder,
+            color: selected ? AppColors.darkBurgundy : softBorder,
           ),
         ),
         child: Center(
@@ -877,11 +876,11 @@ class _AddOutfitState
               alignment: Alignment.center,
               decoration: BoxDecoration(
                 color:
-                selected ? burgundy : Colors.white,
+                selected ? AppColors.darkBurgundy : Colors.white,
                 borderRadius: BorderRadius.circular(9),
                 border: Border.all(
                   color:
-                  selected ? burgundy : softBorder,
+                  selected ? AppColors.darkBurgundy : softBorder,
                 ),
               ),
               child: Text(
@@ -1026,9 +1025,9 @@ class _AddOutfitState
           }
         },
         style: ElevatedButton.styleFrom(
-          backgroundColor: burgundy,
+          backgroundColor: AppColors.darkBurgundy,
           disabledBackgroundColor:
-          burgundy.withOpacity(0.55),
+          AppColors.darkBurgundy.withOpacity(0.55),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(10),
           ),

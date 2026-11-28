@@ -5,6 +5,7 @@ import 'package:attirely/User/U_Ui/user_rentals.dart';
 import 'package:attirely/User/U_Ui/outfits.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import '../../app_colors.dart';
 
 import '../../Common_Screens/services/device_location_service.dart';
 import '../../app_routes.dart';
@@ -42,10 +43,10 @@ class _HomePageState extends State<HomePage> {
 
   String _userName = 'Attirely Member';
 
-  static const Color burgundy = Color(0xFF8E2945);
-  static const Color darkBurgundy = Color(0xFF4C1026);
-  static const Color gold = Color(0xFFE9D8B0);
-  static const Color cream = Color(0xFFFFFCF8);
+  // static const Color AppColors.burgundy = Color(0xFF8E2945);
+  // static const Color darkBurgundy = Color(0xFF4C1026);
+  // static const Color AppColors.gold = Color(0xFFE9D8B0);
+  // static const Color cream = Color(0xFFFFFCF8);
 
   static const LinearGradient topGradient = LinearGradient(
     begin: Alignment.topLeft,
@@ -188,7 +189,7 @@ class _HomePageState extends State<HomePage> {
   Widget build(BuildContext context) {
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: const SystemUiOverlayStyle(
-        statusBarColor: burgundy,
+        statusBarColor: AppColors.burgundy,
         statusBarIconBrightness: Brightness.light,
         statusBarBrightness: Brightness.dark,
       ),
@@ -217,7 +218,7 @@ class _HomePageState extends State<HomePage> {
                     animation: logic,
                     builder: (context, _) {
                       return RefreshIndicator(
-                        color: burgundy,
+                        color: AppColors.burgundy,
                         onRefresh: logic.loadCatalogue,
                         child: SingleChildScrollView(
                           physics:
@@ -305,12 +306,12 @@ class _HomePageState extends State<HomePage> {
               color: Colors.white.withOpacity(0.12),
               shape: BoxShape.circle,
               border: Border.all(
-                color: gold.withOpacity(0.75),
+                color: AppColors.gold.withOpacity(0.75),
               ),
             ),
             child: const Icon(
               Icons.auto_awesome_rounded,
-              color: gold,
+              color: AppColors.gold,
               size: 22,
             ),
           ),
@@ -438,7 +439,7 @@ class _HomePageState extends State<HomePage> {
         children: [
           // TAPPABLE SEARCH LAUNCHER
           Material(
-            color: cream,
+            color: AppColors.cream,
             borderRadius: BorderRadius.circular(30),
             child: InkWell(
               onTap: _openSearch,
@@ -449,12 +450,12 @@ class _HomePageState extends State<HomePage> {
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(30),
                   border: Border.all(
-                    color: gold,
+                    color: AppColors.gold,
                     width: 1,
                   ),
                   boxShadow: [
                     BoxShadow(
-                      color: darkBurgundy.withOpacity(0.10),
+                      color: AppColors.darkBurgundy.withOpacity(0.10),
                       blurRadius: 10,
                       offset: const Offset(0, 3),
                     ),
@@ -464,7 +465,7 @@ class _HomePageState extends State<HomePage> {
                   children: [
                     const Icon(
                       Icons.search_rounded,
-                      color: burgundy,
+                      color: AppColors.burgundy,
                       size: 23,
                     ),
                     const SizedBox(width: 13),
@@ -474,7 +475,7 @@ class _HomePageState extends State<HomePage> {
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
-                          color: burgundy.withOpacity(0.55),
+                          color: AppColors.burgundy.withOpacity(0.55),
                           fontSize: 12,
                         ),
                       ),
@@ -503,7 +504,7 @@ class _HomePageState extends State<HomePage> {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 20),
       child: Material(
-        color: burgundy,
+        color: AppColors.burgundy,
         borderRadius: BorderRadius.circular(22),
         child: InkWell(
           onTap: _openMyOutfits,
@@ -515,7 +516,7 @@ class _HomePageState extends State<HomePage> {
               borderRadius: BorderRadius.circular(22),
               gradient: topGradient,
               border: Border.all(
-                color: gold,
+                color: AppColors.gold,
                 width: 1.2,
               ),
             ),
@@ -528,7 +529,7 @@ class _HomePageState extends State<HomePage> {
                       const Text(
                         'Have outfits to share?',
                         style: TextStyle(
-                          color: gold,
+                          color: AppColors.gold,
                           fontSize: 18,
                           fontWeight: FontWeight.w800,
                         ),
@@ -554,7 +555,7 @@ class _HomePageState extends State<HomePage> {
                           vertical: 9,
                         ),
                         decoration: BoxDecoration(
-                          color: gold,
+                          color: AppColors.gold,
                           borderRadius: BorderRadius.circular(25),
                         ),
                         child: const Row(
@@ -563,7 +564,7 @@ class _HomePageState extends State<HomePage> {
                             Text(
                               'My Outfits',
                               style: TextStyle(
-                                color: burgundy,
+                                color: AppColors.burgundy,
                                 fontSize: 12,
                                 fontWeight: FontWeight.w900,
                               ),
@@ -571,7 +572,7 @@ class _HomePageState extends State<HomePage> {
                             SizedBox(width: 7),
                             Icon(
                               Icons.arrow_forward_rounded,
-                              color: burgundy,
+                              color: AppColors.burgundy,
                               size: 15,
                             ),
                           ],
@@ -590,12 +591,12 @@ class _HomePageState extends State<HomePage> {
                     color: Colors.white.withOpacity(0.10),
                     borderRadius: BorderRadius.circular(17),
                     border: Border.all(
-                      color: gold.withOpacity(0.6),
+                      color: AppColors.gold.withOpacity(0.6),
                     ),
                   ),
                   child: const Icon(
                     Icons.checkroom_rounded,
-                    color: gold,
+                    color: AppColors.gold,
                     size: 39,
                   ),
                 ),

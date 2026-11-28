@@ -2,6 +2,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import '../../Common_Screens/UI/location_picker_page.dart';
+import '../../app_colors.dart';
 import '../U_Ui_Logic/trial_address_logic.dart';
 
 class AddTrialAddressPage extends StatefulWidget {
@@ -20,7 +21,7 @@ class AddTrialAddressPage extends StatefulWidget {
 
 class _AddTrialAddressPageState
     extends State<AddTrialAddressPage> {
-  static const Color burgundy = Color(0xFF8E2945);
+  // static const Color AppColors.darkBurgundy = Color(0xFF8E2945);
   double? _latitude;
   double? _longitude;
   String? _selectedLocationText;
@@ -149,7 +150,7 @@ class _AddTrialAddressPageState
           content: Text(
             e.toString().replaceFirst('Exception: ', ''),
           ),
-          backgroundColor: burgundy,
+          backgroundColor: AppColors.darkBurgundy,
           behavior: SnackBarBehavior.floating,
         ),
       );
@@ -228,7 +229,7 @@ class _AddTrialAddressPageState
           focusedBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(12),
             borderSide: const BorderSide(
-              color: burgundy,
+              color: AppColors.darkBurgundy,
               width: 1.5,
             ),
           ),
@@ -243,7 +244,7 @@ class _AddTrialAddressPageState
       backgroundColor: Colors.white,
       appBar: AppBar(
         backgroundColor: Colors.white,
-        foregroundColor: burgundy,
+        foregroundColor: AppColors.darkBurgundy,
         elevation: 0,
         title: Text(
           isEditing ? 'Edit Address' : 'Add Address',
@@ -267,14 +268,14 @@ class _AddTrialAddressPageState
                 children: [
                   Icon(
                     Icons.location_on_outlined,
-                    color: burgundy,
+                    color: AppColors.darkBurgundy,
                   ),
                   SizedBox(width: 10),
                   Expanded(
                     child: Text(
                       'Where should we arrange your outfit trial?',
                       style: TextStyle(
-                        color: burgundy,
+                        color: AppColors.darkBurgundy,
                         fontWeight: FontWeight.w600,
                       ),
                     ),
@@ -294,8 +295,8 @@ class _AddTrialAddressPageState
                     : 'Change Selected Location',
               ),
               style: OutlinedButton.styleFrom(
-                foregroundColor: burgundy,
-                side: const BorderSide(color: burgundy),
+                foregroundColor: AppColors.darkBurgundy,
+                side: const BorderSide(color: AppColors.darkBurgundy),
                 padding: const EdgeInsets.symmetric(vertical: 14),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(12),
@@ -398,12 +399,12 @@ class _AddTrialAddressPageState
                   selected: selected,
                   selectedColor: const Color(0xFFF8EDF1),
                   labelStyle: TextStyle(
-                    color: selected ? burgundy : Colors.black87,
+                    color: selected ? AppColors.darkBurgundy : Colors.black87,
                     fontWeight: FontWeight.w600,
                   ),
                   side: BorderSide(
                     color: selected
-                        ? burgundy
+                        ? AppColors.darkBurgundy
                         : Colors.grey.shade300,
                   ),
                   onSelected: (_) {
@@ -420,9 +421,9 @@ class _AddTrialAddressPageState
               child: ElevatedButton(
                 onPressed: isSaving ? null : _saveAddress,
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: burgundy,
+                  backgroundColor: AppColors.darkBurgundy,
                   foregroundColor: Colors.white,
-                  disabledBackgroundColor: burgundy.withValues(
+                  disabledBackgroundColor: AppColors.darkBurgundy.withValues(
                     alpha: 0.5,
                   ),
                   elevation: 0,

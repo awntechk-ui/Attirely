@@ -2,6 +2,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import '../../User/U_API_Routes/u_address_api_routes.dart';
+import '../../app_colors.dart';
 import 'location_picker_page.dart';
 
 class AddAddressPage extends StatefulWidget {
@@ -226,7 +227,7 @@ class _AddAddressPageState extends State<AddAddressPage> {
 
   @override
   Widget build(BuildContext context) {
-    const primaryColor = Color(0xFF7B263A);
+    // const AppColors.darkBurgundy = Color(0xFF7B263A);
 
     return Scaffold(
       backgroundColor: const Color(0xFFF8F7F7),
@@ -329,7 +330,7 @@ class _AddAddressPageState extends State<AddAddressPage> {
                   return ChoiceChip(
                     label: Text(type),
                     selected: selected,
-                    selectedColor: primaryColor.withValues(alpha: 0.15),
+                    selectedColor: AppColors.darkBurgundy.withValues(alpha: 0.15),
                     onSelected: (_) {
                       setState(() => _addressType = type);
                     },
@@ -367,9 +368,9 @@ class _AddAddressPageState extends State<AddAddressPage> {
                       : 'Change Selected Location',
                 ),
                 style: OutlinedButton.styleFrom(
-                  foregroundColor: primaryColor,
+                  foregroundColor: AppColors.darkBurgundy,
                   minimumSize: const Size(double.infinity, 52),
-                  side: const BorderSide(color: primaryColor),
+                  side: const BorderSide(color: AppColors.darkBurgundy),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(12),
                   ),
@@ -409,7 +410,7 @@ class _AddAddressPageState extends State<AddAddressPage> {
               ElevatedButton(
                 onPressed: _isSaving ? null : _saveAddress,
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: primaryColor,
+                  backgroundColor: AppColors.darkBurgundy,
                   foregroundColor: Colors.white,
                   minimumSize: const Size(double.infinity, 54),
                   shape: RoundedRectangleBorder(

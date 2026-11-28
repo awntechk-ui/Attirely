@@ -6,6 +6,7 @@ import 'package:attirely/Vendor/V_Ui/vendor_add_accessory.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../../app_colors.dart';
 import '../../app_routes.dart';
 import '../V_Ui_Logic/vendor_outfit_logic.dart';
 
@@ -19,20 +20,16 @@ class VendorOutfit extends StatefulWidget {
 
 class _VendorOutfitState extends State<VendorOutfit> {
   late final VendorOutfitLogic logic;
-
-  static const Color burgundy = Color(0xFF690020);
-  static const Color burgundyDark = Color(0xFF4E1025);
-  static const Color gold = Color(0xFFD9B66F);
-  static const Color background = Color(0xFFFCF9F6);
+  
   static const Color palePink = Color(0xFFF5E8E8);
   static const Color mutedText = Color(0xFF858080);
 
   static const SystemUiOverlayStyle systemStyle =
   SystemUiOverlayStyle(
-    statusBarColor: burgundy,
+    statusBarColor: AppColors.burgundy,
     statusBarIconBrightness: Brightness.light,
     statusBarBrightness: Brightness.dark,
-    systemNavigationBarColor: background,
+    systemNavigationBarColor: AppColors.cream,
     systemNavigationBarIconBrightness: Brightness.dark,
   );
 
@@ -56,16 +53,16 @@ class _VendorOutfitState extends State<VendorOutfit> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: background,
+      backgroundColor: AppColors.cream,
       body: AnnotatedRegion<SystemUiOverlayStyle>(
         value: systemStyle,
         child: Container(
-          color: burgundy,
+          color: AppColors.burgundy,
           child: SafeArea(
             top: true,
             bottom: false,
             child: Container(
-              color: background,
+              color: AppColors.cream,
               child: AnimatedBuilder(
                 animation: logic,
                 builder: (context, _) {
@@ -77,7 +74,7 @@ class _VendorOutfitState extends State<VendorOutfit> {
                           'assets/background/login_bg.png',
                           fit: BoxFit.cover,
                           errorBuilder: (_, __, ___) {
-                            return Container(color: background);
+                            return Container(color: AppColors.cream);
                           },
                         ),
                       ),
@@ -90,7 +87,7 @@ class _VendorOutfitState extends State<VendorOutfit> {
                       ),
 
                       RefreshIndicator(
-                        color: burgundy,
+                        color: AppColors.burgundy,
                         backgroundColor: Colors.white,
                         displacement: 38,
                         triggerMode: RefreshIndicatorTriggerMode.onEdge,
@@ -137,7 +134,7 @@ class _VendorOutfitState extends State<VendorOutfit> {
       padding: const EdgeInsets.fromLTRB(20, 10, 20, 34),
       decoration: const BoxDecoration(
         gradient: LinearGradient(
-          colors: [burgundyDark, burgundy, burgundyDark],
+          colors: [AppColors.darkBurgundy, AppColors.burgundy, AppColors.darkBurgundy],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),
@@ -154,7 +151,7 @@ class _VendorOutfitState extends State<VendorOutfit> {
               const Text(
                 'Attirely',
                 style: TextStyle(
-                  color: gold,
+                  color: AppColors.gold,
                   fontSize: 17,
                   fontStyle: FontStyle.italic,
                   fontFamily: 'serif',
@@ -162,12 +159,12 @@ class _VendorOutfitState extends State<VendorOutfit> {
                 ),
               ),
               const SizedBox(width: 5),
-              const Icon(Icons.circle, color: gold, size: 4),
+              const Icon(Icons.circle, color: AppColors.gold, size: 4),
               const SizedBox(width: 5),
               const Text(
                 'CURATION',
                 style: TextStyle(
-                  color: gold,
+                  color: AppColors.gold,
                   fontSize: 9,
                   letterSpacing: 1.1,
                   fontWeight: FontWeight.w700,
@@ -182,13 +179,13 @@ class _VendorOutfitState extends State<VendorOutfit> {
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
                     border: Border.all(
-                      color: gold.withValues(alpha: 0.65),
+                      color: AppColors.gold.withValues(alpha: 0.65),
                     ),
                   ),
                   child: const Icon(
                     Icons.headset_mic_outlined,
                     size: 19,
-                    color: gold,
+                    color: AppColors.gold,
                   ),
                 ),
               ),
@@ -200,7 +197,7 @@ class _VendorOutfitState extends State<VendorOutfit> {
           const Text(
             'CURATION STUDIO',
             style: TextStyle(
-              color: gold,
+              color: AppColors.gold,
               fontSize: 9,
               letterSpacing: 1.5,
               fontWeight: FontWeight.w800,
@@ -225,7 +222,7 @@ class _VendorOutfitState extends State<VendorOutfit> {
           const Text(
             'Your wardrobe deserves a second life.',
             style: TextStyle(
-              color: gold,
+              color: AppColors.gold,
               fontSize: 16,
               fontStyle: FontStyle.italic,
               fontFamily: 'serif',
@@ -295,7 +292,7 @@ class _VendorOutfitState extends State<VendorOutfit> {
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(13),
               border: Border.all(
-                color: gold.withValues(alpha: 0.40),
+                color: AppColors.gold.withValues(alpha: 0.40),
               ),
             ),
             child: Column(
@@ -329,12 +326,12 @@ class _VendorOutfitState extends State<VendorOutfit> {
                 Container(
                   padding: const EdgeInsets.all(3),
                   decoration: const BoxDecoration(
-                    color: gold,
+                    color: AppColors.gold,
                     shape: BoxShape.circle,
                   ),
                   child: const Icon(
                     Icons.add,
-                    color: burgundyDark,
+                    color: AppColors.darkBurgundy,
                     size: 12,
                   ),
                 ),
@@ -441,7 +438,7 @@ class _VendorOutfitState extends State<VendorOutfit> {
         Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(icon, size: 11, color: gold),
+            Icon(icon, size: 11, color: AppColors.gold),
             const SizedBox(width: 4),
             Flexible(
               child: Text(
@@ -461,7 +458,7 @@ class _VendorOutfitState extends State<VendorOutfit> {
         Text(
           value,
           style: const TextStyle(
-            color: burgundy,
+            color: AppColors.burgundy,
             fontSize: 15,
             fontWeight: FontWeight.w800,
           ),
@@ -488,7 +485,7 @@ class _VendorOutfitState extends State<VendorOutfit> {
         return const Padding(
           padding: EdgeInsets.symmetric(vertical: 65),
           child: Center(
-            child: CircularProgressIndicator(color: burgundy),
+            child: CircularProgressIndicator(color: AppColors.burgundy),
           ),
         );
       }
@@ -502,7 +499,7 @@ class _VendorOutfitState extends State<VendorOutfit> {
         return const Padding(
           padding: EdgeInsets.symmetric(vertical: 65),
           child: Center(
-            child: CircularProgressIndicator(color: burgundy),
+            child: CircularProgressIndicator(color: AppColors.burgundy),
           ),
         );
       }
@@ -513,69 +510,6 @@ class _VendorOutfitState extends State<VendorOutfit> {
     }
 
     return _populatedWardrobeContent();
-  }
-
-  // =========================================================
-  // EMPTY WARDROBE
-  // =========================================================
-
-  Widget _emptyWardrobeContent() {
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(24, 0, 24, 10),
-      child: Column(
-        children: [
-          const SizedBox(height: 3),
-          Container(
-            height: 125,
-            width: 125,
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              color: Colors.white,
-              border: Border.all(
-                color: const Color(0xFFF1E7E2),
-                width: 1.5,
-              ),
-              boxShadow: [
-                BoxShadow(
-                  color: burgundy.withValues(alpha: 0.06),
-                  blurRadius: 22,
-                  spreadRadius: 2,
-                ),
-              ],
-            ),
-            child: const Center(
-              child: Icon(
-                Icons.checkroom_outlined,
-                size: 57,
-                color: burgundy,
-              ),
-            ),
-          ),
-          const SizedBox(height: 17),
-          const Text(
-            'Your wardrobe is waiting! ✨',
-            textAlign: TextAlign.center,
-            style: TextStyle(
-              fontSize: 20,
-              fontWeight: FontWeight.w700,
-              fontFamily: 'serif',
-              color: burgundy,
-            ),
-          ),
-          const SizedBox(height: 8),
-          const Text(
-            'Add your beautiful outfits and give them '
-                'a second life with Attirely.',
-            textAlign: TextAlign.center,
-            style: TextStyle(
-              color: mutedText,
-              fontSize: 12,
-              height: 1.55,
-            ),
-          ),
-        ],
-      ),
-    );
   }
 
   // =========================================================
@@ -628,7 +562,7 @@ class _VendorOutfitState extends State<VendorOutfit> {
                 child: Text(
                   isAccessories ? 'Your Accessories' : 'Your Collection',
                   style: const TextStyle(
-                    color: burgundy,
+                    color: AppColors.burgundy,
                     fontSize: 22,
                     fontWeight: FontWeight.w700,
                     fontFamily: 'serif',
@@ -647,7 +581,7 @@ class _VendorOutfitState extends State<VendorOutfit> {
                 child: Text(
                   '$totalCount ${isAccessories ? 'Accessories' : 'Outfits'}',
                   style: const TextStyle(
-                    color: burgundy,
+                    color: AppColors.burgundy,
                     fontSize: 10,
                     fontWeight: FontWeight.w700,
                   ),
@@ -720,10 +654,10 @@ class _VendorOutfitState extends State<VendorOutfit> {
         duration: const Duration(milliseconds: 220),
         padding: const EdgeInsets.symmetric(vertical: 12),
         decoration: BoxDecoration(
-          color: selected ? burgundy : const Color(0xFFEAE6E5),
+          color: selected ? AppColors.burgundy : const Color(0xFFEAE6E5),
           borderRadius: BorderRadius.circular(25),
           border: Border.all(
-            color: selected ? burgundy : const Color(0xFFE0DAD8),
+            color: selected ? AppColors.burgundy : const Color(0xFFE0DAD8),
           ),
         ),
         child: Center(
@@ -830,7 +764,7 @@ class _VendorOutfitState extends State<VendorOutfit> {
                       vertical: 5,
                     ),
                     decoration: BoxDecoration(
-                      color: burgundy,
+                      color: AppColors.burgundy,
                       borderRadius: BorderRadius.circular(20),
                     ),
                     child: Text(
@@ -871,7 +805,7 @@ class _VendorOutfitState extends State<VendorOutfit> {
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: const TextStyle(
-                          color: burgundy,
+                          color: AppColors.burgundy,
                           fontSize: 12,
                           fontWeight: FontWeight.w800,
                         ),
@@ -902,7 +836,7 @@ class _VendorOutfitState extends State<VendorOutfit> {
                       style: TextStyle(fontSize: 10),
                     ),
                     style: TextButton.styleFrom(
-                      foregroundColor: burgundy,
+                      foregroundColor: AppColors.burgundy,
                       padding: EdgeInsets.zero,
                       minimumSize: Size.zero,
                       tapTargetSize: MaterialTapTargetSize.shrinkWrap,
@@ -927,7 +861,7 @@ class _VendorOutfitState extends State<VendorOutfit> {
         children: [
           const Icon(
             Icons.cloud_off_outlined,
-            color: burgundy,
+            color: AppColors.burgundy,
             size: 42,
           ),
           const SizedBox(height: 12),
@@ -943,7 +877,7 @@ class _VendorOutfitState extends State<VendorOutfit> {
           ElevatedButton(
             onPressed: logic.loadAccessories,
             style: ElevatedButton.styleFrom(
-              backgroundColor: burgundy,
+              backgroundColor: AppColors.burgundy,
               foregroundColor: Colors.white,
             ),
             child: const Text('Try again'),
@@ -1049,7 +983,7 @@ class _VendorOutfitState extends State<VendorOutfit> {
                       vertical: 5,
                     ),
                     decoration: BoxDecoration(
-                      color: burgundy,
+                      color: AppColors.burgundy,
                       borderRadius: BorderRadius.circular(20),
                     ),
                     child: Text(
@@ -1091,7 +1025,7 @@ class _VendorOutfitState extends State<VendorOutfit> {
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: const TextStyle(
-                          color: burgundy,
+                          color: AppColors.burgundy,
                           fontSize: 12,
                           fontWeight: FontWeight.w800,
                         ),
@@ -1137,14 +1071,14 @@ class _VendorOutfitState extends State<VendorOutfit> {
                           children: [
                             Icon(
                               Icons.edit_outlined,
-                              color: burgundy,
+                              color: AppColors.burgundy,
                               size: 10,
                             ),
                             SizedBox(width: 3),
                             Text(
                               'Edit',
                               style: TextStyle(
-                                color: burgundy,
+                                color: AppColors.burgundy,
                                 fontSize: 9,
                                 fontWeight: FontWeight.w700,
                               ),
@@ -1179,7 +1113,7 @@ class _VendorOutfitState extends State<VendorOutfit> {
       child: const Center(
         child: Icon(
           Icons.checkroom_outlined,
-          color: burgundy,
+          color: AppColors.burgundy,
           size: 38,
         ),
       ),
@@ -1215,13 +1149,13 @@ class _VendorOutfitState extends State<VendorOutfit> {
       ),
       child: const Column(
         children: [
-          Icon(Icons.favorite, color: burgundy, size: 20),
+          Icon(Icons.favorite, color: AppColors.burgundy, size: 20),
           SizedBox(height: 8),
           Text(
             'Thank you for choosing Attirely ♡',
             textAlign: TextAlign.center,
             style: TextStyle(
-              color: burgundy,
+              color: AppColors.burgundy,
               fontSize: 15,
               fontStyle: FontStyle.italic,
               fontFamily: 'serif',
@@ -1258,7 +1192,7 @@ class _VendorOutfitState extends State<VendorOutfit> {
         children: [
           const Icon(
             Icons.cloud_off_outlined,
-            color: burgundy,
+            color: AppColors.burgundy,
             size: 42,
           ),
           const SizedBox(height: 12),
@@ -1274,7 +1208,7 @@ class _VendorOutfitState extends State<VendorOutfit> {
           ElevatedButton(
             onPressed: logic.loadOutfits,
             style: ElevatedButton.styleFrom(
-              backgroundColor: burgundy,
+              backgroundColor: AppColors.burgundy,
               foregroundColor: Colors.white,
             ),
             child: const Text('Try again'),
@@ -1433,10 +1367,10 @@ class _VendorOutfitState extends State<VendorOutfit> {
           child: Container(
             padding: const EdgeInsets.all(24),
             decoration: BoxDecoration(
-              color: burgundyDark,
+              color: AppColors.darkBurgundy,
               borderRadius: BorderRadius.circular(22),
               border: Border.all(
-                color: gold,
+                color: AppColors.gold,
                 width: 1.5,
               ),
             ),
@@ -1445,7 +1379,7 @@ class _VendorOutfitState extends State<VendorOutfit> {
               children: [
                 const Icon(
                   Icons.workspace_premium,
-                  color: gold,
+                  color: AppColors.gold,
                   size: 48,
                 ),
                 const SizedBox(height: 16),
@@ -1454,7 +1388,7 @@ class _VendorOutfitState extends State<VendorOutfit> {
                   'PLAN LIMIT REACHED',
                   textAlign: TextAlign.center,
                   style: TextStyle(
-                    color: gold,
+                    color: AppColors.gold,
                     fontSize: 18,
                     fontWeight: FontWeight.bold,
                     letterSpacing: 1.2,
@@ -1493,9 +1427,9 @@ class _VendorOutfitState extends State<VendorOutfit> {
                   width: double.infinity,
                   child: OutlinedButton(
                     style: OutlinedButton.styleFrom(
-                      foregroundColor: gold,
+                      foregroundColor: AppColors.gold,
                       side: const BorderSide(
-                        color: gold,
+                        color: AppColors.gold,
                         width: 1.4,
                       ),
                       padding: const EdgeInsets.symmetric(vertical: 14),

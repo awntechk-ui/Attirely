@@ -1,6 +1,7 @@
 
 import 'package:flutter/material.dart';
 
+import '../../app_colors.dart';
 import '../V_Ui_Logic/v_men_outfit_logic.dart';
 
 
@@ -16,7 +17,6 @@ class _VAddMenOutfitPageState extends State<VAddMenOutfitPage> {
   static const burgundy = Color(0xFF800020);
   static const background = Color(0xFFFFF9F5);
   static const border = Color(0xFFE5DCD7);
-  static const gold = Color(0xFFD4AF37);
 
   @override
   void initState() {
@@ -417,7 +417,7 @@ class _VAddMenOutfitPageState extends State<VAddMenOutfitPage> {
               Text(
                 'THE GENTLEMEN’S EDIT',
                 style: TextStyle(
-                  color: gold,
+                  color: AppColors.gold,
                   fontSize: 10,
                   letterSpacing: 1.8,
                   fontWeight: FontWeight.w800,
@@ -1091,25 +1091,7 @@ class _VAddMenOutfitPageState extends State<VAddMenOutfitPage> {
       ],
     );
   }
-  // PRICE FIELD
 
-  Widget _priceField(
-      String label,
-      TextEditingController controller,
-      String hint, {
-        bool required = false,
-      }) =>
-      Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          _label(label, required: required),
-          _field(
-            controller,
-            hint,
-            keyboard: TextInputType.number,
-          ),
-        ],
-      );
 
   // PUBLISH BUTTON
 
@@ -1169,7 +1151,7 @@ class _VAddMenOutfitPageState extends State<VAddMenOutfitPage> {
           borderRadius: BorderRadius.circular(12),
         ),
         side: const BorderSide(
-          color: gold,
+          color: AppColors.gold,
           width: 1,
         ),
       ),

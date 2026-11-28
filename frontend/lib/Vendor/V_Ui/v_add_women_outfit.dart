@@ -22,8 +22,8 @@
 // class _VAddWomenOutfitState extends State<VAddWomenOutfit> {
 //   late final AddWomenLogic logic;
 //
-//   static const burgundy = Color(0xFF800020);
-//   static const deepBurgundy = Color(0xFF581329);
+//   static const AppColors.darkBurgundy = Color(0xFF800020);
+//   static const AppColors.burgundy = Color(0xFF581329);
 //   static const ivory = Color(0xFFFFF9F5);
 //   static const gold = Color(0xFFD4AF37);
 //   static const muted = Color(0xFF8A7775);
@@ -55,7 +55,7 @@
 //           builder: (context, _) {
 //             if (logic.isLoadingOutfit) {
 //               return const Center(
-//                 child: CircularProgressIndicator(color: burgundy),
+//                 child: CircularProgressIndicator(color: AppColors.darkBurgundy),
 //               );
 //             }
 //
@@ -263,7 +263,7 @@
 //             icon: const Icon(
 //               Icons.arrow_back_ios_new_rounded,
 //               size: 19,
-//               color: deepBurgundy,
+//               color: AppColors.burgundy,
 //             ),
 //           ),
 //           Expanded(
@@ -272,7 +272,7 @@
 //                 Text(
 //                   widget.isEditMode ? 'EDIT LISTING' : 'NEW LISTING',
 //                   style: const TextStyle(
-//                     color: burgundy,
+//                     color: AppColors.darkBurgundy,
 //                     fontSize: 13,
 //                     letterSpacing: 2,
 //                     fontWeight: FontWeight.w800,
@@ -307,7 +307,7 @@
 //       padding: const EdgeInsets.all(21),
 //       decoration: BoxDecoration(
 //         gradient: const LinearGradient(
-//           colors: [deepBurgundy, burgundy, Color(0xFF9C405B)],
+//           colors: [AppColors.burgundy, AppColors.darkBurgundy, Color(0xFF9C405B)],
 //           begin: Alignment.topLeft,
 //           end: Alignment.bottomRight,
 //         ),
@@ -381,7 +381,7 @@
 //           height: 34,
 //           alignment: Alignment.center,
 //           decoration: BoxDecoration(
-//             color: burgundy,
+//             color: AppColors.darkBurgundy,
 //             borderRadius: BorderRadius.circular(11),
 //           ),
 //           child: Text(
@@ -401,7 +401,7 @@
 //               Text(
 //                 title,
 //                 style: const TextStyle(
-//                   color: deepBurgundy,
+//                   color: AppColors.burgundy,
 //                   fontSize: 17,
 //                   fontWeight: FontWeight.w800,
 //                 ),
@@ -433,7 +433,7 @@
 //         text: TextSpan(
 //           text: text,
 //           style: const TextStyle(
-//             color: deepBurgundy,
+//             color: AppColors.burgundy,
 //             fontSize: 12,
 //             fontWeight: FontWeight.w700,
 //           ),
@@ -441,7 +441,7 @@
 //               ? const [
 //             TextSpan(
 //               text: ' *',
-//               style: TextStyle(color: burgundy),
+//               style: TextStyle(color: AppColors.darkBurgundy),
 //             ),
 //           ]
 //               : null,
@@ -461,7 +461,7 @@
 //       maxLines: maxLines,
 //       keyboardType: keyboardType,
 //       style: const TextStyle(
-//         color: deepBurgundy,
+//         color: AppColors.burgundy,
 //         fontSize: 13,
 //       ),
 //       decoration: _inputDecoration(hint),
@@ -513,7 +513,7 @@
 //       focusedBorder: OutlineInputBorder(
 //         borderRadius: BorderRadius.circular(12),
 //         borderSide: const BorderSide(
-//           color: burgundy,
+//           color: AppColors.darkBurgundy,
 //           width: 1.4,
 //         ),
 //       ),
@@ -546,7 +546,7 @@
 //       ),
 //       icon: const Icon(
 //         Icons.keyboard_arrow_down_rounded,
-//         color: burgundy,
+//         color: AppColors.darkBurgundy,
 //       ),
 //       items: items.map((item) {
 //         return DropdownMenuItem<String>(
@@ -554,7 +554,7 @@
 //           child: Text(
 //             item,
 //             style: const TextStyle(
-//               color: deepBurgundy,
+//               color: AppColors.burgundy,
 //               fontSize: 12,
 //             ),
 //           ),
@@ -581,7 +581,7 @@
 //               color: Colors.white,
 //               borderRadius: BorderRadius.circular(16),
 //               border: Border.all(
-//                 color: burgundy.withOpacity(0.35),
+//                 color: AppColors.darkBurgundy.withOpacity(0.35),
 //                 width: 1.2,
 //               ),
 //             ),
@@ -596,7 +596,7 @@
 //                   ),
 //                   child: const Icon(
 //                     Icons.add_photo_alternate_outlined,
-//                     color: burgundy,
+//                     color: AppColors.darkBurgundy,
 //                     size: 24,
 //                   ),
 //                 ),
@@ -604,7 +604,7 @@
 //                 const Text(
 //                   'Add outfit photographs',
 //                   style: TextStyle(
-//                     color: deepBurgundy,
+//                     color: AppColors.burgundy,
 //                     fontSize: 13,
 //                     fontWeight: FontWeight.w700,
 //                   ),
@@ -707,7 +707,7 @@
 //                             vertical: 3,
 //                           ),
 //                           decoration: BoxDecoration(
-//                             color: burgundy,
+//                             color: AppColors.darkBurgundy,
 //                             borderRadius: BorderRadius.circular(5),
 //                           ),
 //                           child: const Text(
@@ -737,7 +737,7 @@
 //       color: const Color(0xFFF4E9E8),
 //       child: const Icon(
 //         Icons.broken_image_outlined,
-//         color: burgundy,
+//         color: AppColors.darkBurgundy,
 //       ),
 //     );
 //   }
@@ -783,7 +783,7 @@
 //                   Text(
 //                     logic.selectedColorName,
 //                     style: const TextStyle(
-//                       color: deepBurgundy,
+//                       color: AppColors.burgundy,
 //                       fontSize: 13,
 //                       fontWeight: FontWeight.w700,
 //                     ),
@@ -793,7 +793,7 @@
 //             ),
 //             const Icon(
 //               Icons.keyboard_arrow_down_rounded,
-//               color: burgundy,
+//               color: AppColors.darkBurgundy,
 //             ),
 //           ],
 //         ),
@@ -821,7 +821,7 @@
 //                 const Text(
 //                   'Choose outfit colour',
 //                   style: TextStyle(
-//                     color: deepBurgundy,
+//                     color: AppColors.burgundy,
 //                     fontSize: 18,
 //                     fontWeight: FontWeight.w800,
 //                   ),
@@ -864,7 +864,7 @@
 //                           color: color,
 //                           shape: BoxShape.circle,
 //                           border: Border.all(
-//                             color: selected ? burgundy : border,
+//                             color: selected ? AppColors.darkBurgundy : border,
 //                             width: selected ? 3 : 1,
 //                           ),
 //                         ),
@@ -920,17 +920,17 @@
 //       child: Container(
 //         padding: const EdgeInsets.symmetric(vertical: 13),
 //         decoration: BoxDecoration(
-//           color: selected ? burgundy : Colors.white,
+//           color: selected ? AppColors.darkBurgundy : Colors.white,
 //           borderRadius: BorderRadius.circular(11),
 //           border: Border.all(
-//             color: selected ? burgundy : border,
+//             color: selected ? AppColors.darkBurgundy : border,
 //           ),
 //         ),
 //         child: Center(
 //           child: Text(
 //             title,
 //             style: TextStyle(
-//               color: selected ? Colors.white : deepBurgundy,
+//               color: selected ? Colors.white : AppColors.burgundy,
 //               fontSize: 11,
 //               fontWeight: FontWeight.w700,
 //             ),
@@ -955,16 +955,16 @@
 //             height: 46,
 //             alignment: Alignment.center,
 //             decoration: BoxDecoration(
-//               color: selected ? burgundy : Colors.white,
+//               color: selected ? AppColors.darkBurgundy : Colors.white,
 //               borderRadius: BorderRadius.circular(10),
 //               border: Border.all(
-//                 color: selected ? burgundy : border,
+//                 color: selected ? AppColors.darkBurgundy : border,
 //               ),
 //             ),
 //             child: Text(
 //               size,
 //               style: TextStyle(
-//                 color: selected ? Colors.white : deepBurgundy,
+//                 color: selected ? Colors.white : AppColors.burgundy,
 //                 fontSize: 12,
 //                 fontWeight: FontWeight.w700,
 //               ),
@@ -1069,8 +1069,8 @@
 //       child: ElevatedButton(
 //         onPressed: logic.isPublishing ? null : _publish,
 //         style: ElevatedButton.styleFrom(
-//           backgroundColor: burgundy,
-//           disabledBackgroundColor: burgundy.withOpacity(0.55),
+//           backgroundColor: AppColors.darkBurgundy,
+//           disabledBackgroundColor: AppColors.darkBurgundy.withOpacity(0.55),
 //           elevation: 0,
 //           shape: RoundedRectangleBorder(
 //             borderRadius: BorderRadius.circular(14),
@@ -1160,7 +1160,7 @@
 //           children: [
 //             const Icon(
 //               Icons.cloud_off_outlined,
-//               color: burgundy,
+//               color: AppColors.darkBurgundy,
 //               size: 40,
 //             ),
 //             const SizedBox(height: 12),
@@ -1195,10 +1195,10 @@
 //   }
 // }
 
-import 'dart:io';
 
 import 'package:flutter/material.dart';
 
+import '../../app_colors.dart';
 import '../V_Ui_Logic/v_add_women_logic.dart';
 
 
@@ -1219,10 +1219,8 @@ class VAddWomenOutfit extends StatefulWidget {
 class _VAddWomenOutfitState extends State<VAddWomenOutfit> {
   late final VWomenOutfitLogic logic;
 
-  static const burgundy = Color(0xFF800020);
-  static const deepBurgundy = Color(0xFF581329);
+
   static const ivory = Color(0xFFFFF9F5);
-  static const gold = Color(0xFFD4AF37);
   static const muted = Color(0xFF8A7775);
   static const border = Color(0xFFE9DFDA);
 
@@ -1252,7 +1250,7 @@ class _VAddWomenOutfitState extends State<VAddWomenOutfit> {
           builder: (context, _) {
             if (logic.isLoadingOutfit) {
               return const Center(
-                child: CircularProgressIndicator(color: burgundy),
+                child: CircularProgressIndicator(color: AppColors.darkBurgundy),
               );
             }
 
@@ -1521,7 +1519,7 @@ class _VAddWomenOutfitState extends State<VAddWomenOutfit> {
             icon: const Icon(
               Icons.arrow_back_ios_new_rounded,
               size: 19,
-              color: deepBurgundy,
+              color: AppColors.burgundy,
             ),
           ),
           Expanded(
@@ -1530,7 +1528,7 @@ class _VAddWomenOutfitState extends State<VAddWomenOutfit> {
                 Text(
                   widget.isEditMode ? 'EDIT LISTING' : 'NEW LISTING',
                   style: const TextStyle(
-                    color: burgundy,
+                    color: AppColors.darkBurgundy,
                     fontSize: 13,
                     letterSpacing: 2,
                     fontWeight: FontWeight.w800,
@@ -1565,7 +1563,7 @@ class _VAddWomenOutfitState extends State<VAddWomenOutfit> {
       padding: const EdgeInsets.all(21),
       decoration: BoxDecoration(
         gradient: const LinearGradient(
-          colors: [deepBurgundy, burgundy, Color(0xFF9C405B)],
+          colors: [AppColors.burgundy, AppColors.darkBurgundy, Color(0xFF9C405B)],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),
@@ -1639,7 +1637,7 @@ class _VAddWomenOutfitState extends State<VAddWomenOutfit> {
           height: 34,
           alignment: Alignment.center,
           decoration: BoxDecoration(
-            color: burgundy,
+            color: AppColors.darkBurgundy,
             borderRadius: BorderRadius.circular(11),
           ),
           child: Text(
@@ -1659,7 +1657,7 @@ class _VAddWomenOutfitState extends State<VAddWomenOutfit> {
               Text(
                 title,
                 style: const TextStyle(
-                  color: deepBurgundy,
+                  color: AppColors.burgundy,
                   fontSize: 17,
                   fontWeight: FontWeight.w800,
                 ),
@@ -1691,7 +1689,7 @@ class _VAddWomenOutfitState extends State<VAddWomenOutfit> {
         text: TextSpan(
           text: text,
           style: const TextStyle(
-            color: deepBurgundy,
+            color: AppColors.burgundy,
             fontSize: 12,
             fontWeight: FontWeight.w700,
           ),
@@ -1699,7 +1697,7 @@ class _VAddWomenOutfitState extends State<VAddWomenOutfit> {
               ? const [
             TextSpan(
               text: ' *',
-              style: TextStyle(color: burgundy),
+              style: TextStyle(color: AppColors.darkBurgundy),
             ),
           ]
               : null,
@@ -1719,7 +1717,7 @@ class _VAddWomenOutfitState extends State<VAddWomenOutfit> {
       maxLines: maxLines,
       keyboardType: keyboardType,
       style: const TextStyle(
-        color: deepBurgundy,
+        color: AppColors.burgundy,
         fontSize: 13,
       ),
       decoration: _inputDecoration(hint),
@@ -1771,7 +1769,7 @@ class _VAddWomenOutfitState extends State<VAddWomenOutfit> {
           Text(
             '₹ ${amount.toStringAsFixed(0)}',
             style: const TextStyle(
-              color: deepBurgundy,
+              color: AppColors.burgundy,
               fontSize: 16,
               fontWeight: FontWeight.w800,
             ),
@@ -1813,7 +1811,7 @@ class _VAddWomenOutfitState extends State<VAddWomenOutfit> {
       focusedBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(12),
         borderSide: const BorderSide(
-          color: burgundy,
+          color: AppColors.darkBurgundy,
           width: 1.4,
         ),
       ),
@@ -1846,7 +1844,7 @@ class _VAddWomenOutfitState extends State<VAddWomenOutfit> {
       ),
       icon: const Icon(
         Icons.keyboard_arrow_down_rounded,
-        color: burgundy,
+        color: AppColors.darkBurgundy,
       ),
       items: items.map((item) {
         return DropdownMenuItem<String>(
@@ -1854,7 +1852,7 @@ class _VAddWomenOutfitState extends State<VAddWomenOutfit> {
           child: Text(
             item,
             style: const TextStyle(
-              color: deepBurgundy,
+              color: AppColors.burgundy,
               fontSize: 12,
             ),
           ),
@@ -1881,7 +1879,7 @@ class _VAddWomenOutfitState extends State<VAddWomenOutfit> {
               color: Colors.white,
               borderRadius: BorderRadius.circular(16),
               border: Border.all(
-                color: burgundy.withOpacity(0.35),
+                color: AppColors.darkBurgundy.withOpacity(0.35),
                 width: 1.2,
               ),
             ),
@@ -1896,7 +1894,7 @@ class _VAddWomenOutfitState extends State<VAddWomenOutfit> {
                   ),
                   child: const Icon(
                     Icons.add_photo_alternate_outlined,
-                    color: burgundy,
+                    color: AppColors.darkBurgundy,
                     size: 24,
                   ),
                 ),
@@ -1904,7 +1902,7 @@ class _VAddWomenOutfitState extends State<VAddWomenOutfit> {
                 const Text(
                   'Add outfit photographs',
                   style: TextStyle(
-                    color: deepBurgundy,
+                    color: AppColors.burgundy,
                     fontSize: 13,
                     fontWeight: FontWeight.w700,
                   ),
@@ -2004,7 +2002,7 @@ class _VAddWomenOutfitState extends State<VAddWomenOutfit> {
                             vertical: 3,
                           ),
                           decoration: BoxDecoration(
-                            color: burgundy,
+                            color: AppColors.darkBurgundy,
                             borderRadius: BorderRadius.circular(5),
                           ),
                           child: const Text(
@@ -2034,7 +2032,7 @@ class _VAddWomenOutfitState extends State<VAddWomenOutfit> {
       color: const Color(0xFFF4E9E8),
       child: const Icon(
         Icons.broken_image_outlined,
-        color: burgundy,
+        color: AppColors.darkBurgundy,
       ),
     );
   }
@@ -2080,7 +2078,7 @@ class _VAddWomenOutfitState extends State<VAddWomenOutfit> {
                   Text(
                     logic.selectedColorName,
                     style: const TextStyle(
-                      color: deepBurgundy,
+                      color: AppColors.burgundy,
                       fontSize: 13,
                       fontWeight: FontWeight.w700,
                     ),
@@ -2090,7 +2088,7 @@ class _VAddWomenOutfitState extends State<VAddWomenOutfit> {
             ),
             const Icon(
               Icons.keyboard_arrow_down_rounded,
-              color: burgundy,
+              color: AppColors.darkBurgundy,
             ),
           ],
         ),
@@ -2118,7 +2116,7 @@ class _VAddWomenOutfitState extends State<VAddWomenOutfit> {
                 const Text(
                   'Choose outfit colour',
                   style: TextStyle(
-                    color: deepBurgundy,
+                    color: AppColors.burgundy,
                     fontSize: 18,
                     fontWeight: FontWeight.w800,
                   ),
@@ -2161,7 +2159,7 @@ class _VAddWomenOutfitState extends State<VAddWomenOutfit> {
                           color: color,
                           shape: BoxShape.circle,
                           border: Border.all(
-                            color: selected ? burgundy : border,
+                            color: selected ? AppColors.darkBurgundy : border,
                             width: selected ? 3 : 1,
                           ),
                         ),
@@ -2217,17 +2215,17 @@ class _VAddWomenOutfitState extends State<VAddWomenOutfit> {
       child: Container(
         padding: const EdgeInsets.symmetric(vertical: 13),
         decoration: BoxDecoration(
-          color: selected ? burgundy : Colors.white,
+          color: selected ? AppColors.darkBurgundy : Colors.white,
           borderRadius: BorderRadius.circular(11),
           border: Border.all(
-            color: selected ? burgundy : border,
+            color: selected ? AppColors.darkBurgundy : border,
           ),
         ),
         child: Center(
           child: Text(
             title,
             style: TextStyle(
-              color: selected ? Colors.white : deepBurgundy,
+              color: selected ? Colors.white : AppColors.burgundy,
               fontSize: 11,
               fontWeight: FontWeight.w700,
             ),
@@ -2252,16 +2250,16 @@ class _VAddWomenOutfitState extends State<VAddWomenOutfit> {
             height: 46,
             alignment: Alignment.center,
             decoration: BoxDecoration(
-              color: selected ? burgundy : Colors.white,
+              color: selected ? AppColors.darkBurgundy : Colors.white,
               borderRadius: BorderRadius.circular(10),
               border: Border.all(
-                color: selected ? burgundy : border,
+                color: selected ? AppColors.darkBurgundy : border,
               ),
             ),
             child: Text(
               size,
               style: TextStyle(
-                color: selected ? Colors.white : deepBurgundy,
+                color: selected ? Colors.white : AppColors.burgundy,
                 fontSize: 12,
                 fontWeight: FontWeight.w700,
               ),
@@ -2366,13 +2364,13 @@ class _VAddWomenOutfitState extends State<VAddWomenOutfit> {
       child: ElevatedButton(
         onPressed: logic.isPublishing ? null : _publish,
         style: ElevatedButton.styleFrom(
-          backgroundColor: burgundy,
-          disabledBackgroundColor: burgundy.withOpacity(0.55),
+          backgroundColor: AppColors.darkBurgundy,
+          disabledBackgroundColor: AppColors.darkBurgundy.withOpacity(0.55),
           elevation: 0,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(14),
             side: const BorderSide(
-              color: gold,
+              color: AppColors.gold,
               width: 1,
             ),
           ),
@@ -2457,7 +2455,7 @@ class _VAddWomenOutfitState extends State<VAddWomenOutfit> {
           children: [
             const Icon(
               Icons.cloud_off_outlined,
-              color: burgundy,
+              color: AppColors.darkBurgundy,
               size: 40,
             ),
             const SizedBox(height: 12),

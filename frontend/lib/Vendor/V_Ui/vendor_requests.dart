@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../Common_Screens/session_manager.dart';
+import '../../app_colors.dart';
 import '../Vendor_API_Routes/trial_requests_api_routes.dart';
 
 class VendorRequests extends StatefulWidget {
@@ -12,9 +13,6 @@ class VendorRequests extends StatefulWidget {
 
 class _VendorRequestsState extends State<VendorRequests>
     with SingleTickerProviderStateMixin {
-  static const Color burgundy = Color(0xFF800020);
-  static const Color gold = Color(0xFFD4AF37);
-  static const Color background = Color(0xFFFFF8F5);
   static const Color textColor = Color(0xFF30202A);
   static const Color muted = Color(0xFF8D7B80);
 
@@ -91,13 +89,13 @@ class _VendorRequestsState extends State<VendorRequests>
         padding: const EdgeInsets.all(14),
         decoration: BoxDecoration(
           color: isSelected
-              ? burgundy.withOpacity(0.07)
+              ? AppColors.darkBurgundy.withOpacity(0.07)
               : Colors.white,
           borderRadius: BorderRadius.circular(15),
           border: Border.all(
             color: isSelected
-                ? gold
-                : burgundy.withOpacity(0.15),
+                ? AppColors.gold
+                : AppColors.darkBurgundy.withOpacity(0.15),
             width: isSelected ? 1.7 : 1,
           ),
         ),
@@ -107,12 +105,12 @@ class _VendorRequestsState extends State<VendorRequests>
               height: 45,
               width: 45,
               decoration: BoxDecoration(
-                color: burgundy.withOpacity(0.08),
+                color: AppColors.darkBurgundy.withOpacity(0.08),
                 borderRadius: BorderRadius.circular(12),
               ),
               child: Icon(
                 icon,
-                color: burgundy,
+                color: AppColors.darkBurgundy,
                 size: 23,
               ),
             ),
@@ -144,7 +142,7 @@ class _VendorRequestsState extends State<VendorRequests>
               isSelected
                   ? Icons.radio_button_checked
                   : Icons.radio_button_unchecked,
-              color: isSelected ? burgundy : muted,
+              color: isSelected ? AppColors.darkBurgundy : muted,
             ),
           ],
         ),
@@ -275,7 +273,7 @@ class _VendorRequestsState extends State<VendorRequests>
               title: const Text(
                 'Arrange the trial',
                 style: TextStyle(
-                  color: burgundy,
+                  color: AppColors.darkBurgundy,
                   fontWeight: FontWeight.w800,
                   fontSize: 20,
                 ),
@@ -339,10 +337,10 @@ class _VendorRequestsState extends State<VendorRequests>
                     selectedMethod,
                   ),
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: burgundy,
+                    backgroundColor: AppColors.darkBurgundy,
                     foregroundColor: Colors.white,
                     disabledBackgroundColor:
-                    burgundy.withOpacity(0.25),
+                    AppColors.darkBurgundy.withOpacity(0.25),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(12),
                     ),
@@ -376,7 +374,7 @@ class _VendorRequestsState extends State<VendorRequests>
           title: const Text(
             'Confirm acceptance?',
             style: TextStyle(
-              color: burgundy,
+              color: AppColors.darkBurgundy,
               fontWeight: FontWeight.w800,
             ),
           ),
@@ -403,7 +401,7 @@ class _VendorRequestsState extends State<VendorRequests>
             ElevatedButton(
               onPressed: () => Navigator.pop(dialogContext, true),
               style: ElevatedButton.styleFrom(
-                backgroundColor: burgundy,
+                backgroundColor: AppColors.darkBurgundy,
                 foregroundColor: Colors.white,
               ),
               child: const Text('Confirm & Accept'),
@@ -446,7 +444,7 @@ class _VendorRequestsState extends State<VendorRequests>
               title: const Text(
                 'Reject trial request',
                 style: TextStyle(
-                  color: burgundy,
+                  color: AppColors.darkBurgundy,
                   fontWeight: FontWeight.w700,
                 ),
               ),
@@ -464,7 +462,7 @@ class _VendorRequestsState extends State<VendorRequests>
                     isExpanded: true,
                     decoration: InputDecoration(
                       filled: true,
-                      fillColor: background,
+                      fillColor: AppColors.cream,
                       border: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(12),
                       ),
@@ -495,7 +493,7 @@ class _VendorRequestsState extends State<VendorRequests>
                       decoration: InputDecoration(
                         hintText: 'Write your reason...',
                         filled: true,
-                        fillColor: background,
+                        fillColor: AppColors.cream,
                         border: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(12),
                         ),
@@ -516,7 +514,7 @@ class _VendorRequestsState extends State<VendorRequests>
                 ),
                 ElevatedButton(
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: burgundy,
+                    backgroundColor: AppColors.darkBurgundy,
                     foregroundColor: Colors.white,
                   ),
                   onPressed: () {
@@ -574,7 +572,7 @@ class _VendorRequestsState extends State<VendorRequests>
           title: const Text(
             'Confirm handover?',
             style: TextStyle(
-              color: burgundy,
+              color: AppColors.darkBurgundy,
               fontWeight: FontWeight.w800,
             ),
           ),
@@ -598,7 +596,7 @@ class _VendorRequestsState extends State<VendorRequests>
             ElevatedButton(
               onPressed: () => Navigator.pop(dialogContext, true),
               style: ElevatedButton.styleFrom(
-                backgroundColor: burgundy,
+                backgroundColor: AppColors.darkBurgundy,
                 foregroundColor: Colors.white,
               ),
               child: const Text('Confirm Handover'),
@@ -636,7 +634,7 @@ class _VendorRequestsState extends State<VendorRequests>
           title: const Text(
             'Complete trial?',
             style: TextStyle(
-              color: burgundy,
+              color: AppColors.darkBurgundy,
               fontWeight: FontWeight.w800,
             ),
           ),
@@ -659,7 +657,7 @@ class _VendorRequestsState extends State<VendorRequests>
             ElevatedButton(
               onPressed: () => Navigator.pop(dialogContext, true),
               style: ElevatedButton.styleFrom(
-                backgroundColor: burgundy,
+                backgroundColor: AppColors.darkBurgundy,
                 foregroundColor: Colors.white,
               ),
               child: const Text('Complete'),
@@ -716,7 +714,7 @@ class _VendorRequestsState extends State<VendorRequests>
               'completed': 'Trial completed successfully.',
             }[status] ?? 'Request updated successfully.',
           ),
-          backgroundColor: burgundy,
+          backgroundColor: AppColors.darkBurgundy,
         ),
       );
 
@@ -728,7 +726,7 @@ class _VendorRequestsState extends State<VendorRequests>
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(_cleanError(e)),
-          backgroundColor: burgundy,
+          backgroundColor: AppColors.darkBurgundy,
         ),
       );
     } finally {
@@ -812,7 +810,7 @@ class _VendorRequestsState extends State<VendorRequests>
               style: TextStyle(
                 fontSize: 24,
                 fontWeight: FontWeight.w700,
-                color: burgundy,
+                color: AppColors.darkBurgundy,
               ),
             ),
           ),
@@ -834,7 +832,7 @@ class _VendorRequestsState extends State<VendorRequests>
                 ),
                 prefixIcon: const Icon(
                   Icons.search_rounded,
-                  color: burgundy,
+                  color: AppColors.darkBurgundy,
                 ),
                 suffixIcon: _searchQuery.isNotEmpty
                     ? IconButton(
@@ -855,19 +853,19 @@ class _VendorRequestsState extends State<VendorRequests>
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(15),
                   borderSide: BorderSide(
-                    color: burgundy.withOpacity(0.10),
+                    color: AppColors.darkBurgundy.withOpacity(0.10),
                   ),
                 ),
                 enabledBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(15),
                   borderSide: BorderSide(
-                    color: burgundy.withOpacity(0.10),
+                    color: AppColors.darkBurgundy.withOpacity(0.10),
                   ),
                 ),
                 focusedBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(15),
                   borderSide: const BorderSide(
-                    color: burgundy,
+                    color: AppColors.darkBurgundy,
                   ),
                 ),
               ),
@@ -880,9 +878,9 @@ class _VendorRequestsState extends State<VendorRequests>
             controller: _tabController,
             isScrollable: true,
             tabAlignment: TabAlignment.start,
-            labelColor: burgundy,
+            labelColor: AppColors.darkBurgundy,
             unselectedLabelColor: muted,
-            indicatorColor: gold,
+            indicatorColor: AppColors.gold,
             indicatorWeight: 3,
             labelStyle: const TextStyle(
               fontSize: 13,
@@ -907,7 +905,7 @@ class _VendorRequestsState extends State<VendorRequests>
             child: _isLoading
                 ? const Center(
               child: CircularProgressIndicator(
-                color: burgundy,
+                color: AppColors.darkBurgundy,
               ),
             )
                 : _errorMessage != null
@@ -950,7 +948,7 @@ class _VendorRequestsState extends State<VendorRequests>
             ElevatedButton(
               onPressed: _loadRequests,
               style: ElevatedButton.styleFrom(
-                backgroundColor: burgundy,
+                backgroundColor: AppColors.darkBurgundy,
                 foregroundColor: Colors.white,
               ),
               child: const Text('Try again'),
@@ -969,7 +967,7 @@ class _VendorRequestsState extends State<VendorRequests>
     final filtered = _requestsForStatus(status);
 
     return RefreshIndicator(
-      color: burgundy,
+      color: AppColors.darkBurgundy,
       onRefresh: _loadRequests,
       child: filtered.isEmpty
           ? ListView(
@@ -979,7 +977,7 @@ class _VendorRequestsState extends State<VendorRequests>
           Icon(
             Icons.inbox_outlined,
             size: 55,
-            color: burgundy.withOpacity(0.25),
+            color: AppColors.darkBurgundy.withOpacity(0.25),
           ),
           const SizedBox(height: 14),
           const Center(
@@ -1032,11 +1030,11 @@ class _VendorRequestsState extends State<VendorRequests>
         color: Colors.white,
         borderRadius: BorderRadius.circular(18),
         border: Border.all(
-          color: burgundy.withOpacity(0.08),
+          color: AppColors.darkBurgundy.withOpacity(0.08),
         ),
         boxShadow: [
           BoxShadow(
-            color: burgundy.withOpacity(0.045),
+            color: AppColors.darkBurgundy.withOpacity(0.045),
             blurRadius: 14,
             offset: const Offset(0, 5),
           ),
@@ -1157,8 +1155,8 @@ class _VendorRequestsState extends State<VendorRequests>
                           ? null
                           : () => _rejectRequest(request),
                       style: OutlinedButton.styleFrom(
-                        foregroundColor: burgundy,
-                        side: const BorderSide(color: burgundy),
+                        foregroundColor: AppColors.darkBurgundy,
+                        side: const BorderSide(color: AppColors.darkBurgundy),
                         padding: const EdgeInsets.symmetric(vertical: 12),
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(11),
@@ -1174,7 +1172,7 @@ class _VendorRequestsState extends State<VendorRequests>
                           ? null
                           : () => _acceptRequest(request),
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: burgundy,
+                        backgroundColor: AppColors.darkBurgundy,
                         foregroundColor: Colors.white,
                         padding: const EdgeInsets.symmetric(vertical: 12),
                         shape: RoundedRectangleBorder(
@@ -1201,7 +1199,7 @@ class _VendorRequestsState extends State<VendorRequests>
                   icon: const Icon(Icons.local_shipping_outlined),
                   label: const Text('Handed Over to Customer'),
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: burgundy,
+                    backgroundColor: AppColors.darkBurgundy,
                     foregroundColor: Colors.white,
                     padding: const EdgeInsets.symmetric(vertical: 13),
                     shape: RoundedRectangleBorder(
@@ -1226,7 +1224,7 @@ class _VendorRequestsState extends State<VendorRequests>
                   icon: const Icon(Icons.check_circle_outline),
                   label: const Text('Complete Trial'),
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: burgundy,
+                    backgroundColor: AppColors.darkBurgundy,
                     foregroundColor: Colors.white,
                     padding: const EdgeInsets.symmetric(vertical: 13),
                     shape: RoundedRectangleBorder(
@@ -1244,10 +1242,10 @@ class _VendorRequestsState extends State<VendorRequests>
 
   Widget _imagePlaceholder() {
     return Container(
-      color: background,
+      color: AppColors.cream,
       child: const Icon(
         Icons.checkroom_outlined,
-        color: burgundy,
+        color: AppColors.darkBurgundy,
         size: 28,
       ),
     );

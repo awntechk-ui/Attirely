@@ -1,6 +1,7 @@
 
 import 'package:flutter/material.dart';
 
+import '../../app_colors.dart';
 import '../../app_routes.dart';
 
 class VendorNotification {
@@ -176,9 +177,6 @@ class VendorNotifications extends StatefulWidget {
 
 class _VendorNotificationsState
     extends State<VendorNotifications> {
-  static const Color burgundy = Color(0xFF800020);
-  static const Color gold = Color(0xFFD4AF37);
-  static const Color background = Color(0xFFFFF8F5);
   static const Color muted = Color(0xFF8D7379);
 
   final store = VendorNotificationStore.instance;
@@ -216,7 +214,7 @@ class _VendorNotificationsState
     switch (type) {
       case 'request':
       case 'booking':
-        return burgundy;
+        return AppColors.darkBurgundy;
       case 'payment':
         return const Color(0xFF34835A);
       case 'subscription':
@@ -290,7 +288,7 @@ class _VendorNotificationsState
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: background,
+      backgroundColor: AppColors.cream,
       body: SafeArea(
         child: AnimatedBuilder(
           animation: store,
@@ -315,7 +313,7 @@ class _VendorNotificationsState
                           const Text(
                             'Your activity',
                             style: TextStyle(
-                              color: burgundy,
+                              color: AppColors.darkBurgundy,
                               fontSize: 19,
                               fontWeight: FontWeight.w800,
                             ),
@@ -326,7 +324,7 @@ class _VendorNotificationsState
                               child: const Text(
                                 'Mark all as read',
                                 style: TextStyle(
-                                  color: burgundy,
+                                  color: AppColors.darkBurgundy,
                                   fontWeight: FontWeight.w700,
                                   fontSize: 12,
                                 ),
@@ -453,7 +451,7 @@ class _VendorNotificationsState
           child: Text(
             group.key,
             style: const TextStyle(
-              color: burgundy,
+              color: AppColors.darkBurgundy,
               fontSize: 14,
               fontWeight: FontWeight.w800,
             ),
@@ -484,12 +482,12 @@ class _VendorNotificationsState
           borderRadius: BorderRadius.circular(17),
           border: Border.all(
             color: item.isRead
-                ? burgundy.withOpacity(0.07)
-                : burgundy.withOpacity(0.15),
+                ? AppColors.darkBurgundy.withOpacity(0.07)
+                : AppColors.darkBurgundy.withOpacity(0.15),
           ),
           boxShadow: [
             BoxShadow(
-              color: burgundy.withOpacity(0.035),
+              color: AppColors.darkBurgundy.withOpacity(0.035),
               blurRadius: 12,
               offset: const Offset(0, 4),
             ),
@@ -538,7 +536,7 @@ class _VendorNotificationsState
                             left: 5,
                           ),
                           decoration: const BoxDecoration(
-                            color: burgundy,
+                            color: AppColors.darkBurgundy,
                             shape: BoxShape.circle,
                           ),
                         ),
@@ -599,14 +597,14 @@ class _VendorNotificationsState
             child: const Icon(
               Icons.notifications_none_rounded,
               size: 43,
-              color: burgundy,
+              color: AppColors.darkBurgundy,
             ),
           ),
           const SizedBox(height: 17),
           const Text(
             'You’re all caught up!',
             style: TextStyle(
-              color: burgundy,
+              color: AppColors.darkBurgundy,
               fontSize: 18,
               fontWeight: FontWeight.w800,
             ),

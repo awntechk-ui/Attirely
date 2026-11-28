@@ -1,6 +1,8 @@
 
 import 'package:flutter/material.dart';
 
+import '../../../app_colors.dart';
+
 class OutfitHorizontalCard extends StatelessWidget {
   final Map<String, dynamic> outfit;
   final VoidCallback? onTap;
@@ -11,9 +13,7 @@ class OutfitHorizontalCard extends StatelessWidget {
     this.onTap,
   });
 
-  static const Color burgundy = Color(0xFF8E2945);
-  static const Color gold = Color(0xFFD7B66D);
-  static const Color cream = Color(0xFFFFFCF8);
+ 
   static const Color pale = Color(0xFFF2E5E8);
 
   String _textValue(List<String> keys, {String fallback = ''}) {
@@ -78,7 +78,7 @@ class OutfitHorizontalCard extends StatelessWidget {
         .clamp(112.0, 150.0);
 
     return Material(
-      color: cream,
+      color: AppColors.cream,
       borderRadius: BorderRadius.circular(16),
       child: InkWell(
         onTap: onTap,
@@ -87,12 +87,12 @@ class OutfitHorizontalCard extends StatelessWidget {
           width: width,
           clipBehavior: Clip.antiAlias,
           decoration: BoxDecoration(
-            color: cream,
+            color: AppColors.cream,
             borderRadius: BorderRadius.circular(16),
-            border: Border.all(color: gold.withOpacity(0.8)),
+            border: Border.all(color: AppColors.gold.withOpacity(0.8)),
             boxShadow: [
               BoxShadow(
-                color: burgundy.withOpacity(0.07),
+                color: AppColors.darkBurgundy.withOpacity(0.07),
                 blurRadius: 9,
                 offset: const Offset(0, 3),
               ),
@@ -115,7 +115,7 @@ class OutfitHorizontalCard extends StatelessWidget {
                         color: pale,
                         child: const Icon(
                           Icons.checkroom_rounded,
-                          color: burgundy,
+                          color: AppColors.darkBurgundy,
                           size: 38,
                         ),
                       ),
@@ -130,7 +130,7 @@ class OutfitHorizontalCard extends StatelessWidget {
                           color: pale,
                           child: const Icon(
                             Icons.checkroom_rounded,
-                            color: burgundy,
+                            color: AppColors.darkBurgundy,
                             size: 38,
                           ),
                         ),
@@ -146,7 +146,7 @@ class OutfitHorizontalCard extends StatelessWidget {
                             vertical: 4,
                           ),
                           decoration: BoxDecoration(
-                            color: burgundy,
+                            color: AppColors.darkBurgundy,
                             borderRadius: BorderRadius.circular(6),
                           ),
                           child: Text(
@@ -173,7 +173,7 @@ class OutfitHorizontalCard extends StatelessWidget {
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
                         style: const TextStyle(
-                          color: burgundy,
+                          color: AppColors.darkBurgundy,
                           fontSize: 11,
                           height: 1.15,
                           fontWeight: FontWeight.w800,
@@ -186,7 +186,7 @@ class OutfitHorizontalCard extends StatelessWidget {
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: const TextStyle(
-                            color: burgundy,
+                            color: AppColors.darkBurgundy,
                             fontSize: 13,
                             fontWeight: FontWeight.w900,
                           ),
@@ -195,7 +195,7 @@ class OutfitHorizontalCard extends StatelessWidget {
                         Text(
                           '₹${_price(mrp)}',
                           style: TextStyle(
-                            color: burgundy.withOpacity(0.55),
+                            color: AppColors.darkBurgundy.withOpacity(0.55),
                             fontSize: 9,
                             decoration: TextDecoration.lineThrough,
                           ),

@@ -1,6 +1,7 @@
 
 import 'package:flutter/material.dart';
 
+import '../../app_colors.dart';
 import '../U_Ui_Logic/my_trials_logic.dart';
 
 
@@ -14,10 +15,10 @@ class MyTrialsPage extends StatefulWidget {
 class _MyTrialsPageState extends State<MyTrialsPage> {
   late final MyTrialsLogic logic;
 
-  static const Color burgundy = Color(0xFF6B1E2E);
+  // static const Color AppColors.darkBurgundy = Color(0xFF6B1E2E);
   static const Color ivory = Color(0xFFFCF8F5);
   static const Color muted = Color(0xFF927F7D);
-  static const Color border = Color(0xFFECE3DF);
+  // static const Color border = Color(0xFFECE3DF);
   static const Color green = Color(0xFF176B43);
 
   @override
@@ -103,7 +104,7 @@ class _MyTrialsPageState extends State<MyTrialsPage> {
                       width: 42,
                       height: 4,
                       decoration: BoxDecoration(
-                        color: border,
+                        color: AppColors.gold,
                         borderRadius: BorderRadius.circular(8),
                       ),
                     ),
@@ -114,7 +115,7 @@ class _MyTrialsPageState extends State<MyTrialsPage> {
                     style: TextStyle(
                       fontSize: 20,
                       fontWeight: FontWeight.bold,
-                      color: burgundy,
+                      color: AppColors.darkBurgundy,
                     ),
                   ),
                   const SizedBox(height: 16),
@@ -162,7 +163,7 @@ class _MyTrialsPageState extends State<MyTrialsPage> {
                     child: ElevatedButton(
                       onPressed: () => Navigator.pop(context),
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: burgundy,
+                        backgroundColor: AppColors.darkBurgundy,
                         foregroundColor: Colors.white,
                       ),
                       child: const Text('Close'),
@@ -209,7 +210,7 @@ class _MyTrialsPageState extends State<MyTrialsPage> {
             backgroundColor: ivory,
             elevation: 0,
             leading: IconButton(
-              icon: const Icon(Icons.arrow_back, color: burgundy),
+              icon: const Icon(Icons.arrow_back, color: AppColors.darkBurgundy),
               onPressed: () => Navigator.pop(context),
             ),
             titleSpacing: 0,
@@ -221,7 +222,7 @@ class _MyTrialsPageState extends State<MyTrialsPage> {
                   style: TextStyle(
                     fontSize: 9,
                     letterSpacing: 2,
-                    color: burgundy,
+                    color: AppColors.darkBurgundy,
                     fontWeight: FontWeight.bold,
                   ),
                 ),
@@ -245,11 +246,11 @@ class _MyTrialsPageState extends State<MyTrialsPage> {
                     ),
                   );
                 },
-                icon: const Icon(Icons.search, color: burgundy),
+                icon: const Icon(Icons.search, color: AppColors.darkBurgundy),
               ),
               IconButton(
                 onPressed: () => _showFilterInfo(),
-                icon: const Icon(Icons.tune, color: burgundy),
+                icon: const Icon(Icons.tune, color: AppColors.darkBurgundy),
               ),
             ],
           ),
@@ -277,14 +278,14 @@ class _MyTrialsPageState extends State<MyTrialsPage> {
                       decoration: BoxDecoration(
                         color: const Color(0xFFF4E9E9),
                         borderRadius: BorderRadius.circular(20),
-                        border: Border.all(color: border),
+                        border: Border.all(color: AppColors.gold),
                       ),
                       child: const Text(
                         'ACTIVE SALON',
                         style: TextStyle(
                           fontSize: 8,
                           letterSpacing: 0.5,
-                          color: burgundy,
+                          color: AppColors.darkBurgundy,
                           fontWeight: FontWeight.bold,
                         ),
                       ),
@@ -313,10 +314,10 @@ class _MyTrialsPageState extends State<MyTrialsPage> {
                           vertical: 8,
                         ),
                         decoration: BoxDecoration(
-                          color: selected ? burgundy : Colors.white,
+                          color: selected ? AppColors.darkBurgundy : Colors.white,
                           borderRadius: BorderRadius.circular(20),
                           border: Border.all(
-                            color: selected ? burgundy : border,
+                            color: selected ? AppColors.darkBurgundy : AppColors.gold,
                           ),
                         ),
                         child: Row(
@@ -325,7 +326,7 @@ class _MyTrialsPageState extends State<MyTrialsPage> {
                               filter,
                               style: TextStyle(
                                 fontSize: 10,
-                                color: selected ? Colors.white : burgundy,
+                                color: selected ? Colors.white : AppColors.darkBurgundy,
                                 fontWeight: FontWeight.w600,
                               ),
                             ),
@@ -361,7 +362,7 @@ class _MyTrialsPageState extends State<MyTrialsPage> {
   Widget _buildBody() {
     if (logic.isLoading && logic.trials.isEmpty) {
       return const Center(
-        child: CircularProgressIndicator(color: burgundy),
+        child: CircularProgressIndicator(color: AppColors.darkBurgundy),
       );
     }
 
@@ -377,7 +378,7 @@ class _MyTrialsPageState extends State<MyTrialsPage> {
 
     if (logic.groupedTrials.isEmpty) {
       return RefreshIndicator(
-        color: burgundy,
+        color: AppColors.darkBurgundy,
         onRefresh: logic.loadTrials,
         child: ListView(
           physics: const AlwaysScrollableScrollPhysics(),
@@ -390,7 +391,7 @@ class _MyTrialsPageState extends State<MyTrialsPage> {
               child: Text(
                 'No trails found',
                 style: TextStyle(
-                  color: burgundy,
+                  color: AppColors.darkBurgundy,
                   fontWeight: FontWeight.bold,
                   fontSize: 16,
                 ),
@@ -409,7 +410,7 @@ class _MyTrialsPageState extends State<MyTrialsPage> {
     }
 
     return RefreshIndicator(
-      color: burgundy,
+      color: AppColors.darkBurgundy,
       onRefresh: logic.loadTrials,
       child: ListView.builder(
         padding: const EdgeInsets.fromLTRB(16, 10, 16, 25),
@@ -440,7 +441,7 @@ class _MyTrialsPageState extends State<MyTrialsPage> {
                 child: Text(
                   'TRAIL BOOKING #${_bookingLabel(group['booking_reference'])}',
                   style: const TextStyle(
-                    color: burgundy,
+                    color: AppColors.darkBurgundy,
                     fontSize: 9,
                     letterSpacing: 0.8,
                     fontWeight: FontWeight.bold,
@@ -466,7 +467,7 @@ class _MyTrialsPageState extends State<MyTrialsPage> {
             'Booked on: ${logic.dateLabel(group['booked_on'])}',
             style: const TextStyle(fontSize: 9, color: muted),
           ),
-          const Divider(height: 17, color: border),
+          const Divider(height: 17, color: AppColors.gold),
           ...outfits.map(_outfitCard),
         ],
       ),
@@ -511,7 +512,7 @@ class _MyTrialsPageState extends State<MyTrialsPage> {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: border),
+        border: Border.all(color: AppColors.gold),
         boxShadow: const [
           BoxShadow(
             color: Color(0x08000000),
@@ -586,7 +587,7 @@ class _MyTrialsPageState extends State<MyTrialsPage> {
                         color: const Color(0xFFF5ECEA),
                         child: const Icon(
                           Icons.checkroom,
-                          color: burgundy,
+                          color: AppColors.darkBurgundy,
                         ),
                       )
                           : Image.network(
@@ -596,7 +597,7 @@ class _MyTrialsPageState extends State<MyTrialsPage> {
                           color: const Color(0xFFF5ECEA),
                           child: const Icon(
                             Icons.broken_image_outlined,
-                            color: burgundy,
+                            color: AppColors.darkBurgundy,
                           ),
                         ),
                       ),
@@ -739,7 +740,7 @@ class _MyTrialsPageState extends State<MyTrialsPage> {
             child: OutlinedButton(
               onPressed: () => _showDetails(trial),
               style: OutlinedButton.styleFrom(
-                foregroundColor: burgundy,
+                foregroundColor: AppColors.darkBurgundy,
                 side: const BorderSide(color: Color(0xFFD8BFC3)),
                 padding: const EdgeInsets.symmetric(
                     horizontal: 14, vertical: 5),
@@ -761,7 +762,7 @@ class _MyTrialsPageState extends State<MyTrialsPage> {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Icon(icon, size: 11, color: burgundy),
+        Icon(icon, size: 11, color: AppColors.darkBurgundy),
         const SizedBox(width: 5),
         Expanded(
           child: Text(
@@ -842,13 +843,13 @@ class _MyTrialsPageState extends State<MyTrialsPage> {
       decoration: BoxDecoration(
         color: const Color(0xFFFFFCF9),
         borderRadius: BorderRadius.circular(9),
-        border: Border.all(color: border),
+        border: Border.all(color: AppColors.gold),
       ),
       child: const Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Icon(Icons.verified_user_outlined,
-              size: 16, color: burgundy),
+              size: 16, color: AppColors.darkBurgundy),
           SizedBox(width: 9),
           Expanded(
             child: Text(
@@ -878,11 +879,11 @@ class _MyTrialsPageState extends State<MyTrialsPage> {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(icon, size: 48, color: burgundy),
+            Icon(icon, size: 48, color: AppColors.darkBurgundy),
             const SizedBox(height: 12),
             Text(title,
                 style: const TextStyle(
-                    color: burgundy, fontWeight: FontWeight.bold)),
+                    color: AppColors.darkBurgundy, fontWeight: FontWeight.bold)),
             const SizedBox(height: 7),
             Text(subtitle,
                 textAlign: TextAlign.center,
@@ -891,7 +892,7 @@ class _MyTrialsPageState extends State<MyTrialsPage> {
             ElevatedButton(
               onPressed: onPressed,
               style: ElevatedButton.styleFrom(
-                backgroundColor: burgundy,
+                backgroundColor: AppColors.darkBurgundy,
                 foregroundColor: Colors.white,
               ),
               child: Text(buttonText),
@@ -919,7 +920,7 @@ class _MyTrialsPageState extends State<MyTrialsPage> {
               const Text(
                 'Filter trails',
                 style: TextStyle(
-                  color: burgundy,
+                  color: AppColors.darkBurgundy,
                   fontWeight: FontWeight.bold,
                   fontSize: 17,
                 ),
@@ -930,7 +931,7 @@ class _MyTrialsPageState extends State<MyTrialsPage> {
                   contentPadding: EdgeInsets.zero,
                   title: Text(filter),
                   trailing: logic.selectedFilter == filter
-                      ? const Icon(Icons.check, color: burgundy)
+                      ? const Icon(Icons.check, color: AppColors.darkBurgundy)
                       : null,
                   onTap: () {
                     logic.setFilter(filter);

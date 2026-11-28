@@ -8,6 +8,7 @@ import '../U_Ui_Logic/profile_logic.dart';
 import '../../app_routes.dart';
 import 'my_rentals.dart';
 import 'my_trials.dart';
+import '../../app_colors.dart';
 
 class ProfilePage extends StatefulWidget {
   const ProfilePage({super.key});
@@ -20,8 +21,8 @@ class _ProfilePageState extends State<ProfilePage> {
   late final ProfileLogic logic;
   final ImagePicker _picker = ImagePicker();
 
-  static const Color burgundy = Color(0xFF6B1E2E);
-  static const Color burgundyLight = Color(0xFFA65C69);
+  // static const Color AppColors.darkBurgundy = Color(0xFF6B1E2E);
+  // static const Color AppColors.AppColors.darkBurgundy = Color(0xFFA65C69);
   static const Color gold = Color(0xFFC9A227);
   static const Color ivory = Color(0xFFFBF8F2);
   static const Color textColor = Color(0xFF321D25);
@@ -71,7 +72,7 @@ class _ProfilePageState extends State<ProfilePage> {
                 ? 'Profile photo updated successfully'
                 : logic.errorMessage ?? 'Photo upload failed',
           ),
-          backgroundColor: success ? burgundy : Colors.red,
+          backgroundColor: success ? AppColors.darkBurgundy : Colors.red,
         ),
       );
     } catch (e) {
@@ -130,7 +131,7 @@ class _ProfilePageState extends State<ProfilePage> {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text('$pageName will be available soon'),
-        backgroundColor: burgundy,
+        backgroundColor: AppColors.darkBurgundy,
       ),
     );
   }
@@ -151,7 +152,7 @@ class _ProfilePageState extends State<ProfilePage> {
           title: const Text(
             'Log Out?',
             style: TextStyle(
-              color: burgundy,
+              color: AppColors.darkBurgundy,
               fontWeight: FontWeight.bold,
             ),
           ),
@@ -170,7 +171,7 @@ class _ProfilePageState extends State<ProfilePage> {
             ),
             ElevatedButton(
               style: ElevatedButton.styleFrom(
-                backgroundColor: burgundy,
+                backgroundColor: AppColors.darkBurgundy,
                 foregroundColor: Colors.white,
               ),
               onPressed: () =>
@@ -193,10 +194,6 @@ class _ProfilePageState extends State<ProfilePage> {
 
   void _openMyOutfits() {
     Navigator.pushNamed(context, AppRoutes.userOutfits);
-  }
-
-  void _openAddOutfit() {
-    Navigator.pushNamed(context, AppRoutes.addOutfit);
   }
 
   void _openRentals() {
@@ -236,11 +233,11 @@ class _ProfilePageState extends State<ProfilePage> {
         child: logic.isLoading && user == null
             ? const Center(
           child: CircularProgressIndicator(
-            color: burgundy,
+            color: AppColors.darkBurgundy,
           ),
         )
             : RefreshIndicator(
-          color: burgundy,
+          color: AppColors.darkBurgundy,
           onRefresh: logic.fetchProfile,
           child: SingleChildScrollView(
             physics: const AlwaysScrollableScrollPhysics(),
@@ -331,9 +328,10 @@ class _ProfilePageState extends State<ProfilePage> {
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
           colors: [
-            burgundyLight,
-            burgundy,
-            Color(0xFF642638),
+            AppColors.darkBurgundy,
+            AppColors.gradientMiddle,
+            AppColors.burgundy,
+
           ],
         ),
         borderRadius: BorderRadius.only(
@@ -412,7 +410,7 @@ class _ProfilePageState extends State<ProfilePage> {
                       color: gold,
                       shape: BoxShape.circle,
                       border: Border.all(
-                        color: burgundy,
+                        color: AppColors.darkBurgundy,
                         width: 1.5,
                       ),
                     ),
@@ -421,13 +419,13 @@ class _ProfilePageState extends State<ProfilePage> {
                       padding: EdgeInsets.all(5),
                       child: CircularProgressIndicator(
                         strokeWidth: 1.5,
-                        color: burgundy,
+                        color: AppColors.darkBurgundy,
                       ),
                     )
                         : const Icon(
                       Icons.camera_alt,
                       size: 12,
-                      color: burgundy,
+                      color: AppColors.darkBurgundy,
                     ),
                   ),
                 ),
@@ -498,7 +496,7 @@ class _ProfilePageState extends State<ProfilePage> {
       child: const Icon(
         Icons.person,
         size: 45,
-        color: burgundy,
+        color: AppColors.darkBurgundy,
       ),
     );
   }
@@ -540,7 +538,7 @@ class _ProfilePageState extends State<ProfilePage> {
             fontSize: 10,
             letterSpacing: 0.8,
             fontWeight: FontWeight.bold,
-            color: burgundy,
+            color: AppColors.darkBurgundy,
           ),
         ),
         Text(
@@ -744,7 +742,7 @@ class _ProfilePageState extends State<ProfilePage> {
                 ),
                 child: const Icon(
                   Icons.checkroom_outlined,
-                  color: burgundy,
+                  color: AppColors.darkBurgundy,
                   size: 21,
                 ),
               ),
@@ -789,7 +787,7 @@ class _ProfilePageState extends State<ProfilePage> {
               icon: const Icon(Icons.checkroom_outlined, size: 18),
               label: const Text('View or Add My Outfits'),
               style: OutlinedButton.styleFrom(
-                foregroundColor: burgundy,
+                foregroundColor: AppColors.darkBurgundy,
                 side: const BorderSide(color: gold),
                 padding: const EdgeInsets.symmetric(vertical: 13),
                 textStyle: const TextStyle(
@@ -950,7 +948,7 @@ class _ProfilePageState extends State<ProfilePage> {
       child: Icon(
         icon,
         size: 15,
-        color: burgundy,
+        color: AppColors.darkBurgundy,
       ),
     );
   }

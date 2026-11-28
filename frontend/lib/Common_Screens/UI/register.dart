@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../app_colors.dart';
 
 import '../UI_Logic/register_logic.dart';
 import '../../app_routes.dart';
@@ -15,14 +16,7 @@ class _RegisterPageState extends State<RegisterPage> {
   bool showPassword = false;
   bool showConfirmPassword = false;
 
-  // =========================================================
-  // COLORS
-  // =========================================================
 
-  static const Color burgundy = Color(0xFF8E2945);
-  static const Color lightBurgundy = Color(0xFFA4536A);
-  static const Color softBorder = Color(0xFFE5D6DA);
-  static const Color gold = Color(0xFFD4AF37);
 
   @override
   void initState() {
@@ -63,7 +57,7 @@ class _RegisterPageState extends State<RegisterPage> {
     return InputDecoration(
       hintText: hint,
       hintStyle: const TextStyle(
-        color: lightBurgundy,
+        color: AppColors.burgundy,
         fontSize: 14,
       ),
       filled: true,
@@ -75,14 +69,14 @@ class _RegisterPageState extends State<RegisterPage> {
       enabledBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(16),
         borderSide: const BorderSide(
-          color: softBorder,
+          color: AppColors.gold,
           width: 1,
         ),
       ),
       focusedBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(16),
-        borderSide: const BorderSide(
-          color: burgundy,
+        borderSide: BorderSide(
+          color: AppColors.darkBurgundy,
           width: 1.2,
         ),
       ),
@@ -94,7 +88,7 @@ class _RegisterPageState extends State<RegisterPage> {
   // =========================================================
 
   TextStyle get inputTextStyle => const TextStyle(
-    color: burgundy,
+    color: AppColors.darkBurgundy,
     fontSize: 15,
   );
 
@@ -103,7 +97,7 @@ class _RegisterPageState extends State<RegisterPage> {
   // =========================================================
 
   TextStyle get shadowTextStyle => const TextStyle(
-    color: burgundy,
+    color: AppColors.darkBurgundy,
     shadows: [
       Shadow(
         color: Color(0x22000000),
@@ -125,13 +119,13 @@ class _RegisterPageState extends State<RegisterPage> {
           children: [
             Icon(
               Icons.info_outline,
-              color: burgundy,
+              color: AppColors.darkBurgundy,
             ),
             SizedBox(width: 10),
             Text(
               'Password Tips',
               style: TextStyle(
-                color: burgundy,
+                color: AppColors.darkBurgundy,
                 fontWeight: FontWeight.w700,
               ),
             ),
@@ -141,7 +135,7 @@ class _RegisterPageState extends State<RegisterPage> {
           'Your password must contain at least 6 characters.\n\n'
               'Make it strong by combining letters, numbers and special characters.',
           style: TextStyle(
-            color: lightBurgundy,
+            color: AppColors.burgundy,
             fontSize: 14,
             height: 1.5,
           ),
@@ -152,7 +146,7 @@ class _RegisterPageState extends State<RegisterPage> {
             child: const Text(
               'Got it',
               style: TextStyle(
-                color: burgundy,
+                color: AppColors.darkBurgundy,
                 fontWeight: FontWeight.w600,
               ),
             ),
@@ -260,7 +254,7 @@ class _RegisterPageState extends State<RegisterPage> {
                               'Join Attirely and Rent your style.',
                               textAlign: TextAlign.center,
                               style: const TextStyle(
-                                color: lightBurgundy,
+                                color: AppColors.burgundy,
                                 fontSize: 14,
                               ),
                             ),
@@ -292,7 +286,7 @@ class _RegisterPageState extends State<RegisterPage> {
                             fieldDecoration('Phone number').copyWith(
                               prefixIcon: const Icon(
                                 Icons.phone_outlined,
-                                color: burgundy,
+                                color: AppColors.darkBurgundy,
                                 size: 20,
                               ),
                             ),
@@ -327,7 +321,7 @@ class _RegisterPageState extends State<RegisterPage> {
                                     onPressed: showPasswordInfo,
                                     icon: const Icon(
                                       Icons.info_outline,
-                                      color: burgundy,
+                                      color: AppColors.darkBurgundy,
                                       size: 21,
                                     ),
                                   ),
@@ -341,7 +335,7 @@ class _RegisterPageState extends State<RegisterPage> {
                                       showPassword
                                           ? Icons.visibility
                                           : Icons.visibility_off,
-                                      color: burgundy,
+                                      color: AppColors.darkBurgundy,
                                     ),
                                   ),
                                 ],
@@ -367,7 +361,7 @@ class _RegisterPageState extends State<RegisterPage> {
                                     onPressed: showPasswordInfo,
                                     icon: const Icon(
                                       Icons.info_outline,
-                                      color: burgundy,
+                                      color: AppColors.darkBurgundy,
                                       size: 21,
                                     ),
                                   ),
@@ -381,7 +375,7 @@ class _RegisterPageState extends State<RegisterPage> {
                                       showConfirmPassword
                                           ? Icons.visibility
                                           : Icons.visibility_off,
-                                      color: burgundy,
+                                      color: AppColors.darkBurgundy,
                                     ),
                                   ),
                                 ],
@@ -410,7 +404,7 @@ class _RegisterPageState extends State<RegisterPage> {
                                 borderRadius:
                                 BorderRadius.circular(16),
                                 border: Border.all(
-                                  color: softBorder,
+                                  color: AppColors.gold,
                                   width: 1,
                                 ),
                               ),
@@ -426,15 +420,15 @@ class _RegisterPageState extends State<RegisterPage> {
                                       style: TextStyle(
                                         color:
                                         logic.dateOfBirth == null
-                                            ? lightBurgundy
-                                            : burgundy,
+                                            ? AppColors.burgundy
+                                            : AppColors.darkBurgundy,
                                         fontSize: 15,
                                       ),
                                     ),
                                   ),
                                   const Icon(
                                     Icons.calendar_today_outlined,
-                                    color: burgundy,
+                                    color: AppColors.darkBurgundy,
                                     size: 20,
                                   ),
                                 ],
@@ -452,7 +446,7 @@ class _RegisterPageState extends State<RegisterPage> {
                             value: logic.gender,
                             dropdownColor: Colors.white,
                             style: const TextStyle(
-                              color: burgundy,
+                              color: AppColors.darkBurgundy,
                               fontSize: 15,
                             ),
                             decoration: fieldDecoration(
@@ -460,7 +454,7 @@ class _RegisterPageState extends State<RegisterPage> {
                             ),
                             icon: const Icon(
                               Icons.keyboard_arrow_down,
-                              color: burgundy,
+                              color: AppColors.darkBurgundy,
                             ),
                             items: const [
                               DropdownMenuItem(
@@ -468,7 +462,7 @@ class _RegisterPageState extends State<RegisterPage> {
                                 child: Text(
                                   'Female',
                                   style: TextStyle(
-                                    color: burgundy,
+                                    color: AppColors.darkBurgundy,
                                   ),
                                 ),
                               ),
@@ -477,7 +471,7 @@ class _RegisterPageState extends State<RegisterPage> {
                                 child: Text(
                                   'Male',
                                   style: TextStyle(
-                                    color: burgundy,
+                                    color: AppColors.darkBurgundy,
                                   ),
                                 ),
                               ),
@@ -486,7 +480,7 @@ class _RegisterPageState extends State<RegisterPage> {
                                 child: Text(
                                   'Other',
                                   style: TextStyle(
-                                    color: burgundy,
+                                    color: AppColors.darkBurgundy,
                                   ),
                                 ),
                               ),
@@ -562,7 +556,7 @@ class _RegisterPageState extends State<RegisterPage> {
                             const Text(
                               'Tell us a little about your rental business.',
                               style: TextStyle(
-                                color: lightBurgundy,
+                                color: AppColors.burgundy,
                                 fontSize: 13,
                               ),
                             ),
@@ -603,7 +597,7 @@ class _RegisterPageState extends State<RegisterPage> {
                               value: logic.ownerType,
                               dropdownColor: Colors.white,
                               style: const TextStyle(
-                                color: burgundy,
+                                color: AppColors.darkBurgundy,
                                 fontSize: 15,
                               ),
                               decoration: fieldDecoration(
@@ -611,7 +605,7 @@ class _RegisterPageState extends State<RegisterPage> {
                               ),
                               icon: const Icon(
                                 Icons.keyboard_arrow_down,
-                                color: burgundy,
+                                color: AppColors.darkBurgundy,
                               ),
                               items: const [
                                 DropdownMenuItem(
@@ -619,7 +613,7 @@ class _RegisterPageState extends State<RegisterPage> {
                                   child: Text(
                                     'Individual',
                                     style: TextStyle(
-                                      color: burgundy,
+                                      color: AppColors.darkBurgundy,
                                     ),
                                   ),
                                 ),
@@ -628,7 +622,7 @@ class _RegisterPageState extends State<RegisterPage> {
                                   child: Text(
                                     'Store owner',
                                     style: TextStyle(
-                                      color: burgundy,
+                                      color: AppColors.darkBurgundy,
                                     ),
                                   ),
                                 ),
@@ -784,10 +778,10 @@ class _RegisterPageState extends State<RegisterPage> {
                             },
                             style: ElevatedButton.styleFrom(
                               backgroundColor: Colors.white,
-                              foregroundColor: burgundy,
+                              foregroundColor: AppColors.darkBurgundy,
                               elevation: 0,
                               side: const BorderSide(
-                                color: gold,
+                                color: AppColors.gold,
                                 width: 1.5,
                               ),
                               shape: RoundedRectangleBorder(
@@ -802,13 +796,13 @@ class _RegisterPageState extends State<RegisterPage> {
                               child:
                               CircularProgressIndicator(
                                 strokeWidth: 2,
-                                color: burgundy,
+                                color: AppColors.darkBurgundy,
                               ),
                             )
                                 : const Text(
                               'Create Account',
                               style: TextStyle(
-                                color: burgundy,
+                                color: AppColors.darkBurgundy,
                                 fontSize: 16,
                                 fontWeight:
                                 FontWeight.w600,
@@ -832,7 +826,7 @@ class _RegisterPageState extends State<RegisterPage> {
                               'Already have an account? Login',
                               textAlign: TextAlign.center,
                               style: TextStyle(
-                                color: burgundy,
+                                color: AppColors.darkBurgundy,
                               ),
                             ),
                           ),
@@ -865,8 +859,7 @@ class _StoreOption extends StatelessWidget {
     required this.onTap,
   });
 
-  static const Color burgundy = Color(0xFF6B1E2E);
-  static const Color softBorder = Color(0xFFE5D6DA);
+
 
   @override
   Widget build(BuildContext context) {
@@ -880,7 +873,7 @@ class _StoreOption extends StatelessWidget {
           color: Colors.white,
           borderRadius: BorderRadius.circular(16),
           border: Border.all(
-            color: selected ? burgundy : softBorder,
+            color: selected ? AppColors.darkBurgundy : AppColors.gold,
             width: 1,
           ),
         ),
@@ -891,14 +884,14 @@ class _StoreOption extends StatelessWidget {
               selected
                   ? Icons.radio_button_checked
                   : Icons.radio_button_unchecked,
-              color: burgundy,
+              color: AppColors.darkBurgundy,
               size: 20,
             ),
             const SizedBox(width: 8),
             Text(
               label,
               style: const TextStyle(
-                color: burgundy,
+                color: AppColors.darkBurgundy,
                 fontWeight: FontWeight.w600,
               ),
             ),
