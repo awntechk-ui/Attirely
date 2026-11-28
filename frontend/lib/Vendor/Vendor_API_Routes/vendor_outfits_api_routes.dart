@@ -28,9 +28,9 @@ class VendorOutfitApiRoutes {
     String? pattern,
     String? collar,
     String? ageGroup,
-    required double rentalPrice,
-    double? mrp,
-    required double securityDeposit,
+    required double mrp,
+    required int rentalPercentage,
+    required int securityDepositPercentage,
     required String colorName,
     required String colorHex,
     required String sizeType,
@@ -53,8 +53,10 @@ class VendorOutfitApiRoutes {
       'gender': gender,
       'occasion': occasion,
       'category': category,
-      'rental_price': rentalPrice.toString(),
-      'security_deposit': securityDeposit.toString(),
+      'mrp': mrp.toString(),
+      'rental_percentage': rentalPercentage.toString(),
+      'security_deposit_percentage':
+      securityDepositPercentage.toString(),
       'color_name': colorName,
       'color_hex': colorHex,
       'size_type': sizeType,
@@ -73,9 +75,9 @@ class VendorOutfitApiRoutes {
       request.fields['brand'] = brand.trim();
     }
 
-    if (mrp != null) {
-      request.fields['mrp'] = mrp.toString();
-    }
+    // if (mrp != null) {
+    //   request.fields['mrp'] = mrp.toString();
+    // }
 
     for (final image in photos) {
       final mimeType = lookupMimeType(image.path);
@@ -242,9 +244,9 @@ class VendorOutfitApiRoutes {
     String? pattern,
     String? collar,
     String? ageGroup,
-    required double rentalPrice,
-    double? mrp,
-    required double securityDeposit,
+    required double mrp,
+    required int rentalPercentage,
+    required int securityDepositPercentage,
     required String colorName,
     required String colorHex,
     required String sizeType,
@@ -270,8 +272,10 @@ class VendorOutfitApiRoutes {
       'gender': gender,
       'occasion': occasion,
       'category': category,
-      'rental_price': rentalPrice.toString(),
-      'security_deposit': securityDeposit.toString(),
+      'mrp': mrp.toString(),
+      'rental_percentage': rentalPercentage.toString(),
+      'security_deposit_percentage':
+      securityDepositPercentage.toString(),
       'color_name': colorName,
       'color_hex': colorHex,
       'size_type': sizeType,
@@ -291,9 +295,9 @@ class VendorOutfitApiRoutes {
       request.fields['brand'] = brand.trim();
     }
 
-    if (mrp != null) {
-      request.fields['mrp'] = mrp.toString();
-    }
+    // if (mrp != null) {
+    //   request.fields['mrp'] = mrp.toString();
+    // }
 
     for (final photo in newPhotos) {
       final mimeType = lookupMimeType(photo.path);

@@ -1,3 +1,4 @@
+
 import 'dart:io';
 
 import 'package:flutter/material.dart';
@@ -7,25 +8,99 @@ import '../../Common_Screens/session_manager.dart';
 import '../Vendor_API_Routes/vendor_outfits_api_routes.dart';
 
 class VAddKidsOutfitLogic extends ChangeNotifier {
-  // Text controllers
+  VAddKidsOutfitLogic() {
+    mrpController.addListener(_onMrpChanged);
+  }
+
+  // --------------------------------------------------
+  // CONTROLLERS
+  // --------------------------------------------------
+
   final nameController = TextEditingController();
   final descriptionController = TextEditingController();
   final brandController = TextEditingController();
-  final rentalController = TextEditingController();
   final mrpController = TextEditingController();
-  final depositController = TextEditingController();
 
-  // Images
+  // --------------------------------------------------
+  // PRICING
+  // --------------------------------------------------
+
+  int rentalPercentage = 15;
+  int securityDepositPercentage = 40;
+
+  double? get mrpValue {
+    return double.tryParse(mrpController.text.trim());
+  }
+
+  double get calculatedRentalPrice {
+    return (mrpValue ?? 0) * rentalPercentage / 100;
+  }
+
+  double get calculatedSecurityDeposit {
+    return (mrpValue ?? 0) * securityDepositPercentage / 100;
+  }
+
+  void _onMrpChanged() {
+    notifyListeners();
+  }
+
+  void setRentalPercentage(int value) {
+    if (![15, 20, 25].contains(value)) return;
+
+    rentalPercentage = value;
+    notifyListeners();
+  }
+
+  void setSecurityDepositPercentage(int value) {
+    if (![40, 45, 50].contains(value)) return;
+
+    securityDepositPercentage = value;
+    notifyListeners();
+  }
+
+  // --------------------------------------------------
+  // PHOTOS
+  // --------------------------------------------------
+
   final ImagePicker _picker = ImagePicker();
+
   final List<File> photos = [];
 
-  // Local picker ceiling. Backend enforces the active vendor plan limit.
   static const int maxPhotos = 5;
 
-  // Publishing state
-  bool isPublishing = false;
+  Future<void> pickPhotos() async {
+    if (photos.length >= maxPhotos) return;
 
-  // Selected values
+    final remaining = maxPhotos - photos.length;
+
+    final List<XFile> selectedImages =
+    await _picker.pickMultiImage(
+      imageQuality: 85,
+      limit: remaining,
+    );
+
+    if (selectedImages.isEmpty) return;
+
+    for (final image in selectedImages) {
+      if (photos.length >= maxPhotos) break;
+
+      photos.add(File(image.path));
+    }
+
+    notifyListeners();
+  }
+
+  void removePhoto(int index) {
+    if (index < 0 || index >= photos.length) return;
+
+    photos.removeAt(index);
+    notifyListeners();
+  }
+
+  // --------------------------------------------------
+  // DROPDOWN OPTIONS
+  // --------------------------------------------------
+
   String? selectedGender;
   String? selectedAge;
   String? selectedCategory;
@@ -33,7 +108,6 @@ class VAddKidsOutfitLogic extends ChangeNotifier {
   String? selectedSize;
   String? selectedMaterial;
 
-  // Dropdown options
   final List<String> genders = [
     'Girls',
     'Boys',
@@ -97,33 +171,10 @@ class VAddKidsOutfitLogic extends ChangeNotifier {
     'Other',
   ];
 
-  // Pick photos
-  Future<void> pickPhotos() async {
-    final remaining = maxPhotos - photos.length;
+  // --------------------------------------------------
+  // DROPDOWN SETTERS
+  // --------------------------------------------------
 
-    if (remaining <= 0) return;
-
-    final selected = await _picker.pickMultiImage(
-      imageQuality: 85,
-    );
-
-    if (selected.isEmpty) return;
-
-    photos.addAll(
-      selected.take(remaining).map((image) => File(image.path)),
-    );
-
-    notifyListeners();
-  }
-
-  void removePhoto(int index) {
-    if (index >= 0 && index < photos.length) {
-      photos.removeAt(index);
-      notifyListeners();
-    }
-  }
-
-  // Selection methods
   void setGender(String? value) {
     selectedGender = value;
     notifyListeners();
@@ -154,10 +205,19 @@ class VAddKidsOutfitLogic extends ChangeNotifier {
     notifyListeners();
   }
 
-  // Form validation
+  // --------------------------------------------------
+  // PUBLISHING STATE
+  // --------------------------------------------------
+
+  bool isPublishing = false;
+
+  // --------------------------------------------------
+  // VALIDATION
+  // --------------------------------------------------
+
   String? validate() {
     if (photos.isEmpty) {
-      return 'Please add at least one outfit photo.';
+      return 'Please upload at least one outfit photo.';
     }
 
     if (nameController.text.trim().isEmpty) {
@@ -169,83 +229,72 @@ class VAddKidsOutfitLogic extends ChangeNotifier {
     }
 
     if (selectedGender == null) {
-      return 'Please select Girls, Boys or Unisex.';
+      return 'Please select the collection for.';
     }
 
     if (selectedAge == null) {
-      return 'Please select an age group.';
+      return 'Please select the age group.';
     }
 
     if (selectedCategory == null) {
-      return 'Please select a category.';
+      return 'Please select the outfit category.';
     }
 
     if (selectedOccasion == null) {
-      return 'Please select an occasion.';
+      return 'Please select the occasion.';
     }
 
     if (selectedSize == null) {
-      return 'Please select an available size.';
+      return 'Please select the available size.';
     }
 
-    final rentalPrice = double.tryParse(
-      rentalController.text.trim(),
-    );
+    final mrp = mrpValue;
 
-    if (rentalPrice == null || rentalPrice <= 0) {
-      return 'Please enter a valid rental price.';
+    if (mrp == null || mrp <= 0) {
+      return 'Please enter a valid MRP.';
     }
 
-    final deposit = double.tryParse(
-      depositController.text.trim(),
-    );
-
-    if (deposit == null || deposit < 0) {
-      return 'Please enter a valid security deposit.';
+    if (![15, 20, 25].contains(rentalPercentage)) {
+      return 'Please select a valid rental percentage.';
     }
 
-    final mrpText = mrpController.text.trim();
-
-    if (mrpText.isNotEmpty) {
-      final mrp = double.tryParse(mrpText);
-
-      if (mrp == null || mrp <= 0 || mrp < rentalPrice) {
-        return 'MRP must be valid and equal to or above the rental price.';
-      }
+    if (![40, 45, 50].contains(securityDepositPercentage)) {
+      return 'Please select a valid security deposit percentage.';
     }
 
     return null;
   }
 
-  // Publish vendor kids outfit
-  Future<Map<String, dynamic>> publishOutfit() async {
-    final error = validate();
+  // --------------------------------------------------
+  // PUBLISH OUTFIT
+  // --------------------------------------------------
 
-    if (error != null) {
-      throw Exception(error);
-    }
-
-    if (isPublishing) {
-      throw Exception('Publishing is already in progress.');
-    }
-
-    final token = SessionManager.getToken();
-
-    if (token == null || token.isEmpty) {
-      throw Exception('Session expired. Please login again.');
-    }
-
-    final genderMap = {
-      'Girls': 'girl_kid',
-      'Boys': 'boy_kid',
-      'Unisex': 'unisex_kid',
-    };
+  Future<void> publishOutfit() async {
+    if (isPublishing) return;
 
     isPublishing = true;
     notifyListeners();
 
     try {
-      final result = await VendorOutfitApiRoutes.createOutfit(
+      final token = SessionManager.getToken();
+
+      if (token == null || token.isEmpty) {
+        throw Exception('Session expired. Please login again.');
+      }
+
+      final genderMap = {
+        'Girls': 'girl_kid',
+        'Boys': 'boy_kid',
+        'Unisex': 'unisex_kid',
+      };
+
+      final mrp = mrpValue;
+
+      if (mrp == null || mrp <= 0) {
+        throw Exception('Please enter a valid MRP.');
+      }
+
+      await VendorOutfitApiRoutes.createOutfit(
         accessToken: token,
         name: nameController.text.trim(),
         description: descriptionController.text.trim(),
@@ -260,11 +309,9 @@ class VAddKidsOutfitLogic extends ChangeNotifier {
         pattern: null,
         collar: null,
         ageGroup: selectedAge!,
-        rentalPrice: double.parse(rentalController.text.trim()),
-        mrp: mrpController.text.trim().isEmpty
-            ? null
-            : double.parse(mrpController.text.trim()),
-        securityDeposit: double.parse(depositController.text.trim()),
+        mrp: mrp,
+        rentalPercentage: rentalPercentage,
+        securityDepositPercentage: securityDepositPercentage,
         colorName: 'Not specified',
         colorHex: '#FFFFFF',
         sizeType: 'standard',
@@ -274,22 +321,24 @@ class VAddKidsOutfitLogic extends ChangeNotifier {
         sleeve: null,
         photos: photos,
       );
-
-      return result;
     } finally {
       isPublishing = false;
       notifyListeners();
     }
   }
 
+  // --------------------------------------------------
+  // DISPOSE
+  // --------------------------------------------------
+
   @override
   void dispose() {
+    mrpController.removeListener(_onMrpChanged);
+
     nameController.dispose();
     descriptionController.dispose();
     brandController.dispose();
-    rentalController.dispose();
     mrpController.dispose();
-    depositController.dispose();
 
     super.dispose();
   }
