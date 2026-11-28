@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../U_Ui_Logic/rent_outfit_details_logic.dart';
 import 'user_cart.dart';
 import '../U_Ui_Logic/user_cart_logic.dart';
+import '../../app_colors.dart';
 
 class RentOutfitDetails extends StatefulWidget {
   final String outfitId;
@@ -19,9 +20,9 @@ class RentOutfitDetails extends StatefulWidget {
 }
 
 class _RentOutfitDetailsPageState extends State<RentOutfitDetails> {
-  static const Color burgundy = Color(0xFF741D35);
-  static const Color deepBurgundy = Color(0xFF5D172B);
-  static const Color background = Color(0xFFFFF9F6);
+  // static const Color AppColors.burgundy = Color(0xFF741D35);
+  // static const Color AppColors.darkBurgundy = Color(0xFF5D172B);
+  // static const Color background = Color(0xFFFFF9F6);
   static const Color paleRose = Color(0xFFF7EDE9);
   static const Color muted = Color(0xFF806F6B);
   static const Color border = Color(0xFFEDE2DE);
@@ -94,7 +95,7 @@ class _RentOutfitDetailsPageState extends State<RentOutfitDetails> {
           content: const Text(
             'Outfit added to your cart successfully!',
           ),
-          backgroundColor: deepBurgundy,
+          backgroundColor: AppColors.darkBurgundy,
           behavior: SnackBarBehavior.floating,
           duration: const Duration(seconds: 2),
           action: SnackBarAction(
@@ -138,20 +139,20 @@ class _RentOutfitDetailsPageState extends State<RentOutfitDetails> {
 
         if (logic.isLoading && item == null) {
           return const Scaffold(
-            backgroundColor: background,
+            backgroundColor: AppColors.cream,
             body: Center(
-              child: CircularProgressIndicator(color: burgundy),
+              child: CircularProgressIndicator(color: AppColors.burgundy),
             ),
           );
         }
 
         if (item == null) {
           return Scaffold(
-            backgroundColor: background,
+            backgroundColor: AppColors.cream,
             appBar: AppBar(
               title: const Text('Outfit details'),
-              backgroundColor: background,
-              foregroundColor: deepBurgundy,
+              backgroundColor: AppColors.cream,
+              foregroundColor: AppColors.darkBurgundy,
               elevation: 0,
             ),
             body: Center(
@@ -163,7 +164,7 @@ class _RentOutfitDetailsPageState extends State<RentOutfitDetails> {
                     const Icon(
                       Icons.error_outline,
                       size: 46,
-                      color: burgundy,
+                      color: AppColors.burgundy,
                     ),
                     const SizedBox(height: 12),
                     Text(
@@ -174,7 +175,7 @@ class _RentOutfitDetailsPageState extends State<RentOutfitDetails> {
                     FilledButton(
                       onPressed: () => logic.loadDetails(widget.outfitId),
                       style: FilledButton.styleFrom(
-                        backgroundColor: burgundy,
+                        backgroundColor: AppColors.burgundy,
                       ),
                       child: const Text('Try again'),
                     ),
@@ -207,10 +208,10 @@ class _RentOutfitDetailsPageState extends State<RentOutfitDetails> {
         );
 
         return Scaffold(
-          backgroundColor: background,
+          backgroundColor: AppColors.cream,
           appBar: AppBar(
-            backgroundColor: background,
-            foregroundColor: deepBurgundy,
+            backgroundColor: AppColors.cream,
+            foregroundColor: AppColors.darkBurgundy,
             elevation: 0,
             scrolledUnderElevation: 0,
             leading: IconButton(
@@ -220,7 +221,7 @@ class _RentOutfitDetailsPageState extends State<RentOutfitDetails> {
             title: const Text(
               'ATTIRELY',
               style: TextStyle(
-                color: deepBurgundy,
+                color: AppColors.darkBurgundy,
                 fontSize: 15,
                 letterSpacing: 2,
                 fontWeight: FontWeight.w600,
@@ -252,7 +253,7 @@ class _RentOutfitDetailsPageState extends State<RentOutfitDetails> {
           body: Stack(
             children: [
               RefreshIndicator(
-                color: burgundy,
+                color: AppColors.burgundy,
                 onRefresh: () => logic.loadDetails(widget.outfitId),
                 child: ListView(
                   physics: const AlwaysScrollableScrollPhysics(),
@@ -311,7 +312,7 @@ class _RentOutfitDetailsPageState extends State<RentOutfitDetails> {
                                 Text(
                                   '${entry.value}',
                                   style: const TextStyle(
-                                    color: deepBurgundy,
+                                    color: AppColors.darkBurgundy,
                                     fontWeight: FontWeight.w600,
                                     fontSize: 12,
                                   ),
@@ -341,8 +342,8 @@ class _RentOutfitDetailsPageState extends State<RentOutfitDetails> {
                       icon: const Icon(Icons.auto_awesome_outlined, size: 17),
                       label: const Text('Explore More Outfits'),
                       style: OutlinedButton.styleFrom(
-                        foregroundColor: deepBurgundy,
-                        side: const BorderSide(color: deepBurgundy),
+                        foregroundColor: AppColors.darkBurgundy,
+                        side: const BorderSide(color: AppColors.darkBurgundy),
                         shape: const StadiumBorder(),
                         padding: const EdgeInsets.symmetric(vertical: 14),
                         textStyle: const TextStyle(
@@ -371,7 +372,7 @@ class _RentOutfitDetailsPageState extends State<RentOutfitDetails> {
                   right: 0,
                   child: LinearProgressIndicator(
                     minHeight: 2,
-                    color: burgundy,
+                    color: AppColors.burgundy,
                     backgroundColor: paleRose,
                   ),
                 ),
@@ -400,7 +401,7 @@ class _RentOutfitDetailsPageState extends State<RentOutfitDetails> {
                     child: const Icon(
                       Icons.checkroom_outlined,
                       size: 80,
-                      color: burgundy,
+                      color: AppColors.burgundy,
                     ),
                   )
                 else
@@ -421,7 +422,7 @@ class _RentOutfitDetailsPageState extends State<RentOutfitDetails> {
                           child: const Icon(
                             Icons.broken_image_outlined,
                             size: 55,
-                            color: burgundy,
+                            color: AppColors.burgundy,
                           ),
                         ),
                         loadingBuilder: (context, child, progress) {
@@ -430,7 +431,7 @@ class _RentOutfitDetailsPageState extends State<RentOutfitDetails> {
                             color: paleRose,
                             alignment: Alignment.center,
                             child: const CircularProgressIndicator(
-                              color: burgundy,
+                              color: AppColors.burgundy,
                               strokeWidth: 2,
                             ),
                           );
@@ -454,12 +455,12 @@ class _RentOutfitDetailsPageState extends State<RentOutfitDetails> {
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         Icon(Icons.verified_outlined,
-                            color: burgundy, size: 12),
+                            color: AppColors.burgundy, size: 12),
                         SizedBox(width: 5),
                         Text(
                           'PREMIUM COLLECTION',
                           style: TextStyle(
-                            color: deepBurgundy,
+                            color: AppColors.darkBurgundy,
                             fontSize: 8,
                             fontWeight: FontWeight.w700,
                             letterSpacing: .5,
@@ -479,7 +480,7 @@ class _RentOutfitDetailsPageState extends State<RentOutfitDetails> {
                         vertical: 6,
                       ),
                       decoration: BoxDecoration(
-                        color: deepBurgundy.withOpacity(.88),
+                        color: AppColors.darkBurgundy.withOpacity(.88),
                         borderRadius: BorderRadius.circular(20),
                       ),
                       child: Text(
@@ -517,7 +518,7 @@ class _RentOutfitDetailsPageState extends State<RentOutfitDetails> {
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(9),
                       border: Border.all(
-                        color: selected ? burgundy : border,
+                        color: selected ? AppColors.burgundy : border,
                         width: selected ? 2 : 1,
                       ),
                     ),
@@ -553,7 +554,7 @@ class _RentOutfitDetailsPageState extends State<RentOutfitDetails> {
             children: [
               const Icon(
                 Icons.storefront_outlined,
-                color: burgundy,
+                color: AppColors.burgundy,
                 size: 18,
               ),
               const SizedBox(width: 7),
@@ -577,7 +578,7 @@ class _RentOutfitDetailsPageState extends State<RentOutfitDetails> {
                     const SizedBox(width: 6),
                     const Icon(
                       Icons.verified_outlined,
-                      color: burgundy,
+                      color: AppColors.burgundy,
                       size: 18,
                     ),
                   ],
@@ -621,7 +622,7 @@ class _RentOutfitDetailsPageState extends State<RentOutfitDetails> {
               fontSize: 29,
               height: 1.12,
               fontWeight: FontWeight.w700,
-              color: deepBurgundy,
+              color: AppColors.darkBurgundy,
             ),
           ),
 
@@ -720,7 +721,7 @@ class _RentOutfitDetailsPageState extends State<RentOutfitDetails> {
                           child: Text(
                             '$discount% SAVING',
                             style: const TextStyle(
-                              color: burgundy,
+                              color: AppColors.burgundy,
                               fontSize: 10,
                               fontWeight: FontWeight.w800,
                               letterSpacing: 0.2,
@@ -838,7 +839,7 @@ class _RentOutfitDetailsPageState extends State<RentOutfitDetails> {
               TextSpan(
                 text: value,
                 style: const TextStyle(
-                  color: deepBurgundy,
+                  color: AppColors.darkBurgundy,
                   fontFamily: 'serif',
                   fontSize: 27,
                   fontWeight: FontWeight.w800,
@@ -1006,7 +1007,7 @@ class _RentOutfitDetailsPageState extends State<RentOutfitDetails> {
 
                 decoration: BoxDecoration(
                   color: selected
-                      ? burgundy
+                      ? AppColors.burgundy
                       : isAvailable
                       ? Colors.white
                       : const Color(0xFFF1F0EE),
@@ -1015,7 +1016,7 @@ class _RentOutfitDetailsPageState extends State<RentOutfitDetails> {
 
                   border: Border.all(
                     color: selected
-                        ? burgundy
+                        ? AppColors.burgundy
                         : isAvailable
                         ? const Color(0xFFE9E5E2)
                         : const Color(0xFFF1F0EE),
@@ -1024,7 +1025,7 @@ class _RentOutfitDetailsPageState extends State<RentOutfitDetails> {
                   boxShadow: selected
                       ? [
                     BoxShadow(
-                      color: burgundy.withOpacity(0.12),
+                      color: AppColors.burgundy.withOpacity(0.12),
                       blurRadius: 7,
                       offset: const Offset(0, 3),
                     ),
@@ -1041,7 +1042,7 @@ class _RentOutfitDetailsPageState extends State<RentOutfitDetails> {
                         color: selected
                             ? Colors.white
                             : isAvailable
-                            ? deepBurgundy
+                            ? AppColors.darkBurgundy
                             : const Color(0xFFB8B4B0),
 
                         fontSize: 12,
@@ -1110,7 +1111,7 @@ class _RentOutfitDetailsPageState extends State<RentOutfitDetails> {
 
           leading: Icon(
             icon,
-            color: burgundy,
+            color: AppColors.burgundy,
             size: 19,
           ),
 
@@ -1123,7 +1124,7 @@ class _RentOutfitDetailsPageState extends State<RentOutfitDetails> {
             ),
           ),
 
-          iconColor: burgundy,
+          iconColor: AppColors.burgundy,
           collapsedIconColor: muted,
 
           children: [child],
@@ -1146,13 +1147,13 @@ class _RentOutfitDetailsPageState extends State<RentOutfitDetails> {
         children: [
           Row(
             children: [
-              Icon(icon, color: burgundy, size: 17),
+              Icon(icon, color: AppColors.burgundy, size: 17),
               const SizedBox(width: 7),
               Expanded(
                 child: Text(
                   title,
                   style: const TextStyle(
-                    color: deepBurgundy,
+                    color: AppColors.darkBurgundy,
                     fontSize: 14,
                     fontWeight: FontWeight.w700,
                   ),
@@ -1170,7 +1171,7 @@ class _RentOutfitDetailsPageState extends State<RentOutfitDetails> {
             width: double.infinity,
             padding: const EdgeInsets.all(12),
             decoration: BoxDecoration(
-              color: background,
+              color: AppColors.cream,
               borderRadius: BorderRadius.circular(10),
             ),
             child: Text(
@@ -1193,7 +1194,7 @@ class _RentOutfitDetailsPageState extends State<RentOutfitDetails> {
         padding: EdgeInsets.symmetric(vertical: 25),
         child: Center(
           child: CircularProgressIndicator(
-            color: burgundy,
+            color: AppColors.burgundy,
             strokeWidth: 2,
           ),
         ),
@@ -1224,7 +1225,7 @@ class _RentOutfitDetailsPageState extends State<RentOutfitDetails> {
                         fontFamily: 'serif',
                         fontSize: 21,
                         fontWeight: FontWeight.bold,
-                        color: deepBurgundy,
+                        color: AppColors.darkBurgundy,
                       ),
                     ),
                     const SizedBox(height: 4),
@@ -1242,7 +1243,7 @@ class _RentOutfitDetailsPageState extends State<RentOutfitDetails> {
               const Text(
                 'Visit Boutique',
                 style: TextStyle(
-                  color: burgundy,
+                  color: AppColors.burgundy,
                   fontSize: 11,
                   fontWeight: FontWeight.w700,
                 ),
@@ -1343,7 +1344,7 @@ class _RentOutfitDetailsPageState extends State<RentOutfitDetails> {
                       child: const Icon(
                         Icons.checkroom_outlined,
                         size: 50,
-                        color: burgundy,
+                        color: AppColors.burgundy,
                       ),
                     )
                         : Image.network(
@@ -1354,7 +1355,7 @@ class _RentOutfitDetailsPageState extends State<RentOutfitDetails> {
                           color: paleRose,
                           child: const Icon(
                             Icons.image_not_supported_outlined,
-                            color: burgundy,
+                            color: AppColors.burgundy,
                             size: 35,
                           ),
                         );
@@ -1370,7 +1371,7 @@ class _RentOutfitDetailsPageState extends State<RentOutfitDetails> {
                           color: paleRose,
                           alignment: Alignment.center,
                           child: const CircularProgressIndicator(
-                            color: burgundy,
+                            color: AppColors.burgundy,
                             strokeWidth: 2,
                           ),
                         );
@@ -1391,7 +1392,7 @@ class _RentOutfitDetailsPageState extends State<RentOutfitDetails> {
                       ),
                       child: const Icon(
                         Icons.favorite_border_rounded,
-                        color: burgundy,
+                        color: AppColors.burgundy,
                         size: 19,
                       ),
                     ),
@@ -1442,7 +1443,7 @@ class _RentOutfitDetailsPageState extends State<RentOutfitDetails> {
                                 style: const TextStyle(
                                   fontSize: 10,
                                   fontWeight: FontWeight.w700,
-                                  color: deepBurgundy,
+                                  color: AppColors.darkBurgundy,
                                 ),
                               ),
                             ],
@@ -1460,7 +1461,7 @@ class _RentOutfitDetailsPageState extends State<RentOutfitDetails> {
                       style: const TextStyle(
                         fontSize: 13,
                         fontWeight: FontWeight.w700,
-                        color: deepBurgundy,
+                        color: AppColors.darkBurgundy,
                       ),
                     ),
 
@@ -1475,7 +1476,7 @@ class _RentOutfitDetailsPageState extends State<RentOutfitDetails> {
                           style: const TextStyle(
                             fontSize: 18,
                             fontWeight: FontWeight.w800,
-                            color: deepBurgundy,
+                            color: AppColors.darkBurgundy,
                           ),
                         ),
                         const SizedBox(width: 4),
@@ -1567,7 +1568,7 @@ class _RentOutfitDetailsPageState extends State<RentOutfitDetails> {
                 ),
                 child: const Icon(
                   Icons.lock_outline_rounded,
-                  color: burgundy,
+                  color: AppColors.burgundy,
                   size: 24,
                 ),
               ),
@@ -1581,7 +1582,7 @@ class _RentOutfitDetailsPageState extends State<RentOutfitDetails> {
                     const Text(
                       'Your Experience Matters!',
                       style: TextStyle(
-                        color: deepBurgundy,
+                        color: AppColors.darkBurgundy,
                         fontFamily: 'serif',
                         fontSize: 19,
                         fontWeight: FontWeight.w700,
@@ -1799,7 +1800,7 @@ class _RentOutfitDetailsPageState extends State<RentOutfitDetails> {
                       ),
 
                       style: FilledButton.styleFrom(
-                        backgroundColor: burgundy,
+                        backgroundColor: AppColors.burgundy,
                         foregroundColor: Colors.white,
                         minimumSize: const Size.fromHeight(50),
                         shape: const StadiumBorder(),

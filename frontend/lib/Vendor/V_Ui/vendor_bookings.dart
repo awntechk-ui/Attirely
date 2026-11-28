@@ -1,6 +1,7 @@
 
 import 'package:flutter/material.dart';
 
+import '../../app_colors.dart';
 import '../V_Ui_Logic/vendor_booking_logic.dart';
 
 class VendorBookings extends StatefulWidget {
@@ -15,10 +16,7 @@ class _VendorBookingsState extends State<VendorBookings>
   late VendorBookingLogic logic;
   late TabController tabController;
 
-  static const burgundy = Color(0xFF800020);
-  static const darkBurgundy = Color(0xFF4C1026);
-  static const gold = Color(0xFFE9D8B0);
-  static const cream = Color(0xFFFFFCF8);
+
 
   final List<String> categories = [
     'pending',
@@ -56,19 +54,19 @@ class _VendorBookingsState extends State<VendorBookings>
     await showDialog(
       context: context,
       builder: (dialogContext) => AlertDialog(
-        backgroundColor: cream,
+        backgroundColor: AppColors.cream,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(20),
         ),
         title: const Row(
           children: [
-            Icon(Icons.info_outline, color: burgundy),
+            Icon(Icons.info_outline, color: AppColors.darkBurgundy),
             SizedBox(width: 9),
             Expanded(
               child: Text(
                 'Cancellation unavailable',
                 style: TextStyle(
-                  color: darkBurgundy,
+                  color: AppColors.burgundy,
                   fontWeight: FontWeight.bold,
                   fontSize: 17,
                 ),
@@ -88,12 +86,12 @@ class _VendorBookingsState extends State<VendorBookings>
             onPressed: () => Navigator.pop(dialogContext),
             child: const Text(
               'Close',
-              style: TextStyle(color: burgundy),
+              style: TextStyle(color: AppColors.darkBurgundy),
             ),
           ),
           ElevatedButton.icon(
             style: ElevatedButton.styleFrom(
-              backgroundColor: burgundy,
+              backgroundColor: AppColors.darkBurgundy,
               foregroundColor: Colors.white,
             ),
             onPressed: () {
@@ -102,7 +100,7 @@ class _VendorBookingsState extends State<VendorBookings>
               ScaffoldMessenger.of(context).showSnackBar(
                 const SnackBar(
                   content: Text('Support ticket feature coming soon.'),
-                  backgroundColor: burgundy,
+                  backgroundColor: AppColors.darkBurgundy,
                 ),
               );
             },
@@ -123,14 +121,14 @@ class _VendorBookingsState extends State<VendorBookings>
         return StatefulBuilder(
           builder: (context, setDialogState) {
             return AlertDialog(
-              backgroundColor: cream,
+              backgroundColor: AppColors.cream,
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(20),
               ),
               title: const Text(
                 'Confirm availability',
                 style: TextStyle(
-                  color: darkBurgundy,
+                  color: AppColors.burgundy,
                   fontWeight: FontWeight.bold,
                 ),
               ),
@@ -179,12 +177,12 @@ class _VendorBookingsState extends State<VendorBookings>
                       Navigator.pop(dialogContext),
                   child: const Text(
                     'Cancel',
-                    style: TextStyle(color: burgundy),
+                    style: TextStyle(color: AppColors.darkBurgundy),
                   ),
                 ),
                 ElevatedButton(
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: burgundy,
+                    backgroundColor: AppColors.darkBurgundy,
                     foregroundColor: Colors.white,
                   ),
                   onPressed: () {
@@ -219,17 +217,17 @@ class _VendorBookingsState extends State<VendorBookings>
         padding: const EdgeInsets.all(13),
         decoration: BoxDecoration(
           color: isSelected
-              ? burgundy.withOpacity(0.07)
+              ? AppColors.darkBurgundy.withOpacity(0.07)
               : Colors.white,
           borderRadius: BorderRadius.circular(13),
           border: Border.all(
-            color: isSelected ? burgundy : gold,
+            color: isSelected ? AppColors.darkBurgundy : AppColors.gold,
             width: isSelected ? 1.5 : 1,
           ),
         ),
         child: Row(
           children: [
-            Icon(icon, color: burgundy, size: 25),
+            Icon(icon, color: AppColors.darkBurgundy, size: 25),
             const SizedBox(width: 12),
             Expanded(
               child: Column(
@@ -238,7 +236,7 @@ class _VendorBookingsState extends State<VendorBookings>
                   Text(
                     title,
                     style: const TextStyle(
-                      color: darkBurgundy,
+                      color: AppColors.burgundy,
                       fontWeight: FontWeight.bold,
                       fontSize: 13,
                     ),
@@ -258,7 +256,7 @@ class _VendorBookingsState extends State<VendorBookings>
               isSelected
                   ? Icons.radio_button_checked
                   : Icons.radio_button_off,
-              color: isSelected ? burgundy : Colors.grey,
+              color: isSelected ? AppColors.darkBurgundy : Colors.grey,
             ),
           ],
         ),
@@ -307,14 +305,14 @@ class _VendorBookingsState extends State<VendorBookings>
       context: context,
       barrierDismissible: false,
       builder: (dialogContext) => AlertDialog(
-        backgroundColor: cream,
+        backgroundColor: AppColors.cream,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(18),
         ),
         title: Text(
           title,
           style: const TextStyle(
-            color: darkBurgundy,
+            color: AppColors.burgundy,
             fontWeight: FontWeight.bold,
           ),
         ),
@@ -339,7 +337,7 @@ class _VendorBookingsState extends State<VendorBookings>
           ),
           ElevatedButton(
             style: ElevatedButton.styleFrom(
-              backgroundColor: burgundy,
+              backgroundColor: AppColors.darkBurgundy,
               foregroundColor: Colors.white,
             ),
             onPressed: () {
@@ -369,11 +367,11 @@ class _VendorBookingsState extends State<VendorBookings>
     return await showDialog<bool>(
       context: context,
       builder: (dialogContext) => AlertDialog(
-        backgroundColor: cream,
+        backgroundColor: AppColors.cream,
         title: Text(
           title,
           style: const TextStyle(
-            color: darkBurgundy,
+            color: AppColors.burgundy,
             fontWeight: FontWeight.bold,
           ),
         ),
@@ -386,7 +384,7 @@ class _VendorBookingsState extends State<VendorBookings>
           ),
           ElevatedButton(
             style: ElevatedButton.styleFrom(
-              backgroundColor: burgundy,
+              backgroundColor: AppColors.darkBurgundy,
               foregroundColor: Colors.white,
             ),
             onPressed: () =>
@@ -473,7 +471,7 @@ class _VendorBookingsState extends State<VendorBookings>
               ? 'Booking updated successfully'
               : logic.errorMessage ?? 'Action failed',
         ),
-        backgroundColor: success ? Colors.green : burgundy,
+        backgroundColor: success ? Colors.green : AppColors.darkBurgundy,
         duration: const Duration(seconds: 5),
       ),
     );
@@ -506,7 +504,7 @@ class _VendorBookingsState extends State<VendorBookings>
       padding: const EdgeInsets.only(bottom: 10),
       child: Row(
         children: [
-          Icon(icon, size: 17, color: burgundy),
+          Icon(icon, size: 17, color: AppColors.darkBurgundy),
           const SizedBox(width: 9),
           Expanded(
             child: Text(
@@ -524,7 +522,7 @@ class _VendorBookingsState extends State<VendorBookings>
               style: const TextStyle(
                 fontSize: 12,
                 fontWeight: FontWeight.w600,
-                color: darkBurgundy,
+                color: AppColors.burgundy,
               ),
             ),
           ),
@@ -543,7 +541,7 @@ class _VendorBookingsState extends State<VendorBookings>
             label,
             style: TextStyle(
               fontSize: 12,
-              color: bold ? darkBurgundy : Colors.black54,
+              color: bold ? AppColors.burgundy : Colors.black54,
               fontWeight:
               bold ? FontWeight.bold : FontWeight.normal,
             ),
@@ -552,7 +550,7 @@ class _VendorBookingsState extends State<VendorBookings>
             money(value),
             style: TextStyle(
               fontSize: 13,
-              color: darkBurgundy,
+              color: AppColors.burgundy,
               fontWeight:
               bold ? FontWeight.bold : FontWeight.w600,
             ),
@@ -570,9 +568,9 @@ class _VendorBookingsState extends State<VendorBookings>
     return OutlinedButton(
       onPressed: onPressed,
       style: OutlinedButton.styleFrom(
-        backgroundColor: outlined ? Colors.white : burgundy,
-        foregroundColor: outlined ? burgundy : Colors.white,
-        side: const BorderSide(color: burgundy),
+        backgroundColor: outlined ? Colors.white : AppColors.darkBurgundy,
+        foregroundColor: outlined ? AppColors.darkBurgundy : Colors.white,
+        side: const BorderSide(color: AppColors.darkBurgundy),
         padding: const EdgeInsets.symmetric(
           horizontal: 16,
           vertical: 10,
@@ -638,10 +636,10 @@ class _VendorBookingsState extends State<VendorBookings>
       decoration: BoxDecoration(
         color: Colors.white.withOpacity(0.96),
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: gold.withOpacity(0.8)),
+        border: Border.all(color: AppColors.gold.withOpacity(0.8)),
         boxShadow: [
           BoxShadow(
-            color: darkBurgundy.withOpacity(0.05),
+            color: AppColors.burgundy.withOpacity(0.05),
             blurRadius: 12,
             offset: const Offset(0, 4),
           ),
@@ -663,7 +661,7 @@ class _VendorBookingsState extends State<VendorBookings>
               ? bookingImage(imageUrl)
               : const Icon(
             Icons.checkroom_outlined,
-            color: burgundy,
+            color: AppColors.darkBurgundy,
             size: 30,
           ),
           title: Text(
@@ -673,7 +671,7 @@ class _VendorBookingsState extends State<VendorBookings>
             style: const TextStyle(
               fontSize: 14,
               fontWeight: FontWeight.bold,
-              color: darkBurgundy,
+              color: AppColors.burgundy,
             ),
           ),
           subtitle: Padding(
@@ -730,7 +728,7 @@ class _VendorBookingsState extends State<VendorBookings>
                 style: TextStyle(
                   fontSize: 10,
                   letterSpacing: 1,
-                  color: burgundy,
+                  color: AppColors.darkBurgundy,
                   fontWeight: FontWeight.bold,
                 ),
               ),
@@ -750,7 +748,7 @@ class _VendorBookingsState extends State<VendorBookings>
                 style: TextStyle(
                   fontSize: 10,
                   letterSpacing: 1,
-                  color: burgundy,
+                  color: AppColors.darkBurgundy,
                   fontWeight: FontWeight.bold,
                 ),
               ),
@@ -787,7 +785,7 @@ class _VendorBookingsState extends State<VendorBookings>
             Container(
               padding: const EdgeInsets.all(12),
               decoration: BoxDecoration(
-                color: cream,
+                color: AppColors.cream,
                 borderRadius: BorderRadius.circular(12),
               ),
               child: Column(
@@ -827,7 +825,7 @@ class _VendorBookingsState extends State<VendorBookings>
                           ? 'YOUR CANCELLATION REASON'
                           : 'CANCELLATION REASON',
                       style: const TextStyle(
-                        color: burgundy,
+                        color: AppColors.darkBurgundy,
                         fontSize: 10,
                         fontWeight: FontWeight.bold,
                         letterSpacing: 0.6,
@@ -838,7 +836,7 @@ class _VendorBookingsState extends State<VendorBookings>
                       outcomeReason.toString(),
                       style: const TextStyle(
                         fontSize: 12,
-                        color: darkBurgundy,
+                        color: AppColors.burgundy,
                       ),
                     ),
                   ],
@@ -897,14 +895,14 @@ class _VendorBookingsState extends State<VendorBookings>
                   width: double.infinity,
                   padding: const EdgeInsets.all(12),
                   decoration: BoxDecoration(
-                    color: cream,
+                    color: AppColors.cream,
                     borderRadius: BorderRadius.circular(10),
-                    border: Border.all(color: gold),
+                    border: Border.all(color: AppColors.gold),
                   ),
                   child: const Text(
                     'The booking can be completed on or after the rental return date.',
                     style: TextStyle(
-                      color: darkBurgundy,
+                      color: AppColors.burgundy,
                       fontSize: 12,
                     ),
                     textAlign: TextAlign.center,
@@ -928,7 +926,7 @@ class _VendorBookingsState extends State<VendorBookings>
             Icon(
               Icons.event_note_outlined,
               size: 45,
-              color: burgundy.withOpacity(0.35),
+              color: AppColors.darkBurgundy.withOpacity(0.35),
             ),
             const SizedBox(height: 10),
             Text(
@@ -954,7 +952,7 @@ class _VendorBookingsState extends State<VendorBookings>
     }
 
     return RefreshIndicator(
-      color: burgundy,
+      color: AppColors.darkBurgundy,
       onRefresh: logic.loadBookings,
       child: ListView.builder(
         padding: const EdgeInsets.fromLTRB(14, 15, 14, 25),
@@ -967,7 +965,7 @@ class _VendorBookingsState extends State<VendorBookings>
   @override
   Widget build(BuildContext context) {
     return Material(
-        color: cream,
+        color: AppColors.cream,
         child: Container(
           decoration: const BoxDecoration(
         image: DecorationImage(
@@ -989,7 +987,7 @@ class _VendorBookingsState extends State<VendorBookings>
                     style: TextStyle(
                       fontSize: 23,
                       fontWeight: FontWeight.w700,
-                      color: burgundy,
+                      color: AppColors.darkBurgundy,
                     ),
                   ),
                 ),
@@ -1000,7 +998,7 @@ class _VendorBookingsState extends State<VendorBookings>
                     decoration: BoxDecoration(
                       color: Colors.white.withOpacity(0.9),
                       borderRadius: BorderRadius.circular(13),
-                      border: Border.all(color: gold),
+                      border: Border.all(color: AppColors.gold),
                     ),
                     child: TabBar(
                       controller: tabController,
@@ -1009,14 +1007,14 @@ class _VendorBookingsState extends State<VendorBookings>
                       labelPadding: const EdgeInsets.symmetric(horizontal: 10),
 
                       labelColor: Colors.white,
-                      unselectedLabelColor: burgundy,
+                      unselectedLabelColor: AppColors.darkBurgundy,
 
                       indicatorSize: TabBarIndicatorSize.tab,
                       indicator: BoxDecoration(
-                        color: burgundy,
+                        color: AppColors.darkBurgundy,
                         borderRadius: BorderRadius.circular(11),
                         border: Border.all(
-                          color: gold,
+                          color: AppColors.gold,
                           width: 0.8,
                         ),
                       ),
@@ -1054,7 +1052,7 @@ class _VendorBookingsState extends State<VendorBookings>
                   child: logic.isLoading && logic.bookings.isEmpty
                       ? const Center(
                     child: CircularProgressIndicator(
-                      color: burgundy,
+                      color: AppColors.darkBurgundy,
                     ),
                   )
                       : logic.errorMessage != null &&
@@ -1084,7 +1082,7 @@ class _VendorBookingsState extends State<VendorBookings>
                 ),
                 if (logic.isActionLoading)
                   const LinearProgressIndicator(
-                    color: burgundy,
+                    color: AppColors.darkBurgundy,
                     minHeight: 2,
                   ),
               ],

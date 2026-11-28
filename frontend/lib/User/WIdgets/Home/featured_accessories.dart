@@ -1,6 +1,8 @@
 
 import 'package:flutter/material.dart';
 
+import '../../../app_colors.dart';
+
 class FeaturedAccessories extends StatelessWidget {
   final List<Map<String, dynamic>> accessories;
   final bool isLoading;
@@ -15,7 +17,6 @@ class FeaturedAccessories extends StatelessWidget {
     required this.onRetry,
   });
 
-  static const burgundy = Color(0xFF800020);
   static const mutedText = Color(0xFF82777A);
 
   @override
@@ -38,7 +39,7 @@ class FeaturedAccessories extends StatelessWidget {
                 style: TextStyle(
                   fontSize: 21,
                   fontWeight: FontWeight.w800,
-                  color: burgundy,
+                  color: AppColors.darkBurgundy,
                   letterSpacing: -0.4,
                 ),
               ),
@@ -59,7 +60,7 @@ class FeaturedAccessories extends StatelessWidget {
           const SizedBox(
             height: 190,
             child: Center(
-              child: CircularProgressIndicator(color: burgundy),
+              child: CircularProgressIndicator(color: AppColors.darkBurgundy),
             ),
           )
         else if (error != null)
@@ -68,10 +69,10 @@ class FeaturedAccessories extends StatelessWidget {
             child: Center(
               child: TextButton.icon(
                 onPressed: onRetry,
-                icon: const Icon(Icons.refresh, color: burgundy),
+                icon: const Icon(Icons.refresh, color: AppColors.darkBurgundy),
                 label: const Text(
                   'Could not load accessories. Try again',
-                  style: TextStyle(color: burgundy),
+                  style: TextStyle(color: AppColors.darkBurgundy),
                 ),
               ),
             ),
@@ -165,7 +166,7 @@ class FeaturedAccessories extends StatelessWidget {
                               style: const TextStyle(
                                 fontSize: 12,
                                 fontWeight: FontWeight.w800,
-                                color: burgundy,
+                                color: AppColors.darkBurgundy,
                               ),
                             ),
                           ],

@@ -1,6 +1,8 @@
 
 import 'package:flutter/material.dart';
 
+import '../../app_colors.dart';
+
 class UserBottomNavigation extends StatelessWidget {
   final int currentIndex;
   final ValueChanged<int> onTap;
@@ -10,9 +12,6 @@ class UserBottomNavigation extends StatelessWidget {
     required this.currentIndex,
     required this.onTap,
   });
-
-  static const Color burgundy = Color(0xFF800020);
-  static const Color gold = Color(0xFFE9D8B0);
 
   @override
   Widget build(BuildContext context) {
@@ -32,10 +31,10 @@ class UserBottomNavigation extends StatelessWidget {
           decoration: BoxDecoration(
             color: Colors.white,
             borderRadius: BorderRadius.circular(24),
-            border: Border.all(color: gold, width: 1.7),
+            border: Border.all(color: AppColors.gold, width: 1.7),
             boxShadow: [
               BoxShadow(
-                color: burgundy.withOpacity(0.10),
+                color: AppColors.darkBurgundy.withOpacity(0.10),
                 blurRadius: 18,
                 offset: const Offset(0, 5),
               ),
@@ -58,8 +57,8 @@ class UserBottomNavigation extends StatelessWidget {
                           items[index].$1,
                           size: 23,
                           color: selected
-                              ? burgundy
-                              : burgundy.withOpacity(0.50),
+                              ? AppColors.darkBurgundy
+                              : AppColors.darkBurgundy.withOpacity(0.50),
                         ),
                         const SizedBox(height: 3),
                         Text(
@@ -68,8 +67,8 @@ class UserBottomNavigation extends StatelessWidget {
                           style: TextStyle(
                             fontSize: 10,
                             color: selected
-                                ? burgundy
-                                : burgundy.withOpacity(0.50),
+                                ? AppColors.darkBurgundy
+                                : AppColors.darkBurgundy.withOpacity(0.50),
                             fontWeight: selected
                                 ? FontWeight.w700
                                 : FontWeight.normal,

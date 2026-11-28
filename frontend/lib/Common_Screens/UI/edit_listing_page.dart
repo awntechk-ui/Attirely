@@ -1,5 +1,6 @@
 
 import 'dart:io';
+import '../../app_colors.dart';
 
 import 'package:flutter/material.dart';
 
@@ -22,11 +23,11 @@ class EditListingPage extends StatefulWidget {
 class _EditListingPageState extends State<EditListingPage> {
   late final EditListingLogic logic;
 
-  static const burgundy = Color(0xFF800020);
-  static const darkBurgundy = Color(0xFF4E1022);
-  static const background = Color(0xFFFFF9F5);
-  static const border = Color(0xFFE8DDD8);
-  static const gold = Color(0xFFD4AF37);
+  // static const AppColors.burgundy = Color(0xFF800020);
+  // static const AppColors.darkBurgundy = Color(0xFF4E1022);
+  // static const background = Color(0xFFFFF9F5);
+  // static const border = Color(0xFFE8DDD8);
+  // static const AppColors.gold = Color(0xFFD4AF37);
 
   bool get isOutfit => widget.listingType.toLowerCase() == 'outfit';
 
@@ -52,14 +53,14 @@ class _EditListingPageState extends State<EditListingPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: background,
+      backgroundColor: AppColors.cream,
       body: SafeArea(
         child: AnimatedBuilder(
           animation: logic,
           builder: (context, _) {
             if (logic.isLoading) {
               return const Center(
-                child: CircularProgressIndicator(color: burgundy),
+                child: CircularProgressIndicator(color: AppColors.burgundy),
               );
             }
 
@@ -275,7 +276,7 @@ class _EditListingPageState extends State<EditListingPage> {
                 style: TextStyle(
                   fontSize: 17,
                   fontWeight: FontWeight.w800,
-                  color: darkBurgundy,
+                  color: AppColors.darkBurgundy,
                 ),
               ),
             ),
@@ -293,7 +294,7 @@ class _EditListingPageState extends State<EditListingPage> {
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(18),
         gradient: const LinearGradient(
-          colors: [darkBurgundy, burgundy],
+          colors: [AppColors.darkBurgundy, AppColors.burgundy],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),
@@ -304,7 +305,7 @@ class _EditListingPageState extends State<EditListingPage> {
           const Text(
             'YOUR LISTING, YOUR WAY',
             style: TextStyle(
-              color: gold,
+              color: AppColors.gold,
               fontSize: 10,
               letterSpacing: 1.6,
               fontWeight: FontWeight.w800,
@@ -370,17 +371,17 @@ class _EditListingPageState extends State<EditListingPage> {
                     decoration: BoxDecoration(
                       color: const Color(0xFFF5EAE5),
                       borderRadius: BorderRadius.circular(14),
-                      border: Border.all(color: border),
+                      border: Border.all(color: AppColors.gold),
                     ),
                     child: const Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         Icon(Icons.add_photo_alternate_outlined,
-                            color: burgundy, size: 25),
+                            color: AppColors.burgundy, size: 25),
                         SizedBox(height: 6),
                         Text('Add photo',
                             style: TextStyle(
-                                color: burgundy,
+                                color: AppColors.burgundy,
                                 fontSize: 11,
                                 fontWeight: FontWeight.w700)),
                       ],
@@ -411,7 +412,7 @@ class _EditListingPageState extends State<EditListingPage> {
       clipBehavior: Clip.antiAlias,
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: border),
+        border: Border.all(color: AppColors.gold),
       ),
       child: Stack(
         fit: StackFit.expand,
@@ -438,7 +439,7 @@ class _EditListingPageState extends State<EditListingPage> {
                   color: Colors.white,
                   shape: BoxShape.circle,
                 ),
-                child: const Icon(Icons.close, size: 14, color: burgundy),
+                child: const Icon(Icons.close, size: 14, color: AppColors.burgundy),
               ),
             ),
           ),
@@ -457,7 +458,7 @@ class _EditListingPageState extends State<EditListingPage> {
       style: const TextStyle(
         fontSize: 15,
         fontWeight: FontWeight.w800,
-        color: darkBurgundy,
+        color: AppColors.darkBurgundy,
       ),
     );
   }
@@ -480,7 +481,7 @@ class _EditListingPageState extends State<EditListingPage> {
             style: const TextStyle(
               fontSize: 12,
               fontWeight: FontWeight.w700,
-              color: darkBurgundy,
+              color: AppColors.darkBurgundy,
             ),
           ),
           const SizedBox(height: 7),
@@ -503,15 +504,15 @@ class _EditListingPageState extends State<EditListingPage> {
               ),
               border: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(12),
-                borderSide: const BorderSide(color: border),
+                borderSide: const BorderSide(color: AppColors.gold),
               ),
               enabledBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(12),
-                borderSide: const BorderSide(color: border),
+                borderSide: const BorderSide(color: AppColors.gold),
               ),
               focusedBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(12),
-                borderSide: const BorderSide(color: burgundy, width: 1.3),
+                borderSide: const BorderSide(color: AppColors.burgundy, width: 1.3),
               ),
             ),
           ),
@@ -538,7 +539,7 @@ class _EditListingPageState extends State<EditListingPage> {
             style: const TextStyle(
               fontSize: 12,
               fontWeight: FontWeight.w700,
-              color: darkBurgundy,
+              color: AppColors.darkBurgundy,
             ),
           ),
           const SizedBox(height: 7),
@@ -554,11 +555,11 @@ class _EditListingPageState extends State<EditListingPage> {
               ),
               border: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(12),
-                borderSide: const BorderSide(color: border),
+                borderSide: const BorderSide(color: AppColors.gold),
               ),
               enabledBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(12),
-                borderSide: const BorderSide(color: border),
+                borderSide: const BorderSide(color: AppColors.gold),
               ),
             ),
             hint: Text('Select $label',
@@ -590,7 +591,7 @@ class _EditListingPageState extends State<EditListingPage> {
             style: TextStyle(
               fontSize: 12,
               fontWeight: FontWeight.w700,
-              color: darkBurgundy,
+              color: AppColors.darkBurgundy,
             ),
           ),
           const SizedBox(height: 9),
@@ -603,14 +604,14 @@ class _EditListingPageState extends State<EditListingPage> {
               return ChoiceChip(
                 label: Text(size),
                 selected: selected,
-                selectedColor: burgundy,
+                selectedColor: AppColors.burgundy,
                 backgroundColor: Colors.white,
                 labelStyle: TextStyle(
-                  color: selected ? Colors.white : darkBurgundy,
+                  color: selected ? Colors.white : AppColors.darkBurgundy,
                   fontWeight: FontWeight.w700,
                   fontSize: 11,
                 ),
-                side: const BorderSide(color: border),
+                side: const BorderSide(color: AppColors.gold),
                 onSelected: (value) {
                   setState(() {
                     if (value) {
@@ -639,13 +640,13 @@ class _EditListingPageState extends State<EditListingPage> {
       child: ElevatedButton(
         onPressed: (logic.isSaving || logic.isDeleting) ? null : _save,
         style: ElevatedButton.styleFrom(
-          backgroundColor: burgundy,
+          backgroundColor: AppColors.burgundy,
           foregroundColor: Colors.white,
-          disabledBackgroundColor: burgundy.withOpacity(0.5),
+          disabledBackgroundColor: AppColors.burgundy.withOpacity(0.5),
           elevation: 0,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(14),
-            side: const BorderSide(color: gold, width: 1),
+            side: const BorderSide(color: AppColors.gold, width: 1),
           ),
         ),
         child: logic.isSaving
@@ -732,7 +733,7 @@ class _EditListingPageState extends State<EditListingPage> {
             'Delete Listing?',
             style: TextStyle(
               fontWeight: FontWeight.w800,
-              color: darkBurgundy,
+              color: AppColors.darkBurgundy,
             ),
           ),
           content: const Text(
@@ -748,7 +749,7 @@ class _EditListingPageState extends State<EditListingPage> {
               },
               child: const Text(
                 'Cancel',
-                style: TextStyle(color: darkBurgundy),
+                style: TextStyle(color: AppColors.darkBurgundy),
               ),
             ),
             ElevatedButton(
@@ -776,7 +777,7 @@ class _EditListingPageState extends State<EditListingPage> {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
           content: Text('Listing deleted successfully.'),
-          backgroundColor: burgundy,
+          backgroundColor: AppColors.burgundy,
           behavior: SnackBarBehavior.floating,
         ),
       );
@@ -804,7 +805,7 @@ class _EditListingPageState extends State<EditListingPage> {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
           content: Text('Listing updated successfully.'),
-          backgroundColor: burgundy,
+          backgroundColor: AppColors.burgundy,
           behavior: SnackBarBehavior.floating,
         ),
       );
@@ -828,7 +829,7 @@ class _EditListingPageState extends State<EditListingPage> {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Icon(Icons.error_outline, color: burgundy, size: 38),
+            const Icon(Icons.error_outline, color: AppColors.burgundy, size: 38),
             const SizedBox(height: 12),
             Text(
               logic.errorMessage ?? 'Unable to load listing.',

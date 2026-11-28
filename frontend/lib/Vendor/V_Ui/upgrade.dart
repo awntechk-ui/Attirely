@@ -1,5 +1,6 @@
 
 import 'package:flutter/material.dart';
+import '../../app_colors.dart';
 import '../../app_routes.dart';
 import '../V_Ui_Logic/upgrade_logic.dart';
 
@@ -15,10 +16,7 @@ class Upgrade extends StatefulWidget {
 class _UpgradeState extends State<Upgrade> {
   late final UpgradeLogic logic;
 
-  static const Color burgundy = Color(0xFF8E2945);
-  static const Color darkBurgundy = Color(0xFF4C1026);
-  static const Color gold = Color(0xFFE9D8B0);
-  static const Color cream = Color(0xFFFFFCF8);
+
 
   static const LinearGradient topGradient = LinearGradient(
     begin: Alignment.topLeft,
@@ -104,11 +102,11 @@ class _UpgradeState extends State<Upgrade> {
       animation: logic,
       builder: (context, _) {
         return Scaffold(
-          backgroundColor: cream,
+          backgroundColor: AppColors.cream,
           body: SafeArea(
             bottom: false,
             child: RefreshIndicator(
-              color: burgundy,
+              color: AppColors.burgundy,
               backgroundColor: Colors.white,
               onRefresh: logic.loadData,
               child: CustomScrollView(
@@ -138,7 +136,7 @@ class _UpgradeState extends State<Upgrade> {
                       hasScrollBody: false,
                       child: Center(
                         child: CircularProgressIndicator(
-                          color: burgundy,
+                          color: AppColors.burgundy,
                         ),
                       ),
                     )
@@ -214,7 +212,7 @@ class _UpgradeState extends State<Upgrade> {
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
                 border: Border.all(
-                  color: gold.withOpacity(0.13),
+                  color: AppColors.gold.withOpacity(0.13),
                   width: 1.5,
                 ),
               ),
@@ -226,7 +224,7 @@ class _UpgradeState extends State<Upgrade> {
             bottom: 20,
             child: Icon(
               Icons.auto_awesome,
-              color: gold.withOpacity(0.17),
+              color: AppColors.gold.withOpacity(0.17),
               size: 90,
             ),
           ),
@@ -246,7 +244,7 @@ class _UpgradeState extends State<Upgrade> {
                           : () => Navigator.pop(context),
                       icon: const Icon(
                         Icons.arrow_back_ios_new,
-                        color: cream,
+                        color: AppColors.cream,
                         size: 19,
                       ),
                     ),
@@ -256,7 +254,7 @@ class _UpgradeState extends State<Upgrade> {
                     const Text(
                       'ATTIRELY',
                       style: TextStyle(
-                        color: gold,
+                        color: AppColors.gold,
                         fontSize: 13,
                         letterSpacing: 3,
                         fontWeight: FontWeight.w800,
@@ -269,7 +267,7 @@ class _UpgradeState extends State<Upgrade> {
                       onPressed: logic.loadData,
                       icon: const Icon(
                         Icons.refresh_rounded,
-                        color: cream,
+                        color: AppColors.cream,
                       ),
                     ),
                   ],
@@ -280,7 +278,7 @@ class _UpgradeState extends State<Upgrade> {
                 const Text(
                   'YOUR NEXT CHAPTER',
                   style: TextStyle(
-                    color: gold,
+                    color: AppColors.gold,
                     fontSize: 9,
                     letterSpacing: 2.2,
                     fontWeight: FontWeight.w800,
@@ -292,7 +290,7 @@ class _UpgradeState extends State<Upgrade> {
                 const Text(
                   'Grow beyond\nthe ordinary.',
                   style: TextStyle(
-                    color: cream,
+                    color: AppColors.cream,
                     fontSize: 34,
                     height: 1.12,
                     fontFamily: 'Georgia',
@@ -306,7 +304,7 @@ class _UpgradeState extends State<Upgrade> {
                   'Discover membership plans designed '
                       'to elevate your fashion rental business.',
                   style: TextStyle(
-                    color: cream.withOpacity(0.83),
+                    color: AppColors.cream.withOpacity(0.83),
                     fontSize: 12,
                     height: 1.6,
                   ),
@@ -345,17 +343,17 @@ class _UpgradeState extends State<Upgrade> {
         color: Colors.white.withOpacity(0.09),
         borderRadius: BorderRadius.circular(25),
         border: Border.all(
-          color: gold.withOpacity(0.35),
+          color: AppColors.gold.withOpacity(0.35),
         ),
       ),
       child: Row(
         children: [
-          Icon(icon, color: gold, size: 13),
+          Icon(icon, color: AppColors.gold, size: 13),
           const SizedBox(width: 6),
           Text(
             label,
             style: const TextStyle(
-              color: cream,
+              color: AppColors.cream,
               fontSize: 9,
               fontWeight: FontWeight.w600,
             ),
@@ -378,11 +376,11 @@ class _UpgradeState extends State<Upgrade> {
         color: Colors.white,
         borderRadius: BorderRadius.circular(21),
         border: Border.all(
-          color: gold.withOpacity(0.8),
+          color: AppColors.gold.withOpacity(0.8),
         ),
         boxShadow: [
           BoxShadow(
-            color: darkBurgundy.withOpacity(0.055),
+            color: AppColors.darkBurgundy.withOpacity(0.055),
             blurRadius: 18,
             offset: const Offset(0, 7),
           ),
@@ -405,12 +403,12 @@ class _UpgradeState extends State<Upgrade> {
                     height: 46,
                     width: 46,
                     decoration: BoxDecoration(
-                      color: burgundy.withOpacity(0.08),
+                      color: AppColors.burgundy.withOpacity(0.08),
                       borderRadius: BorderRadius.circular(15),
                     ),
                     child: const Icon(
                       Icons.workspace_premium_outlined,
-                      color: burgundy,
+                      color: AppColors.burgundy,
                       size: 25,
                     ),
                   ),
@@ -425,7 +423,7 @@ class _UpgradeState extends State<Upgrade> {
                         const Text(
                           'YOUR CURRENT PLAN',
                           style: TextStyle(
-                            color: burgundy,
+                            color: AppColors.burgundy,
                             fontSize: 9,
                             letterSpacing: 1.3,
                             fontWeight: FontWeight.w800,
@@ -436,7 +434,7 @@ class _UpgradeState extends State<Upgrade> {
                           subscription?['plan_name'] ??
                               'No active plan',
                           style: const TextStyle(
-                            color: darkBurgundy,
+                            color: AppColors.darkBurgundy,
                             fontSize: 17,
                             fontFamily: 'Georgia',
                             fontWeight: FontWeight.w700,
@@ -457,7 +455,7 @@ class _UpgradeState extends State<Upgrade> {
                     duration: const Duration(milliseconds: 250),
                     child: const Icon(
                       Icons.keyboard_arrow_down,
-                      color: burgundy,
+                      color: AppColors.burgundy,
                     ),
                   ),
                 ],
@@ -511,7 +509,7 @@ class _UpgradeState extends State<Upgrade> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Divider(color: gold.withOpacity(0.55)),
+          Divider(color: AppColors.gold.withOpacity(0.55)),
 
           Text(
             subscription['plan_label']?.toString() ?? '',
@@ -548,14 +546,14 @@ class _UpgradeState extends State<Upgrade> {
             children: [
               const Icon(
                 Icons.payments_outlined,
-                color: burgundy,
+                color: AppColors.burgundy,
                 size: 16,
               ),
               const SizedBox(width: 7),
               Text(
                 '₹$price',
                 style: const TextStyle(
-                  color: darkBurgundy,
+                  color: AppColors.darkBurgundy,
                   fontWeight: FontWeight.w800,
                   fontSize: 15,
                 ),
@@ -581,7 +579,7 @@ class _UpgradeState extends State<Upgrade> {
                     'Your existing listings remain visible, '
                     'but plan-dependent uploads are restricted.',
                 style: TextStyle(
-                  color: burgundy,
+                  color: AppColors.burgundy,
                   fontSize: 11,
                   height: 1.5,
                 ),
@@ -599,7 +597,7 @@ class _UpgradeState extends State<Upgrade> {
       ) {
     return Row(
       children: [
-        Icon(icon, color: burgundy, size: 16),
+        Icon(icon, color: AppColors.burgundy, size: 16),
         const SizedBox(width: 7),
         Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -607,7 +605,7 @@ class _UpgradeState extends State<Upgrade> {
             Text(
               value,
               style: const TextStyle(
-                color: darkBurgundy,
+                color: AppColors.darkBurgundy,
                 fontSize: 13,
                 fontWeight: FontWeight.w800,
               ),
@@ -644,7 +642,7 @@ class _UpgradeState extends State<Upgrade> {
         style: TextStyle(
           color: active
               ? const Color(0xFF287746)
-              : burgundy,
+              : AppColors.burgundy,
           fontSize: 8,
           fontWeight: FontWeight.w800,
         ),
@@ -665,7 +663,7 @@ class _UpgradeState extends State<Upgrade> {
           const Text(
             'FIND YOUR PERFECT PLAN',
             style: TextStyle(
-              color: burgundy,
+              color: AppColors.burgundy,
               fontSize: 9,
               letterSpacing: 1.8,
               fontWeight: FontWeight.w800,
@@ -675,7 +673,7 @@ class _UpgradeState extends State<Upgrade> {
           const Text(
             'Choose your next level.',
             style: TextStyle(
-              color: darkBurgundy,
+              color: AppColors.darkBurgundy,
               fontFamily: 'Georgia',
               fontSize: 23,
               fontWeight: FontWeight.w700,
@@ -769,14 +767,14 @@ class _UpgradeState extends State<Upgrade> {
         borderRadius: BorderRadius.circular(23),
         border: Border.all(
           color: selected || current
-              ? gold
+              ? AppColors.gold
               : const Color(0xFFECE2DF),
           width: selected || current ? 2 : 1,
         ),
         boxShadow: [
           BoxShadow(
             color: selected
-                ? burgundy.withOpacity(0.13)
+                ? AppColors.burgundy.withOpacity(0.13)
                 : Colors.black.withOpacity(0.045),
             blurRadius: selected ? 22 : 12,
             offset: const Offset(0, 7),
@@ -799,7 +797,7 @@ class _UpgradeState extends State<Upgrade> {
                 badge.replaceAll('★', '').trim().toUpperCase(),
                 textAlign: TextAlign.center,
                 style: const TextStyle(
-                  color: gold,
+                  color: AppColors.gold,
                   fontSize: 9,
                   letterSpacing: 1.3,
                   fontWeight: FontWeight.w800,
@@ -818,7 +816,7 @@ class _UpgradeState extends State<Upgrade> {
                       child: Text(
                         plan['plan_label']?.toString() ?? '',
                         style: const TextStyle(
-                          color: burgundy,
+                          color: AppColors.burgundy,
                           fontSize: 9,
                           letterSpacing: 1,
                           fontWeight: FontWeight.w800,
@@ -827,10 +825,10 @@ class _UpgradeState extends State<Upgrade> {
                     ),
 
                     if (current)
-                      _smallTag('CURRENT PLAN', burgundy),
+                      _smallTag('CURRENT PLAN', AppColors.burgundy),
 
                     if (comingSoon)
-                      _smallTag('COMING SOON', darkBurgundy),
+                      _smallTag('COMING SOON', AppColors.darkBurgundy),
                   ],
                 ),
 
@@ -839,7 +837,7 @@ class _UpgradeState extends State<Upgrade> {
                 Text(
                   plan['plan_name']?.toString() ?? '',
                   style: const TextStyle(
-                    color: darkBurgundy,
+                    color: AppColors.darkBurgundy,
                     fontSize: 23,
                     fontFamily: 'Georgia',
                     fontWeight: FontWeight.w700,
@@ -865,7 +863,7 @@ class _UpgradeState extends State<Upgrade> {
                     Text(
                       '₹${_price(plan['price'] ?? 0)}',
                       style: const TextStyle(
-                        color: burgundy,
+                        color: AppColors.burgundy,
                         fontFamily: 'Georgia',
                         fontSize: 30,
                         fontWeight: FontWeight.w800,
@@ -893,7 +891,7 @@ class _UpgradeState extends State<Upgrade> {
                       Text(
                         plan['price_note'].toString(),
                         style: const TextStyle(
-                          color: burgundy,
+                          color: AppColors.burgundy,
                           fontSize: 9,
                           fontWeight: FontWeight.w600,
                         ),
@@ -948,7 +946,7 @@ class _UpgradeState extends State<Upgrade> {
                 const SizedBox(height: 18),
 
                 Divider(
-                  color: gold.withOpacity(0.7),
+                  color: AppColors.gold.withOpacity(0.7),
                   height: 1,
                 ),
 
@@ -968,7 +966,7 @@ class _UpgradeState extends State<Upgrade> {
                       children: [
                         const Icon(
                           Icons.auto_awesome_outlined,
-                          color: burgundy,
+                          color: AppColors.burgundy,
                           size: 17,
                         ),
                         const SizedBox(width: 9),
@@ -976,7 +974,7 @@ class _UpgradeState extends State<Upgrade> {
                           child: Text(
                             'Explore plan benefits',
                             style: TextStyle(
-                              color: darkBurgundy,
+                              color: AppColors.darkBurgundy,
                               fontSize: 11,
                               fontWeight: FontWeight.w800,
                             ),
@@ -987,7 +985,7 @@ class _UpgradeState extends State<Upgrade> {
                           duration: const Duration(milliseconds: 250),
                           child: const Icon(
                             Icons.keyboard_arrow_down,
-                            color: burgundy,
+                            color: AppColors.burgundy,
                           ),
                         ),
                       ],
@@ -1040,7 +1038,7 @@ class _UpgradeState extends State<Upgrade> {
         vertical: 12,
       ),
       decoration: BoxDecoration(
-        color: cream,
+        color: AppColors.cream,
         borderRadius: BorderRadius.circular(13),
         border: Border.all(
           color: const Color(0xFFF0E8E5),
@@ -1048,7 +1046,7 @@ class _UpgradeState extends State<Upgrade> {
       ),
       child: Row(
         children: [
-          Icon(icon, color: burgundy, size: 17),
+          Icon(icon, color: AppColors.burgundy, size: 17),
           const SizedBox(width: 8),
           Expanded(
             child: Column(
@@ -1059,7 +1057,7 @@ class _UpgradeState extends State<Upgrade> {
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: const TextStyle(
-                    color: darkBurgundy,
+                    color: AppColors.darkBurgundy,
                     fontSize: 13,
                     fontWeight: FontWeight.w800,
                   ),
@@ -1094,7 +1092,7 @@ class _UpgradeState extends State<Upgrade> {
         children: [
           const Icon(
             Icons.check_circle_rounded,
-            color: burgundy,
+            color: AppColors.burgundy,
             size: 15,
           ),
           const SizedBox(width: 10),
@@ -1158,14 +1156,14 @@ class _UpgradeState extends State<Upgrade> {
             : selected
             ? topGradient
             : const LinearGradient(
-          colors: [burgundy, Color(0xFF64172F)],
+          colors: [AppColors.burgundy, Color(0xFF64172F)],
         ),
         color: disabled
             ? const Color(0xFFF3EFED)
             : null,
         borderRadius: BorderRadius.circular(15),
         border: Border.all(
-          color: selected ? gold : Colors.transparent,
+          color: selected ? AppColors.gold : Colors.transparent,
           width: 1.5,
         ),
       ),
@@ -1183,7 +1181,7 @@ class _UpgradeState extends State<Upgrade> {
                 if (current)
                   const Icon(
                     Icons.check_circle,
-                    color: burgundy,
+                    color: AppColors.burgundy,
                     size: 16,
                   )
                 else if (comingSoon || freePlanUnavailable)
@@ -1197,7 +1195,7 @@ class _UpgradeState extends State<Upgrade> {
                     selected
                         ? Icons.check_circle
                         : Icons.arrow_forward_rounded,
-                    color: cream,
+                    color: AppColors.cream,
                     size: 16,
                   ),
 
@@ -1216,7 +1214,7 @@ class _UpgradeState extends State<Upgrade> {
                   style: TextStyle(
                     color: disabled
                         ? Colors.black45
-                        : cream,
+                        : AppColors.cream,
                     fontSize: 10,
                     letterSpacing: 0.8,
                     fontWeight: FontWeight.w800,
@@ -1247,7 +1245,7 @@ class _UpgradeState extends State<Upgrade> {
           color: Colors.white,
           boxShadow: [
             BoxShadow(
-              color: darkBurgundy.withOpacity(0.09),
+              color: AppColors.darkBurgundy.withOpacity(0.09),
               blurRadius: 18,
               offset: const Offset(0, -5),
             ),
@@ -1263,7 +1261,7 @@ class _UpgradeState extends State<Upgrade> {
                   const Text(
                     'YOUR SELECTION',
                     style: TextStyle(
-                      color: burgundy,
+                      color: AppColors.burgundy,
                       fontSize: 8,
                       letterSpacing: 1,
                       fontWeight: FontWeight.w800,
@@ -1275,7 +1273,7 @@ class _UpgradeState extends State<Upgrade> {
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: const TextStyle(
-                      color: darkBurgundy,
+                      color: AppColors.darkBurgundy,
                       fontWeight: FontWeight.w800,
                       fontSize: 12,
                     ),
@@ -1291,8 +1289,8 @@ class _UpgradeState extends State<Upgrade> {
                   ? null
                   : _showConfirmation,
               style: ElevatedButton.styleFrom(
-                backgroundColor: burgundy,
-                foregroundColor: cream,
+                backgroundColor: AppColors.burgundy,
+                foregroundColor: AppColors.cream,
                 elevation: 0,
                 padding: const EdgeInsets.symmetric(
                   horizontal: 20,
@@ -1301,7 +1299,7 @@ class _UpgradeState extends State<Upgrade> {
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(13),
                   side: const BorderSide(
-                    color: gold,
+                    color: AppColors.gold,
                     width: 1,
                   ),
                 ),
@@ -1356,7 +1354,7 @@ class _UpgradeState extends State<Upgrade> {
         return Container(
           padding: const EdgeInsets.fromLTRB(23, 25, 23, 30),
           decoration: const BoxDecoration(
-            color: cream,
+            color: AppColors.cream,
             borderRadius: BorderRadius.vertical(
               top: Radius.circular(28),
             ),
@@ -1368,7 +1366,7 @@ class _UpgradeState extends State<Upgrade> {
                 height: 4,
                 width: 42,
                 decoration: BoxDecoration(
-                  color: gold,
+                  color: AppColors.gold,
                   borderRadius: BorderRadius.circular(10),
                 ),
               ),
@@ -1384,7 +1382,7 @@ class _UpgradeState extends State<Upgrade> {
                 ),
                 child: const Icon(
                   Icons.workspace_premium,
-                  color: gold,
+                  color: AppColors.gold,
                   size: 34,
                 ),
               ),
@@ -1395,7 +1393,7 @@ class _UpgradeState extends State<Upgrade> {
                 'Confirm your plan',
                 textAlign: TextAlign.center,
                 style: TextStyle(
-                  color: darkBurgundy,
+                  color: AppColors.darkBurgundy,
                   fontFamily: 'Georgia',
                   fontSize: 21,
                   fontWeight: FontWeight.w700,
@@ -1408,7 +1406,7 @@ class _UpgradeState extends State<Upgrade> {
                 'You selected ${selected['plan_name']}.',
                 textAlign: TextAlign.center,
                 style: const TextStyle(
-                  color: burgundy,
+                  color: AppColors.burgundy,
                   fontSize: 13,
                   fontWeight: FontWeight.w700,
                 ),
@@ -1439,8 +1437,8 @@ class _UpgradeState extends State<Upgrade> {
                     Navigator.pop(sheetContext, true);
                   },
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: burgundy,
-                    foregroundColor: cream,
+                    backgroundColor: AppColors.burgundy,
+                    foregroundColor: AppColors.cream,
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(14),
                     ),
@@ -1465,7 +1463,7 @@ class _UpgradeState extends State<Upgrade> {
                 child: const Text(
                   'Go back',
                   style: TextStyle(
-                    color: burgundy,
+                    color: AppColors.burgundy,
                     fontSize: 11,
                   ),
                 ),
@@ -1498,7 +1496,7 @@ class _UpgradeState extends State<Upgrade> {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         behavior: SnackBarBehavior.floating,
-        backgroundColor: darkBurgundy,
+        backgroundColor: AppColors.darkBurgundy,
         content: Text(message),
       ),
     );
@@ -1517,14 +1515,14 @@ class _UpgradeState extends State<Upgrade> {
           children: [
             const Icon(
               Icons.cloud_off_outlined,
-              color: burgundy,
+              color: AppColors.burgundy,
               size: 43,
             ),
             const SizedBox(height: 13),
             const Text(
               'Unable to load membership plans',
               style: TextStyle(
-                color: darkBurgundy,
+                color: AppColors.darkBurgundy,
                 fontSize: 15,
                 fontWeight: FontWeight.w700,
               ),
@@ -1542,8 +1540,8 @@ class _UpgradeState extends State<Upgrade> {
             ElevatedButton(
               onPressed: logic.loadData,
               style: ElevatedButton.styleFrom(
-                backgroundColor: burgundy,
-                foregroundColor: cream,
+                backgroundColor: AppColors.burgundy,
+                foregroundColor: AppColors.cream,
               ),
               child: const Text('Try again'),
             ),

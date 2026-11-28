@@ -2,6 +2,7 @@
 import 'package:flutter/material.dart';
 
 import '../../Common_Screens/services/device_location_service.dart';
+import '../../app_colors.dart';
 import '../../app_routes.dart';
 import '../V_Ui_Logic/dashboard_logic.dart';
 import '../widgets/vendor_dashboard_stats.dart';
@@ -29,18 +30,15 @@ class _VendorDashboardState extends State<VendorDashboard> {
     });
   }
 
-  static const Color burgundy = Color(0xFF8E2945);
-  static const Color darkBurgundy = Color(0xFF4C1026);
-  static const Color gold = Color(0xFFE9D8B0);
-  static const Color cream = Color(0xFFFFFCF8);
+ 
 
   static const LinearGradient topGradient = LinearGradient(
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
     colors: [
-      Color(0xFF4C1026),
-      Color(0xFF64172F),
-      Color(0xFF4C1026),
+      AppColors.darkBurgundy,
+      AppColors.gradientMiddle,
+      AppColors.darkBurgundy,
     ],
   );
 
@@ -80,7 +78,7 @@ class _VendorDashboardState extends State<VendorDashboard> {
 
           Positioned.fill(
             child: Container(
-              color: cream.withOpacity(0.16),
+              color: AppColors.cream.withOpacity(0.16),
             ),
           ),
 
@@ -89,7 +87,7 @@ class _VendorDashboardState extends State<VendorDashboard> {
               animation: logic,
               builder: (context, _) {
                 return RefreshIndicator(
-                  color: burgundy,
+                  color: AppColors.burgundy,
                   onRefresh: logic.loadDashboard,
                   child: SingleChildScrollView(
                     physics: const AlwaysScrollableScrollPhysics(),
@@ -166,7 +164,7 @@ class _VendorDashboardState extends State<VendorDashboard> {
               child: Text(
                 'Attirely',
                 style: TextStyle(
-                  color: darkBurgundy,
+                  color: AppColors.darkBurgundy,
                   fontSize: 17,
                   fontWeight: FontWeight.w800,
                   fontFamily: 'serif',
@@ -209,7 +207,7 @@ class _VendorDashboardState extends State<VendorDashboard> {
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(
-                  color: darkBurgundy.withOpacity(0.78),
+                  color: AppColors.darkBurgundy.withOpacity(0.78),
                   fontSize: 10,
                   fontWeight: FontWeight.w600,
                 ),
@@ -225,7 +223,7 @@ class _VendorDashboardState extends State<VendorDashboard> {
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: const TextStyle(
-                  color: darkBurgundy,
+                  color: AppColors.darkBurgundy,
                   fontSize: 16,
                   fontWeight: FontWeight.w800,
                 ),
@@ -246,7 +244,7 @@ class _VendorDashboardState extends State<VendorDashboard> {
           children: [
             const Icon(
               Icons.location_on_outlined,
-              color: burgundy,
+              color: AppColors.burgundy,
               size: 15,
             ),
             const SizedBox(width: 5),
@@ -256,7 +254,7 @@ class _VendorDashboardState extends State<VendorDashboard> {
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(
-                  color: darkBurgundy.withOpacity(0.75),
+                  color: AppColors.darkBurgundy.withOpacity(0.75),
                   fontSize: 11,
                   fontWeight: FontWeight.w600,
                 ),
@@ -267,7 +265,7 @@ class _VendorDashboardState extends State<VendorDashboard> {
               onPressed: _loadCurrentLocation,
               icon: const Icon(
                 Icons.refresh_rounded,
-                color: burgundy,
+                color: AppColors.burgundy,
                 size: 17,
               ),
               constraints: const BoxConstraints(
@@ -297,13 +295,13 @@ class _VendorDashboardState extends State<VendorDashboard> {
         width: 36,
         height: 36,
         decoration: BoxDecoration(
-          color: cream,
+          color: AppColors.cream,
           borderRadius: BorderRadius.circular(12),
-          border: Border.all(color: gold),
+          border: Border.all(color: AppColors.gold),
         ),
         child: Icon(
           icon,
-          color: darkBurgundy,
+          color: AppColors.darkBurgundy,
           size: 19,
         ),
       ),
@@ -321,7 +319,7 @@ class _VendorDashboardState extends State<VendorDashboard> {
         Text(
           title,
           style: const TextStyle(
-            color: darkBurgundy,
+            color: AppColors.darkBurgundy,
             fontSize: 16,
             fontWeight: FontWeight.w800,
           ),
@@ -332,7 +330,7 @@ class _VendorDashboardState extends State<VendorDashboard> {
         Text(
           subtitle,
           style: TextStyle(
-            color: darkBurgundy.withOpacity(0.65),
+            color: AppColors.darkBurgundy.withOpacity(0.65),
             fontSize: 10,
           ),
         ),
@@ -355,7 +353,7 @@ class _VendorDashboardState extends State<VendorDashboard> {
           children: [
             Icon(
               Icons.workspace_premium_outlined,
-              color: burgundy,
+              color: AppColors.burgundy,
               size: 24,
             ),
 
@@ -368,7 +366,7 @@ class _VendorDashboardState extends State<VendorDashboard> {
                   Text(
                     'No active subscription',
                     style: TextStyle(
-                      color: darkBurgundy,
+                      color: AppColors.darkBurgundy,
                       fontSize: 13,
                       fontWeight: FontWeight.w800,
                     ),
@@ -379,7 +377,7 @@ class _VendorDashboardState extends State<VendorDashboard> {
                   Text(
                     'Choose a vendor plan to manage your listing capacity.',
                     style: TextStyle(
-                      color: burgundy,
+                      color: AppColors.burgundy,
                       fontSize: 10,
                     ),
                   ),
@@ -398,11 +396,11 @@ class _VendorDashboardState extends State<VendorDashboard> {
         gradient: topGradient,
         borderRadius: BorderRadius.circular(17),
         border: Border.all(
-          color: gold.withOpacity(0.85),
+          color: AppColors.gold.withOpacity(0.85),
         ),
         boxShadow: [
           BoxShadow(
-            color: darkBurgundy.withOpacity(0.15),
+            color: AppColors.darkBurgundy.withOpacity(0.15),
             blurRadius: 11,
             offset: const Offset(0, 4),
           ),
@@ -415,7 +413,7 @@ class _VendorDashboardState extends State<VendorDashboard> {
             children: [
               const Icon(
                 Icons.workspace_premium_rounded,
-                color: gold,
+                color: AppColors.gold,
                 size: 21,
               ),
 
@@ -425,7 +423,7 @@ class _VendorDashboardState extends State<VendorDashboard> {
                 child: Text(
                   'YOUR SUBSCRIPTION',
                   style: TextStyle(
-                    color: cream,
+                    color: AppColors.cream,
                     fontSize: 10,
                     fontWeight: FontWeight.w800,
                     letterSpacing: 0.7,
@@ -438,7 +436,7 @@ class _VendorDashboardState extends State<VendorDashboard> {
                     ? 'ACTIVE'
                     : logic.subscriptionStatus.toUpperCase(),
                 style: const TextStyle(
-                  color: gold,
+                  color: AppColors.gold,
                   fontSize: 9,
                   fontWeight: FontWeight.w800,
                 ),
@@ -451,7 +449,7 @@ class _VendorDashboardState extends State<VendorDashboard> {
           Text(
             logic.planName,
             style: const TextStyle(
-              color: cream,
+              color: AppColors.cream,
               fontSize: 18,
               fontWeight: FontWeight.w800,
             ),
@@ -463,7 +461,7 @@ class _VendorDashboardState extends State<VendorDashboard> {
             '₹${logic.subscriptionPrice}'
                 '${logic.billingInterval.isNotEmpty ? ' / ${logic.billingInterval}' : ''}',
             style: const TextStyle(
-              color: gold,
+              color: AppColors.gold,
               fontSize: 12,
               fontWeight: FontWeight.w700,
             ),
@@ -492,7 +490,7 @@ class _VendorDashboardState extends State<VendorDashboard> {
           const SizedBox(height: 11),
 
           Divider(
-            color: cream.withOpacity(0.22),
+            color: AppColors.cream.withOpacity(0.22),
             height: 1,
           ),
 
@@ -526,7 +524,7 @@ class _VendorDashboardState extends State<VendorDashboard> {
             Text(
               'Valid until: ${_formatDateValue(logic.subscriptionEndDate)}',
               style: const TextStyle(
-                color: cream,
+                color: AppColors.cream,
                 fontSize: 10,
               ),
             ),
@@ -551,7 +549,7 @@ class _VendorDashboardState extends State<VendorDashboard> {
               child: Text(
                 title,
                 style: const TextStyle(
-                  color: cream,
+                  color: AppColors.cream,
                   fontSize: 10,
                   fontWeight: FontWeight.w600,
                 ),
@@ -561,7 +559,7 @@ class _VendorDashboardState extends State<VendorDashboard> {
             Text(
               unlimited ? '$used / Unlimited' : '$used / $limit',
               style: const TextStyle(
-                color: gold,
+                color: AppColors.gold,
                 fontSize: 10,
                 fontWeight: FontWeight.w700,
               ),
@@ -576,9 +574,9 @@ class _VendorDashboardState extends State<VendorDashboard> {
           child: LinearProgressIndicator(
             value: unlimited ? 0 : progress,
             minHeight: 6,
-            backgroundColor: cream.withOpacity(0.18),
+            backgroundColor: AppColors.cream.withOpacity(0.18),
             valueColor:
-            const AlwaysStoppedAnimation<Color>(gold),
+            const AlwaysStoppedAnimation<Color>(AppColors.gold),
           ),
         ),
       ],
@@ -592,7 +590,7 @@ class _VendorDashboardState extends State<VendorDashboard> {
         Text(
           value,
           style: const TextStyle(
-            color: cream,
+            color: AppColors.cream,
             fontSize: 16,
             fontWeight: FontWeight.w800,
           ),
@@ -603,7 +601,7 @@ class _VendorDashboardState extends State<VendorDashboard> {
         Text(
           label,
           style: const TextStyle(
-            color: cream,
+            color: AppColors.cream,
             fontSize: 9,
           ),
         ),
@@ -724,7 +722,7 @@ class _VendorDashboardState extends State<VendorDashboard> {
 
               const Divider(
                 height: 15,
-                color: gold,
+                color: AppColors.gold,
               ),
 
               _performanceRow(
@@ -735,7 +733,7 @@ class _VendorDashboardState extends State<VendorDashboard> {
 
               const Divider(
                 height: 15,
-                color: gold,
+                color: AppColors.gold,
               ),
 
               _performanceRow(
@@ -759,7 +757,7 @@ class _VendorDashboardState extends State<VendorDashboard> {
       children: [
         Icon(
           icon,
-          color: burgundy,
+          color: AppColors.burgundy,
           size: 17,
         ),
 
@@ -769,7 +767,7 @@ class _VendorDashboardState extends State<VendorDashboard> {
           child: Text(
             label,
             style: const TextStyle(
-              color: darkBurgundy,
+              color: AppColors.darkBurgundy,
               fontSize: 11,
               fontWeight: FontWeight.w600,
             ),
@@ -779,7 +777,7 @@ class _VendorDashboardState extends State<VendorDashboard> {
         Text(
           value,
           style: const TextStyle(
-            color: burgundy,
+            color: AppColors.burgundy,
             fontSize: 13,
             fontWeight: FontWeight.w800,
           ),
@@ -843,19 +841,19 @@ class _VendorDashboardState extends State<VendorDashboard> {
                         width: 31,
                         height: 31,
                         decoration: BoxDecoration(
-                          color: gold.withOpacity(0.48),
+                          color: AppColors.gold.withOpacity(0.48),
                           borderRadius: BorderRadius.circular(9),
                         ),
                         child: Icon(
                           item.$3,
-                          color: burgundy,
+                          color: AppColors.burgundy,
                           size: 17,
                         ),
                       ),
                       title: Text(
                         item.$1,
                         style: const TextStyle(
-                          color: darkBurgundy,
+                          color: AppColors.darkBurgundy,
                           fontSize: 11,
                           fontWeight: FontWeight.w700,
                         ),
@@ -863,7 +861,7 @@ class _VendorDashboardState extends State<VendorDashboard> {
                       subtitle: Text(
                         item.$2,
                         style: const TextStyle(
-                          color: burgundy,
+                          color: AppColors.burgundy,
                           fontSize: 9,
                         ),
                       ),
@@ -872,7 +870,7 @@ class _VendorDashboardState extends State<VendorDashboard> {
                     if (index != activities.length - 1)
                       Divider(
                         height: 1,
-                        color: gold.withOpacity(0.8),
+                        color: AppColors.gold.withOpacity(0.8),
                       ),
                   ],
                 );
@@ -896,10 +894,10 @@ class _VendorDashboardState extends State<VendorDashboard> {
         vertical: 12,
       ),
       decoration: BoxDecoration(
-        color: cream.withOpacity(0.94),
+        color: AppColors.cream.withOpacity(0.94),
         borderRadius: BorderRadius.circular(15),
         border: Border.all(
-          color: gold,
+          color: AppColors.gold,
           width: 1.4,
         ),
       ),
@@ -909,7 +907,7 @@ class _VendorDashboardState extends State<VendorDashboard> {
             'Thank you for choosing Attirely',
             textAlign: TextAlign.center,
             style: TextStyle(
-              color: darkBurgundy,
+              color: AppColors.darkBurgundy,
               fontSize: 13,
               fontWeight: FontWeight.w800,
             ),
@@ -921,7 +919,7 @@ class _VendorDashboardState extends State<VendorDashboard> {
             'We are happy to be part of your fashion journey.',
             textAlign: TextAlign.center,
             style: TextStyle(
-              color: burgundy,
+              color: AppColors.burgundy,
               fontSize: 10,
             ),
           ),
@@ -936,14 +934,14 @@ class _VendorDashboardState extends State<VendorDashboard> {
 
   BoxDecoration _lightCard() {
     return BoxDecoration(
-      color: cream.withOpacity(0.95),
+      color: AppColors.cream.withOpacity(0.95),
       borderRadius: BorderRadius.circular(16),
       border: Border.all(
-        color: gold.withOpacity(0.9),
+        color: AppColors.gold.withOpacity(0.9),
       ),
       boxShadow: [
         BoxShadow(
-          color: darkBurgundy.withOpacity(0.07),
+          color: AppColors.darkBurgundy.withOpacity(0.07),
           blurRadius: 9,
           offset: const Offset(0, 3),
         ),

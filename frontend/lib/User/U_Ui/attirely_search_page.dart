@@ -2,6 +2,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../../app_colors.dart';
 import '../../app_routes.dart';
 import '../U_Ui_Logic/home_logic.dart';
 
@@ -19,10 +20,10 @@ class AttirelySearchPage extends StatefulWidget {
 }
 
 class _AttirelySearchPageState extends State<AttirelySearchPage> {
-  static const Color burgundy = Color(0xFF8E2945);
-  static const Color darkBurgundy = Color(0xFF4C1026);
-  static const Color gold = Color(0xFFE9D8B0);
-  static const Color cream = Color(0xFFFFFCF8);
+  // static const Color AppColors.burgundy = Color(0xFF8E2945);
+  // static const Color AppColors.darkBurgundy = Color(0xFF4C1026);
+  // static const Color AppColors.gold = Color(0xFFE9D8B0);
+  // static const Color AppColors.cream = Color(0xFFFFFCF8);
   static const Color pale = Color(0xFFF2E5E8);
 
   final TextEditingController _controller = TextEditingController();
@@ -190,7 +191,7 @@ class _AttirelySearchPageState extends State<AttirelySearchPage> {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
           content: Text('Outfit ID is missing. Unable to open details.'),
-          backgroundColor: burgundy,
+          backgroundColor: AppColors.burgundy,
         ),
       );
       return;
@@ -210,12 +211,12 @@ class _AttirelySearchPageState extends State<AttirelySearchPage> {
   Widget build(BuildContext context) {
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: const SystemUiOverlayStyle(
-        statusBarColor: burgundy,
+        statusBarColor: AppColors.burgundy,
         statusBarIconBrightness: Brightness.light,
         statusBarBrightness: Brightness.dark,
       ),
       child: Scaffold(
-        backgroundColor: cream,
+        backgroundColor: AppColors.cream,
         body: SafeArea(
           top: false,
           child: Column(
@@ -229,9 +230,9 @@ class _AttirelySearchPageState extends State<AttirelySearchPage> {
                     begin: Alignment.topLeft,
                     end: Alignment.bottomRight,
                     colors: [
-                      burgundy,
+                      AppColors.burgundy,
                       Color(0xFF64172F),
-                      darkBurgundy,
+                      AppColors.darkBurgundy,
                     ],
                   ),
                   borderRadius: BorderRadius.vertical(
@@ -266,27 +267,27 @@ class _AttirelySearchPageState extends State<AttirelySearchPage> {
                     Container(
                       height: 51,
                       decoration: BoxDecoration(
-                        color: cream,
+                        color: AppColors.cream,
                         borderRadius: BorderRadius.circular(16),
-                        border: Border.all(color: gold),
+                        border: Border.all(color: AppColors.gold),
                       ),
                       child: TextField(
                         controller: _controller,
                         autofocus: true,
                         onChanged: _search,
                         style: const TextStyle(
-                          color: burgundy,
+                          color: AppColors.burgundy,
                           fontSize: 14,
                         ),
                         decoration: InputDecoration(
                           hintText: 'Search outfits, occasions, styles...',
                           hintStyle: TextStyle(
-                            color: burgundy.withOpacity(0.55),
+                            color: AppColors.burgundy.withOpacity(0.55),
                             fontSize: 12,
                           ),
                           prefixIcon: const Icon(
                             Icons.search_rounded,
-                            color: burgundy,
+                            color: AppColors.burgundy,
                           ),
                           suffixIcon: IconButton(
                             onPressed: () {
@@ -295,7 +296,7 @@ class _AttirelySearchPageState extends State<AttirelySearchPage> {
                             },
                             icon: const Icon(
                               Icons.close_rounded,
-                              color: burgundy,
+                              color: AppColors.burgundy,
                             ),
                           ),
                           border: InputBorder.none,
@@ -314,7 +315,7 @@ class _AttirelySearchPageState extends State<AttirelySearchPage> {
                         widget.logic.featuredOutfits.isEmpty) {
                       return const Center(
                         child: CircularProgressIndicator(
-                          color: burgundy,
+                          color: AppColors.burgundy,
                         ),
                       );
                     }
@@ -329,7 +330,7 @@ class _AttirelySearchPageState extends State<AttirelySearchPage> {
                             children: [
                               const Icon(
                                 Icons.cloud_off_rounded,
-                                color: burgundy,
+                                color: AppColors.burgundy,
                                 size: 42,
                               ),
                               const SizedBox(height: 12),
@@ -363,18 +364,18 @@ class _AttirelySearchPageState extends State<AttirelySearchPage> {
                               dense: true,
                               leading: const Icon(
                                 Icons.history_rounded,
-                                color: burgundy,
+                                color: AppColors.burgundy,
                               ),
                               title: Text(
                                 item,
                                 style: const TextStyle(
-                                  color: darkBurgundy,
+                                  color: AppColors.darkBurgundy,
                                 ),
                               ),
                               trailing: const Icon(
                                 Icons.north_west_rounded,
                                 size: 17,
-                                color: burgundy,
+                                color: AppColors.burgundy,
                               ),
                               onTap: () => _selectSearch(item),
                             ),
@@ -397,14 +398,14 @@ class _AttirelySearchPageState extends State<AttirelySearchPage> {
                                   avatar: const Icon(
                                     Icons.trending_up_rounded,
                                     size: 16,
-                                    color: burgundy,
+                                    color: AppColors.burgundy,
                                   ),
                                   backgroundColor: pale,
                                   side: BorderSide(
-                                    color: gold.withOpacity(0.8),
+                                    color: AppColors.gold.withOpacity(0.8),
                                   ),
                                   labelStyle: const TextStyle(
-                                    color: burgundy,
+                                    color: AppColors.burgundy,
                                     fontSize: 12,
                                     fontWeight: FontWeight.w600,
                                   ),
@@ -436,13 +437,13 @@ class _AttirelySearchPageState extends State<AttirelySearchPage> {
                               return ChoiceChip(
                                 label: Text(item),
                                 selected: selected,
-                                selectedColor: burgundy,
+                                selectedColor: AppColors.burgundy,
                                 backgroundColor: pale,
                                 side: BorderSide(
-                                  color: selected ? burgundy : gold,
+                                  color: selected ? AppColors.burgundy : AppColors.gold,
                                 ),
                                 labelStyle: TextStyle(
-                                  color: selected ? Colors.white : burgundy,
+                                  color: selected ? Colors.white : AppColors.burgundy,
                                   fontSize: 11,
                                   fontWeight: FontWeight.w700,
                                 ),
@@ -469,7 +470,7 @@ class _AttirelySearchPageState extends State<AttirelySearchPage> {
                                       ? 'Discover Outfits'
                                       : 'Search Results (${_results.length})',
                                   style: const TextStyle(
-                                    color: darkBurgundy,
+                                    color: AppColors.darkBurgundy,
                                     fontSize: 18,
                                     fontWeight: FontWeight.w800,
                                   ),
@@ -479,7 +480,7 @@ class _AttirelySearchPageState extends State<AttirelySearchPage> {
                                 initialValue: _sort,
                                 icon: const Icon(
                                   Icons.tune_rounded,
-                                  color: burgundy,
+                                  color: AppColors.burgundy,
                                 ),
                                 onSelected: (value) {
                                   setState(() {
@@ -515,13 +516,13 @@ class _AttirelySearchPageState extends State<AttirelySearchPage> {
                                 const Icon(
                                   Icons.search_off_rounded,
                                   size: 55,
-                                  color: burgundy,
+                                  color: AppColors.burgundy,
                                 ),
                                 const SizedBox(height: 12),
                                 const Text(
                                   'No outfits found',
                                   style: TextStyle(
-                                    color: darkBurgundy,
+                                    color: AppColors.darkBurgundy,
                                     fontSize: 17,
                                     fontWeight: FontWeight.w800,
                                   ),
@@ -576,7 +577,7 @@ class _AttirelySearchPageState extends State<AttirelySearchPage> {
       child: Text(
         title,
         style: const TextStyle(
-          color: darkBurgundy,
+          color: AppColors.darkBurgundy,
           fontSize: 16,
           fontWeight: FontWeight.w800,
         ),
@@ -612,10 +613,10 @@ class _AttirelySearchPageState extends State<AttirelySearchPage> {
         decoration: BoxDecoration(
           color: Colors.white,
           borderRadius: BorderRadius.circular(17),
-          border: Border.all(color: gold.withOpacity(0.8)),
+          border: Border.all(color: AppColors.gold.withOpacity(0.8)),
           boxShadow: [
             BoxShadow(
-              color: burgundy.withOpacity(0.06),
+              color: AppColors.burgundy.withOpacity(0.06),
               blurRadius: 8,
               offset: const Offset(0, 3),
             ),
@@ -634,7 +635,7 @@ class _AttirelySearchPageState extends State<AttirelySearchPage> {
                     color: pale,
                     child: const Icon(
                       Icons.checkroom_rounded,
-                      color: burgundy,
+                      color: AppColors.burgundy,
                       size: 45,
                     ),
                   )
@@ -645,7 +646,7 @@ class _AttirelySearchPageState extends State<AttirelySearchPage> {
                       color: pale,
                       child: const Icon(
                         Icons.checkroom_rounded,
-                        color: burgundy,
+                        color: AppColors.burgundy,
                         size: 45,
                       ),
                     ),
@@ -660,7 +661,7 @@ class _AttirelySearchPageState extends State<AttirelySearchPage> {
                           vertical: 4,
                         ),
                         decoration: BoxDecoration(
-                          color: burgundy,
+                          color: AppColors.burgundy,
                           borderRadius: BorderRadius.circular(6),
                         ),
                         child: Text(
@@ -681,7 +682,7 @@ class _AttirelySearchPageState extends State<AttirelySearchPage> {
                       backgroundColor: Color(0xCCFFFFFE),
                       child: Icon(
                         Icons.favorite_border_rounded,
-                        color: burgundy,
+                        color: AppColors.burgundy,
                         size: 17,
                       ),
                     ),
@@ -701,7 +702,7 @@ class _AttirelySearchPageState extends State<AttirelySearchPage> {
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: const TextStyle(
-                        color: darkBurgundy,
+                        color: AppColors.darkBurgundy,
                         fontSize: 12,
                         fontWeight: FontWeight.w800,
                       ),
@@ -723,7 +724,7 @@ class _AttirelySearchPageState extends State<AttirelySearchPage> {
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: const TextStyle(
-                          color: burgundy,
+                          color: AppColors.burgundy,
                           fontSize: 12,
                           fontWeight: FontWeight.w900,
                         ),
