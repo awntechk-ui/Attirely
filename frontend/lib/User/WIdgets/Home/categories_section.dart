@@ -1,11 +1,11 @@
 
 import 'package:flutter/material.dart';
 
+import '../../../app_colors.dart';
+
 class CategoriesSection extends StatelessWidget {
   const CategoriesSection({super.key});
 
-  static const Color burgundy = Color(0xFF8E2945);
-  static const Color gold = Color(0xFFE9D8B0);
 
   static const List<Map<String, dynamic>> categories = [
     {'name': 'Ethnic', 'icon': Icons.auto_awesome_rounded},
@@ -22,7 +22,7 @@ class CategoriesSection extends StatelessWidget {
       ..showSnackBar(
         SnackBar(
           content: Text('$name collection coming soon.'),
-          backgroundColor: burgundy,
+          backgroundColor: AppColors.darkBurgundy,
           behavior: SnackBarBehavior.floating,
         ),
       );
@@ -44,7 +44,7 @@ class CategoriesSection extends StatelessWidget {
                     Text(
                       'Explore Collections',
                       style: TextStyle(
-                        color: burgundy,
+                        color: AppColors.darkBurgundy,
                         fontSize: 21,
                         fontWeight: FontWeight.w800,
                         letterSpacing: -0.5,
@@ -68,7 +68,7 @@ class CategoriesSection extends StatelessWidget {
                     Text(
                       'View All',
                       style: TextStyle(
-                        color: burgundy,
+                        color: AppColors.darkBurgundy,
                         fontWeight: FontWeight.w700,
                         fontSize: 12,
                       ),
@@ -76,7 +76,7 @@ class CategoriesSection extends StatelessWidget {
                     SizedBox(width: 5),
                     Icon(
                       Icons.arrow_forward_ios_rounded,
-                      color: burgundy,
+                      color: AppColors.darkBurgundy,
                       size: 12,
                     ),
                   ],
@@ -110,12 +110,12 @@ class CategoriesSection extends StatelessWidget {
                     color: const Color(0xFFF2E5E8),
                     borderRadius: BorderRadius.circular(15),
                     border: Border.all(
-                      color: gold,
+                      color: AppColors.gold,
                       width: 1,
                     ),
                     boxShadow: [
                       BoxShadow(
-                        color: burgundy.withOpacity(0.08),
+                        color: AppColors.darkBurgundy.withOpacity(0.08),
                         blurRadius: 7,
                         offset: const Offset(0, 3),
                       ),
@@ -132,7 +132,7 @@ class CategoriesSection extends StatelessWidget {
                           child: Icon(
                             category['icon'] as IconData,
                             size: 30,
-                            color: burgundy,
+                            color: AppColors.darkBurgundy,
                           ),
                         ),
                       ),

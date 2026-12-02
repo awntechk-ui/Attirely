@@ -26,10 +26,8 @@ class _SplashScreenState extends State<SplashScreen> {
   // Attirely brand colours
   static const Color _champagne = Color(0xFFE5C5A2);
   static const Color _gold = Color(0xFFD6B477);
-  static const Color _burgundy = Color(0xFF641C32);
   static const Color _rosegold = Color(0xFFE8C5B0);
   static const Color _white = Color(0xFFFFFFFF);
-
 
   @override
   void initState() {

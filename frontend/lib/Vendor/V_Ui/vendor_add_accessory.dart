@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../Common_Screens/session_manager.dart';
+import '../../app_colors.dart';
 import '../V_Ui_Logic/vendor_add_accessories_logic.dart';
 
 class VendorAddAccessoriesPage extends StatefulWidget {
@@ -13,10 +14,9 @@ class VendorAddAccessoriesPage extends StatefulWidget {
 class _VendorAddAccessoriesPageState extends State<VendorAddAccessoriesPage> {
   late final VendorAddAccessoriesLogic logic;
 
-  static const burgundy = Color(0xFF800020);
-  static const background = Color(0xFFFFF9F5);
+
   static const border = Color(0xFFE5DCD7);
-  static const gold = Color(0xFFD4AF37);
+
 
   final stepTitles = const ['Photos', 'Details', 'Pricing', 'Variants', 'Review'];
 
@@ -34,7 +34,7 @@ class _VendorAddAccessoriesPageState extends State<VendorAddAccessoriesPage> {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    backgroundColor: background,
+    backgroundColor: AppColors.cream,
     body: SafeArea(
       child: AnimatedBuilder(
         animation: logic,
@@ -80,7 +80,7 @@ class _VendorAddAccessoriesPageState extends State<VendorAddAccessoriesPage> {
     ),
     child: Row(children: [
       Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: const [
-        Text('THE FINISHING TOUCH', style: TextStyle(color: gold, fontSize: 10, letterSpacing: 1.8, fontWeight: FontWeight.w800)),
+        Text('THE FINISHING TOUCH', style: TextStyle(color: AppColors.gold, fontSize: 10, letterSpacing: 1.8, fontWeight: FontWeight.w800)),
         SizedBox(height: 7),
         Text('Little details.\nBig statements.', style: TextStyle(color: Colors.white, fontSize: 23, height: 1.15, fontWeight: FontWeight.w700)),
         SizedBox(height: 7),
@@ -96,10 +96,10 @@ class _VendorAddAccessoriesPageState extends State<VendorAddAccessoriesPage> {
     child: Column(children: [
       Row(children: List.generate(5, (i) => Expanded(child: Container(
         height: 4, margin: EdgeInsets.only(right: i == 4 ? 0 : 6),
-        decoration: BoxDecoration(color: i <= logic.step ? burgundy : const Color(0xFFECE5E1), borderRadius: BorderRadius.circular(10)),
+        decoration: BoxDecoration(color: i <= logic.step ? AppColors.darkBurgundy : const Color(0xFFECE5E1), borderRadius: BorderRadius.circular(10)),
       )))),
       const SizedBox(height: 10),
-      Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: List.generate(5, (i) => Text(stepTitles[i], style: TextStyle(fontSize: 9, fontWeight: i == logic.step ? FontWeight.w800 : FontWeight.w500, color: i == logic.step ? burgundy : Colors.black45)))),
+      Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: List.generate(5, (i) => Text(stepTitles[i], style: TextStyle(fontSize: 9, fontWeight: i == logic.step ? FontWeight.w800 : FontWeight.w500, color: i == logic.step ? AppColors.darkBurgundy : Colors.black45)))),
     ]),
   );
 
@@ -114,7 +114,7 @@ class _VendorAddAccessoriesPageState extends State<VendorAddAccessoriesPage> {
   }
 
   Widget _sectionHeading(String eyebrow, String title, String subtitle) => Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-    Text(eyebrow.toUpperCase(), style: const TextStyle(color: burgundy, fontSize: 9, letterSpacing: 1.5, fontWeight: FontWeight.w800)),
+    Text(eyebrow.toUpperCase(), style: const TextStyle(color: AppColors.darkBurgundy, fontSize: 9, letterSpacing: 1.5, fontWeight: FontWeight.w800)),
     const SizedBox(height: 5),
     Text(title, style: const TextStyle(fontSize: 21, fontWeight: FontWeight.w800, color: Color(0xFF292323))),
     const SizedBox(height: 5),
@@ -131,7 +131,7 @@ class _VendorAddAccessoriesPageState extends State<VendorAddAccessoriesPage> {
         height: 155, width: double.infinity,
         decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(15), border: Border.all(color: border)),
         child: const Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-          Icon(Icons.add_a_photo_outlined, color: burgundy, size: 32),
+          Icon(Icons.add_a_photo_outlined, color: AppColors.darkBurgundy, size: 32),
           SizedBox(height: 10),
           Text('Upload accessory photos', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w800)),
           SizedBox(height: 5),
@@ -147,7 +147,7 @@ class _VendorAddAccessoriesPageState extends State<VendorAddAccessoriesPage> {
         itemBuilder: (_, i) => Stack(children: [
           ClipRRect(borderRadius: BorderRadius.circular(10), child: Image.file(logic.photos[i], width: 82, height: 82, fit: BoxFit.cover)),
           Positioned(right: 2, top: 2, child: GestureDetector(onTap: () => logic.removePhoto(i), child: const CircleAvatar(radius: 10, backgroundColor: Colors.black54, child: Icon(Icons.close, size: 12, color: Colors.white)))),
-          if (i == 0) const Positioned(left: 4, bottom: 4, child: DecoratedBox(decoration: BoxDecoration(color: burgundy, borderRadius: BorderRadius.all(Radius.circular(4))), child: Padding(padding: EdgeInsets.symmetric(horizontal: 5, vertical: 2), child: Text('COVER', style: TextStyle(color: Colors.white, fontSize: 8, fontWeight: FontWeight.w700))))),
+          if (i == 0) const Positioned(left: 4, bottom: 4, child: DecoratedBox(decoration: BoxDecoration(color: AppColors.darkBurgundy, borderRadius: BorderRadius.all(Radius.circular(4))), child: Padding(padding: EdgeInsets.symmetric(horizontal: 5, vertical: 2), child: Text('COVER', style: TextStyle(color: Colors.white, fontSize: 8, fontWeight: FontWeight.w700))))),
         ]),
       )),
     ],
@@ -248,7 +248,7 @@ class _VendorAddAccessoriesPageState extends State<VendorAddAccessoriesPage> {
     width: double.infinity, padding: const EdgeInsets.all(15),
     decoration: BoxDecoration(color: Colors.white, border: Border.all(color: border), borderRadius: BorderRadius.circular(14)),
     child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-      Text(title, style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w800, color: burgundy)),
+      Text(title, style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w800, color: AppColors.darkBurgundy)),
       const SizedBox(height: 10),
       ...children,
     ]),
@@ -270,8 +270,8 @@ class _VendorAddAccessoriesPageState extends State<VendorAddAccessoriesPage> {
           child: OutlinedButton(
             onPressed: logic.isPublishing ? null : logic.previousStep,
             style: OutlinedButton.styleFrom(
-              foregroundColor: burgundy,
-              side: const BorderSide(color: burgundy),
+              foregroundColor: AppColors.darkBurgundy,
+              side: const BorderSide(color: AppColors.darkBurgundy),
               minimumSize: const Size(0, 51),
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(12),
@@ -291,11 +291,11 @@ class _VendorAddAccessoriesPageState extends State<VendorAddAccessoriesPage> {
         child: ElevatedButton(
           onPressed: logic.isPublishing ? null : _handleNext,
           style: ElevatedButton.styleFrom(
-            backgroundColor: burgundy,
+            backgroundColor: AppColors.darkBurgundy,
             foregroundColor: Colors.white,
-            disabledBackgroundColor: burgundy.withOpacity(0.6),
+            disabledBackgroundColor: AppColors.darkBurgundy.withOpacity(0.6),
             elevation: 0,
-            side: const BorderSide(color: gold),
+            side: const BorderSide(color: AppColors.gold),
             minimumSize: const Size(0, 51),
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(12),
@@ -398,7 +398,7 @@ class _VendorAddAccessoriesPageState extends State<VendorAddAccessoriesPage> {
               child: const Text(
                 'Done',
                 style: TextStyle(
-                  color: burgundy,
+                  color: AppColors.darkBurgundy,
                   fontWeight: FontWeight.w800,
                 ),
               ),
@@ -413,7 +413,7 @@ class _VendorAddAccessoriesPageState extends State<VendorAddAccessoriesPage> {
             logic.errorMessage ?? 'Failed to publish accessory.',
           ),
           behavior: SnackBarBehavior.floating,
-          backgroundColor: burgundy,
+          backgroundColor: AppColors.darkBurgundy,
         ),
       );
     }
@@ -422,7 +422,7 @@ class _VendorAddAccessoriesPageState extends State<VendorAddAccessoriesPage> {
     padding: const EdgeInsets.only(bottom: 7),
     child: RichText(text: TextSpan(style: const TextStyle(color: Color(0xFF332D2D), fontSize: 12, fontWeight: FontWeight.w700), children: [
       TextSpan(text: text),
-      if (required) const TextSpan(text: ' *', style: TextStyle(color: burgundy)),
+      if (required) const TextSpan(text: ' *', style: TextStyle(color: AppColors.darkBurgundy)),
     ])),
   );
 
@@ -432,7 +432,7 @@ class _VendorAddAccessoriesPageState extends State<VendorAddAccessoriesPage> {
     contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 13),
     border: OutlineInputBorder(borderRadius: BorderRadius.circular(11), borderSide: const BorderSide(color: border)),
     enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(11), borderSide: const BorderSide(color: border)),
-    focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(11), borderSide: const BorderSide(color: burgundy, width: 1.4)),
+    focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(11), borderSide: const BorderSide(color: AppColors.darkBurgundy, width: 1.4)),
   );
 
   Widget _field(TextEditingController controller, String hint, {int maxLines = 1, TextInputType? keyboard}) => TextField(
@@ -450,7 +450,7 @@ class _VendorAddAccessoriesPageState extends State<VendorAddAccessoriesPage> {
     final active = selected == v;
     return ChoiceChip(
       label: Text(v), selected: active, onSelected: (_) => onSelected(v),
-      selectedColor: burgundy, backgroundColor: Colors.white, side: BorderSide(color: active ? burgundy : border),
+      selectedColor: AppColors.darkBurgundy, backgroundColor: Colors.white, side: BorderSide(color: active ? AppColors.darkBurgundy : border),
       labelStyle: TextStyle(color: active ? Colors.white : Colors.black87, fontSize: 11, fontWeight: FontWeight.w700),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(9)),
     );
@@ -465,7 +465,7 @@ class _VendorAddAccessoriesPageState extends State<VendorAddAccessoriesPage> {
     padding: const EdgeInsets.all(14),
     decoration: BoxDecoration(color: const Color(0xFFF3EAE6), borderRadius: BorderRadius.circular(12)),
     child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-      Icon(icon, color: burgundy, size: 20),
+      Icon(icon, color: AppColors.darkBurgundy, size: 20),
       const SizedBox(width: 10),
       Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Text(title, style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w800)),

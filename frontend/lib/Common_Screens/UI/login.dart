@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../app_colors.dart';
 import '../UI_Logic/login_logic.dart';
 import '../../app_routes.dart';
 
@@ -15,14 +16,14 @@ class _LoginPageState extends State<LoginPage> {
 
   bool showPassword = false;
 
-  // =========================================================
-  // COLORS
-  // =========================================================
-
-  static const Color burgundy = Color(0xFF8E2945);
-  static const Color lightBurgundy = Color(0xFFA4536A);
-  static const Color softBorder = Color(0xFFE5D6DA);
-  static const Color gold = Color(0xFFD4AF37);
+  // // =========================================================
+  // // COLORS
+  // // =========================================================
+  //
+  // static const Color AppColors.darkBurgundy = Color(0xFF8E2945);
+  // static const Color AppColors.burgundy = Color(0xFFA4536A);
+  // static const Color AppColors.AppColors.gold = Color(0xFFE5D6DA);
+  // static const Color AppColors.gold = Color(0xFFD4AF37);
 
   @override
   void initState() {
@@ -51,13 +52,13 @@ class _LoginPageState extends State<LoginPage> {
           children: [
             Icon(
               Icons.info_outline,
-              color: burgundy,
+              color: AppColors.darkBurgundy,
             ),
             SizedBox(width: 10),
             Text(
               'Password Tips',
               style: TextStyle(
-                color: burgundy,
+                color: AppColors.darkBurgundy,
                 fontWeight: FontWeight.w700,
               ),
             ),
@@ -67,7 +68,7 @@ class _LoginPageState extends State<LoginPage> {
           'Your password must contain at least 6 characters.\n\n'
               'Make it strong by combining letters, numbers and special characters.',
           style: TextStyle(
-            color: lightBurgundy,
+            color: AppColors.burgundy,
             fontSize: 14,
             height: 1.5,
           ),
@@ -78,7 +79,7 @@ class _LoginPageState extends State<LoginPage> {
             child: const Text(
               'Got it',
               style: TextStyle(
-                color: burgundy,
+                color: AppColors.darkBurgundy,
                 fontWeight: FontWeight.w600,
               ),
             ),
@@ -96,7 +97,7 @@ class _LoginPageState extends State<LoginPage> {
     return InputDecoration(
       hintText: hint,
       hintStyle: const TextStyle(
-        color: lightBurgundy,
+        color: AppColors.burgundy,
         fontSize: 14,
       ),
       filled: true,
@@ -108,14 +109,14 @@ class _LoginPageState extends State<LoginPage> {
       enabledBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(16),
         borderSide: const BorderSide(
-          color: softBorder,
+          color: AppColors.gold,
           width: 1,
         ),
       ),
       focusedBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(16),
         borderSide: const BorderSide(
-          color: burgundy,
+          color: AppColors.darkBurgundy,
           width: 1.2,
         ),
       ),
@@ -223,7 +224,7 @@ class _LoginPageState extends State<LoginPage> {
                         'Welcome to Attirely',
                         textAlign: TextAlign.center,
                         style: const TextStyle(
-                          color: burgundy,
+                          color: AppColors.darkBurgundy,
                           fontSize: 29,
                           fontWeight: FontWeight.w700,
                           shadows: [
@@ -248,7 +249,7 @@ class _LoginPageState extends State<LoginPage> {
                         'Rent your style. Share your wardrobe.',
                         textAlign: TextAlign.center,
                         style: const TextStyle(
-                          color: lightBurgundy,
+                          color: AppColors.burgundy,
                           fontSize: 14,
                         ),
                       ),
@@ -264,7 +265,7 @@ class _LoginPageState extends State<LoginPage> {
                       child: Text(
                         'Who are you?',
                         style: const TextStyle(
-                          color: burgundy,
+                          color: AppColors.darkBurgundy,
                           fontSize: 17,
                           fontWeight: FontWeight.w600,
                         ),
@@ -320,7 +321,7 @@ class _LoginPageState extends State<LoginPage> {
                     TextField(
                       controller: logic.emailController,
                       style: const TextStyle(
-                        color: burgundy,
+                        color: AppColors.darkBurgundy,
                         fontSize: 15,
                       ),
                       keyboardType:
@@ -341,7 +342,7 @@ class _LoginPageState extends State<LoginPage> {
                     TextField(
                       controller: logic.passwordController,
                       style: const TextStyle(
-                        color: burgundy,
+                        color: AppColors.darkBurgundy,
                         fontSize: 15,
                       ),
                       obscureText: !showPassword,
@@ -361,7 +362,7 @@ class _LoginPageState extends State<LoginPage> {
                               onPressed: showPasswordInfo,
                               icon: const Icon(
                                 Icons.info_outline,
-                                color: burgundy,
+                                color: AppColors.darkBurgundy,
                                 size: 21,
                               ),
                             ),
@@ -377,7 +378,7 @@ class _LoginPageState extends State<LoginPage> {
                                 showPassword
                                     ? Icons.visibility
                                     : Icons.visibility_off,
-                                color: burgundy,
+                                color: AppColors.darkBurgundy,
                               ),
                             ),
                           ],
@@ -402,11 +403,11 @@ class _LoginPageState extends State<LoginPage> {
 
                         style: ElevatedButton.styleFrom(
                           backgroundColor: Colors.white,
-                          foregroundColor: burgundy,
+                          foregroundColor: AppColors.darkBurgundy,
                           elevation: 0,
 
                           side: const BorderSide(
-                            color: gold,
+                            color: AppColors.gold,
                             width: 1.5,
                           ),
 
@@ -424,13 +425,13 @@ class _LoginPageState extends State<LoginPage> {
                           child:
                           CircularProgressIndicator(
                             strokeWidth: 2,
-                            color: burgundy,
+                            color: AppColors.darkBurgundy,
                           ),
                         )
                             : const Text(
                           'Login',
                           style: TextStyle(
-                            color: burgundy,
+                            color: AppColors.darkBurgundy,
                             fontSize: 16,
                             fontWeight:
                             FontWeight.w600,
@@ -458,7 +459,7 @@ class _LoginPageState extends State<LoginPage> {
                         child: const Text(
                           "Don't have an account? Register",
                           style: TextStyle(
-                            color: burgundy,
+                            color: AppColors.darkBurgundy,
                             fontSize: 14,
                           ),
                         ),
@@ -492,15 +493,7 @@ class _RoleOption extends StatelessWidget {
     required this.selected,
     required this.onTap,
   });
-
-  static const Color burgundy =
-  Color(0xFF6B1E2E);
-
-  static const Color softBorder =
-  Color(0xFFE5D6DA);
-
-  static const Color gold =
-  Color(0xFFD4AF37);
+  
 
   @override
   Widget build(BuildContext context) {
@@ -524,8 +517,8 @@ class _RoleOption extends StatelessWidget {
 
           border: Border.all(
             color: selected
-                ? burgundy
-                : softBorder,
+                ? AppColors.darkBurgundy
+                : AppColors.gold,
 
             width: selected ? 1.5 : 1,
           ),
@@ -534,7 +527,7 @@ class _RoleOption extends StatelessWidget {
               ? [
             BoxShadow(
               color:
-              gold.withOpacity(0.15),
+              AppColors.gold.withOpacity(0.15),
               blurRadius: 8,
               spreadRadius: 1,
             ),
@@ -549,7 +542,7 @@ class _RoleOption extends StatelessWidget {
           children: [
             Icon(
               icon,
-              color: burgundy,
+              color: AppColors.darkBurgundy,
               size: 23,
             ),
 
@@ -558,7 +551,7 @@ class _RoleOption extends StatelessWidget {
             Text(
               label,
               style: const TextStyle(
-                color: burgundy,
+                color: AppColors.darkBurgundy,
                 fontSize: 15,
                 fontWeight:
                 FontWeight.w600,
@@ -570,7 +563,7 @@ class _RoleOption extends StatelessWidget {
 
               const Icon(
                 Icons.check_circle,
-                color: burgundy,
+                color: AppColors.darkBurgundy,
                 size: 17,
               ),
             ],

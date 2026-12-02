@@ -1,6 +1,8 @@
 
 import 'package:flutter/material.dart';
 
+import '../../app_colors.dart';
+
 class VendorDashboardStats extends StatelessWidget {
   final int activeOutfits;
   final int totalOutfits;
@@ -190,14 +192,14 @@ class VendorDashboardStats extends StatelessWidget {
             ),
             child: Icon(
               icon,
-              color: const Color(0xFF8E2945),
+              color: AppColors.darkBurgundy,
               size: 18,
             ),
           ),
           Text(
             '$value',
             style: const TextStyle(
-              color: Color(0xFF4C1026),
+              color: AppColors.burgundy,
               fontSize: 22,
               fontWeight: FontWeight.w800,
             ),
@@ -208,7 +210,7 @@ class VendorDashboardStats extends StatelessWidget {
             maxLines: 2,
             overflow: TextOverflow.ellipsis,
             style: const TextStyle(
-              color: Color(0xFF8E2945),
+              color: AppColors.darkBurgundy,
               fontSize: 10,
               height: 1.2,
               fontWeight: FontWeight.w700,

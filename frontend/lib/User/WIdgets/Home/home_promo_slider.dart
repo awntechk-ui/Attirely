@@ -2,6 +2,8 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 
+import '../../../app_colors.dart';
+
 class HomePromoSlider extends StatefulWidget {
   final VoidCallback onExploreRentals;
 
@@ -15,8 +17,7 @@ class HomePromoSlider extends StatefulWidget {
 }
 
 class _HomePromoSliderState extends State<HomePromoSlider> {
-  static const Color burgundy = Color(0xFF8E2945);
-  static const Color gold = Color(0xFFE9D8B0);
+
   static const Color ivory = Color(0xFFFFFCF8);
 
   static const LinearGradient cardGradient = LinearGradient(
@@ -93,7 +94,7 @@ class _HomePromoSliderState extends State<HomePromoSlider> {
       ..showSnackBar(
         const SnackBar(
           content: Text('Discover more Attirely styles soon.'),
-          backgroundColor: burgundy,
+          backgroundColor: AppColors.darkBurgundy,
           behavior: SnackBarBehavior.floating,
         ),
       );
@@ -114,7 +115,7 @@ class _HomePromoSliderState extends State<HomePromoSlider> {
             gradient: cardGradient,
             borderRadius: BorderRadius.circular(22),
             // border: Border.all(
-            //   color: gold,
+            //   color: AppColors.gold,
             //   width: 1.1,
             // ),
             boxShadow: [
@@ -128,7 +129,7 @@ class _HomePromoSliderState extends State<HomePromoSlider> {
           foregroundDecoration: BoxDecoration(
             borderRadius: BorderRadius.circular(22),
             border: Border.all(
-              color: gold,
+              color: AppColors.gold,
               width: 1.3,
             ),
           ),
@@ -173,7 +174,7 @@ class _HomePromoSliderState extends State<HomePromoSlider> {
                         width: selected ? 20 : 6,
                         decoration: BoxDecoration(
                           color: selected
-                              ? gold
+                              ? AppColors.gold
                               : Colors.white.withOpacity(0.65),
                           borderRadius: BorderRadius.circular(20),
                         ),
@@ -226,8 +227,8 @@ class _HomePromoSliderState extends State<HomePromoSlider> {
               stops: const [0.0, 0.52, 1.0],
               colors: [
                 const Color(0xFF500D25).withOpacity(0.96),
-                burgundy.withOpacity(0.78),
-                burgundy.withOpacity(0.04),
+                AppColors.darkBurgundy.withOpacity(0.78),
+                AppColors.darkBurgundy.withOpacity(0.04),
               ],
             ),
           ),
@@ -274,7 +275,7 @@ class _HomePromoSliderState extends State<HomePromoSlider> {
                       vertical: 6,
                     ),
                     decoration: BoxDecoration(
-                      color: gold,
+                      color: AppColors.gold,
                       borderRadius: BorderRadius.circular(20),
                     ),
                     child: Text(
@@ -282,7 +283,7 @@ class _HomePromoSliderState extends State<HomePromoSlider> {
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: const TextStyle(
-                        color: burgundy,
+                        color: AppColors.darkBurgundy,
                         fontSize: 9,
                         fontWeight: FontWeight.w900,
                         letterSpacing: 0.7,
@@ -343,7 +344,7 @@ class _HomePromoSliderState extends State<HomePromoSlider> {
       double width,
       ) {
     return Material(
-      color: gold,
+      color: AppColors.gold,
       borderRadius: BorderRadius.circular(25),
       child: InkWell(
         onTap: onTap,
@@ -365,7 +366,7 @@ class _HomePromoSliderState extends State<HomePromoSlider> {
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: const TextStyle(
-                    color: burgundy,
+                    color: AppColors.darkBurgundy,
                     fontSize: 10.5,
                     fontWeight: FontWeight.w900,
                   ),
@@ -374,7 +375,7 @@ class _HomePromoSliderState extends State<HomePromoSlider> {
               const SizedBox(width: 7),
               const Icon(
                 Icons.arrow_forward_rounded,
-                color: burgundy,
+                color: AppColors.darkBurgundy,
                 size: 15,
               ),
             ],

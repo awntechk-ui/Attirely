@@ -838,33 +838,6 @@ class _PaymentSecurityPageState extends State<PaymentSecurityPage> {
   }) async {
     if (!mounted) return;
 
-    // ✅ ADD THIS BLOCK — Fire notifications only on successful rental booking
-    if (hasSuccess) {
-
-      // Layer 1 — In-app overlay banner
-      InAppNotificationService.instance.show(
-        context,
-        title: '🎉 Rental Booked Successfully!',
-        body: '$successfulCount '
-            '${successfulCount == 1 ? 'outfit' : 'outfits'} '
-            'rented · ${money(totalDue)} paid',
-        type: 'rental',
-        icon: Icons.checkroom_rounded,
-        iconBgColor: const Color(0xFF064C32), // green theme
-        duration: const Duration(seconds: 5),
-      );
-
-      // Layer 2 — System notification
-      await NotificationService.generalNotification(
-        title: '✅ Rental Confirmed!',
-        body: '$successfulCount '
-            '${successfulCount == 1 ? 'outfit' : 'outfits'} '
-            'booked successfully. ${money(totalDue)} paid via Razorpay.',
-        payload: {'route': '/rentals'},
-      );
-    }
-    // ✅ END OF ADDED BLOCK
-
     await showDialog<void>(
       context: context,
       barrierDismissible: false,
@@ -878,9 +851,7 @@ class _PaymentSecurityPageState extends State<PaymentSecurityPage> {
             const SizedBox(width: 9),
             Expanded(
               child: Text(
-                hasSuccess
-                    ? 'Rental booked successfully'
-                    : 'Booking unsuccessful',
+                hasSuccess ? 'Rental booked successfully' : 'Booking unsuccessful',
               ),
             ),
           ],
@@ -916,8 +887,8 @@ class _PaymentSecurityPageState extends State<PaymentSecurityPage> {
                           (outfit) => outfit['id']?.toString() == outfitId,
                       orElse: () => <String, dynamic>{},
                     );
-                    final name =
-                        outfit['name']?.toString() ?? 'Outfit';
+                    final name = outfit['name']?.toString() ?? 'Outfit';
+
                     return Padding(
                       padding: const EdgeInsets.only(bottom: 8),
                       child: Text(
@@ -962,6 +933,7 @@ class _PaymentSecurityPageState extends State<PaymentSecurityPage> {
     );
 
     if (hasSuccess && mounted) {
+      // Return to Rent Out; it will return to the cart after this result.
       Navigator.pop(context, true);
     }
   }

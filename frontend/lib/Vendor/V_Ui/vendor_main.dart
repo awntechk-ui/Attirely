@@ -1,9 +1,10 @@
-import 'package:attirely/Common_Screens/UI/add_outfit.dart';
 import 'package:attirely/Vendor/V_Ui/vendor_bookings.dart';
 import 'package:attirely/Vendor/V_Ui/vendor_dashboard.dart';
 import 'package:attirely/Vendor/V_Ui/vendor_outfit.dart';
 import 'package:attirely/Vendor/V_Ui/vendor_requests.dart';
 import 'package:flutter/material.dart';
+
+import '../../app_colors.dart';
 
 class VendorMain extends StatefulWidget {
   const VendorMain({super.key});
@@ -17,7 +18,6 @@ class _VendorMainState extends State<VendorMain> {
 
   late final List<Widget> _pages;
 
-  static const Color burgundy = Color(0xFF800020);
 
   @override
   void initState() {
@@ -101,7 +101,7 @@ class _VendorMainState extends State<VendorMain> {
         borderRadius: BorderRadius.circular(24),
 
         border: Border.all(
-          color: burgundy.withOpacity(0.08),
+          color: AppColors.darkBurgundy.withOpacity(0.08),
         ),
 
         boxShadow: [
@@ -186,8 +186,8 @@ class _VendorMainState extends State<VendorMain> {
               size: 22,
 
               color: selected
-                  ? burgundy
-                  : burgundy.withOpacity(0.50),
+                  ? AppColors.darkBurgundy
+                  : AppColors.darkBurgundy.withOpacity(0.50),
             ),
 
             const SizedBox(height: 3),
@@ -205,8 +205,8 @@ class _VendorMainState extends State<VendorMain> {
                     : FontWeight.w500,
 
                 color: selected
-                    ? burgundy
-                    : burgundy.withOpacity(0.50),
+                    ? AppColors.darkBurgundy
+                    : AppColors.darkBurgundy.withOpacity(0.50),
               ),
             ),
           ],

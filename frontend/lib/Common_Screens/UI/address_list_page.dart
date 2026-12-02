@@ -2,6 +2,7 @@
 import 'package:flutter/material.dart';
 
 import '../../User/U_Ui_Logic/trial_address_logic.dart';
+import '../../app_colors.dart';
 import 'add_address_page.dart';
 
 class AddressListPage extends StatefulWidget {
@@ -17,7 +18,6 @@ class AddressListPage extends StatefulWidget {
 }
 
 class _AddressListPageState extends State<AddressListPage> {
-  static const Color burgundy = Color(0xFF8E2945);
 
   final logic = TrialAddressLogic.instance;
 
@@ -177,7 +177,7 @@ class _AddressListPageState extends State<AddressListPage> {
         color: Colors.white,
         borderRadius: BorderRadius.circular(14),
         border: Border.all(
-          color: isDefault ? burgundy : Colors.grey.shade300,
+          color: isDefault ? AppColors.darkBurgundy : Colors.grey.shade300,
           width: isDefault ? 1.5 : 1,
         ),
       ),
@@ -192,7 +192,7 @@ class _AddressListPageState extends State<AddressListPage> {
                   icon: const Icon(Icons.check_circle_outline),
                   label: const Text('Select'),
                   style: TextButton.styleFrom(
-                    foregroundColor: burgundy,
+                    foregroundColor: AppColors.darkBurgundy,
                   ),
                 ),
               Icon(
@@ -201,7 +201,7 @@ class _AddressListPageState extends State<AddressListPage> {
                     : type == 'Home'
                     ? Icons.home_outlined
                     : Icons.location_on_outlined,
-                color: burgundy,
+                color: AppColors.darkBurgundy,
               ),
               const SizedBox(width: 9),
               Text(
@@ -225,7 +225,7 @@ class _AddressListPageState extends State<AddressListPage> {
                   child: const Text(
                     'DEFAULT',
                     style: TextStyle(
-                      color: burgundy,
+                      color: AppColors.darkBurgundy,
                       fontSize: 10,
                       fontWeight: FontWeight.bold,
                     ),
@@ -298,7 +298,7 @@ class _AddressListPageState extends State<AddressListPage> {
                       : () => _setDefault(id),
                   child: const Text(
                     'Set as Default',
-                    style: TextStyle(color: burgundy),
+                    style: TextStyle(color: AppColors.darkBurgundy),
                   ),
                 ),
 
@@ -307,7 +307,7 @@ class _AddressListPageState extends State<AddressListPage> {
                 icon: const Icon(Icons.edit_outlined, size: 17),
                 label: const Text('Edit'),
                 style: TextButton.styleFrom(
-                  foregroundColor: burgundy,
+                  foregroundColor: AppColors.darkBurgundy,
                 ),
               ),
 
@@ -336,13 +336,13 @@ class _AddressListPageState extends State<AddressListPage> {
           style: TextStyle(fontWeight: FontWeight.bold),
         ),
         backgroundColor: Colors.white,
-        foregroundColor: burgundy,
+        foregroundColor: AppColors.darkBurgundy,
         elevation: 0,
       ),
 
       floatingActionButton: FloatingActionButton.extended(
         onPressed: _openAddAddress,
-        backgroundColor: burgundy,
+        backgroundColor: AppColors.darkBurgundy,
         foregroundColor: Colors.white,
         icon: const Icon(Icons.add_location_alt_outlined),
         label: const Text('Add Address'),
@@ -351,7 +351,7 @@ class _AddressListPageState extends State<AddressListPage> {
       body: logic.isLoading && logic.addresses.isEmpty
           ? const Center(
         child: CircularProgressIndicator(
-          color: burgundy,
+          color: AppColors.darkBurgundy,
         ),
       )
           : logic.errorMessage != null && logic.addresses.isEmpty
@@ -363,7 +363,7 @@ class _AddressListPageState extends State<AddressListPage> {
             children: [
               const Icon(
                 Icons.error_outline,
-                color: burgundy,
+                color: AppColors.darkBurgundy,
                 size: 45,
               ),
               const SizedBox(height: 12),
@@ -382,7 +382,7 @@ class _AddressListPageState extends State<AddressListPage> {
         ),
       )
           : RefreshIndicator(
-        color: burgundy,
+        color: AppColors.darkBurgundy,
         onRefresh: () =>
             logic.loadAddresses(refresh: true),
         child: logic.addresses.isEmpty

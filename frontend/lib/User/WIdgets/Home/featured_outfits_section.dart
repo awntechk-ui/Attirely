@@ -19,7 +19,7 @@
 //     required this.onViewMore,
 //   });
 //
-//   static const Color burgundy = Color(0xFF800020);
+//   static const Color AppColors.darkBurgundy = Color(0xFF800020);
 //
 //   @override
 //   Widget build(BuildContext context) {
@@ -32,7 +32,7 @@
 //               child: Text(
 //                 'Featured Outfits',
 //                 style: TextStyle(
-//                   color: burgundy,
+//                   color: AppColors.darkBurgundy,
 //                   fontSize: 19,
 //                   fontWeight: FontWeight.w700,
 //                 ),
@@ -46,7 +46,7 @@
 //                   Text(
 //                     'View More',
 //                     style: TextStyle(
-//                       color: burgundy,
+//                       color: AppColors.darkBurgundy,
 //                       fontSize: 12,
 //                       fontWeight: FontWeight.w600,
 //                     ),
@@ -54,7 +54,7 @@
 //                   SizedBox(width: 4),
 //                   Icon(
 //                     Icons.arrow_forward_ios,
-//                     color: burgundy,
+//                     color: AppColors.darkBurgundy,
 //                     size: 12,
 //                   ),
 //                 ],
@@ -67,7 +67,7 @@
 //           const SizedBox(
 //             height: 190,
 //             child: Center(
-//               child: CircularProgressIndicator(color: burgundy),
+//               child: CircularProgressIndicator(color: AppColors.darkBurgundy),
 //             ),
 //           )
 //         else if (error != null)
@@ -82,14 +82,14 @@
 //               children: [
 //                 const Icon(
 //                   Icons.cloud_off_outlined,
-//                   color: burgundy,
+//                   color: AppColors.darkBurgundy,
 //                   size: 32,
 //                 ),
 //                 const SizedBox(height: 8),
 //                 const Text(
 //                   'Could not load outfits.',
 //                   style: TextStyle(
-//                     color: burgundy,
+//                     color: AppColors.darkBurgundy,
 //                     fontWeight: FontWeight.w600,
 //                   ),
 //                 ),
@@ -100,7 +100,7 @@
 //                   overflow: TextOverflow.ellipsis,
 //                   textAlign: TextAlign.center,
 //                   style: TextStyle(
-//                     color: burgundy.withOpacity(0.7),
+//                     color: AppColors.darkBurgundy.withOpacity(0.7),
 //                     fontSize: 11,
 //                   ),
 //                 ),
@@ -109,7 +109,7 @@
 //                   onPressed: onRetry,
 //                   child: const Text(
 //                     'Try again',
-//                     style: TextStyle(color: burgundy),
+//                     style: TextStyle(color: AppColors.darkBurgundy),
 //                   ),
 //                 ),
 //               ],
@@ -130,14 +130,14 @@
 //                 children: [
 //                   const Icon(
 //                     Icons.checkroom_outlined,
-//                     color: burgundy,
+//                     color: AppColors.darkBurgundy,
 //                     size: 38,
 //                   ),
 //                   const SizedBox(height: 9),
 //                   const Text(
 //                     'New styles are coming soon',
 //                     style: TextStyle(
-//                       color: burgundy,
+//                       color: AppColors.darkBurgundy,
 //                       fontWeight: FontWeight.w700,
 //                     ),
 //                   ),
@@ -146,7 +146,7 @@
 //                     'Published and available outfits will appear here.',
 //                     textAlign: TextAlign.center,
 //                     style: TextStyle(
-//                       color: burgundy.withOpacity(0.7),
+//                       color: AppColors.darkBurgundy.withOpacity(0.7),
 //                       fontSize: 12,
 //                     ),
 //                   ),
@@ -184,6 +184,7 @@
 
 import 'package:flutter/material.dart';
 import 'package:attirely/User/U_Ui/rent_outfit_details.dart';
+import '../../../app_colors.dart';
 import 'outfit_horizontal_card.dart';
 
 class FeaturedOutfitsSection extends StatelessWidget {
@@ -202,8 +203,7 @@ class FeaturedOutfitsSection extends StatelessWidget {
     required this.onViewMore,
   });
 
-  static const Color burgundy = Color(0xFF800020);
-  static const Color cream = Color(0xFFFFFCF8);
+
   static const Color mutedText = Color(0xFF82777A);
 
   @override
@@ -224,7 +224,7 @@ class FeaturedOutfitsSection extends StatelessWidget {
                       style: TextStyle(
                         fontSize: 21,
                         fontWeight: FontWeight.w800,
-                        color: burgundy,
+                        color: AppColors.darkBurgundy,
                         letterSpacing: -0.4,
                       ),
                     ),
@@ -244,7 +244,7 @@ class FeaturedOutfitsSection extends StatelessWidget {
                 child: const Text(
                   'View All',
                   style: TextStyle(
-                    color: burgundy,
+                    color: AppColors.darkBurgundy,
                     fontWeight: FontWeight.w700,
                     fontSize: 12,
                   ),
@@ -258,7 +258,7 @@ class FeaturedOutfitsSection extends StatelessWidget {
           const SizedBox(
             height: 250,
             child: Center(
-              child: CircularProgressIndicator(color: burgundy),
+              child: CircularProgressIndicator(color: AppColors.darkBurgundy),
             ),
           )
         else if (error != null)
@@ -317,7 +317,7 @@ class FeaturedOutfitsSection extends StatelessWidget {
             const Text(
               'Could not load outfits',
               style: TextStyle(
-                color: burgundy,
+                color: AppColors.darkBurgundy,
                 fontWeight: FontWeight.w700,
               ),
             ),
@@ -326,7 +326,7 @@ class FeaturedOutfitsSection extends StatelessWidget {
               onPressed: onRetry,
               child: const Text(
                 'Try Again',
-                style: TextStyle(color: burgundy),
+                style: TextStyle(color: AppColors.darkBurgundy),
               ),
             ),
           ],

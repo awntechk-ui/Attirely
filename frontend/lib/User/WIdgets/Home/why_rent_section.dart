@@ -1,12 +1,12 @@
 
 import 'package:flutter/material.dart';
 
+import '../../../app_colors.dart';
+
 class WhyRentSection extends StatelessWidget {
   const WhyRentSection({super.key});
 
-  static const Color burgundy = Color(0xFF8E2945);
-  static const Color gold = Color(0xFFD7B66D);
-  static const Color cream = Color(0xFFFFFCF8);
+  
   static const Color pale = Color(0xFFF7EAED);
   static const Color muted = Color(0xFF806B70);
 
@@ -43,7 +43,7 @@ class WhyRentSection extends StatelessWidget {
           const Text(
             'Why Rent with Attirely?',
             style: TextStyle(
-              color: burgundy,
+              color: AppColors.darkBurgundy,
               fontSize: 21,
               fontWeight: FontWeight.w800,
               letterSpacing: -0.5,
@@ -72,12 +72,12 @@ class WhyRentSection extends StatelessWidget {
               return Container(
                 padding: const EdgeInsets.all(12),
                 decoration: BoxDecoration(
-                  color: index.isEven ? pale : cream,
+                  color: index.isEven ? pale : AppColors.cream,
                   borderRadius: BorderRadius.circular(17),
-                  border: Border.all(color: gold, width: 1.1),
+                  border: Border.all(color: AppColors.gold, width: 1.1),
                   boxShadow: [
                     BoxShadow(
-                      color: burgundy.withOpacity(0.045),
+                      color: AppColors.darkBurgundy.withOpacity(0.045),
                       blurRadius: 8,
                       offset: const Offset(0, 3),
                     ),
@@ -95,7 +95,7 @@ class WhyRentSection extends StatelessWidget {
                       ),
                       child: Icon(
                         item['icon'] as IconData,
-                        color: burgundy,
+                        color: AppColors.darkBurgundy,
                         size: 20,
                       ),
                     ),
@@ -105,7 +105,7 @@ class WhyRentSection extends StatelessWidget {
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                       style: const TextStyle(
-                        color: burgundy,
+                        color: AppColors.darkBurgundy,
                         fontSize: 12,
                         height: 1.15,
                         fontWeight: FontWeight.w800,

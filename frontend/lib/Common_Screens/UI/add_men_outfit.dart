@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../app_colors.dart';
 import '../UI_Logic/add_men_outfit_logic.dart';
 
 class AddMenOutfitPage extends StatefulWidget {
@@ -11,10 +12,10 @@ class AddMenOutfitPage extends StatefulWidget {
 class _AddMenOutfitPageState extends State<AddMenOutfitPage> {
   late final AddMenOutfitLogic logic;
 
-  static const burgundy = Color(0xFF800020);
-  static const background = Color(0xFFFFF9F5);
-  static const border = Color(0xFFE5DCD7);
-  static const gold = Color(0xFFD4AF37);
+  // static const AppColors.darkBurgundy = Color(0xFF800020);
+  // static const background = Color(0xFFFFF9F5);
+  // static const border = Color(0xFFE5DCD7);
+  // static const AppColors.gold = Color(0xFFD4AF37);
 
   @override
   void initState() {
@@ -31,7 +32,7 @@ class _AddMenOutfitPageState extends State<AddMenOutfitPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: background,
+      backgroundColor: AppColors.cream,
       body: SafeArea(
         child: AnimatedBuilder(
           animation: logic,
@@ -140,7 +141,7 @@ class _AddMenOutfitPageState extends State<AddMenOutfitPage> {
     ),
     child: Row(children: [
       Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: const [
-        Text('THE GENTLEMEN’S EDIT', style: TextStyle(color: gold, fontSize: 10, letterSpacing: 1.8, fontWeight: FontWeight.w800)),
+        Text('THE GENTLEMEN’S EDIT', style: TextStyle(color: AppColors.gold, fontSize: 10, letterSpacing: 1.8, fontWeight: FontWeight.w800)),
         SizedBox(height: 7),
         Text('Make every detail\ncount.', style: TextStyle(color: Colors.white, fontSize: 23, height: 1.15, fontWeight: FontWeight.w700)),
         SizedBox(height: 7),
@@ -151,7 +152,7 @@ class _AddMenOutfitPageState extends State<AddMenOutfitPage> {
   );
 
   Widget _sectionTitle(String number, String title, String subtitle) => Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-    Container(width: 30, height: 30, alignment: Alignment.center, decoration: BoxDecoration(color: burgundy.withOpacity(.08), borderRadius: BorderRadius.circular(9)), child: Text(number, style: const TextStyle(color: burgundy, fontWeight: FontWeight.w800, fontSize: 11))),
+    Container(width: 30, height: 30, alignment: Alignment.center, decoration: BoxDecoration(color: AppColors.darkBurgundy.withOpacity(.08), borderRadius: BorderRadius.circular(9)), child: Text(number, style: const TextStyle(color: AppColors.darkBurgundy, fontWeight: FontWeight.w800, fontSize: 11))),
     const SizedBox(width: 10),
     Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       Text(title, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800, color: Color(0xFF292323))),
@@ -166,9 +167,9 @@ class _AddMenOutfitPageState extends State<AddMenOutfitPage> {
       borderRadius: BorderRadius.circular(14),
       child: Container(
         height: 126, width: double.infinity,
-        decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(14), border: Border.all(color: border),),
+        decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(14), border: Border.all(color: AppColors.gold),),
         child: const Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-          Icon(Icons.add_photo_alternate_outlined, color: burgundy, size: 30),
+          Icon(Icons.add_photo_alternate_outlined, color: AppColors.darkBurgundy, size: 30),
           SizedBox(height: 8),
           Text('Add outfit photographs', style: TextStyle(fontWeight: FontWeight.w700, fontSize: 13)),
           SizedBox(height: 4),
@@ -184,7 +185,7 @@ class _AddMenOutfitPageState extends State<AddMenOutfitPage> {
         itemBuilder: (_, i) => Stack(children: [
           ClipRRect(borderRadius: BorderRadius.circular(10), child: Image.file(logic.photos[i], width: 76, height: 76, fit: BoxFit.cover)),
           Positioned(right: 2, top: 2, child: GestureDetector(onTap: () => logic.removePhoto(i), child: const CircleAvatar(radius: 10, backgroundColor: Colors.black54, child: Icon(Icons.close, size: 12, color: Colors.white)))),
-          if (i == 0) const Positioned(left: 4, bottom: 4, child: DecoratedBox(decoration: BoxDecoration(color: burgundy, borderRadius: BorderRadius.all(Radius.circular(4))), child: Padding(padding: EdgeInsets.symmetric(horizontal: 5, vertical: 2), child: Text('COVER', style: TextStyle(color: Colors.white, fontSize: 8, fontWeight: FontWeight.w700))))),
+          if (i == 0) const Positioned(left: 4, bottom: 4, child: DecoratedBox(decoration: BoxDecoration(color: AppColors.darkBurgundy, borderRadius: BorderRadius.all(Radius.circular(4))), child: Padding(padding: EdgeInsets.symmetric(horizontal: 5, vertical: 2), child: Text('COVER', style: TextStyle(color: Colors.white, fontSize: 8, fontWeight: FontWeight.w700))))),
         ]),
       )),
     ],
@@ -194,7 +195,7 @@ class _AddMenOutfitPageState extends State<AddMenOutfitPage> {
     padding: const EdgeInsets.only(bottom: 7),
     child: RichText(text: TextSpan(style: const TextStyle(color: Color(0xFF332D2D), fontSize: 12, fontWeight: FontWeight.w700), children: [
       TextSpan(text: text),
-      if (required) const TextSpan(text: ' *', style: TextStyle(color: burgundy)),
+      if (required) const TextSpan(text: ' *', style: TextStyle(color: AppColors.darkBurgundy)),
     ])),
   );
 
@@ -208,9 +209,9 @@ class _AddMenOutfitPageState extends State<AddMenOutfitPage> {
     hintText: hint, hintStyle: const TextStyle(color: Colors.black38, fontSize: 12),
     filled: true, fillColor: Colors.white,
     contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 13),
-    border: OutlineInputBorder(borderRadius: BorderRadius.circular(11), borderSide: const BorderSide(color: border)),
-    enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(11), borderSide: const BorderSide(color: border)),
-    focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(11), borderSide: const BorderSide(color: burgundy, width: 1.4)),
+    border: OutlineInputBorder(borderRadius: BorderRadius.circular(11), borderSide: const BorderSide(color: AppColors.gold)),
+    enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(11), borderSide: const BorderSide(color: AppColors.gold)),
+    focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(11), borderSide: const BorderSide(color: AppColors.darkBurgundy, width: 1.4)),
   );
 
   Widget _dropdown(String? value, String hint, List<String> items, ValueChanged<String?> onChanged) => DropdownButtonFormField<String>(
@@ -227,7 +228,7 @@ class _AddMenOutfitPageState extends State<AddMenOutfitPage> {
     borderRadius: BorderRadius.circular(11),
     child: Container(
       padding: const EdgeInsets.all(12),
-      decoration: BoxDecoration(color: Colors.white, border: Border.all(color: border), borderRadius: BorderRadius.circular(11)),
+      decoration: BoxDecoration(color: Colors.white, border: Border.all(color: AppColors.gold), borderRadius: BorderRadius.circular(11)),
       child: Row(children: [
         Container(width: 29, height: 29, decoration: BoxDecoration(color: logic.selectedColor, shape: BoxShape.circle, border: Border.all(color: Colors.black12))),
         const SizedBox(width: 11),
@@ -250,7 +251,7 @@ class _AddMenOutfitPageState extends State<AddMenOutfitPage> {
           final name = item['name'] as String;
           final selected = logic.selectedColorName == name;
           return GestureDetector(onTap: () { logic.setColor(name, color); Navigator.pop(sheetContext); }, child: SizedBox(width: 64, child: Column(children: [
-            Container(width: 38, height: 38, decoration: BoxDecoration(color: color, shape: BoxShape.circle, border: Border.all(color: selected ? burgundy : Colors.black12, width: selected ? 3 : 1)), child: selected ? Icon(Icons.check, size: 18, color: color.computeLuminance() > .5 ? Colors.black : Colors.white) : null),
+            Container(width: 38, height: 38, decoration: BoxDecoration(color: color, shape: BoxShape.circle, border: Border.all(color: selected ? AppColors.darkBurgundy : Colors.black12, width: selected ? 3 : 1)), child: selected ? Icon(Icons.check, size: 18, color: color.computeLuminance() > .5 ? Colors.black : Colors.white) : null),
             const SizedBox(height: 5), Text(name, textAlign: TextAlign.center, style: const TextStyle(fontSize: 9)),
           ])));
         }).toList()),
@@ -266,7 +267,7 @@ class _AddMenOutfitPageState extends State<AddMenOutfitPage> {
       final active = logic.sizeMode == mode;
       return Expanded(child: GestureDetector(onTap: () => setState(() => logic.sizeMode = mode), child: Container(
         padding: const EdgeInsets.symmetric(vertical: 11),
-        decoration: BoxDecoration(color: active ? burgundy : Colors.transparent, borderRadius: BorderRadius.circular(9)),
+        decoration: BoxDecoration(color: active ? AppColors.darkBurgundy : Colors.transparent, borderRadius: BorderRadius.circular(9)),
         child: Text(mode, textAlign: TextAlign.center, style: TextStyle(color: active ? Colors.white : Colors.black54, fontSize: 11, fontWeight: FontWeight.w700)),
       )));
     }).toList()),
@@ -279,7 +280,7 @@ class _AddMenOutfitPageState extends State<AddMenOutfitPage> {
       final selected = logic.selectedSizes.contains(size);
       return GestureDetector(onTap: () => logic.toggleSize(size), child: AnimatedContainer(
         duration: const Duration(milliseconds: 150), width: 49, height: 43, alignment: Alignment.center,
-        decoration: BoxDecoration(color: selected ? burgundy : Colors.white, borderRadius: BorderRadius.circular(9), border: Border.all(color: selected ? burgundy : border)),
+        decoration: BoxDecoration(color: selected ? AppColors.darkBurgundy : Colors.white, borderRadius: BorderRadius.circular(9), border: Border.all(color: selected ? AppColors.darkBurgundy : AppColors.gold)),
         child: Text(size, style: TextStyle(color: selected ? Colors.white : Colors.black87, fontSize: 12, fontWeight: FontWeight.w700)),
       ));
     }).toList()),
@@ -366,14 +367,14 @@ class _AddMenOutfitPageState extends State<AddMenOutfitPage> {
         }
       },
       style: ElevatedButton.styleFrom(
-        backgroundColor: burgundy,
+        backgroundColor: AppColors.darkBurgundy,
         foregroundColor: Colors.white,
-        disabledBackgroundColor: burgundy.withOpacity(0.6),
+        disabledBackgroundColor: AppColors.darkBurgundy.withOpacity(0.6),
         elevation: 0,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(12),
         ),
-        side: const BorderSide(color: gold, width: 1),
+        side: const BorderSide(color: AppColors.gold, width: 1),
       ),
       child: logic.isPublishing
           ? const SizedBox(

@@ -1,4 +1,5 @@
 
+import 'package:attirely/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:geolocator/geolocator.dart';
@@ -161,7 +162,7 @@ class _LocationPickerPageState extends State<LocationPickerPage> {
               ? 'Choose Address Location'
               : 'Choose Your Location',
         ),
-        backgroundColor: const Color(0xFF800020),
+        backgroundColor: AppColors.darkBurgundy,
         foregroundColor: Colors.white,
       ),
       body: Column(
@@ -198,7 +199,7 @@ class _LocationPickerPageState extends State<LocationPickerPage> {
                 const IgnorePointer(
                   child: Icon(
                     Icons.location_pin,
-                    color: Color(0xFF800020),
+                    color:AppColors.darkBurgundy,
                     size: 48,
                   ),
                 ),
@@ -233,7 +234,7 @@ class _LocationPickerPageState extends State<LocationPickerPage> {
                   bottom: 20,
                   child: FloatingActionButton(
                     backgroundColor: Colors.white,
-                    foregroundColor: const Color(0xFF800020),
+                    foregroundColor: AppColors.darkBurgundy,
                     onPressed:
                     _loading ? null : _loadCurrentLocation,
                     child: const Icon(Icons.my_location),
@@ -277,7 +278,7 @@ class _LocationPickerPageState extends State<LocationPickerPage> {
                       ? null
                       : _saveLocation,
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF800020),
+                    backgroundColor: AppColors.darkBurgundy,
                     foregroundColor: Colors.white,
                     padding: const EdgeInsets.symmetric(
                       vertical: 15,
