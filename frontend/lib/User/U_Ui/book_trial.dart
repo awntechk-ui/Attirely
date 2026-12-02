@@ -1,5 +1,7 @@
 
 import 'package:flutter/material.dart';
+import '../../Common_Screens/services/inapp_notification_service.dart';
+import '../../Common_Screens/services/notification_service.dart';
 import '../U_Ui_Logic/book_trial_logic.dart';
 import '../U_Ui_Logic/trial_address_logic.dart';
 import 'add_trial_address.dart';
@@ -317,6 +319,28 @@ class _BookTrialPageState extends State<BookTrialPage> {
 
       final amount =
           response['total_amount'] ?? logic.totalPayable;
+
+      InAppNotificationService.instance.show(
+        context,
+        title: '🎉 Trial Booked Successfully!',
+        body: '$totalOutfits ${totalOutfits == 1 ? 'outfit' : 'outfits'} '
+            'booked for trial · ₹$amount paid',
+        type: 'rental',
+        icon: Icons.event_available_rounded,
+        iconBgColor: const Color(0xFF087443), // green theme
+        duration: const Duration(seconds: 5),
+      );
+
+      await NotificationService.generalNotification(
+        title: '🎉 Trial Booked!',
+        body: 'Your trial for $totalOutfits '
+            '${totalOutfits == 1 ? 'outfit' : 'outfits'} '
+            'is confirmed. Ref: $bookingReference',
+        payload: {
+          'route': '/rentals',
+          'bookingReference': bookingReference,
+        },
+      );
 
       await showDialog<void>(
         context: context,

@@ -1,16 +1,31 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
-    <uses-permission
-        android:name="android.permission.ACCESS_FINE_LOCATION"/>
-
-    <uses-permission
-        android:name="android.permission.ACCESS_COARSE_LOCATION"/>
-
-    <uses-permission
-        android:name="android.permission.INTERNET"/>
+    <!-- Required Permissions -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
+    <uses-permission android:name="android.permission.VIBRATE"/>
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+    <uses-permission android:name="android.permission.USE_EXACT_ALARM"/>
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM"/>
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
+    <uses-permission android:name="android.permission.INTERNET"/>
     <application
         android:label="attirely"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
+
+        <!-- Required for scheduled notifications after reboot -->
+        <receiver
+            android:name="me.carda.awesome_notifications.notifications.receivers.ScheduledNotificationReceiver"
+            android:exported="true">
+        </receiver>
+        <receiver
+            android:name="me.carda.awesome_notifications.notifications.receivers.RefreshSchedulesReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED"/>
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED"/>
+            </intent-filter>
+        </receiver>
         <meta-data
             android:name="com.google.android.geo.API_KEY"
             android:value="AIzaSyAfCHpuDA2y3zzK2CpG6QKis6hV90n4Q1I"/>

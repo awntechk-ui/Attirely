@@ -6,7 +6,10 @@ import 'package:attirely/User/U_Ui/outfits.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../../Common_Screens/UI/notification_screen.dart';
+import '../../Common_Screens/controllers/notification_controller.dart';
 import '../../Common_Screens/services/device_location_service.dart';
+import '../../Common_Screens/services/notification_store.dart';
 import '../../app_routes.dart';
 import '../../Common_Screens/session_manager.dart';
 
@@ -27,11 +30,11 @@ class HomePage extends StatefulWidget {
 
 class _HomePageState extends State<HomePage> {
   late final HomeLogic logic;
+  int get _unreadNotifCount => NotificationStore.instance.unreadCount;
   String _currentLocation = 'Getting current location...';
 
   Future<void> _loadCurrentLocation() async {
-    final location =
-    await DeviceLocationService.getCurrentLocationLabel();
+    final location = await DeviceLocationService.getCurrentLocationLabel();
 
     if (!mounted) return;
 
@@ -67,7 +70,20 @@ class _HomePageState extends State<HomePage> {
 
     _loadUserName();
     _loadCurrentLocation();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      NotificationController.requestPermissions(context);
+    });
 
+  }
+
+  // Add this alongside _openRentals(), _openSearch() etc.
+  void _openNotifications() {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (_) => const NotificationsScreen(),
+      ),
+    );
   }
 
   // ==================================================
@@ -386,16 +402,52 @@ class _HomePageState extends State<HomePage> {
             ),
           ),
 
-          IconButton(
-            tooltip: 'Notifications',
-            onPressed: () {
-              // Connect notification page later.
+          // ✅ UPDATED — with badge + navigation
+          // ✅ Wrap the notification bell Stack with ListenableBuilder
+          ListenableBuilder(
+            listenable: NotificationStore.instance,
+            builder: (context, _) {
+              return Stack(
+                clipBehavior: Clip.none,
+                children: [
+                  IconButton(
+                    tooltip: 'Notifications',
+                    onPressed: _openNotifications,
+                    icon: const Icon(
+                      Icons.notifications_none_rounded,
+                      color: Colors.white,
+                      size: 26,
+                    ),
+                  ),
+                  if (_unreadNotifCount > 0)
+                    Positioned(
+                      top: 6,
+                      right: 6,
+                      child: Container(
+                        height: 17,
+                        width: 17,
+                        decoration: BoxDecoration(
+                          color: gold,
+                          shape: BoxShape.circle,
+                          border: Border.all(
+                            color: darkBurgundy,
+                            width: 1.5,
+                          ),
+                        ),
+                        alignment: Alignment.center,
+                        child: Text(
+                          _unreadNotifCount > 9 ? '9+' : '$_unreadNotifCount',
+                          style: const TextStyle(
+                            color: darkBurgundy,
+                            fontSize: 9,
+                            fontWeight: FontWeight.w900,
+                          ),
+                        ),
+                      ),
+                    ),
+                ],
+              );
             },
-            icon: const Icon(
-              Icons.notifications_none_rounded,
-              color: Colors.white,
-              size: 26,
-            ),
           ),
 
           Container(

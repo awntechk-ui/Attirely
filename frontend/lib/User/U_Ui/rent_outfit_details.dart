@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../Common_Screens/services/inapp_notification_service.dart';
+import '../../Common_Screens/services/notification_service.dart';
 import '../U_Ui_Logic/rent_outfit_details_logic.dart';
 import 'user_cart.dart';
 import '../U_Ui_Logic/user_cart_logic.dart';
@@ -89,21 +91,35 @@ class _RentOutfitDetailsPageState extends State<RentOutfitDetails> {
     messenger.hideCurrentSnackBar();
 
     if (success) {
-      messenger.showSnackBar(
-        SnackBar(
-          content: const Text(
-            'Outfit added to your cart successfully!',
-          ),
-          backgroundColor: deepBurgundy,
-          behavior: SnackBarBehavior.floating,
-          duration: const Duration(seconds: 2),
-          action: SnackBarAction(
-            label: 'VIEW CART',
-            textColor: Colors.white,
-            onPressed: _openCart,
-          ),
-        ),
+      InAppNotificationService.instance.show(
+        context,
+        title: '🛍️ Added to Cart!',
+        body: '"${logic.text(outfit['name'], 'Selected Outfit')}" '
+            'is in your cart. Complete your rental!',
+        type: 'cart',
+        icon: Icons.shopping_bag_rounded,
+        iconBgColor: const Color(0xFF8E2945), // burgundy
+        duration: const Duration(seconds: 4),
+        onTap: _openCart, // Tap banner → opens cart
       );
+      // await NotificationService.itemAddedToCart(
+      //   outfitName: logic.text(outfit['name'], 'Selected Outfit'),
+      // );
+      // messenger.showSnackBar(
+      //   SnackBar(
+      //     content: const Text(
+      //       'Outfit added to your cart successfully!',
+      //     ),
+      //     backgroundColor: deepBurgundy,
+      //     behavior: SnackBarBehavior.floating,
+      //     duration: const Duration(seconds: 2),
+      //     action: SnackBarAction(
+      //       label: 'VIEW CART',
+      //       textColor: Colors.white,
+      //       onPressed: _openCart,
+      //     ),
+      //   ),
+      // );
     } else {
       messenger.showSnackBar(
         SnackBar(
