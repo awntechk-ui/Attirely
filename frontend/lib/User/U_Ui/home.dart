@@ -1,3 +1,4 @@
+
 import 'package:attirely/Common_Screens/API_Routes/auth_api_routes.dart';
 import 'package:attirely/User/U_Ui/user_bottom_navigation.dart';
 import 'package:attirely/User/U_Ui/user_cart.dart';
@@ -5,8 +6,9 @@ import 'package:attirely/User/U_Ui/user_rentals.dart';
 import 'package:attirely/User/U_Ui/outfits.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import '../../app_colors.dart';
 
+import '../../app_colors.dart';
+import '../../core/app_dimensions.dart';
 import '../../Common_Screens/UI/notification_screen.dart';
 import '../../Common_Screens/controllers/notification_controller.dart';
 import '../../Common_Screens/services/device_location_service.dart';
@@ -31,25 +33,15 @@ class HomePage extends StatefulWidget {
 
 class _HomePageState extends State<HomePage> {
   late final HomeLogic logic;
+
   int get _unreadNotifCount => NotificationStore.instance.unreadCount;
+
   String _currentLocation = 'Getting current location...';
-
-  Future<void> _loadCurrentLocation() async {
-    final location = await DeviceLocationService.getCurrentLocationLabel();
-
-    if (!mounted) return;
-
-    setState(() {
-      _currentLocation = location;
-    });
-  }
-
   String _userName = 'Attirely Member';
 
-  // static const Color AppColors.burgundy = Color(0xFF8E2945);
-  // static const Color darkBurgundy = Color(0xFF4C1026);
-  // static const Color AppColors.gold = Color(0xFFE9D8B0);
-  // static const Color cream = Color(0xFFFFFCF8);
+  double w(double value) => AppDimensions.w(value);
+  double h(double value) => AppDimensions.h(value);
+  double r(double value) => AppDimensions.r(value);
 
   static const LinearGradient topGradient = LinearGradient(
     begin: Alignment.topLeft,
@@ -65,19 +57,47 @@ class _HomePageState extends State<HomePage> {
   void initState() {
     super.initState();
 
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+
+      final media = MediaQuery.of(context);
+
+      debugPrint('========== ATTIRELY DEVICE INFO ==========');
+      debugPrint('Screen size: ${media.size}');
+      debugPrint('Device pixel ratio: ${media.devicePixelRatio}');
+      debugPrint(
+        'Physical width: ${media.size.width * media.devicePixelRatio}',
+      );
+      debugPrint(
+        'Physical height: ${media.size.height * media.devicePixelRatio}',
+      );
+      debugPrint('Safe area: ${media.padding}');
+      debugPrint('==========================================');
+    });
+
     logic = HomeLogic();
 
     logic.loadCatalogue();
 
     _loadUserName();
     _loadCurrentLocation();
+
     WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
       NotificationController.requestPermissions(context);
     });
-
   }
 
-  // Add this alongside _openRentals(), _openSearch() etc.
+  Future<void> _loadCurrentLocation() async {
+    final location = await DeviceLocationService.getCurrentLocationLabel();
+
+    if (!mounted) return;
+
+    setState(() {
+      _currentLocation = location;
+    });
+  }
+
   void _openNotifications() {
     Navigator.push(
       context,
@@ -91,10 +111,8 @@ class _HomePageState extends State<HomePage> {
   // LOAD LOGGED-IN USER NAME
   // ==================================================
 
-
   Future<void> _loadUserName() async {
     try {
-      // Load saved access token.
       String? token = SessionManager.getToken();
       token ??= await SessionManager.loadToken();
 
@@ -103,7 +121,6 @@ class _HomePageState extends State<HomePage> {
         return;
       }
 
-      // Load the saved account role.
       final role = await SessionManager.loadRole();
 
       if (role == null || role.isEmpty) {
@@ -111,7 +128,6 @@ class _HomePageState extends State<HomePage> {
         return;
       }
 
-      // Validate session using the selected role.
       final response = await AuthApiRoutes.validateSession(
         accessToken: token,
         role: role,
@@ -119,7 +135,6 @@ class _HomePageState extends State<HomePage> {
 
       if (!mounted) return;
 
-      // Load name only for User account.
       if (response['valid'] == true && role == 'user') {
         final name = response['full_name']?.toString().trim();
 
@@ -134,7 +149,6 @@ class _HomePageState extends State<HomePage> {
     }
   }
 
-
   @override
   void dispose() {
     logic.dispose();
@@ -145,8 +159,6 @@ class _HomePageState extends State<HomePage> {
   // NAVIGATION
   // ==================================================
 
-  // Each footer destination is opened as its own route.
-  // Keep Home as the first route so the Home tab can return to it.
   void _openTab(int index) {
     if (index == 0) {
       Navigator.popUntil(context, (route) => route.isFirst);
@@ -159,6 +171,7 @@ class _HomePageState extends State<HomePage> {
       case 1:
         page = const Outfits();
         break;
+
       case 2:
         page = UserRentals(
           onBackToHome: () {
@@ -166,9 +179,11 @@ class _HomePageState extends State<HomePage> {
           },
         );
         break;
+
       case 3:
         page = const UserCartPage();
         break;
+
       default:
         return;
     }
@@ -215,7 +230,7 @@ class _HomePageState extends State<HomePage> {
           width: double.infinity,
           height: double.infinity,
           decoration: const BoxDecoration(
-            color: Colors.white, // Fallback if image fails
+            color: Colors.white,
             image: DecorationImage(
               image: AssetImage('assets/background/app_bg.png'),
               fit: BoxFit.cover,
@@ -237,18 +252,17 @@ class _HomePageState extends State<HomePage> {
                         color: AppColors.burgundy,
                         onRefresh: logic.loadCatalogue,
                         child: SingleChildScrollView(
-                          physics:
-                          const AlwaysScrollableScrollPhysics(),
+                          physics: const AlwaysScrollableScrollPhysics(),
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               _buildHeroZone(),
 
-                              const SizedBox(height: 25),
+                              SizedBox(height: h(25)),
 
                               const CategoriesSection(),
 
-                              const SizedBox(height: 28),
+                              SizedBox(height: h(28)),
 
                               FeaturedOutfitsSection(
                                 outfits: logic.featuredOutfits,
@@ -257,7 +271,8 @@ class _HomePageState extends State<HomePage> {
                                 onRetry: logic.loadCatalogue,
                                 onViewMore: _openRentals,
                               ),
-                              const SizedBox(height: 28),
+
+                              SizedBox(height: h(28)),
 
                               FeaturedAccessories(
                                 accessories: logic.featuredAccessories,
@@ -266,16 +281,15 @@ class _HomePageState extends State<HomePage> {
                                 onRetry: logic.loadCatalogue,
                               ),
 
-                              const SizedBox(height: 30),
+                              SizedBox(height: h(30)),
 
                               const WhyRentSection(),
 
-                              const SizedBox(height: 30),
+                              SizedBox(height: h(30)),
 
                               _buildManageOutfitsBanner(),
 
-                              // Small breathing space at the end of the scroll content.
-                              const SizedBox(height: 24),
+                              SizedBox(height: h(24)),
                             ],
                           ),
                         ),
@@ -305,10 +319,10 @@ class _HomePageState extends State<HomePage> {
     return Container(
       width: double.infinity,
       padding: EdgeInsets.fromLTRB(
-        20,
-        statusBarHeight + 10,
-        12,
-        10,
+        w(20),
+        statusBarHeight + h(10),
+        w(12),
+        h(10),
       ),
       decoration: const BoxDecoration(
         gradient: topGradient,
@@ -316,8 +330,8 @@ class _HomePageState extends State<HomePage> {
       child: Row(
         children: [
           Container(
-            height: 42,
-            width: 42,
+            height: r(42),
+            width: r(42),
             decoration: BoxDecoration(
               color: Colors.white.withOpacity(0.12),
               shape: BoxShape.circle,
@@ -325,76 +339,66 @@ class _HomePageState extends State<HomePage> {
                 color: AppColors.gold.withOpacity(0.75),
               ),
             ),
-            child: const Icon(
+            child: Icon(
               Icons.auto_awesome_rounded,
               color: AppColors.gold,
-              size: 22,
+              size: r(22),
             ),
           ),
 
-          const SizedBox(width: 11),
+          SizedBox(width: w(11)),
 
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisSize: MainAxisSize.min,
               children: [
-                // const Text(
-                //   'WELCOME BACK,',
-                //   style: TextStyle(
-                //     color: Colors.white70,
-                //     fontSize: 10,
-                //     fontWeight: FontWeight.w700,
-                //     letterSpacing: 1.3,
-                //   ),
-                // ),
-                //
-                // const SizedBox(height: 3),
-
-                // DYNAMIC USER NAME
                 Text(
                   _userName,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
+                  style: TextStyle(
                     color: Colors.white,
-                    fontSize: 17,
+                    fontSize: w(17),
                     fontWeight: FontWeight.w800,
                   ),
                 ),
 
-                const SizedBox(height: 5),
+                SizedBox(height: h(5)),
 
-                // LIVE DEVICE LOCATION + MANAGE ADDRESSES
                 GestureDetector(
                   onTap: _openAddresses,
                   behavior: HitTestBehavior.opaque,
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      const Icon(
+                      Icon(
                         Icons.location_on_outlined,
                         color: Colors.white70,
-                        size: 13,
+                        size: r(13),
                       ),
-                      const SizedBox(width: 4),
+
+                      SizedBox(width: w(4)),
+
                       Flexible(
                         child: Text(
                           _currentLocation,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(
+                          style: TextStyle(
                             color: Colors.white70,
-                            fontSize: 11,
+                            fontSize: w(11),
                             fontWeight: FontWeight.w500,
                           ),
                         ),
                       ),
-                      const SizedBox(width: 3),
-                      const Icon(
+
+                      SizedBox(width: w(3)),
+
+                      Icon(
                         Icons.keyboard_arrow_down_rounded,
                         color: Colors.white70,
-                        size: 16,
+                        size: r(16),
                       ),
                     ],
                   ),
@@ -403,8 +407,6 @@ class _HomePageState extends State<HomePage> {
             ),
           ),
 
-          // ✅ UPDATED — with badge + navigation
-          // ✅ Wrap the notification bell Stack with ListenableBuilder
           ListenableBuilder(
             listenable: NotificationStore.instance,
             builder: (context, _) {
@@ -414,33 +416,41 @@ class _HomePageState extends State<HomePage> {
                   IconButton(
                     tooltip: 'Notifications',
                     onPressed: _openNotifications,
-                    icon: const Icon(
+                    constraints: BoxConstraints(
+                      minWidth: r(44),
+                      minHeight: r(44),
+                    ),
+                    padding: EdgeInsets.all(w(8)),
+                    icon: Icon(
                       Icons.notifications_none_rounded,
                       color: Colors.white,
-                      size: 26,
+                      size: r(26),
                     ),
                   ),
+
                   if (_unreadNotifCount > 0)
                     Positioned(
-                      top: 6,
-                      right: 6,
+                      top: h(6),
+                      right: w(6),
                       child: Container(
-                        height: 17,
-                        width: 17,
+                        height: r(17),
+                        width: r(17),
                         decoration: BoxDecoration(
                           color: AppColors.gold,
                           shape: BoxShape.circle,
                           border: Border.all(
                             color: AppColors.darkBurgundy,
-                            width: 1.5,
+                            width: r(1.5),
                           ),
                         ),
                         alignment: Alignment.center,
                         child: Text(
-                          _unreadNotifCount > 9 ? '9+' : '$_unreadNotifCount',
-                          style: const TextStyle(
+                          _unreadNotifCount > 9
+                              ? '9+'
+                              : '$_unreadNotifCount',
+                          style: TextStyle(
                             color: AppColors.darkBurgundy,
-                            fontSize: 9,
+                            fontSize: w(9),
                             fontWeight: FontWeight.w900,
                           ),
                         ),
@@ -452,8 +462,8 @@ class _HomePageState extends State<HomePage> {
           ),
 
           Container(
-            height: 25,
-            width: 1,
+            height: h(25),
+            width: w(1),
             color: Colors.white.withOpacity(0.25),
           ),
 
@@ -462,10 +472,15 @@ class _HomePageState extends State<HomePage> {
             onPressed: () {
               Navigator.pushNamed(context, AppRoutes.profile);
             },
-            icon: const Icon(
+            constraints: BoxConstraints(
+              minWidth: r(44),
+              minHeight: r(44),
+            ),
+            padding: EdgeInsets.all(w(8)),
+            icon: Icon(
               Icons.person_outline_rounded,
               color: Colors.white,
-              size: 26,
+              size: r(26),
             ),
           ),
         ],
@@ -480,47 +495,53 @@ class _HomePageState extends State<HomePage> {
   Widget _buildHeroZone() {
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.fromLTRB(19, 9, 19, 24),
-      decoration: const BoxDecoration(
+      padding: EdgeInsets.fromLTRB(
+        w(19),
+        h(9),
+        w(19),
+        h(24),
+      ),
+      decoration: BoxDecoration(
         gradient: topGradient,
         borderRadius: BorderRadius.vertical(
-          bottom: Radius.circular(28),
+          bottom: Radius.circular(r(28)),
         ),
       ),
       child: Column(
         children: [
-          // TAPPABLE SEARCH LAUNCHER
           Material(
             color: AppColors.cream,
-            borderRadius: BorderRadius.circular(30),
+            borderRadius: BorderRadius.circular(r(30)),
             child: InkWell(
               onTap: _openSearch,
-              borderRadius: BorderRadius.circular(30),
+              borderRadius: BorderRadius.circular(r(30)),
               child: Container(
-                height: 49,
-                padding: const EdgeInsets.symmetric(horizontal: 17),
+                height: h(49),
+                padding: EdgeInsets.symmetric(horizontal: w(17)),
                 decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(30),
+                  borderRadius: BorderRadius.circular(r(30)),
                   border: Border.all(
                     color: AppColors.gold,
-                    width: 1,
+                    width: w(1),
                   ),
                   boxShadow: [
                     BoxShadow(
                       color: AppColors.darkBurgundy.withOpacity(0.10),
-                      blurRadius: 10,
-                      offset: const Offset(0, 3),
+                      blurRadius: r(10),
+                      offset: Offset(0, h(3)),
                     ),
                   ],
                 ),
                 child: Row(
                   children: [
-                    const Icon(
+                    Icon(
                       Icons.search_rounded,
                       color: AppColors.burgundy,
-                      size: 23,
+                      size: r(23),
                     ),
-                    const SizedBox(width: 13),
+
+                    SizedBox(width: w(13)),
+
                     Expanded(
                       child: Text(
                         'Search dresses, styles and more...',
@@ -528,7 +549,7 @@ class _HomePageState extends State<HomePage> {
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
                           color: AppColors.burgundy.withOpacity(0.55),
-                          fontSize: 12,
+                          fontSize: w(12),
                         ),
                       ),
                     ),
@@ -538,7 +559,7 @@ class _HomePageState extends State<HomePage> {
             ),
           ),
 
-          const SizedBox(height: 19),
+          SizedBox(height: h(19)),
 
           HomePromoSlider(
             onExploreRentals: _openRentals,
@@ -554,22 +575,22 @@ class _HomePageState extends State<HomePage> {
 
   Widget _buildManageOutfitsBanner() {
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 20),
+      padding: EdgeInsets.symmetric(horizontal: w(20)),
       child: Material(
         color: AppColors.burgundy,
-        borderRadius: BorderRadius.circular(22),
+        borderRadius: BorderRadius.circular(r(22)),
         child: InkWell(
           onTap: _openMyOutfits,
-          borderRadius: BorderRadius.circular(22),
+          borderRadius: BorderRadius.circular(r(22)),
           child: Container(
             width: double.infinity,
-            padding: const EdgeInsets.all(19),
+            padding: EdgeInsets.all(w(19)),
             decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(22),
+              borderRadius: BorderRadius.circular(r(22)),
               gradient: topGradient,
               border: Border.all(
                 color: AppColors.gold,
-                width: 1.2,
+                width: w(1.2),
               ),
             ),
             child: Row(
@@ -578,54 +599,56 @@ class _HomePageState extends State<HomePage> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const Text(
+                      Text(
                         'Have outfits to share?',
                         style: TextStyle(
                           color: AppColors.gold,
-                          fontSize: 18,
+                          fontSize: w(18),
                           fontWeight: FontWeight.w800,
                         ),
                       ),
 
-                      const SizedBox(height: 8),
+                      SizedBox(height: h(8)),
 
-                      const Text(
+                      Text(
                         'List your outfits, earn effortlessly, '
                             'and give them a new occasion.',
                         style: TextStyle(
-                          color: Color(0xE6FFFFFF),
-                          fontSize: 11,
+                          color: const Color(0xE6FFFFFF),
+                          fontSize: w(11),
                           height: 1.4,
                         ),
                       ),
 
-                      const SizedBox(height: 15),
+                      SizedBox(height: h(15)),
 
                       Container(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 15,
-                          vertical: 9,
+                        padding: EdgeInsets.symmetric(
+                          horizontal: w(15),
+                          vertical: h(9),
                         ),
                         decoration: BoxDecoration(
                           color: AppColors.gold,
-                          borderRadius: BorderRadius.circular(25),
+                          borderRadius: BorderRadius.circular(r(25)),
                         ),
-                        child: const Row(
+                        child: Row(
                           mainAxisSize: MainAxisSize.min,
                           children: [
                             Text(
                               'My Outfits',
                               style: TextStyle(
                                 color: AppColors.burgundy,
-                                fontSize: 12,
+                                fontSize: w(12),
                                 fontWeight: FontWeight.w900,
                               ),
                             ),
-                            SizedBox(width: 7),
+
+                            SizedBox(width: w(7)),
+
                             Icon(
                               Icons.arrow_forward_rounded,
                               color: AppColors.burgundy,
-                              size: 15,
+                              size: r(15),
                             ),
                           ],
                         ),
@@ -634,22 +657,22 @@ class _HomePageState extends State<HomePage> {
                   ),
                 ),
 
-                const SizedBox(width: 10),
+                SizedBox(width: w(10)),
 
                 Container(
-                  height: 75,
-                  width: 65,
+                  height: h(75),
+                  width: w(65),
                   decoration: BoxDecoration(
                     color: Colors.white.withOpacity(0.10),
-                    borderRadius: BorderRadius.circular(17),
+                    borderRadius: BorderRadius.circular(r(17)),
                     border: Border.all(
                       color: AppColors.gold.withOpacity(0.6),
                     ),
                   ),
-                  child: const Icon(
+                  child: Icon(
                     Icons.checkroom_rounded,
                     color: AppColors.gold,
-                    size: 39,
+                    size: r(39),
                   ),
                 ),
               ],
@@ -660,4 +683,3 @@ class _HomePageState extends State<HomePage> {
     );
   }
 }
-

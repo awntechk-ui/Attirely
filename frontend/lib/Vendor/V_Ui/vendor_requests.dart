@@ -17,8 +17,7 @@ class _VendorRequestsState extends State<VendorRequests>
   static const Color muted = Color(0xFF8D7B80);
 
   late final TabController _tabController;
-  final TextEditingController _searchController =
-  TextEditingController();
+  final TextEditingController _searchController = TextEditingController();
 
   final List<String> _statuses = [
     'pending',
@@ -56,10 +55,7 @@ class _VendorRequestsState extends State<VendorRequests>
   void initState() {
     super.initState();
 
-    _tabController = TabController(
-      length: _statuses.length,
-      vsync: this,
-    );
+    _tabController = TabController(length: _statuses.length, vsync: this);
 
     _loadRequests();
   }
@@ -108,11 +104,7 @@ class _VendorRequestsState extends State<VendorRequests>
                 color: AppColors.darkBurgundy.withOpacity(0.08),
                 borderRadius: BorderRadius.circular(12),
               ),
-              child: Icon(
-                icon,
-                color: AppColors.darkBurgundy,
-                size: 23,
-              ),
+              child: Icon(icon, color: AppColors.darkBurgundy, size: 23),
             ),
             const SizedBox(width: 12),
             Expanded(
@@ -130,10 +122,7 @@ class _VendorRequestsState extends State<VendorRequests>
                   const SizedBox(height: 4),
                   Text(
                     subtitle,
-                    style: const TextStyle(
-                      fontSize: 11,
-                      color: muted,
-                    ),
+                    style: const TextStyle(fontSize: 11, color: muted),
                   ),
                 ],
               ),
@@ -176,8 +165,7 @@ class _VendorRequestsState extends State<VendorRequests>
     try {
       final token = await _getAccessToken();
 
-      final result =
-      await TrialRequestsApiRoutes.getRequests(
+      final result = await TrialRequestsApiRoutes.getRequests(
         accessToken: token,
       );
 
@@ -198,39 +186,31 @@ class _VendorRequestsState extends State<VendorRequests>
   }
 
   String _cleanError(Object error) {
-    return error
-        .toString()
-        .replaceFirst('Exception: ', '');
+    return error.toString().replaceFirst('Exception: ', '');
   }
 
   // --------------------------------------------------
   // FILTER REQUESTS
   // --------------------------------------------------
 
-  List<Map<String, dynamic>> _requestsForStatus(
-      String status,
-      ) {
+  List<Map<String, dynamic>> _requestsForStatus(String status) {
     final query = _searchQuery.toLowerCase().trim();
 
     return _requests.where((request) {
-      final requestStatus =
-      request['status']?.toString().toLowerCase();
+      final requestStatus = request['status']?.toString().toLowerCase();
 
       if (requestStatus != status) return false;
 
       if (query.isEmpty) return true;
 
-      final customer =
-          request['user_name']?.toString().toLowerCase() ?? '';
+      final customer = request['user_name']?.toString().toLowerCase() ?? '';
 
-      final outfit =
-          request['outfit_name']?.toString().toLowerCase() ?? '';
+      final outfit = request['outfit_name']?.toString().toLowerCase() ?? '';
 
       final booking =
           request['booking_reference']?.toString().toLowerCase() ?? '';
 
-      final requestId =
-          request['id']?.toString().toLowerCase() ?? '';
+      final requestId = request['id']?.toString().toLowerCase() ?? '';
 
       return customer.contains(query) ||
           outfit.contains(query) ||
@@ -242,20 +222,16 @@ class _VendorRequestsState extends State<VendorRequests>
   int _countForStatus(String status) {
     return _requests
         .where(
-          (request) =>
-      request['status']?.toString().toLowerCase() == status,
-    )
+          (request) => request['status']?.toString().toLowerCase() == status,
+        )
         .length;
   }
 
+  // --------------------------------------------------
+  // ACCEPT REQUEST
+  // --------------------------------------------------
 
-// --------------------------------------------------
-// ACCEPT REQUEST
-// --------------------------------------------------
-
-  Future<void> _acceptRequest(
-      Map<String, dynamic> request,
-      ) async {
+  Future<void> _acceptRequest(Map<String, dynamic> request) async {
     String? selectedMethod;
 
     // STEP 1: Select trial arrangement
@@ -284,10 +260,7 @@ class _VendorRequestsState extends State<VendorRequests>
                 children: [
                   const Text(
                     'How will you provide the outfit for the trial?',
-                    style: TextStyle(
-                      color: muted,
-                      fontSize: 13,
-                    ),
+                    style: TextStyle(color: muted, fontSize: 13),
                   ),
                   const SizedBox(height: 20),
 
@@ -324,23 +297,18 @@ class _VendorRequestsState extends State<VendorRequests>
               actions: [
                 TextButton(
                   onPressed: () => Navigator.pop(dialogContext),
-                  child: const Text(
-                    'Cancel',
-                    style: TextStyle(color: muted),
-                  ),
+                  child: const Text('Cancel', style: TextStyle(color: muted)),
                 ),
                 ElevatedButton(
                   onPressed: selectedMethod == null
                       ? null
-                      : () => Navigator.pop(
-                    dialogContext,
-                    selectedMethod,
-                  ),
+                      : () => Navigator.pop(dialogContext, selectedMethod),
                   style: ElevatedButton.styleFrom(
                     backgroundColor: AppColors.darkBurgundy,
                     foregroundColor: Colors.white,
-                    disabledBackgroundColor:
-                    AppColors.darkBurgundy.withOpacity(0.25),
+                    disabledBackgroundColor: AppColors.darkBurgundy.withOpacity(
+                      0.25,
+                    ),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(12),
                     ),
@@ -380,23 +348,16 @@ class _VendorRequestsState extends State<VendorRequests>
           ),
           content: Text(
             'You are accepting the trial request from '
-                '${request['user_name'] ?? 'this customer'} '
-                'with the following arrangement:\n\n'
-                '$methodLabel.\n\n'
-                'Do you want to continue?',
-            style: const TextStyle(
-              fontSize: 13,
-              height: 1.6,
-              color: textColor,
-            ),
+            '${request['user_name'] ?? 'this customer'} '
+            'with the following arrangement:\n\n'
+            '$methodLabel.\n\n'
+            'Do you want to continue?',
+            style: const TextStyle(fontSize: 13, height: 1.6, color: textColor),
           ),
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(dialogContext, false),
-              child: const Text(
-                'Cancel',
-                style: TextStyle(color: muted),
-              ),
+              child: const Text('Cancel', style: TextStyle(color: muted)),
             ),
             ElevatedButton(
               onPressed: () => Navigator.pop(dialogContext, true),
@@ -421,14 +382,11 @@ class _VendorRequestsState extends State<VendorRequests>
     );
   }
 
-
   // --------------------------------------------------
   // REJECT REQUEST
   // --------------------------------------------------
 
-  Future<void> _rejectRequest(
-      Map<String, dynamic> request,
-      ) async {
+  Future<void> _rejectRequest(Map<String, dynamic> request) async {
     String selectedReason = _rejectionReasons.first;
     final customReasonController = TextEditingController();
 
@@ -507,10 +465,7 @@ class _VendorRequestsState extends State<VendorRequests>
                   onPressed: () {
                     Navigator.pop(dialogContext);
                   },
-                  child: const Text(
-                    'Cancel',
-                    style: TextStyle(color: muted),
-                  ),
+                  child: const Text('Cancel', style: TextStyle(color: muted)),
                 ),
                 ElevatedButton(
                   style: ElevatedButton.styleFrom(
@@ -518,16 +473,13 @@ class _VendorRequestsState extends State<VendorRequests>
                     foregroundColor: Colors.white,
                   ),
                   onPressed: () {
-                    final finalReason =
-                    selectedReason == 'Other'
+                    final finalReason = selectedReason == 'Other'
                         ? customReasonController.text.trim()
                         : selectedReason;
 
                     if (finalReason.isEmpty) {
                       ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(
-                          content: Text('Please enter a reason.'),
-                        ),
+                        const SnackBar(content: Text('Please enter a reason.')),
                       );
                       return;
                     }
@@ -555,12 +507,10 @@ class _VendorRequestsState extends State<VendorRequests>
     );
   }
   // --------------------------------------------------
-// HAND OVER TO CUSTOMER
-// --------------------------------------------------
+  // HAND OVER TO CUSTOMER
+  // --------------------------------------------------
 
-  Future<void> _handOverRequest(
-      Map<String, dynamic> request,
-      ) async {
+  Future<void> _handOverRequest(Map<String, dynamic> request) async {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (dialogContext) {
@@ -578,20 +528,13 @@ class _VendorRequestsState extends State<VendorRequests>
           ),
           content: Text(
             'Have you handed over ${request['outfit_name'] ?? 'this outfit'} '
-                'to ${request['user_name'] ?? 'the customer'}?',
-            style: const TextStyle(
-              color: textColor,
-              fontSize: 13,
-              height: 1.5,
-            ),
+            'to ${request['user_name'] ?? 'the customer'}?',
+            style: const TextStyle(color: textColor, fontSize: 13, height: 1.5),
           ),
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(dialogContext, false),
-              child: const Text(
-                'Cancel',
-                style: TextStyle(color: muted),
-              ),
+              child: const Text('Cancel', style: TextStyle(color: muted)),
             ),
             ElevatedButton(
               onPressed: () => Navigator.pop(dialogContext, true),
@@ -615,14 +558,11 @@ class _VendorRequestsState extends State<VendorRequests>
     );
   }
 
+  // --------------------------------------------------
+  // COMPLETE REQUEST
+  // --------------------------------------------------
 
-// --------------------------------------------------
-// COMPLETE REQUEST
-// --------------------------------------------------
-
-  Future<void> _completeRequest(
-      Map<String, dynamic> request,
-      ) async {
+  Future<void> _completeRequest(Map<String, dynamic> request) async {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (dialogContext) {
@@ -640,19 +580,12 @@ class _VendorRequestsState extends State<VendorRequests>
           ),
           content: const Text(
             'Confirm that the trial process for this outfit is completed.',
-            style: TextStyle(
-              color: textColor,
-              fontSize: 13,
-              height: 1.5,
-            ),
+            style: TextStyle(color: textColor, fontSize: 13, height: 1.5),
           ),
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(dialogContext, false),
-              child: const Text(
-                'Cancel',
-                style: TextStyle(color: muted),
-              ),
+              child: const Text('Cancel', style: TextStyle(color: muted)),
             ),
             ElevatedButton(
               onPressed: () => Navigator.pop(dialogContext, true),
@@ -708,18 +641,18 @@ class _VendorRequestsState extends State<VendorRequests>
         SnackBar(
           content: Text(
             {
-              'accepted': 'Trial request accepted successfully.',
-              'rejected': 'Trial request rejected.',
-              'handed_over': 'Outfit handed over to customer successfully.',
-              'completed': 'Trial completed successfully.',
-            }[status] ?? 'Request updated successfully.',
+                  'accepted': 'Trial request accepted successfully.',
+                  'rejected': 'Trial request rejected.',
+                  'handed_over': 'Outfit handed over to customer successfully.',
+                  'completed': 'Trial completed successfully.',
+                }[status] ??
+                'Request updated successfully.',
           ),
           backgroundColor: AppColors.darkBurgundy,
         ),
       );
 
       await _loadRequests();
-
     } catch (e) {
       if (!mounted) return;
 
@@ -749,8 +682,18 @@ class _VendorRequestsState extends State<VendorRequests>
       final date = DateTime.parse(value.toString());
 
       const months = [
-        'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
-        'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec',
+        'Jan',
+        'Feb',
+        'Mar',
+        'Apr',
+        'May',
+        'Jun',
+        'Jul',
+        'Aug',
+        'Sep',
+        'Oct',
+        'Nov',
+        'Dec',
       ];
 
       return '${date.day} ${months[date.month - 1]} ${date.year}';
@@ -826,30 +769,25 @@ class _VendorRequestsState extends State<VendorRequests>
               },
               decoration: InputDecoration(
                 hintText: 'Search customer, outfit or booking ID',
-                hintStyle: const TextStyle(
-                  fontSize: 12,
-                  color: muted,
-                ),
+                hintStyle: const TextStyle(fontSize: 12, color: muted),
                 prefixIcon: const Icon(
                   Icons.search_rounded,
                   color: AppColors.darkBurgundy,
                 ),
                 suffixIcon: _searchQuery.isNotEmpty
                     ? IconButton(
-                  onPressed: () {
-                    _searchController.clear();
-                    setState(() {
-                      _searchQuery = '';
-                    });
-                  },
-                  icon: const Icon(Icons.close_rounded),
-                )
+                        onPressed: () {
+                          _searchController.clear();
+                          setState(() {
+                            _searchQuery = '';
+                          });
+                        },
+                        icon: const Icon(Icons.close_rounded),
+                      )
                     : null,
                 filled: true,
                 fillColor: Colors.white,
-                contentPadding: const EdgeInsets.symmetric(
-                  vertical: 13,
-                ),
+                contentPadding: const EdgeInsets.symmetric(vertical: 13),
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(15),
                   borderSide: BorderSide(
@@ -864,9 +802,7 @@ class _VendorRequestsState extends State<VendorRequests>
                 ),
                 focusedBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(15),
-                  borderSide: const BorderSide(
-                    color: AppColors.darkBurgundy,
-                  ),
+                  borderSide: const BorderSide(color: AppColors.darkBurgundy),
                 ),
               ),
             ),
@@ -886,17 +822,13 @@ class _VendorRequestsState extends State<VendorRequests>
               fontSize: 13,
               fontWeight: FontWeight.w700,
             ),
-            tabs: List.generate(
-              _statuses.length,
-                  (index) {
-                final status = _statuses[index];
+            tabs: List.generate(_statuses.length, (index) {
+              final status = _statuses[index];
 
-                return Tab(
-                  text:
-                  '${_tabLabels[index]} (${_countForStatus(status)})',
-                );
-              },
-            ),
+              return Tab(
+                text: '${_tabLabels[index]} (${_countForStatus(status)})',
+              );
+            }),
           ),
 
           const SizedBox(height: 8),
@@ -904,18 +836,18 @@ class _VendorRequestsState extends State<VendorRequests>
           Expanded(
             child: _isLoading
                 ? const Center(
-              child: CircularProgressIndicator(
-                color: AppColors.darkBurgundy,
-              ),
-            )
+                    child: CircularProgressIndicator(
+                      color: AppColors.darkBurgundy,
+                    ),
+                  )
                 : _errorMessage != null
                 ? _buildError()
                 : TabBarView(
-              controller: _tabController,
-              children: _statuses.map((status) {
-                return _buildRequestList(status);
-              }).toList(),
-            ),
+                    controller: _tabController,
+                    children: _statuses.map((status) {
+                      return _buildRequestList(status);
+                    }).toList(),
+                  ),
           ),
         ],
       ),
@@ -933,11 +865,7 @@ class _VendorRequestsState extends State<VendorRequests>
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Icon(
-              Icons.cloud_off_outlined,
-              color: muted,
-              size: 42,
-            ),
+            const Icon(Icons.cloud_off_outlined, color: muted, size: 42),
             const SizedBox(height: 12),
             Text(
               _errorMessage!,
@@ -971,47 +899,43 @@ class _VendorRequestsState extends State<VendorRequests>
       onRefresh: _loadRequests,
       child: filtered.isEmpty
           ? ListView(
-        physics: const AlwaysScrollableScrollPhysics(),
-        children: [
-          const SizedBox(height: 110),
-          Icon(
-            Icons.inbox_outlined,
-            size: 55,
-            color: AppColors.darkBurgundy.withOpacity(0.25),
-          ),
-          const SizedBox(height: 14),
-          const Center(
-            child: Text(
-              'No requests found',
-              style: TextStyle(
-                fontSize: 15,
-                fontWeight: FontWeight.w600,
-                color: textColor,
-              ),
-            ),
-          ),
-          const SizedBox(height: 6),
-          const Center(
-            child: Text(
-              'New trial requests will appear here.',
-              style: TextStyle(
-                fontSize: 12,
-                color: muted,
-              ),
-            ),
-          ),
-        ],
-      )
+              physics: const AlwaysScrollableScrollPhysics(),
+              children: [
+                const SizedBox(height: 110),
+                Icon(
+                  Icons.inbox_outlined,
+                  size: 55,
+                  color: AppColors.darkBurgundy.withOpacity(0.25),
+                ),
+                const SizedBox(height: 14),
+                const Center(
+                  child: Text(
+                    'No requests found',
+                    style: TextStyle(
+                      fontSize: 15,
+                      fontWeight: FontWeight.w600,
+                      color: textColor,
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 6),
+                const Center(
+                  child: Text(
+                    'New trial requests will appear here.',
+                    style: TextStyle(fontSize: 12, color: muted),
+                  ),
+                ),
+              ],
+            )
           : ListView.separated(
-        physics: const AlwaysScrollableScrollPhysics(),
-        padding: const EdgeInsets.fromLTRB(16, 12, 16, 30),
-        itemCount: filtered.length,
-        separatorBuilder: (_, __) =>
-        const SizedBox(height: 13),
-        itemBuilder: (context, index) {
-          return _buildRequestCard(filtered[index]);
-        },
-      ),
+              physics: const AlwaysScrollableScrollPhysics(),
+              padding: const EdgeInsets.fromLTRB(16, 12, 16, 30),
+              itemCount: filtered.length,
+              separatorBuilder: (_, __) => const SizedBox(height: 13),
+              itemBuilder: (context, index) {
+                return _buildRequestCard(filtered[index]);
+              },
+            ),
     );
   }
 
@@ -1020,8 +944,7 @@ class _VendorRequestsState extends State<VendorRequests>
   // --------------------------------------------------
 
   Widget _buildRequestCard(Map<String, dynamic> request) {
-    final status =
-        request['status']?.toString().toLowerCase() ?? 'pending';
+    final status = request['status']?.toString().toLowerCase() ?? 'pending';
 
     final imageUrl = request['outfit_image_url']?.toString();
 
@@ -1029,9 +952,7 @@ class _VendorRequestsState extends State<VendorRequests>
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(18),
-        border: Border.all(
-          color: AppColors.darkBurgundy.withOpacity(0.08),
-        ),
+        border: Border.all(color: AppColors.darkBurgundy.withOpacity(0.08)),
         boxShadow: [
           BoxShadow(
             color: AppColors.darkBurgundy.withOpacity(0.045),
@@ -1041,9 +962,7 @@ class _VendorRequestsState extends State<VendorRequests>
         ],
       ),
       child: Theme(
-        data: Theme.of(context).copyWith(
-          dividerColor: Colors.transparent,
-        ),
+        data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
         child: ExpansionTile(
           tilePadding: const EdgeInsets.all(13),
           childrenPadding: const EdgeInsets.fromLTRB(14, 0, 14, 14),
@@ -1054,12 +973,12 @@ class _VendorRequestsState extends State<VendorRequests>
               height: 82,
               child: imageUrl != null && imageUrl.isNotEmpty
                   ? Image.network(
-                imageUrl,
-                fit: BoxFit.cover,
-                errorBuilder: (_, __, ___) {
-                  return _imagePlaceholder();
-                },
-              )
+                      imageUrl,
+                      fit: BoxFit.cover,
+                      errorBuilder: (_, __, ___) {
+                        return _imagePlaceholder();
+                      },
+                    )
                   : _imagePlaceholder(),
             ),
           ),
@@ -1080,18 +999,12 @@ class _VendorRequestsState extends State<VendorRequests>
               children: [
                 Text(
                   request['user_name']?.toString() ?? 'Customer',
-                  style: const TextStyle(
-                    fontSize: 12,
-                    color: muted,
-                  ),
+                  style: const TextStyle(fontSize: 12, color: muted),
                 ),
                 const SizedBox(height: 5),
                 Text(
                   'Trial: ${_formatDate(request['preferred_trial_date'])}',
-                  style: const TextStyle(
-                    fontSize: 11,
-                    color: textColor,
-                  ),
+                  style: const TextStyle(fontSize: 11, color: textColor),
                 ),
                 const SizedBox(height: 7),
                 _statusBadge(status),
@@ -1126,10 +1039,7 @@ class _VendorRequestsState extends State<VendorRequests>
               'Trial address',
               _formatAddress(request['trial_address']),
             ),
-            _detailRow(
-              'Trial amount',
-              _formatAmount(request['trial_amount']),
-            ),
+            _detailRow('Trial amount', _formatAmount(request['trial_amount'])),
             _detailRow(
               'Payment status',
               request['payment_status']?.toString() ?? '-',
@@ -1185,8 +1095,8 @@ class _VendorRequestsState extends State<VendorRequests>
                 ],
               ),
             ],
-            // ACCEPTED → HANDED OVER
 
+            // ACCEPTED → HANDED OVER
             if (status == 'accepted') ...[
               const SizedBox(height: 14),
 
@@ -1210,8 +1120,7 @@ class _VendorRequestsState extends State<VendorRequests>
               ),
             ],
 
-// HANDED OVER → COMPLETED
-
+            // HANDED OVER → COMPLETED
             if (status == 'handed_over') ...[
               const SizedBox(height: 14),
 
@@ -1276,10 +1185,7 @@ class _VendorRequestsState extends State<VendorRequests>
     }
 
     return Container(
-      padding: const EdgeInsets.symmetric(
-        horizontal: 9,
-        vertical: 4,
-      ),
+      padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
       decoration: BoxDecoration(
         color: color.withOpacity(0.09),
         borderRadius: BorderRadius.circular(20),

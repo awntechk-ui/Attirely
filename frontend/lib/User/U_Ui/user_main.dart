@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'home.dart';
 
@@ -13,7 +12,6 @@ class _UserMainState extends State<UserMain> {
   static const Color burgundy = Color(0xFF800020);
 
   // int _currentIndex = 0;
-
 
   @override
   Widget build(BuildContext context) {
@@ -64,5 +62,3 @@ class _UserMainState extends State<UserMain> {
   //   );
   // }
 }
-
-

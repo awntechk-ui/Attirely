@@ -4,43 +4,32 @@ import 'package:flutter/material.dart';
 import '../../Common_Screens/session_manager.dart';
 
 class VendorRegisterLogic {
-  final TextEditingController fullNameController =
-  TextEditingController();
+  final TextEditingController fullNameController = TextEditingController();
 
-  final TextEditingController aadhaarController =
-  TextEditingController();
+  final TextEditingController aadhaarController = TextEditingController();
 
-  final TextEditingController panController =
-  TextEditingController();
+  final TextEditingController panController = TextEditingController();
 
-  final TextEditingController storeNameController =
-  TextEditingController();
+  final TextEditingController storeNameController = TextEditingController();
 
   final TextEditingController businessDescriptionController =
-  TextEditingController();
+      TextEditingController();
 
-  final TextEditingController addressController =
-  TextEditingController();
+  final TextEditingController addressController = TextEditingController();
 
-  final TextEditingController cityController =
-  TextEditingController();
+  final TextEditingController cityController = TextEditingController();
 
-  final TextEditingController stateController =
-  TextEditingController();
+  final TextEditingController stateController = TextEditingController();
 
-  final TextEditingController pincodeController =
-  TextEditingController();
+  final TextEditingController pincodeController = TextEditingController();
 
-  final TextEditingController instagramController =
-  TextEditingController();
+  final TextEditingController instagramController = TextEditingController();
 
   String? role;
 
   bool isLoading = false;
 
-  Future<bool> createVendorProfile(
-      BuildContext context,
-      ) async {
+  Future<bool> createVendorProfile(BuildContext context) async {
     // Check required fields
     if (fullNameController.text.trim().isEmpty ||
         storeNameController.text.trim().isEmpty ||
@@ -51,11 +40,7 @@ class VendorRegisterLogic {
         pincodeController.text.trim().isEmpty ||
         role == null) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text(
-            'Please fill all required fields.',
-          ),
-        ),
+        const SnackBar(content: Text('Please fill all required fields.')),
       );
 
       return false;
@@ -64,13 +49,9 @@ class VendorRegisterLogic {
     final accessToken = SessionManager.getToken();
 
     if (accessToken == null || accessToken.isEmpty) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text(
-            'Please login again.',
-          ),
-        ),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(const SnackBar(content: Text('Please login again.')));
 
       return false;
     }
@@ -95,8 +76,7 @@ class VendorRegisterLogic {
 
         storeName: storeNameController.text.trim(),
 
-        businessDescription:
-        businessDescriptionController.text.trim(),
+        businessDescription: businessDescriptionController.text.trim(),
 
         address: addressController.text.trim(),
 
@@ -106,8 +86,7 @@ class VendorRegisterLogic {
 
         pincode: pincodeController.text.trim(),
 
-        instagram:
-        instagramController.text.trim().isEmpty
+        instagram: instagramController.text.trim().isEmpty
             ? null
             : instagramController.text.trim(),
       );
@@ -115,11 +94,7 @@ class VendorRegisterLogic {
       if (!context.mounted) return true;
 
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text(
-            'Owner profile created successfully!',
-          ),
-        ),
+        const SnackBar(content: Text('Owner profile created successfully!')),
       );
 
       return true;
@@ -127,14 +102,7 @@ class VendorRegisterLogic {
       if (!context.mounted) return false;
 
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(
-            e.toString().replaceFirst(
-              'Exception: ',
-              '',
-            ),
-          ),
-        ),
+        SnackBar(content: Text(e.toString().replaceFirst('Exception: ', ''))),
       );
 
       return false;

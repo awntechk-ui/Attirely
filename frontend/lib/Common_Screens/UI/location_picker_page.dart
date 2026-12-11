@@ -1,22 +1,17 @@
-
 import 'package:attirely/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:geolocator/geolocator.dart';
-
+import 'package:attirely/core/app_dimensions.dart';
 import '../API_Routes/location_api_routes.dart';
 
 class LocationPickerPage extends StatefulWidget {
   final bool returnLocationOnly;
 
-  const LocationPickerPage({
-    super.key,
-    this.returnLocationOnly = false,
-  });
+  const LocationPickerPage({super.key, this.returnLocationOnly = false});
 
   @override
-  State<LocationPickerPage> createState() =>
-      _LocationPickerPageState();
+  State<LocationPickerPage> createState() => _LocationPickerPageState();
 }
 
 class _LocationPickerPageState extends State<LocationPickerPage> {
@@ -35,17 +30,13 @@ class _LocationPickerPageState extends State<LocationPickerPage> {
   }
 
   Future<Position?> _getPosition() async {
-    final serviceEnabled =
-    await Geolocator.isLocationServiceEnabled();
+    final serviceEnabled = await Geolocator.isLocationServiceEnabled();
 
     if (!serviceEnabled) {
-      throw Exception(
-        'Please enable your device location service.',
-      );
+      throw Exception('Please enable your device location service.');
     }
 
-    LocationPermission permission =
-    await Geolocator.checkPermission();
+    LocationPermission permission = await Geolocator.checkPermission();
 
     if (permission == LocationPermission.denied) {
       permission = await Geolocator.requestPermission();
@@ -58,7 +49,7 @@ class _LocationPickerPageState extends State<LocationPickerPage> {
     if (permission == LocationPermission.deniedForever) {
       throw Exception(
         'Location permission is permanently denied. '
-            'Enable it in app settings.',
+        'Enable it in app settings.',
       );
     }
 
@@ -82,23 +73,14 @@ class _LocationPickerPageState extends State<LocationPickerPage> {
       final position = await _getPosition();
 
       if (position != null) {
-        _selectedLocation = LatLng(
-          position.latitude,
-          position.longitude,
-        );
+        _selectedLocation = LatLng(position.latitude, position.longitude);
 
         await _mapController?.animateCamera(
-          CameraUpdate.newLatLngZoom(
-            _selectedLocation,
-            16,
-          ),
+          CameraUpdate.newLatLngZoom(_selectedLocation, 16),
         );
       }
     } catch (e) {
-      _error = e.toString().replaceFirst(
-        'Exception: ',
-        '',
-      );
+      _error = e.toString().replaceFirst('Exception: ', '');
     } finally {
       if (mounted) {
         setState(() => _loading = false);
@@ -135,10 +117,7 @@ class _LocationPickerPageState extends State<LocationPickerPage> {
       if (!mounted) return;
 
       setState(() {
-        _error = e.toString().replaceFirst(
-          'Exception: ',
-          '',
-        );
+        _error = e.toString().replaceFirst('Exception: ', '');
       });
     } finally {
       if (mounted) {
@@ -181,10 +160,7 @@ class _LocationPickerPageState extends State<LocationPickerPage> {
 
                     if (!_loading) {
                       controller.animateCamera(
-                        CameraUpdate.newLatLngZoom(
-                          _selectedLocation,
-                          16,
-                        ),
+                        CameraUpdate.newLatLngZoom(_selectedLocation, 16),
                       );
                     }
                   },
@@ -199,7 +175,7 @@ class _LocationPickerPageState extends State<LocationPickerPage> {
                 const IgnorePointer(
                   child: Icon(
                     Icons.location_pin,
-                    color:AppColors.darkBurgundy,
+                    color: AppColors.darkBurgundy,
                     size: 48,
                   ),
                 ),
@@ -215,14 +191,10 @@ class _LocationPickerPageState extends State<LocationPickerPage> {
                             SizedBox(
                               width: 18,
                               height: 18,
-                              child: CircularProgressIndicator(
-                                strokeWidth: 2,
-                              ),
+                              child: CircularProgressIndicator(strokeWidth: 2),
                             ),
                             SizedBox(width: 10),
-                            Text(
-                              'Getting your current location...',
-                            ),
+                            Text('Getting your current location...'),
                           ],
                         ),
                       ),
@@ -235,8 +207,7 @@ class _LocationPickerPageState extends State<LocationPickerPage> {
                   child: FloatingActionButton(
                     backgroundColor: Colors.white,
                     foregroundColor: AppColors.darkBurgundy,
-                    onPressed:
-                    _loading ? null : _loadCurrentLocation,
+                    onPressed: _loading ? null : _loadCurrentLocation,
                     child: const Icon(Icons.my_location),
                   ),
                 ),
@@ -246,17 +217,10 @@ class _LocationPickerPageState extends State<LocationPickerPage> {
 
           if (_error != null)
             Padding(
-              padding: const EdgeInsets.fromLTRB(
-                16,
-                12,
-                16,
-                0,
-              ),
+              padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
               child: Text(
                 _error!,
-                style: const TextStyle(
-                  color: Colors.red,
-                ),
+                style: const TextStyle(color: Colors.red),
                 textAlign: TextAlign.center,
               ),
             ),
@@ -274,26 +238,25 @@ class _LocationPickerPageState extends State<LocationPickerPage> {
                 const SizedBox(height: 14),
 
                 ElevatedButton(
-                  onPressed: _saving || _loading
-                      ? null
-                      : _saveLocation,
+                  onPressed: _saving || _loading ? null : _saveLocation,
                   style: ElevatedButton.styleFrom(
                     backgroundColor: AppColors.darkBurgundy,
                     foregroundColor: Colors.white,
-                    padding: const EdgeInsets.symmetric(
-                      vertical: 15,
-                    ),
+                    padding: const EdgeInsets.symmetric(vertical: 15),
                   ),
                   child: _saving
                       ? const SizedBox(
-                    height: 20,
-                    width: 20,
-                    child: CircularProgressIndicator(
-                      color: Colors.white,
-                      strokeWidth: 2,
-                    ),
-                  )
-                      : const Text('Confirm location'),
+                          height: 20,
+                          width: 20,
+                          child: CircularProgressIndicator(
+                            color: Colors.white,
+                            strokeWidth: 2,
+                          ),
+                        )
+                      : Text(
+                          'Confirm location',
+                          style: TextStyle(fontSize: AppDimensions.w(14)),
+                        ),
                 ),
               ],
             ),

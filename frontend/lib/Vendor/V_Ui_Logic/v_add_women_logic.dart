@@ -631,11 +631,9 @@ class VWomenOutfitLogic extends ChangeNotifier {
   int rentalPercentage = 15;
   int securityDepositPercentage = 40;
 
-  double? get mrpValue =>
-      double.tryParse(mrpController.text.trim());
+  double? get mrpValue => double.tryParse(mrpController.text.trim());
 
-  double get calculatedRentalPrice =>
-      (mrpValue ?? 0) * rentalPercentage / 100;
+  double get calculatedRentalPrice => (mrpValue ?? 0) * rentalPercentage / 100;
 
   double get calculatedSecurityDeposit =>
       (mrpValue ?? 0) * securityDepositPercentage / 100;
@@ -699,12 +697,10 @@ class VWomenOutfitLogic extends ChangeNotifier {
   bool isLoadingOutfit = false;
   String? loadingError;
 
-  List<String> get keptImageIds => existingImages
-      .map((image) => image['id'].toString())
-      .toList();
+  List<String> get keptImageIds =>
+      existingImages.map((image) => image['id'].toString()).toList();
 
-  int get totalImageCount =>
-      existingImages.length + selectedPhotos.length;
+  int get totalImageCount => existingImages.length + selectedPhotos.length;
 
   bool get canAddMorePhotos => totalImageCount < maxPhotos;
 
@@ -718,10 +714,7 @@ class VWomenOutfitLogic extends ChangeNotifier {
   // OPTIONS
   // =========================================================
 
-  final List<String> genders = const [
-    'Women',
-    'Girls',
-  ];
+  final List<String> genders = const ['Women', 'Girls'];
 
   final List<String> categories = const [
     'Traditional',
@@ -777,15 +770,7 @@ class VWomenOutfitLogic extends ChangeNotifier {
     'Other',
   ];
 
-  final List<String> sizes = const [
-    'XS',
-    'S',
-    'M',
-    'L',
-    'XL',
-    'XXL',
-    'XXXL',
-  ];
+  final List<String> sizes = const ['XS', 'S', 'M', 'L', 'XL', 'XXL', 'XXXL'];
 
   final List<Map<String, dynamic>> colorOptions = const [
     {'name': 'Black', 'color': Colors.black},
@@ -827,8 +812,7 @@ class VWomenOutfitLogic extends ChangeNotifier {
       );
 
       nameController.text = data['name']?.toString() ?? '';
-      descriptionController.text =
-          data['description']?.toString() ?? '';
+      descriptionController.text = data['description']?.toString() ?? '';
       brandController.text = data['brand']?.toString() ?? '';
 
       mrpController.text = data['mrp']?.toString() ?? '';
@@ -843,17 +827,13 @@ class VWomenOutfitLogic extends ChangeNotifier {
       selectedOccasion = data['occasion']?.toString();
       selectedSleeve = data['sleeve']?.toString();
 
-      selectedColorName =
-          data['color_name']?.toString() ?? 'Rose Pink';
-      selectedColorHex =
-          data['color_hex']?.toString() ?? '#D98B9C';
+      selectedColorName = data['color_name']?.toString() ?? 'Rose Pink';
+      selectedColorHex = data['color_hex']?.toString() ?? '#D98B9C';
 
       final hex = selectedColorHex.replaceFirst('#', '');
 
       if (RegExp(r'^[0-9a-fA-F]{6}$').hasMatch(hex)) {
-        selectedColor = Color(
-          int.parse('FF$hex', radix: 16),
-        );
+        selectedColor = Color(int.parse('FF$hex', radix: 16));
       }
 
       sizeType = data['size_type']?.toString() ?? 'standard';
@@ -868,16 +848,11 @@ class VWomenOutfitLogic extends ChangeNotifier {
       final measurements = data['measurements'];
 
       if (measurements is Map) {
-        bustController.text =
-            measurements['bust']?.toString() ?? '';
-        waistController.text =
-            measurements['waist']?.toString() ?? '';
-        hipController.text =
-            measurements['hip']?.toString() ?? '';
-        shoulderController.text =
-            measurements['shoulder']?.toString() ?? '';
-        lengthController.text =
-            measurements['length']?.toString() ?? '';
+        bustController.text = measurements['bust']?.toString() ?? '';
+        waistController.text = measurements['waist']?.toString() ?? '';
+        hipController.text = measurements['hip']?.toString() ?? '';
+        shoulderController.text = measurements['shoulder']?.toString() ?? '';
+        lengthController.text = measurements['length']?.toString() ?? '';
       }
 
       existingImages.clear();
@@ -885,15 +860,14 @@ class VWomenOutfitLogic extends ChangeNotifier {
 
       if (rawImages is List) {
         existingImages.addAll(
-          rawImages
-              .whereType<Map>()
-              .map((e) => Map<String, dynamic>.from(e)),
+          rawImages.whereType<Map>().map((e) => Map<String, dynamic>.from(e)),
         );
       }
 
       existingImages.sort(
-            (a, b) => ((a['display_order'] ?? 0) as num)
-            .compareTo((b['display_order'] ?? 0) as num),
+        (a, b) => ((a['display_order'] ?? 0) as num).compareTo(
+          (b['display_order'] ?? 0) as num,
+        ),
       );
     } catch (e) {
       loadingError = e.toString().replaceFirst('Exception: ', '');
@@ -914,9 +888,7 @@ class VWomenOutfitLogic extends ChangeNotifier {
 
     final remaining = maxPhotos - totalImageCount;
 
-    final images = await _picker.pickMultiImage(
-      imageQuality: 85,
-    );
+    final images = await _picker.pickMultiImage(imageQuality: 85);
 
     if (images.isEmpty) return;
 
@@ -945,16 +917,13 @@ class VWomenOutfitLogic extends ChangeNotifier {
   // COLOR
   // =========================================================
 
-  void setColor({
-    required Color color,
-    required String name,
-  }) {
+  void setColor({required Color color, required String name}) {
     selectedColor = color;
     selectedColorName = name;
 
     final rgb = color.value & 0xFFFFFF;
     selectedColorHex =
-    '#${rgb.toRadixString(16).padLeft(6, '0').toUpperCase()}';
+        '#${rgb.toRadixString(16).padLeft(6, '0').toUpperCase()}';
 
     notifyListeners();
   }
@@ -1072,12 +1041,12 @@ class VWomenOutfitLogic extends ChangeNotifier {
     try {
       final measurements = sizeType == 'measurements'
           ? {
-        'bust': bustController.text.trim(),
-        'waist': waistController.text.trim(),
-        'hip': hipController.text.trim(),
-        'shoulder': shoulderController.text.trim(),
-        'length': lengthController.text.trim(),
-      }
+              'bust': bustController.text.trim(),
+              'waist': waistController.text.trim(),
+              'hip': hipController.text.trim(),
+              'shoulder': shoulderController.text.trim(),
+              'length': lengthController.text.trim(),
+            }
           : <String, String>{};
 
       if (outfitId == null) {
@@ -1097,9 +1066,7 @@ class VWomenOutfitLogic extends ChangeNotifier {
           colorName: selectedColorName,
           colorHex: selectedColorHex,
           sizeType: sizeType,
-          sizes: sizeType == 'standard'
-              ? selectedSizes.toList()
-              : <String>[],
+          sizes: sizeType == 'standard' ? selectedSizes.toList() : <String>[],
           measurements: measurements,
           material: materialController.text.trim(),
           sleeve: selectedSleeve!,
@@ -1123,9 +1090,7 @@ class VWomenOutfitLogic extends ChangeNotifier {
           colorName: selectedColorName,
           colorHex: selectedColorHex,
           sizeType: sizeType,
-          sizes: sizeType == 'standard'
-              ? selectedSizes.toList()
-              : <String>[],
+          sizes: sizeType == 'standard' ? selectedSizes.toList() : <String>[],
           measurements: measurements,
           material: materialController.text.trim(),
           sleeve: selectedSleeve!,
@@ -1153,9 +1118,7 @@ class VWomenOutfitLogic extends ChangeNotifier {
     token ??= await SessionManager.loadToken();
 
     if (token == null || token.isEmpty) {
-      throw Exception(
-        'Your session has expired. Please log in again.',
-      );
+      throw Exception('Your session has expired. Please log in again.');
     }
 
     return token;

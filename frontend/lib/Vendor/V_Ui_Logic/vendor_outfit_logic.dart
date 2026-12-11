@@ -1,11 +1,9 @@
-
 import 'package:flutter/foundation.dart';
 
 import '../../Common_Screens/session_manager.dart';
 import '../Vendor_API_Routes/vendor_accessories_api_routes.dart';
 import '../Vendor_API_Routes/vendor_outfits_api_routes.dart';
 import '../Vendor_API_Routes/vendor_subscription_api_routes.dart';
-
 
 class VendorOutfitLogic extends ChangeNotifier {
   VendorOutfitLogic();
@@ -17,11 +15,9 @@ class VendorOutfitLogic extends ChangeNotifier {
   List<Map<String, dynamic>> _outfits = [];
   List<Map<String, dynamic>> _accessories = [];
 
-  List<Map<String, dynamic>> get outfits =>
-      List.unmodifiable(_outfits);
+  List<Map<String, dynamic>> get outfits => List.unmodifiable(_outfits);
 
-  List<Map<String, dynamic>> get accessories =>
-      List.unmodifiable(_accessories);
+  List<Map<String, dynamic>> get accessories => List.unmodifiable(_accessories);
 
   // =========================================================
   // LOADING AND ERRORS
@@ -52,8 +48,8 @@ class VendorOutfitLogic extends ChangeNotifier {
     notifyListeners();
   }
   // =========================================================
-// SUBSCRIPTION LIMITS
-// =========================================================
+  // SUBSCRIPTION LIMITS
+  // =========================================================
 
   bool _isLoadingPlanLimits = false;
   bool _hasActiveSubscription = false;
@@ -86,8 +82,7 @@ class VendorOutfitLogic extends ChangeNotifier {
     if (!_planLimitsLoaded || !_hasActiveSubscription) return false;
 
     return _accessoriesUnlimited ||
-        (_accessoriesLimit != null &&
-            accessoryCount < _accessoriesLimit!);
+        (_accessoriesLimit != null && accessoryCount < _accessoriesLimit!);
   }
 
   // =========================================================
@@ -109,14 +104,9 @@ class VendorOutfitLogic extends ChangeNotifier {
     if (query.isEmpty) return _outfits;
 
     return _outfits.where((item) {
-      return [
-        item['name'],
-        item['category'],
-        item['brand'],
-        item['occasion'],
-      ].where((value) => value != null).any(
-            (value) => value.toString().toLowerCase().contains(query),
-      );
+      return [item['name'], item['category'], item['brand'], item['occasion']]
+          .where((value) => value != null)
+          .any((value) => value.toString().toLowerCase().contains(query));
     }).toList();
   }
 
@@ -127,15 +117,15 @@ class VendorOutfitLogic extends ChangeNotifier {
 
     return _accessories.where((item) {
       return [
-        item['name'],
-        item['category'],
-        item['accessory_type'],
-        item['brand'],
-        item['collection'],
-        item['material'],
-      ].where((value) => value != null).any(
-            (value) => value.toString().toLowerCase().contains(query),
-      );
+            item['name'],
+            item['category'],
+            item['accessory_type'],
+            item['brand'],
+            item['collection'],
+            item['material'],
+          ]
+          .where((value) => value != null)
+          .any((value) => value.toString().toLowerCase().contains(query));
     }).toList();
   }
 
@@ -145,14 +135,11 @@ class VendorOutfitLogic extends ChangeNotifier {
 
   int get allCount => _outfits.length;
 
-  int get availableCount =>
-      _outfits.where(_isAvailable).length;
+  int get availableCount => _outfits.where(_isAvailable).length;
 
-  int get unavailableCount =>
-      _outfits.length - availableCount;
+  int get unavailableCount => _outfits.length - availableCount;
 
-  bool _isAvailable(Map<String, dynamic> item) =>
-      item['is_available'] == true;
+  bool _isAvailable(Map<String, dynamic> item) => item['is_available'] == true;
 
   // =========================================================
   // ACCESSORY STATISTICS
@@ -160,14 +147,13 @@ class VendorOutfitLogic extends ChangeNotifier {
 
   int get accessoryCount => _accessories.length;
 
-  int get availableAccessoryCount =>
-      _accessories.where(_isAvailable).length;
+  int get availableAccessoryCount => _accessories.where(_isAvailable).length;
 
   int get unavailableAccessoryCount =>
       _accessories.length - availableAccessoryCount;
   // =========================================================
-// LOAD CURRENT SUBSCRIPTION LIMITS
-// =========================================================
+  // LOAD CURRENT SUBSCRIPTION LIMITS
+  // =========================================================
 
   Future<void> loadSubscriptionLimits() async {
     if (_isLoadingPlanLimits) return;
@@ -179,13 +165,11 @@ class VendorOutfitLogic extends ChangeNotifier {
     try {
       final token = await _getAccessToken();
 
-      final response =
-      await VendorSubscriptionApiRoutes.getCurrentSubscription(
+      final response = await VendorSubscriptionApiRoutes.getCurrentSubscription(
         accessToken: token,
       );
 
-      _hasActiveSubscription =
-          response['has_active_subscription'] == true;
+      _hasActiveSubscription = response['has_active_subscription'] == true;
 
       final subscription = response['subscription'];
 
@@ -198,11 +182,9 @@ class VendorOutfitLogic extends ChangeNotifier {
           subscription['accessories_limit']?.toString() ?? '',
         );
 
-        _outfitsUnlimited =
-            subscription['outfits_unlimited'] == true;
+        _outfitsUnlimited = subscription['outfits_unlimited'] == true;
 
-        _accessoriesUnlimited =
-            subscription['accessories_unlimited'] == true;
+        _accessoriesUnlimited = subscription['accessories_unlimited'] == true;
       } else {
         _outfitsLimit = null;
         _accessoriesLimit = null;
@@ -272,8 +254,7 @@ class VendorOutfitLogic extends ChangeNotifier {
           .map((item) => Map<String, dynamic>.from(item as Map))
           .toList();
     } catch (e) {
-      _accessoriesError =
-          e.toString().replaceFirst('Exception: ', '');
+      _accessoriesError = e.toString().replaceFirst('Exception: ', '');
     } finally {
       _isLoadingAccessories = false;
       notifyListeners();
@@ -284,18 +265,13 @@ class VendorOutfitLogic extends ChangeNotifier {
   // LOAD BOTH COLLECTIONS
   // =========================================================
 
-
   Future<void> loadCollections() async {
     // First load the actual listing counts.
-    await Future.wait([
-      loadOutfits(),
-      loadAccessories(),
-    ]);
+    await Future.wait([loadOutfits(), loadAccessories()]);
 
     // Only after counts are loaded, fetch subscription limits.
     await loadSubscriptionLimits();
   }
-
 
   // =========================================================
   // SESSION
@@ -307,9 +283,7 @@ class VendorOutfitLogic extends ChangeNotifier {
     token ??= await SessionManager.loadToken();
 
     if (token == null || token.isEmpty) {
-      throw Exception(
-        'Your session has expired. Please log in again.',
-      );
+      throw Exception('Your session has expired. Please log in again.');
     }
 
     return token;

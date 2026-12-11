@@ -39,9 +39,7 @@ Route<T> createFadeRoute<T>(Widget page) {
     transitionDuration: const Duration(milliseconds: 1800),
     reverseTransitionDuration: const Duration(milliseconds: 1400),
 
-    transitionsBuilder:
-        (context, animation, secondaryAnimation, child) {
-
+    transitionsBuilder: (context, animation, secondaryAnimation, child) {
       return FadeTransition(
         opacity: CurvedAnimation(
           parent: animation,

@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 
 import '../../app_colors.dart';
@@ -15,8 +14,6 @@ class _VendorBookingsState extends State<VendorBookings>
     with SingleTickerProviderStateMixin {
   late VendorBookingLogic logic;
   late TabController tabController;
-
-
 
   final List<String> categories = [
     'pending',
@@ -50,14 +47,13 @@ class _VendorBookingsState extends State<VendorBookings>
     tabController.dispose();
     super.dispose();
   }
+
   Future<void> showCancellationRestrictionDialog() async {
     await showDialog(
       context: context,
       builder: (dialogContext) => AlertDialog(
         backgroundColor: AppColors.cream,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(20),
-        ),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
         title: const Row(
           children: [
             Icon(Icons.info_outline, color: AppColors.darkBurgundy),
@@ -76,9 +72,9 @@ class _VendorBookingsState extends State<VendorBookings>
         ),
         content: const Text(
           'This booking can no longer be cancelled because it is within '
-              '24 hours of the rental start date.\n\n'
-              'If you have a genuine issue with this booking, please raise '
-              'a support ticket for assistance.',
+          '24 hours of the rental start date.\n\n'
+          'If you have a genuine issue with this booking, please raise '
+          'a support ticket for assistance.',
           style: TextStyle(fontSize: 13, height: 1.5),
         ),
         actions: [
@@ -111,6 +107,7 @@ class _VendorBookingsState extends State<VendorBookings>
       ),
     );
   }
+
   Future<String?> selectRentMethod() async {
     String selectedMethod = 'delivery';
 
@@ -173,8 +170,7 @@ class _VendorBookingsState extends State<VendorBookings>
               ),
               actions: [
                 TextButton(
-                  onPressed: () =>
-                      Navigator.pop(dialogContext),
+                  onPressed: () => Navigator.pop(dialogContext),
                   child: const Text(
                     'Cancel',
                     style: TextStyle(color: AppColors.darkBurgundy),
@@ -186,10 +182,7 @@ class _VendorBookingsState extends State<VendorBookings>
                     foregroundColor: Colors.white,
                   ),
                   onPressed: () {
-                    Navigator.pop(
-                      dialogContext,
-                      selectedMethod,
-                    );
+                    Navigator.pop(dialogContext, selectedMethod);
                   },
                   child: const Text('Confirm & Accept'),
                 ),
@@ -200,6 +193,7 @@ class _VendorBookingsState extends State<VendorBookings>
       },
     );
   }
+
   Widget _rentMethodOption({
     required String title,
     required String subtitle,
@@ -244,18 +238,13 @@ class _VendorBookingsState extends State<VendorBookings>
                   const SizedBox(height: 4),
                   Text(
                     subtitle,
-                    style: const TextStyle(
-                      color: Colors.black54,
-                      fontSize: 11,
-                    ),
+                    style: const TextStyle(color: Colors.black54, fontSize: 11),
                   ),
                 ],
               ),
             ),
             Icon(
-              isSelected
-                  ? Icons.radio_button_checked
-                  : Icons.radio_button_off,
+              isSelected ? Icons.radio_button_checked : Icons.radio_button_off,
               color: isSelected ? AppColors.darkBurgundy : Colors.grey,
             ),
           ],
@@ -265,8 +254,7 @@ class _VendorBookingsState extends State<VendorBookings>
   }
 
   String money(dynamic value) {
-    final amount =
-        double.tryParse(value?.toString() ?? '') ?? 0;
+    final amount = double.tryParse(value?.toString() ?? '') ?? 0;
     return '₹${amount.toStringAsFixed(0)}';
   }
 
@@ -281,6 +269,7 @@ class _VendorBookingsState extends State<VendorBookings>
       return value.toString();
     }
   }
+
   bool canCompleteBooking(dynamic returnDate) {
     if (returnDate == null) return false;
 
@@ -306,9 +295,7 @@ class _VendorBookingsState extends State<VendorBookings>
       barrierDismissible: false,
       builder: (dialogContext) => AlertDialog(
         backgroundColor: AppColors.cream,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(18),
-        ),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
         title: Text(
           title,
           style: const TextStyle(
@@ -323,9 +310,7 @@ class _VendorBookingsState extends State<VendorBookings>
             hintText: 'Enter your reason...',
             filled: true,
             fillColor: Colors.white,
-            border: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(12),
-            ),
+            border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
           ),
         ),
         actions: [
@@ -343,10 +328,7 @@ class _VendorBookingsState extends State<VendorBookings>
             onPressed: () {
               if (controller.text.trim().isEmpty) return;
 
-              Navigator.pop(
-                dialogContext,
-                controller.text.trim(),
-              );
+              Navigator.pop(dialogContext, controller.text.trim());
             },
             child: const Text('Submit'),
           ),
@@ -359,48 +341,39 @@ class _VendorBookingsState extends State<VendorBookings>
     return result;
   }
 
-
-  Future<bool> confirmAction(
-      String title,
-      String message,
-      ) async {
+  Future<bool> confirmAction(String title, String message) async {
     return await showDialog<bool>(
-      context: context,
-      builder: (dialogContext) => AlertDialog(
-        backgroundColor: AppColors.cream,
-        title: Text(
-          title,
-          style: const TextStyle(
-            color: AppColors.burgundy,
-            fontWeight: FontWeight.bold,
-          ),
-        ),
-        content: Text(message),
-        actions: [
-          TextButton(
-            onPressed: () =>
-                Navigator.pop(dialogContext, false),
-            child: const Text('Go back'),
-          ),
-          ElevatedButton(
-            style: ElevatedButton.styleFrom(
-              backgroundColor: AppColors.darkBurgundy,
-              foregroundColor: Colors.white,
+          context: context,
+          builder: (dialogContext) => AlertDialog(
+            backgroundColor: AppColors.cream,
+            title: Text(
+              title,
+              style: const TextStyle(
+                color: AppColors.burgundy,
+                fontWeight: FontWeight.bold,
+              ),
             ),
-            onPressed: () =>
-                Navigator.pop(dialogContext, true),
-            child: const Text('Confirm'),
+            content: Text(message),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.pop(dialogContext, false),
+                child: const Text('Go back'),
+              ),
+              ElevatedButton(
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: AppColors.darkBurgundy,
+                  foregroundColor: Colors.white,
+                ),
+                onPressed: () => Navigator.pop(dialogContext, true),
+                child: const Text('Confirm'),
+              ),
+            ],
           ),
-        ],
-      ),
-    ) ??
+        ) ??
         false;
   }
 
-  Future<void> handleAction(
-      Map<String, dynamic> booking,
-      String action,
-      ) async {
+  Future<void> handleAction(Map<String, dynamic> booking, String action) async {
     final id = booking['id']?.toString() ?? '';
     if (id.isEmpty) return;
 
@@ -412,10 +385,7 @@ class _VendorBookingsState extends State<VendorBookings>
 
         if (rentMethod == null) return;
 
-        success = await logic.acceptBooking(
-          id,
-          rentMethod,
-        );
+        success = await logic.acceptBooking(id, rentMethod);
         break;
 
       case 'reject':
@@ -495,11 +465,7 @@ class _VendorBookingsState extends State<VendorBookings>
     }
   }
 
-  Widget infoRow(
-      IconData icon,
-      String label,
-      String value,
-      ) {
+  Widget infoRow(IconData icon, String label, String value) {
     return Padding(
       padding: const EdgeInsets.only(bottom: 10),
       child: Row(
@@ -509,10 +475,7 @@ class _VendorBookingsState extends State<VendorBookings>
           Expanded(
             child: Text(
               label,
-              style: const TextStyle(
-                fontSize: 12,
-                color: Colors.black54,
-              ),
+              style: const TextStyle(fontSize: 12, color: Colors.black54),
             ),
           ),
           Flexible(
@@ -542,8 +505,7 @@ class _VendorBookingsState extends State<VendorBookings>
             style: TextStyle(
               fontSize: 12,
               color: bold ? AppColors.burgundy : Colors.black54,
-              fontWeight:
-              bold ? FontWeight.bold : FontWeight.normal,
+              fontWeight: bold ? FontWeight.bold : FontWeight.normal,
             ),
           ),
           Text(
@@ -551,8 +513,7 @@ class _VendorBookingsState extends State<VendorBookings>
             style: TextStyle(
               fontSize: 13,
               color: AppColors.burgundy,
-              fontWeight:
-              bold ? FontWeight.bold : FontWeight.w600,
+              fontWeight: bold ? FontWeight.bold : FontWeight.w600,
             ),
           ),
         ],
@@ -561,30 +522,22 @@ class _VendorBookingsState extends State<VendorBookings>
   }
 
   Widget actionButton(
-      String label,
-      VoidCallback onPressed, {
-        bool outlined = false,
-      }) {
+    String label,
+    VoidCallback onPressed, {
+    bool outlined = false,
+  }) {
     return OutlinedButton(
       onPressed: onPressed,
       style: OutlinedButton.styleFrom(
         backgroundColor: outlined ? Colors.white : AppColors.darkBurgundy,
         foregroundColor: outlined ? AppColors.darkBurgundy : Colors.white,
         side: const BorderSide(color: AppColors.darkBurgundy),
-        padding: const EdgeInsets.symmetric(
-          horizontal: 16,
-          vertical: 10,
-        ),
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(10),
-        ),
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
       ),
       child: Text(
         label,
-        style: const TextStyle(
-          fontSize: 12,
-          fontWeight: FontWeight.w600,
-        ),
+        style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600),
       ),
     );
   }
@@ -601,8 +554,7 @@ class _VendorBookingsState extends State<VendorBookings>
         width: 76,
         height: 92,
         fit: BoxFit.cover,
-        errorBuilder: (_, __, ___) =>
-        const SizedBox.shrink(),
+        errorBuilder: (_, __, ___) => const SizedBox.shrink(),
       ),
     );
   }
@@ -610,20 +562,16 @@ class _VendorBookingsState extends State<VendorBookings>
   Widget bookingCard(Map<String, dynamic> booking) {
     final status = booking['status']?.toString() ?? '';
     final name = booking['outfit_name']?.toString() ?? 'Outfit';
-    final customer =
-        booking['customer_name']?.toString() ?? 'Customer';
-    final phone =
-        booking['customer_phone']?.toString() ?? '';
-    final imageUrl =
-    booking['outfit_image_url']?.toString();
+    final customer = booking['customer_name']?.toString() ?? 'Customer';
+    final phone = booking['customer_phone']?.toString() ?? '';
+    final imageUrl = booking['outfit_image_url']?.toString();
 
     final rejectedByMe = status == 'rejected';
     final customerCancelled =
-        status == 'cancelled' &&
-            booking['cancelled_by_role'] == 'customer';
+        status == 'cancelled' && booking['cancelled_by_role'] == 'customer';
     final cancelledByYou =
         status == 'cancelled' &&
-            ['owner', 'vendor'].contains(booking['cancelled_by_role']);
+        ['owner', 'vendor'].contains(booking['cancelled_by_role']);
 
     final outcomeReason = rejectedByMe
         ? booking['rejection_reason']
@@ -646,24 +594,17 @@ class _VendorBookingsState extends State<VendorBookings>
         ],
       ),
       child: Theme(
-        data: Theme.of(context).copyWith(
-          dividerColor: Colors.transparent,
-        ),
+        data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
         child: ExpansionTile(
-          tilePadding: const EdgeInsets.symmetric(
-            horizontal: 14,
-            vertical: 5,
-          ),
-          childrenPadding: const EdgeInsets.fromLTRB(
-            14, 0, 14, 15,
-          ),
+          tilePadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 5),
+          childrenPadding: const EdgeInsets.fromLTRB(14, 0, 14, 15),
           leading: imageUrl != null && imageUrl.trim().isNotEmpty
               ? bookingImage(imageUrl)
               : const Icon(
-            Icons.checkroom_outlined,
-            color: AppColors.darkBurgundy,
-            size: 30,
-          ),
+                  Icons.checkroom_outlined,
+                  color: AppColors.darkBurgundy,
+                  size: 30,
+                ),
           title: Text(
             name,
             maxLines: 1,
@@ -681,10 +622,7 @@ class _VendorBookingsState extends State<VendorBookings>
               children: [
                 Text(
                   customer,
-                  style: const TextStyle(
-                    fontSize: 12,
-                    color: Colors.black54,
-                  ),
+                  style: const TextStyle(fontSize: 12, color: Colors.black54),
                 ),
                 const SizedBox(height: 7),
                 Wrap(
@@ -700,13 +638,13 @@ class _VendorBookingsState extends State<VendorBookings>
                         borderRadius: BorderRadius.circular(20),
                       ),
                       child: Text(
-                          rejectedByMe
-                              ? 'REJECTED BY YOU'
-                              : customerCancelled
-                              ? 'CANCELLED BY CUSTOMER'
-                              : cancelledByYou
-                              ? 'CANCELLED BY YOU'
-                              : status.toUpperCase(),
+                        rejectedByMe
+                            ? 'REJECTED BY YOU'
+                            : customerCancelled
+                            ? 'CANCELLED BY CUSTOMER'
+                            : cancelledByYou
+                            ? 'CANCELLED BY YOU'
+                            : status.toUpperCase(),
                         style: TextStyle(
                           color: statusColor(status),
                           fontSize: 9,
@@ -735,11 +673,7 @@ class _VendorBookingsState extends State<VendorBookings>
             ),
             const SizedBox(height: 12),
             infoRow(Icons.person_outline, 'Customer', customer),
-            infoRow(
-              Icons.phone_outlined,
-              'Phone',
-              phone.isEmpty ? '-' : phone,
-            ),
+            infoRow(Icons.phone_outlined, 'Phone', phone.isEmpty ? '-' : phone),
             const Divider(height: 22),
             Align(
               alignment: Alignment.centerLeft,
@@ -795,11 +729,7 @@ class _VendorBookingsState extends State<VendorBookings>
                     'Security deposit',
                     booking['security_deposit_amount'],
                   ),
-                  amountRow(
-                    'Total paid',
-                    booking['total_amount'],
-                    bold: true,
-                  ),
+                  amountRow('Total paid', booking['total_amount'], bold: true),
                 ],
               ),
             ),
@@ -849,13 +779,10 @@ class _VendorBookingsState extends State<VendorBookings>
                 spacing: 9,
                 runSpacing: 8,
                 children: [
-                  actionButton(
-                    'Accept',
-                        () => handleAction(booking, 'accept'),
-                  ),
+                  actionButton('Accept', () => handleAction(booking, 'accept')),
                   actionButton(
                     'Reject',
-                        () => handleAction(booking, 'reject'),
+                    () => handleAction(booking, 'reject'),
                     outlined: true,
                   ),
                 ],
@@ -869,11 +796,11 @@ class _VendorBookingsState extends State<VendorBookings>
                 children: [
                   actionButton(
                     'Confirm Handover',
-                        () => handleAction(booking, 'handover'),
+                    () => handleAction(booking, 'handover'),
                   ),
                   actionButton(
                     'Cancel Booking',
-                        () => handleAction(booking, 'cancel'),
+                    () => handleAction(booking, 'cancel'),
                     outlined: true,
                   ),
                 ],
@@ -887,7 +814,7 @@ class _VendorBookingsState extends State<VendorBookings>
                   width: double.infinity,
                   child: actionButton(
                     'Complete Booking',
-                        () => handleAction(booking, 'complete'),
+                    () => handleAction(booking, 'complete'),
                   ),
                 )
               else
@@ -901,10 +828,7 @@ class _VendorBookingsState extends State<VendorBookings>
                   ),
                   child: const Text(
                     'The booking can be completed on or after the rental return date.',
-                    style: TextStyle(
-                      color: AppColors.burgundy,
-                      fontSize: 12,
-                    ),
+                    style: TextStyle(color: AppColors.burgundy, fontSize: 12),
                     textAlign: TextAlign.center,
                   ),
                 ),
@@ -941,10 +865,7 @@ class _VendorBookingsState extends State<VendorBookings>
                   : category == 'pending'
                   ? 'No pending requests'
                   : 'No accepted bookings',
-              style: const TextStyle(
-                fontSize: 13,
-                color: Colors.black54,
-              ),
+              style: const TextStyle(fontSize: 13, color: Colors.black54),
             ),
           ],
         ),
@@ -965,132 +886,130 @@ class _VendorBookingsState extends State<VendorBookings>
   @override
   Widget build(BuildContext context) {
     return Material(
-        color: AppColors.cream,
-        child: Container(
-          decoration: const BoxDecoration(
-        image: DecorationImage(
-          image: AssetImage('assets/background/login_bg.png'),
-          fit: BoxFit.cover,
+      color: AppColors.cream,
+      child: Container(
+        decoration: const BoxDecoration(
+          image: DecorationImage(
+            image: AssetImage('assets/background/login_bg.png'),
+            fit: BoxFit.cover,
+          ),
         ),
-      ),
-      child: SafeArea(
-        child: AnimatedBuilder(
-          animation: logic,
-          builder: (context, _) {
-            return Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                const Padding(
-                  padding: EdgeInsets.fromLTRB(20, 20, 20, 16),
-                  child: Text(
-                    'Booking Management',
-                    style: TextStyle(
-                      fontSize: 23,
-                      fontWeight: FontWeight.w700,
-                      color: AppColors.darkBurgundy,
-                    ),
-                  ),
-                ),
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 10),
-                  child: Container(
-                    padding: const EdgeInsets.all(4),
-                    decoration: BoxDecoration(
-                      color: Colors.white.withOpacity(0.9),
-                      borderRadius: BorderRadius.circular(13),
-                      border: Border.all(color: AppColors.gold),
-                    ),
-                    child: TabBar(
-                      controller: tabController,
-                      isScrollable: true,
-
-                      labelPadding: const EdgeInsets.symmetric(horizontal: 10),
-
-                      labelColor: Colors.white,
-                      unselectedLabelColor: AppColors.darkBurgundy,
-
-                      indicatorSize: TabBarIndicatorSize.tab,
-                      indicator: BoxDecoration(
+        child: SafeArea(
+          child: AnimatedBuilder(
+            animation: logic,
+            builder: (context, _) {
+              return Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Padding(
+                    padding: EdgeInsets.fromLTRB(20, 20, 20, 16),
+                    child: Text(
+                      'Booking Management',
+                      style: TextStyle(
+                        fontSize: 23,
+                        fontWeight: FontWeight.w700,
                         color: AppColors.darkBurgundy,
-                        borderRadius: BorderRadius.circular(11),
-                        border: Border.all(
-                          color: AppColors.gold,
-                          width: 0.8,
+                      ),
+                    ),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 10),
+                    child: Container(
+                      padding: const EdgeInsets.all(4),
+                      decoration: BoxDecoration(
+                        color: Colors.white.withOpacity(0.9),
+                        borderRadius: BorderRadius.circular(13),
+                        border: Border.all(color: AppColors.gold),
+                      ),
+                      child: TabBar(
+                        controller: tabController,
+                        isScrollable: true,
+
+                        labelPadding: const EdgeInsets.symmetric(
+                          horizontal: 10,
                         ),
-                      ),
 
-                      dividerColor: Colors.transparent,
+                        labelColor: Colors.white,
+                        unselectedLabelColor: AppColors.darkBurgundy,
 
-                      labelStyle: const TextStyle(
-                        fontSize: 11,
-                        fontWeight: FontWeight.bold,
-                      ),
+                        indicatorSize: TabBarIndicatorSize.tab,
+                        indicator: BoxDecoration(
+                          color: AppColors.darkBurgundy,
+                          borderRadius: BorderRadius.circular(11),
+                          border: Border.all(color: AppColors.gold, width: 0.8),
+                        ),
 
-                      unselectedLabelStyle: const TextStyle(
-                        fontSize: 11,
-                        fontWeight: FontWeight.w600,
-                      ),
+                        dividerColor: Colors.transparent,
 
-                      tabs: tabLabels.map((label) {
-                        return Tab(
-                          height: 46,
-                          child: Padding(
-                            padding: const EdgeInsets.symmetric(horizontal: 7),
-                            child: Text(
-                              label,
-                              textAlign: TextAlign.center,
-                              maxLines: 2,
+                        labelStyle: const TextStyle(
+                          fontSize: 11,
+                          fontWeight: FontWeight.bold,
+                        ),
+
+                        unselectedLabelStyle: const TextStyle(
+                          fontSize: 11,
+                          fontWeight: FontWeight.w600,
+                        ),
+
+                        tabs: tabLabels.map((label) {
+                          return Tab(
+                            height: 46,
+                            child: Padding(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 7,
+                              ),
+                              child: Text(
+                                label,
+                                textAlign: TextAlign.center,
+                                maxLines: 2,
+                              ),
                             ),
+                          );
+                        }).toList(),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 10),
+                  Expanded(
+                    child: logic.isLoading && logic.bookings.isEmpty
+                        ? const Center(
+                            child: CircularProgressIndicator(
+                              color: AppColors.darkBurgundy,
+                            ),
+                          )
+                        : logic.errorMessage != null && logic.bookings.isEmpty
+                        ? Center(
+                            child: Column(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Text(
+                                  logic.errorMessage!,
+                                  textAlign: TextAlign.center,
+                                ),
+                                const SizedBox(height: 12),
+                                ElevatedButton(
+                                  onPressed: logic.loadBookings,
+                                  child: const Text('Retry'),
+                                ),
+                              ],
+                            ),
+                          )
+                        : TabBarView(
+                            controller: tabController,
+                            children: categories.map(bookingList).toList(),
                           ),
-                        );
-                      }).toList(),
-                    )
                   ),
-                ),
-                const SizedBox(height: 10),
-                Expanded(
-                  child: logic.isLoading && logic.bookings.isEmpty
-                      ? const Center(
-                    child: CircularProgressIndicator(
+                  if (logic.isActionLoading)
+                    const LinearProgressIndicator(
                       color: AppColors.darkBurgundy,
+                      minHeight: 2,
                     ),
-                  )
-                      : logic.errorMessage != null &&
-                      logic.bookings.isEmpty
-                      ? Center(
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Text(
-                          logic.errorMessage!,
-                          textAlign: TextAlign.center,
-                        ),
-                        const SizedBox(height: 12),
-                        ElevatedButton(
-                          onPressed: logic.loadBookings,
-                          child: const Text('Retry'),
-                        ),
-                      ],
-                    ),
-                  )
-                      : TabBarView(
-                    controller: tabController,
-                    children: categories
-                        .map(bookingList)
-                        .toList(),
-                  ),
-                ),
-                if (logic.isActionLoading)
-                  const LinearProgressIndicator(
-                    color: AppColors.darkBurgundy,
-                    minHeight: 2,
-                  ),
-              ],
-            );
-          },
+                ],
+              );
+            },
+          ),
         ),
       ),
-        ),
     );
   }
 }

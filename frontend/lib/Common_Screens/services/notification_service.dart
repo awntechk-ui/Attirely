@@ -3,8 +3,7 @@ import 'dart:ui';
 import 'package:awesome_notifications/awesome_notifications.dart';
 
 class NotificationService {
-  static int _id() =>
-      DateTime.now().millisecondsSinceEpoch.remainder(100000);
+  static int _id() => DateTime.now().millisecondsSinceEpoch.remainder(100000);
 
   // ════════════════════════════════════════════════
   // 🛍️ RENTAL NOTIFICATIONS (Core for Attirely)
@@ -37,17 +36,14 @@ class NotificationService {
   }
 
   /// Notify user their rental request was rejected
-  static Future<void> rentalRejected({
-    required String outfitName,
-  }) async {
+  static Future<void> rentalRejected({required String outfitName}) async {
     await AwesomeNotifications().createNotification(
       content: NotificationContent(
         id: _id(),
         channelKey: 'rental_channel',
         actionType: ActionType.Default,
         title: '❌ Rental Unavailable',
-        body:
-        '"$outfitName" is currently unavailable. Browse similar styles!',
+        body: '"$outfitName" is currently unavailable. Browse similar styles!',
         payload: {'route': '/rentals'},
         notificationLayout: NotificationLayout.Default,
         color: const Color(0xFF8E2945),
@@ -105,8 +101,7 @@ class NotificationService {
         channelKey: 'rental_channel',
         actionType: ActionType.Default,
         title: '⏰ Return Reminder',
-        body:
-        'Please return "$outfitName" by ${_formatDate(returnDate)}.',
+        body: 'Please return "$outfitName" by ${_formatDate(returnDate)}.',
         payload: {'route': '/rentals'},
         notificationLayout: NotificationLayout.Default,
         color: const Color(0xFF8E2945),
@@ -118,9 +113,7 @@ class NotificationService {
   // 🛒 CART NOTIFICATIONS
   // ════════════════════════════════════════════════
 
-  static Future<void> itemAddedToCart({
-    required String outfitName,
-  }) async {
+  static Future<void> itemAddedToCart({required String outfitName}) async {
     await AwesomeNotifications().createNotification(
       content: NotificationContent(
         id: _id(),
@@ -191,8 +184,7 @@ class NotificationService {
   // ════════════════════════════════════════════════
   // ❌ CANCEL
   // ════════════════════════════════════════════════
-  static Future<void> cancelAll() async =>
-      AwesomeNotifications().cancelAll();
+  static Future<void> cancelAll() async => AwesomeNotifications().cancelAll();
 
   static Future<void> cancelById(int id) async =>
       AwesomeNotifications().cancel(id);

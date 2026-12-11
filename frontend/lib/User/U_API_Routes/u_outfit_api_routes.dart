@@ -1,4 +1,3 @@
-
 import 'dart:convert';
 
 import 'package:http/http.dart' as http;
@@ -7,9 +6,7 @@ import '../../app_config.dart';
 
 class UOutfitApiRoutes {
   static Future<List<Map<String, dynamic>>> getCatalogue() async {
-    final uri = Uri.parse(
-      '${AppConfig.baseUrl}/uoutfits/catalogue',
-    );
+    final uri = Uri.parse('${AppConfig.baseUrl}/uoutfits/catalogue');
 
     final response = await http.get(
       uri,
@@ -62,39 +59,34 @@ class UOutfitApiRoutes {
   }
 
   // ============================================================
-// GET OUTFITS FROM A PARTICULAR VENDOR
-// ============================================================
+  // GET OUTFITS FROM A PARTICULAR VENDOR
+  // ============================================================
 
-  static Future<List<Map<String, dynamic>>> getVendorOutfits({required String vendorId, String? excludeOutfitId,}) async {
+  static Future<List<Map<String, dynamic>>> getVendorOutfits({
+    required String vendorId,
+    String? excludeOutfitId,
+  }) async {
     final queryParams = <String, String>{};
 
-    if (excludeOutfitId != null &&
-        excludeOutfitId.isNotEmpty) {
+    if (excludeOutfitId != null && excludeOutfitId.isNotEmpty) {
       queryParams['exclude_outfit_id'] = excludeOutfitId;
     }
 
     final uri = Uri.parse(
       '${AppConfig.baseUrl}/uoutfits/vendor/'
-          '${Uri.encodeComponent(vendorId)}',
-    ).replace(
-      queryParameters:
-      queryParams.isEmpty ? null : queryParams,
-    );
+      '${Uri.encodeComponent(vendorId)}',
+    ).replace(queryParameters: queryParams.isEmpty ? null : queryParams);
 
     final response = await http.get(
       uri,
-      headers: {
-        'Accept': 'application/json',
-      },
+      headers: {'Accept': 'application/json'},
     );
 
     final decoded = _decodeResponse(response.body);
 
-    if (response.statusCode < 200 ||
-        response.statusCode >= 300) {
+    if (response.statusCode < 200 || response.statusCode >= 300) {
       throw Exception(
-        decoded['detail']?.toString() ??
-            'Failed to load vendor outfits.',
+        decoded['detail']?.toString() ?? 'Failed to load vendor outfits.',
       );
     }
 
@@ -104,9 +96,7 @@ class UOutfitApiRoutes {
 
     return outfits
         .whereType<Map>()
-        .map(
-          (item) => Map<String, dynamic>.from(item),
-    )
+        .map((item) => Map<String, dynamic>.from(item))
         .toList();
   }
 

@@ -70,8 +70,7 @@ class NotificationController {
 
   // ─── Request Permission ────────────────────────────────
   static Future<void> requestPermissions(BuildContext context) async {
-    final isAllowed =
-    await AwesomeNotifications().isNotificationAllowed();
+    final isAllowed = await AwesomeNotifications().isNotificationAllowed();
 
     if (!isAllowed && context.mounted) {
       await showDialog(
@@ -82,8 +81,7 @@ class NotificationController {
           ),
           title: const Row(
             children: [
-              Icon(Icons.notifications_active_rounded,
-                  color: burgundy),
+              Icon(Icons.notifications_active_rounded, color: burgundy),
               SizedBox(width: 10),
               Text(
                 'Stay Updated!',
@@ -96,7 +94,7 @@ class NotificationController {
           ),
           content: const Text(
             'Allow Attirely to send you notifications for '
-                'rental updates, new arrivals, and exclusive offers.',
+            'rental updates, new arrivals, and exclusive offers.',
             style: TextStyle(fontSize: 13, height: 1.5),
           ),
           actions: [
@@ -130,28 +128,29 @@ class NotificationController {
 
   // ─── Listeners ─────────────────────────────────────────
   @pragma('vm:entry-point')
-  static Future<void> onActionReceivedMethod(
-      ReceivedAction action) async {
+  static Future<void> onActionReceivedMethod(ReceivedAction action) async {
     debugPrint('🔔 Tapped: ${action.title} | Key: ${action.buttonKeyPressed}');
     debugPrint('📦 Payload: ${action.payload}');
   }
 
   @pragma('vm:entry-point')
   static Future<void> onNotificationCreatedMethod(
-      ReceivedNotification notification) async {
+    ReceivedNotification notification,
+  ) async {
     debugPrint('🆕 Created: ${notification.title}');
   }
 
   @pragma('vm:entry-point')
   static Future<void> onNotificationDisplayedMethod(
-      ReceivedNotification notification) async {
+    ReceivedNotification notification,
+  ) async {
     debugPrint('📢 Displayed: ${notification.title}');
   }
 
   @pragma('vm:entry-point')
   static Future<void> onDismissActionReceivedMethod(
-      ReceivedAction action) async {
+    ReceivedAction action,
+  ) async {
     debugPrint('❌ Dismissed: ${action.title}');
   }
 }
-

@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 
 import '../../../app_colors.dart';
@@ -7,13 +6,8 @@ class OutfitHorizontalCard extends StatelessWidget {
   final Map<String, dynamic> outfit;
   final VoidCallback? onTap;
 
-  const OutfitHorizontalCard({
-    super.key,
-    required this.outfit,
-    this.onTap,
-  });
+  const OutfitHorizontalCard({super.key, required this.outfit, this.onTap});
 
- 
   static const Color pale = Color(0xFFF2E5E8);
 
   String _textValue(List<String> keys, {String fallback = ''}) {
@@ -61,21 +55,21 @@ class OutfitHorizontalCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final name = _textValue(
-      ['name', 'title', 'outfit_name'],
-      fallback: 'Rental Outfit',
-    );
+    final name = _textValue([
+      'name',
+      'title',
+      'outfit_name',
+    ], fallback: 'Rental Outfit');
 
     final price = _numberValue(['rental_price', 'rentalPrice', 'price']);
     final mrp = _numberValue(['original_price', 'mrp', 'originalPrice']);
-    final discount = _numberValue([
-      'discount_percentage',
-      'discount_percent',
-    ]);
+    final discount = _numberValue(['discount_percentage', 'discount_percent']);
 
     final imageUrl = _imageUrl;
-    final width = ((MediaQuery.of(context).size.width - 40 - 20) / 2.5)
-        .clamp(112.0, 150.0);
+    final width = ((MediaQuery.of(context).size.width - 40 - 20) / 2.5).clamp(
+      112.0,
+      150.0,
+    );
 
     return Material(
       color: AppColors.cream,
@@ -109,33 +103,33 @@ class OutfitHorizontalCard extends StatelessWidget {
                   children: [
                     imageUrl == null
                         ? Image.asset(
-                      'assets/images/dummy.png',
-                      fit: BoxFit.cover,
-                      errorBuilder: (_, __, ___) => Container(
-                        color: pale,
-                        child: const Icon(
-                          Icons.checkroom_rounded,
-                          color: AppColors.darkBurgundy,
-                          size: 38,
-                        ),
-                      ),
-                    )
+                            'assets/images/dummy.png',
+                            fit: BoxFit.cover,
+                            errorBuilder: (_, __, ___) => Container(
+                              color: pale,
+                              child: const Icon(
+                                Icons.checkroom_rounded,
+                                color: AppColors.darkBurgundy,
+                                size: 38,
+                              ),
+                            ),
+                          )
                         : Image.network(
-                      imageUrl,
-                      fit: BoxFit.cover,
-                      errorBuilder: (_, __, ___) => Image.asset(
-                        'assets/images/dummy.png',
-                        fit: BoxFit.cover,
-                        errorBuilder: (_, __, ___) => Container(
-                          color: pale,
-                          child: const Icon(
-                            Icons.checkroom_rounded,
-                            color: AppColors.darkBurgundy,
-                            size: 38,
+                            imageUrl,
+                            fit: BoxFit.cover,
+                            errorBuilder: (_, __, ___) => Image.asset(
+                              'assets/images/dummy.png',
+                              fit: BoxFit.cover,
+                              errorBuilder: (_, __, ___) => Container(
+                                color: pale,
+                                child: const Icon(
+                                  Icons.checkroom_rounded,
+                                  color: AppColors.darkBurgundy,
+                                  size: 38,
+                                ),
+                              ),
+                            ),
                           ),
-                        ),
-                      ),
-                    ),
                     if (discount != null && discount > 0)
                       Positioned(
                         top: 8,

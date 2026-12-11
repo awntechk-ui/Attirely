@@ -1,4 +1,3 @@
-
 import 'dart:io';
 
 import 'package:flutter/material.dart';
@@ -7,7 +6,7 @@ import 'package:image_picker/image_picker.dart';
 import '../../Common_Screens/session_manager.dart';
 import '../Vendor_API_Routes/vendor_outfits_api_routes.dart';
 
-class VMenOutfitLogic  extends ChangeNotifier {
+class VMenOutfitLogic extends ChangeNotifier {
   // Form controllers
   final nameController = TextEditingController();
   final descriptionController = TextEditingController();
@@ -18,7 +17,7 @@ class VMenOutfitLogic  extends ChangeNotifier {
   int rentalPercentage = 15;
   int securityDepositPercentage = 40;
 
-  VMenOutfitLogic () {
+  VMenOutfitLogic() {
     mrpController.addListener(_handlePricingChanged);
   }
 
@@ -26,11 +25,9 @@ class VMenOutfitLogic  extends ChangeNotifier {
     notifyListeners();
   }
 
-  double? get mrpValue =>
-      double.tryParse(mrpController.text.trim());
+  double? get mrpValue => double.tryParse(mrpController.text.trim());
 
-  double get calculatedRentalPrice =>
-      (mrpValue ?? 0) * rentalPercentage / 100;
+  double get calculatedRentalPrice => (mrpValue ?? 0) * rentalPercentage / 100;
 
   double get calculatedSecurityDeposit =>
       (mrpValue ?? 0) * securityDepositPercentage / 100;
@@ -101,12 +98,7 @@ class VMenOutfitLogic  extends ChangeNotifier {
       'Dhoti Set',
       'Pathani Suit',
     ],
-    'Ethnic': [
-      'Kurta',
-      'Kurta Pyjama',
-      'Angavastram Set',
-      'Veshti Set',
-    ],
+    'Ethnic': ['Kurta', 'Kurta Pyjama', 'Angavastram Set', 'Veshti Set'],
     'Indo-Western': [
       'Indo-Western Sherwani',
       'Jacket Kurta Set',
@@ -119,13 +111,7 @@ class VMenOutfitLogic  extends ChangeNotifier {
       'Tuxedo',
       'Formal Shirt & Trouser',
     ],
-    'Western': [
-      'Shirt',
-      'T-Shirt',
-      'Jeans',
-      'Trousers',
-      'Jacket',
-    ],
+    'Western': ['Shirt', 'T-Shirt', 'Jeans', 'Trousers', 'Jacket'],
     'Casual': [
       'Casual Shirt',
       'Polo T-Shirt',
@@ -227,15 +213,7 @@ class VMenOutfitLogic  extends ChangeNotifier {
     'Other',
   ];
 
-  final List<String> sizes = const [
-    'XS',
-    'S',
-    'M',
-    'L',
-    'XL',
-    'XXL',
-    'XXXL',
-  ];
+  final List<String> sizes = const ['XS', 'S', 'M', 'L', 'XL', 'XXL', 'XXXL'];
 
   final List<Map<String, dynamic>> colors = const [
     {'name': 'Black', 'color': Color(0xFF171717)},
@@ -264,9 +242,7 @@ class VMenOutfitLogic  extends ChangeNotifier {
     final remaining = maxPhotos - photos.length;
     if (remaining <= 0) return;
 
-    final picked = await _picker.pickMultiImage(
-      imageQuality: 85,
-    );
+    final picked = await _picker.pickMultiImage(imageQuality: 85);
 
     for (final image in picked.take(remaining)) {
       photos.add(File(image.path));
@@ -349,9 +325,7 @@ class VMenOutfitLogic  extends ChangeNotifier {
       return 'Please enter chest, waist and garment length.';
     }
 
-    final mrp = double.tryParse(
-      mrpController.text.trim(),
-    );
+    final mrp = double.tryParse(mrpController.text.trim());
 
     if (mrp == null || mrp <= 0) {
       return 'Enter a valid MRP greater than zero.';
@@ -437,9 +411,7 @@ class VMenOutfitLogic  extends ChangeNotifier {
         securityDepositPercentage: securityDepositPercentage,
         colorName: selectedColorName ?? '',
         colorHex: '#$colorHex',
-        sizeType: sizeMode == 'Standard sizes'
-            ? 'standard'
-            : 'measurements',
+        sizeType: sizeMode == 'Standard sizes' ? 'standard' : 'measurements',
         sizes: sizeMode == 'Standard sizes'
             ? selectedSizes.toList()
             : <String>[],

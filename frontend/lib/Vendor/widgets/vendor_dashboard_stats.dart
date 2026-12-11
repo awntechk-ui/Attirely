@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 
 import '../../app_colors.dart';
@@ -18,7 +17,6 @@ class VendorDashboardStats extends StatelessWidget {
     required this.totalAccessories,
     required this.totalListings,
   });
-
 
   @override
   Widget build(BuildContext context) {
@@ -147,18 +145,14 @@ class VendorDashboardStats extends StatelessWidget {
     );
   }
 
-
-
-
   Widget _statTile(
-      double width,
-      double height,
-      int value,
-      String label,
-      IconData icon, {
-        bool alignRight = false,
-      }
-  ) {
+    double width,
+    double height,
+    int value,
+    String label,
+    IconData icon, {
+    bool alignRight = false,
+  }) {
     return Container(
       width: width,
       height: height,
@@ -166,9 +160,7 @@ class VendorDashboardStats extends StatelessWidget {
       decoration: BoxDecoration(
         color: const Color(0xFFFFFCF8).withOpacity(0.98),
         borderRadius: BorderRadius.circular(17),
-        border: Border.all(
-          color: const Color(0xFFE9D8B0),
-        ),
+        border: Border.all(color: const Color(0xFFE9D8B0)),
         boxShadow: [
           BoxShadow(
             color: const Color(0xFF4C1026).withOpacity(0.10),
@@ -178,10 +170,10 @@ class VendorDashboardStats extends StatelessWidget {
         ],
       ),
       child: Column(
-  crossAxisAlignment: alignRight
-  ? CrossAxisAlignment.end
-      : CrossAxisAlignment.start,
-  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        crossAxisAlignment: alignRight
+            ? CrossAxisAlignment.end
+            : CrossAxisAlignment.start,
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           Container(
             width: 30,
@@ -190,11 +182,7 @@ class VendorDashboardStats extends StatelessWidget {
               color: const Color(0xFFE9D8B0).withOpacity(0.55),
               borderRadius: BorderRadius.circular(9),
             ),
-            child: Icon(
-              icon,
-              color: AppColors.darkBurgundy,
-              size: 18,
-            ),
+            child: Icon(icon, color: AppColors.darkBurgundy, size: 18),
           ),
           Text(
             '$value',
@@ -206,7 +194,7 @@ class VendorDashboardStats extends StatelessWidget {
           ),
           Text(
             label,
-  textAlign: alignRight ? TextAlign.right : TextAlign.left,
+            textAlign: alignRight ? TextAlign.right : TextAlign.left,
             maxLines: 2,
             overflow: TextOverflow.ellipsis,
             style: const TextStyle(

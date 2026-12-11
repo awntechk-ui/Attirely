@@ -1,9 +1,7 @@
-
 import 'package:flutter/material.dart';
 
 import '../../app_colors.dart';
 import '../U_Ui_Logic/my_trials_logic.dart';
-
 
 class MyTrialsPage extends StatefulWidget {
   const MyTrialsPage({super.key});
@@ -129,34 +127,40 @@ class _MyTrialsPageState extends State<MyTrialsPage> {
                     ),
                   ),
                   const SizedBox(height: 8),
-                  _detailLine('Brand',
-                      outfit['brand']?.toString() ?? '—'),
-                  _detailLine('Vendor',
-                      vendor['store_name']?.toString() ?? '—'),
+                  _detailLine('Brand', outfit['brand']?.toString() ?? '—'),
+                  _detailLine(
+                    'Vendor',
+                    vendor['store_name']?.toString() ?? '—',
+                  ),
                   _detailLine('Status', _titleCase(status)),
-                  _detailLine('Size',
-                      trial['selected_size']?.toString() ?? '—'),
-                  _detailLine('Trial date',
-                      logic.dateLabel(trial['preferred_trial_date'])),
-                  _detailLine('Time slot',
-                      trial['preferred_time_slot']?.toString() ?? '—'),
-                  _detailLine('Trial method',
-                      trial['trial_method']?.toString() ?? 'Not confirmed'),
+                  _detailLine(
+                    'Size',
+                    trial['selected_size']?.toString() ?? '—',
+                  ),
+                  _detailLine(
+                    'Trial date',
+                    logic.dateLabel(trial['preferred_trial_date']),
+                  ),
+                  _detailLine(
+                    'Time slot',
+                    trial['preferred_time_slot']?.toString() ?? '—',
+                  ),
+                  _detailLine(
+                    'Trial method',
+                    trial['trial_method']?.toString() ?? 'Not confirmed',
+                  ),
                   _detailLine('Address', logic.addressOf(trial)),
-                  _detailLine('Trial charge',
-                      logic.money(trial['trial_fee'])),
-                  _detailLine('Platform fee',
-                      logic.money(trial['platform_fee'])),
-                  _detailLine('Total paid',
-                      logic.money(trial['trial_amount'])),
+                  _detailLine('Trial charge', logic.money(trial['trial_fee'])),
+                  _detailLine(
+                    'Platform fee',
+                    logic.money(trial['platform_fee']),
+                  ),
+                  _detailLine('Total paid', logic.money(trial['trial_amount'])),
                   if ((trial['rejection_reason'] ?? '')
                       .toString()
                       .trim()
                       .isNotEmpty)
-                    _detailLine(
-                      'Reason',
-                      trial['rejection_reason'].toString(),
-                    ),
+                    _detailLine('Reason', trial['rejection_reason'].toString()),
                   const SizedBox(height: 18),
                   SizedBox(
                     width: double.infinity,
@@ -186,13 +190,16 @@ class _MyTrialsPageState extends State<MyTrialsPage> {
         children: [
           SizedBox(
             width: 112,
-            child: Text(label,
-                style: const TextStyle(color: muted, fontSize: 12)),
+            child: Text(
+              label,
+              style: const TextStyle(color: muted, fontSize: 12),
+            ),
           ),
           Expanded(
-            child: Text(value,
-                style: const TextStyle(
-                    fontSize: 12, fontWeight: FontWeight.w500)),
+            child: Text(
+              value,
+              style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w500),
+            ),
           ),
         ],
       ),
@@ -241,9 +248,7 @@ class _MyTrialsPageState extends State<MyTrialsPage> {
                 onPressed: () {
                   showSearch(
                     context: context,
-                    delegate: _TrailSearchDelegate(
-                      onSearch: logic.setSearch,
-                    ),
+                    delegate: _TrailSearchDelegate(onSearch: logic.setSearch),
                   );
                 },
                 icon: const Icon(Icons.search, color: AppColors.darkBurgundy),
@@ -299,8 +304,7 @@ class _MyTrialsPageState extends State<MyTrialsPage> {
                   padding: const EdgeInsets.symmetric(horizontal: 16),
                   scrollDirection: Axis.horizontal,
                   itemCount: logic.filters.length,
-                  separatorBuilder: (_, __) =>
-                  const SizedBox(width: 7),
+                  separatorBuilder: (_, __) => const SizedBox(width: 7),
                   itemBuilder: (context, index) {
                     final filter = logic.filters[index];
                     final selected = logic.selectedFilter == filter;
@@ -314,10 +318,14 @@ class _MyTrialsPageState extends State<MyTrialsPage> {
                           vertical: 8,
                         ),
                         decoration: BoxDecoration(
-                          color: selected ? AppColors.darkBurgundy : Colors.white,
+                          color: selected
+                              ? AppColors.darkBurgundy
+                              : Colors.white,
                           borderRadius: BorderRadius.circular(20),
                           border: Border.all(
-                            color: selected ? AppColors.darkBurgundy : AppColors.gold,
+                            color: selected
+                                ? AppColors.darkBurgundy
+                                : AppColors.gold,
                           ),
                         ),
                         child: Row(
@@ -326,7 +334,9 @@ class _MyTrialsPageState extends State<MyTrialsPage> {
                               filter,
                               style: TextStyle(
                                 fontSize: 10,
-                                color: selected ? Colors.white : AppColors.darkBurgundy,
+                                color: selected
+                                    ? Colors.white
+                                    : AppColors.darkBurgundy,
                                 fontWeight: FontWeight.w600,
                               ),
                             ),
@@ -349,9 +359,7 @@ class _MyTrialsPageState extends State<MyTrialsPage> {
                 ),
               ),
               const SizedBox(height: 7),
-              Expanded(
-                child: _buildBody(),
-              ),
+              Expanded(child: _buildBody()),
             ],
           ),
         );
@@ -384,8 +392,7 @@ class _MyTrialsPageState extends State<MyTrialsPage> {
           physics: const AlwaysScrollableScrollPhysics(),
           children: const [
             SizedBox(height: 110),
-            Icon(Icons.event_note_outlined,
-                size: 48, color: Color(0xFFC9AEB2)),
+            Icon(Icons.event_note_outlined, size: 48, color: Color(0xFFC9AEB2)),
             SizedBox(height: 14),
             Center(
               child: Text(
@@ -449,8 +456,7 @@ class _MyTrialsPageState extends State<MyTrialsPage> {
                 ),
               ),
               Container(
-                padding: const EdgeInsets.symmetric(
-                    horizontal: 9, vertical: 4),
+                padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
                 decoration: BoxDecoration(
                   color: const Color(0xFFF1ECE9),
                   borderRadius: BorderRadius.circular(15),
@@ -478,32 +484,31 @@ class _MyTrialsPageState extends State<MyTrialsPage> {
     final outfit = logic.outfitOf(trial);
     final vendor = logic.vendorOf(trial);
 
-    final status = (trial['status'] ?? 'pending')
-        .toString()
-        .toLowerCase();
+    final status = (trial['status'] ?? 'pending').toString().toLowerCase();
 
     final statusColor = _statusColor(status);
     final statusBg = _statusBackground(status);
 
-    final name = outfit['name']?.toString() ??
+    final name =
+        outfit['name']?.toString() ??
         trial['outfit_name']?.toString() ??
         'Outfit';
 
-    final brand = outfit['brand']?.toString() ??
+    final brand =
+        outfit['brand']?.toString() ??
         vendor['store_name']?.toString() ??
         'Attirely';
 
     final image = logic.imageOf(trial);
     final price = logic.money(outfit['rental_price']);
-    final mrp = outfit['mrp'] == null
-        ? ''
-        : logic.money(outfit['mrp']);
+    final mrp = outfit['mrp'] == null ? '' : logic.money(outfit['mrp']);
 
     final fee = logic.money(trial['trial_fee']);
     final platform = logic.money(trial['platform_fee']);
     final total = logic.money(trial['trial_amount']);
 
-    final refund = trial['refund_amount'] ??
+    final refund =
+        trial['refund_amount'] ??
         (status == 'pending' || status == 'accepted' ? 150 : 0);
 
     return Container(
@@ -526,8 +531,7 @@ class _MyTrialsPageState extends State<MyTrialsPage> {
           Row(
             children: [
               Container(
-                padding: const EdgeInsets.symmetric(
-                    horizontal: 8, vertical: 4),
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                 decoration: BoxDecoration(
                   color: statusBg,
                   borderRadius: BorderRadius.circular(20),
@@ -584,23 +588,23 @@ class _MyTrialsPageState extends State<MyTrialsPage> {
                       height: 108,
                       child: image.isEmpty
                           ? Container(
-                        color: const Color(0xFFF5ECEA),
-                        child: const Icon(
-                          Icons.checkroom,
-                          color: AppColors.darkBurgundy,
-                        ),
-                      )
+                              color: const Color(0xFFF5ECEA),
+                              child: const Icon(
+                                Icons.checkroom,
+                                color: AppColors.darkBurgundy,
+                              ),
+                            )
                           : Image.network(
-                        image,
-                        fit: BoxFit.cover,
-                        errorBuilder: (_, __, ___) => Container(
-                          color: const Color(0xFFF5ECEA),
-                          child: const Icon(
-                            Icons.broken_image_outlined,
-                            color: AppColors.darkBurgundy,
-                          ),
-                        ),
-                      ),
+                              image,
+                              fit: BoxFit.cover,
+                              errorBuilder: (_, __, ___) => Container(
+                                color: const Color(0xFFF5ECEA),
+                                child: const Icon(
+                                  Icons.broken_image_outlined,
+                                  color: AppColors.darkBurgundy,
+                                ),
+                              ),
+                            ),
                     ),
                   ),
                   Positioned(
@@ -608,7 +612,9 @@ class _MyTrialsPageState extends State<MyTrialsPage> {
                     bottom: 3,
                     child: Container(
                       padding: const EdgeInsets.symmetric(
-                          horizontal: 5, vertical: 2),
+                        horizontal: 5,
+                        vertical: 2,
+                      ),
                       color: Colors.white.withOpacity(.92),
                       child: Text(
                         'Size ${trial['selected_size'] ?? '—'}',
@@ -672,7 +678,7 @@ class _MyTrialsPageState extends State<MyTrialsPage> {
                     _smallInfo(
                       Icons.calendar_month_outlined,
                       '${logic.dateLabel(trial['preferred_trial_date'])}  •  '
-                          '${trial['preferred_time_slot'] ?? 'Time not set'}',
+                      '${trial['preferred_time_slot'] ?? 'Time not set'}',
                     ),
                     const SizedBox(height: 5),
                     _smallInfo(
@@ -692,8 +698,7 @@ class _MyTrialsPageState extends State<MyTrialsPage> {
           else if (status == 'completed')
             _completedBox(trial),
           Container(
-            padding: const EdgeInsets.symmetric(
-                horizontal: 8, vertical: 8),
+            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
             decoration: const BoxDecoration(
               color: Color(0xFFFAF7F4),
               borderRadius: BorderRadius.all(Radius.circular(5)),
@@ -703,21 +708,31 @@ class _MyTrialsPageState extends State<MyTrialsPage> {
               runSpacing: 5,
               crossAxisAlignment: WrapCrossAlignment.center,
               children: [
-                Text('Trail: $fee',
-                    style: const TextStyle(fontSize: 9, color: muted)),
+                Text(
+                  'Trail: $fee',
+                  style: const TextStyle(fontSize: 9, color: muted),
+                ),
                 const Text('|', style: TextStyle(color: muted)),
-                Text('Platform: $platform',
-                    style: const TextStyle(fontSize: 9, color: muted)),
+                Text(
+                  'Platform: $platform',
+                  style: const TextStyle(fontSize: 9, color: muted),
+                ),
                 const Text('|', style: TextStyle(color: muted)),
-                Text('Paid: $total',
-                    style: const TextStyle(
-                        fontSize: 9, fontWeight: FontWeight.bold)),
+                Text(
+                  'Paid: $total',
+                  style: const TextStyle(
+                    fontSize: 9,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
                 if (status == 'rejected' ||
                     status == 'pending' ||
                     status == 'accepted')
                   Container(
                     padding: const EdgeInsets.symmetric(
-                        horizontal: 7, vertical: 5),
+                      horizontal: 7,
+                      vertical: 5,
+                    ),
                     decoration: BoxDecoration(
                       color: const Color(0xFFEAF5EE),
                       borderRadius: BorderRadius.circular(4),
@@ -743,7 +758,9 @@ class _MyTrialsPageState extends State<MyTrialsPage> {
                 foregroundColor: AppColors.darkBurgundy,
                 side: const BorderSide(color: Color(0xFFD8BFC3)),
                 padding: const EdgeInsets.symmetric(
-                    horizontal: 14, vertical: 5),
+                  horizontal: 14,
+                  vertical: 5,
+                ),
                 minimumSize: Size.zero,
                 tapTargetSize: MaterialTapTargetSize.shrinkWrap,
               ),
@@ -777,11 +794,9 @@ class _MyTrialsPageState extends State<MyTrialsPage> {
   }
 
   Widget _rejectionBox(Map<String, dynamic> trial) {
-    final reason =
-        trial['rejection_reason']?.toString().trim() ?? '';
+    final reason = trial['rejection_reason']?.toString().trim() ?? '';
 
-    final refundStatus =
-        trial['refund_status']?.toString() ?? 'pending';
+    final refundStatus = trial['refund_status']?.toString() ?? 'pending';
 
     final refundAmount = trial['refund_amount'] ?? 150;
 
@@ -848,17 +863,16 @@ class _MyTrialsPageState extends State<MyTrialsPage> {
       child: const Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(Icons.verified_user_outlined,
-              size: 16, color: AppColors.darkBurgundy),
+          Icon(
+            Icons.verified_user_outlined,
+            size: 16,
+            color: AppColors.darkBurgundy,
+          ),
           SizedBox(width: 9),
           Expanded(
             child: Text(
               'Attirely Guarantee: The ₹150 refundable amount is subject to our trial cancellation and rejection policy. The ₹50 platform fee is non-refundable once scheduled.',
-              style: TextStyle(
-                fontSize: 9,
-                height: 1.5,
-                color: muted,
-              ),
+              style: TextStyle(fontSize: 9, height: 1.5, color: muted),
             ),
           ),
         ],
@@ -881,13 +895,19 @@ class _MyTrialsPageState extends State<MyTrialsPage> {
           children: [
             Icon(icon, size: 48, color: AppColors.darkBurgundy),
             const SizedBox(height: 12),
-            Text(title,
-                style: const TextStyle(
-                    color: AppColors.darkBurgundy, fontWeight: FontWeight.bold)),
+            Text(
+              title,
+              style: const TextStyle(
+                color: AppColors.darkBurgundy,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
             const SizedBox(height: 7),
-            Text(subtitle,
-                textAlign: TextAlign.center,
-                style: const TextStyle(color: muted, fontSize: 11)),
+            Text(
+              subtitle,
+              textAlign: TextAlign.center,
+              style: const TextStyle(color: muted, fontSize: 11),
+            ),
             const SizedBox(height: 15),
             ElevatedButton(
               onPressed: onPressed,
@@ -927,7 +947,7 @@ class _MyTrialsPageState extends State<MyTrialsPage> {
               ),
               const SizedBox(height: 12),
               ...logic.filters.map(
-                    (filter) => ListTile(
+                (filter) => ListTile(
                   contentPadding: EdgeInsets.zero,
                   title: Text(filter),
                   trailing: logic.selectedFilter == filter

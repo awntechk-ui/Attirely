@@ -1,4 +1,3 @@
-
 import 'package:flutter/foundation.dart';
 
 import '../U_API_Routes/u_outfit_api_routes.dart';
@@ -15,23 +14,25 @@ class UserRentalsLogic extends ChangeNotifier {
   List<Map<String, dynamic>> get outfits => List.unmodifiable(_outfits);
 
   List<String> get categories {
-    final values = _outfits
-        .map((item) => item['category']?.toString().trim() ?? '')
-        .where((value) => value.isNotEmpty)
-        .toSet()
-        .toList()
-      ..sort();
+    final values =
+        _outfits
+            .map((item) => item['category']?.toString().trim() ?? '')
+            .where((value) => value.isNotEmpty)
+            .toSet()
+            .toList()
+          ..sort();
 
     return ['All', ...values];
   }
 
   List<String> get genders {
-    final values = _outfits
-        .map((item) => item['gender']?.toString().trim() ?? '')
-        .where((value) => value.isNotEmpty)
-        .toSet()
-        .toList()
-      ..sort();
+    final values =
+        _outfits
+            .map((item) => item['gender']?.toString().trim() ?? '')
+            .where((value) => value.isNotEmpty)
+            .toSet()
+            .toList()
+          ..sort();
 
     return ['All', ...values];
   }
@@ -41,10 +42,11 @@ class UserRentalsLogic extends ChangeNotifier {
       final category = outfit['category']?.toString() ?? '';
       final gender = outfit['gender']?.toString() ?? '';
 
-      final categoryMatches = selectedCategory == 'All' ||
-          category == selectedCategory;
+      final categoryMatches =
+          selectedCategory == 'All' || category == selectedCategory;
 
-      final genderMatches = selectedGender == 'All' ||
+      final genderMatches =
+          selectedGender == 'All' ||
           gender.toLowerCase() == selectedGender.toLowerCase();
 
       return categoryMatches && genderMatches;

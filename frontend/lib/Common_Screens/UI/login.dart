@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../app_colors.dart';
+import '../../core/app_dimensions.dart';
 import '../UI_Logic/login_logic.dart';
 import '../../app_routes.dart';
 
@@ -16,15 +17,6 @@ class _LoginPageState extends State<LoginPage> {
 
   bool showPassword = false;
 
-  // // =========================================================
-  // // COLORS
-  // // =========================================================
-  //
-  // static const Color AppColors.darkBurgundy = Color(0xFF8E2945);
-  // static const Color AppColors.burgundy = Color(0xFFA4536A);
-  // static const Color AppColors.AppColors.gold = Color(0xFFE5D6DA);
-  // static const Color AppColors.gold = Color(0xFFD4AF37);
-
   @override
   void initState() {
     super.initState();
@@ -36,9 +28,10 @@ class _LoginPageState extends State<LoginPage> {
     logic.dispose();
     super.dispose();
   }
+
   // =========================================================
-// PASSWORD INFO POPUP
-// =========================================================
+  // PASSWORD INFO POPUP
+  // =========================================================
 
   void showPasswordInfo() {
     showDialog(
@@ -46,16 +39,15 @@ class _LoginPageState extends State<LoginPage> {
       builder: (context) => AlertDialog(
         backgroundColor: Colors.white,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(18),
+          borderRadius: BorderRadius.circular(
+            AppDimensions.loginPasswordPopupRadius,
+          ),
         ),
-        title: const Row(
+        title: Row(
           children: [
-            Icon(
-              Icons.info_outline,
-              color: AppColors.darkBurgundy,
-            ),
-            SizedBox(width: 10),
-            Text(
+            const Icon(Icons.info_outline, color: AppColors.darkBurgundy),
+            SizedBox(width: AppDimensions.loginPopupIconGap),
+            const Text(
               'Password Tips',
               style: TextStyle(
                 color: AppColors.darkBurgundy,
@@ -66,7 +58,7 @@ class _LoginPageState extends State<LoginPage> {
         ),
         content: const Text(
           'Your password must contain at least 6 characters.\n\n'
-              'Make it strong by combining letters, numbers and special characters.',
+          'Make it strong by combining letters, numbers and special characters.',
           style: TextStyle(
             color: AppColors.burgundy,
             fontSize: 14,
@@ -96,28 +88,25 @@ class _LoginPageState extends State<LoginPage> {
   InputDecoration fieldDecoration(String hint) {
     return InputDecoration(
       hintText: hint,
-      hintStyle: const TextStyle(
-        color: AppColors.burgundy,
-        fontSize: 14,
-      ),
+      hintStyle: const TextStyle(color: AppColors.burgundy, fontSize: 14),
       filled: true,
       fillColor: Colors.white,
       border: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(AppDimensions.loginFieldRadius),
         borderSide: BorderSide.none,
       ),
       enabledBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(16),
-        borderSide: const BorderSide(
+        borderRadius: BorderRadius.circular(AppDimensions.loginFieldRadius),
+        borderSide: BorderSide(
           color: AppColors.gold,
-          width: 1,
+          width: AppDimensions.loginFieldBorderWidth,
         ),
       ),
       focusedBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(16),
-        borderSide: const BorderSide(
+        borderRadius: BorderRadius.circular(AppDimensions.loginFieldRadius),
+        borderSide: BorderSide(
           color: AppColors.darkBurgundy,
-          width: 1.2,
+          width: AppDimensions.loginFieldFocusedBorderWidth,
         ),
       ),
     );
@@ -146,10 +135,7 @@ class _LoginPageState extends State<LoginPage> {
   // =========================================================
 
   void goToRegister() {
-    Navigator.pushReplacementNamed(
-      context,
-      AppRoutes.register,
-    );
+    Navigator.pushReplacementNamed(context, AppRoutes.register);
   }
 
   // =========================================================
@@ -161,7 +147,6 @@ class _LoginPageState extends State<LoginPage> {
     return Scaffold(
       backgroundColor: Colors.transparent,
       resizeToAvoidBottomInset: true,
-
       body: GestureDetector(
         onHorizontalDragEnd: (details) {
           if (details.primaryVelocity != null &&
@@ -169,14 +154,10 @@ class _LoginPageState extends State<LoginPage> {
             goToRegister();
           }
         },
-
         child: Stack(
           fit: StackFit.expand,
           children: [
-            // =====================================================
             // BACKGROUND
-            // =====================================================
-
             Positioned.fill(
               child: Image.asset(
                 'assets/background/login_bg.png',
@@ -184,46 +165,34 @@ class _LoginPageState extends State<LoginPage> {
               ),
             ),
 
-            // =====================================================
             // CONTENT
-            // =====================================================
-
             SafeArea(
               child: SingleChildScrollView(
-                padding: const EdgeInsets.fromLTRB(
-                  28,
-                  45,
-                  28,
-                  25,
+                padding: EdgeInsets.fromLTRB(
+                  AppDimensions.loginHorizontalPadding,
+                  AppDimensions.loginTopPadding,
+                  AppDimensions.loginHorizontalPadding,
+                  AppDimensions.loginBottomPadding,
                 ),
-
                 child: Column(
-                  crossAxisAlignment:
-                  CrossAxisAlignment.start,
-
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    // =================================================
                     // LOGO
-                    // =================================================
-
                     Center(
                       child: Image.asset(
                         'assets/logos/burgandy_attirely_logo.png',
-                        height: 70,
+                        height: AppDimensions.loginLogoHeight,
                       ),
                     ),
 
-                    const SizedBox(height: 28),
+                    SizedBox(height: AppDimensions.loginLogoTitleGap),
 
-                    // =================================================
                     // TITLE
-                    // =================================================
-
-                    Center(
+                    const Center(
                       child: Text(
                         'Welcome to Attirely',
                         textAlign: TextAlign.center,
-                        style: const TextStyle(
+                        style: TextStyle(
                           color: AppColors.darkBurgundy,
                           fontSize: 29,
                           fontWeight: FontWeight.w700,
@@ -238,33 +207,27 @@ class _LoginPageState extends State<LoginPage> {
                       ),
                     ),
 
-                    const SizedBox(height: 7),
+                    SizedBox(height: AppDimensions.loginTitleSubtitleGap),
 
-                    // =================================================
                     // SUBTITLE
-                    // =================================================
-
-                    Center(
+                    const Center(
                       child: Text(
                         'Rent your style. Share your wardrobe.',
                         textAlign: TextAlign.center,
-                        style: const TextStyle(
+                        style: TextStyle(
                           color: AppColors.burgundy,
                           fontSize: 14,
                         ),
                       ),
                     ),
 
-                    const SizedBox(height: 35),
+                    SizedBox(height: AppDimensions.loginSubtitleRoleGap),
 
-                    // =================================================
                     // WHO ARE YOU?
-                    // =================================================
-
-                    Center(
+                    const Center(
                       child: Text(
                         'Who are you?',
-                        style: const TextStyle(
+                        style: TextStyle(
                           color: AppColors.darkBurgundy,
                           fontSize: 17,
                           fontWeight: FontWeight.w600,
@@ -272,20 +235,16 @@ class _LoginPageState extends State<LoginPage> {
                       ),
                     ),
 
-                    const SizedBox(height: 14),
+                    SizedBox(height: AppDimensions.loginRoleTitleGap),
 
-                    // =================================================
                     // USER / VENDOR
-                    // =================================================
-
                     Row(
                       children: [
                         Expanded(
                           child: _RoleOption(
                             icon: Icons.person_outline,
                             label: 'User',
-                            selected:
-                            logic.selectedRole == 'user',
+                            selected: logic.selectedRole == 'user',
                             onTap: () {
                               setState(() {
                                 logic.selectedRole = 'user';
@@ -294,14 +253,13 @@ class _LoginPageState extends State<LoginPage> {
                           ),
                         ),
 
-                        const SizedBox(width: 14),
+                        SizedBox(width: AppDimensions.loginRoleCardGap),
 
                         Expanded(
                           child: _RoleOption(
                             icon: Icons.storefront_outlined,
                             label: 'Vendor',
-                            selected:
-                            logic.selectedRole == 'vendor',
+                            selected: logic.selectedRole == 'vendor',
                             onTap: () {
                               setState(() {
                                 logic.selectedRole = 'vendor';
@@ -312,33 +270,23 @@ class _LoginPageState extends State<LoginPage> {
                       ],
                     ),
 
-                    const SizedBox(height: 28),
+                    SizedBox(height: AppDimensions.loginRoleFieldsGap),
 
-                    // =================================================
                     // EMAIL
-                    // =================================================
-
                     TextField(
                       controller: logic.emailController,
                       style: const TextStyle(
                         color: AppColors.darkBurgundy,
                         fontSize: 15,
                       ),
-                      keyboardType:
-                      TextInputType.emailAddress,
-                      textInputAction:
-                      TextInputAction.next,
-                      decoration:
-                      fieldDecoration('Email address'),
+                      keyboardType: TextInputType.emailAddress,
+                      textInputAction: TextInputAction.next,
+                      decoration: fieldDecoration('Email address'),
                     ),
 
-                    const SizedBox(height: 14),
+                    SizedBox(height: AppDimensions.loginFieldGap),
 
-                    // =================================================
                     // PASSWORD
-                    // =================================================
-
-
                     TextField(
                       controller: logic.passwordController,
                       style: const TextStyle(
@@ -360,10 +308,10 @@ class _LoginPageState extends State<LoginPage> {
                             IconButton(
                               tooltip: 'Password requirements',
                               onPressed: showPasswordInfo,
-                              icon: const Icon(
+                              icon: Icon(
                                 Icons.info_outline,
                                 color: AppColors.darkBurgundy,
-                                size: 21,
+                                size: AppDimensions.loginPasswordInfoIconSize,
                               ),
                             ),
 
@@ -386,75 +334,59 @@ class _LoginPageState extends State<LoginPage> {
                       ),
                     ),
 
+                    SizedBox(height: AppDimensions.loginPasswordButtonGap),
 
-                    const SizedBox(height: 25),
-
-                    // =================================================
                     // LOGIN BUTTON
-                    // =================================================
-
                     SizedBox(
                       width: double.infinity,
-                      height: 54,
+                      height: AppDimensions.loginButtonHeight,
                       child: ElevatedButton(
-                        onPressed: logic.isLoading
-                            ? null
-                            : performLogin,
-
+                        onPressed: logic.isLoading ? null : performLogin,
                         style: ElevatedButton.styleFrom(
                           backgroundColor: Colors.white,
                           foregroundColor: AppColors.darkBurgundy,
                           elevation: 0,
-
-                          side: const BorderSide(
+                          side: BorderSide(
                             color: AppColors.gold,
-                            width: 1.5,
+                            width: AppDimensions.loginButtonBorderWidth,
                           ),
-
-                          shape:
-                          RoundedRectangleBorder(
-                            borderRadius:
-                            BorderRadius.circular(18),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(
+                              AppDimensions.loginButtonRadius,
+                            ),
                           ),
                         ),
-
                         child: logic.isLoading
-                            ? const SizedBox(
-                          height: 22,
-                          width: 22,
-                          child:
-                          CircularProgressIndicator(
-                            strokeWidth: 2,
-                            color: AppColors.darkBurgundy,
-                          ),
-                        )
+                            ? SizedBox(
+                                height: AppDimensions.loginLoaderSize,
+                                width: AppDimensions.loginLoaderSize,
+                                child: CircularProgressIndicator(
+                                  strokeWidth:
+                                      AppDimensions.loginLoaderStrokeWidth,
+                                  color: AppColors.darkBurgundy,
+                                ),
+                              )
                             : const Text(
-                          'Login',
-                          style: TextStyle(
-                            color: AppColors.darkBurgundy,
-                            fontSize: 16,
-                            fontWeight:
-                            FontWeight.w600,
-                          ),
-                        ),
+                                'Login',
+                                style: TextStyle(
+                                  color: AppColors.darkBurgundy,
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.w600,
+                                ),
+                              ),
                       ),
                     ),
 
-                    const SizedBox(height: 18),
+                    SizedBox(height: AppDimensions.loginButtonRegisterGap),
 
-                    // =================================================
                     // REGISTER
-                    // =================================================
-
                     Center(
                       child: TextButton(
                         onPressed: goToRegister,
                         style: TextButton.styleFrom(
                           padding: EdgeInsets.zero,
                           minimumSize: Size.zero,
-                          tapTargetSize:
-                          MaterialTapTargetSize
-                              .shrinkWrap,
+                          tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                         ),
                         child: const Text(
                           "Don't have an account? Register",
@@ -476,7 +408,6 @@ class _LoginPageState extends State<LoginPage> {
   }
 }
 
-
 // =============================================================
 // ROLE OPTION
 // =============================================================
@@ -493,78 +424,61 @@ class _RoleOption extends StatelessWidget {
     required this.selected,
     required this.onTap,
   });
-  
 
   @override
   Widget build(BuildContext context) {
     return InkWell(
       onTap: onTap,
-
-      borderRadius:
-      BorderRadius.circular(16),
-
+      borderRadius: BorderRadius.circular(AppDimensions.loginRoleCardRadius),
       child: AnimatedContainer(
-        duration:
-        const Duration(milliseconds: 180),
-
-        height: 70,
-
+        duration: const Duration(milliseconds: 180),
+        height: AppDimensions.loginRoleCardHeight,
         decoration: BoxDecoration(
           color: Colors.white,
-
-          borderRadius:
-          BorderRadius.circular(16),
-
+          borderRadius: BorderRadius.circular(
+            AppDimensions.loginRoleCardRadius,
+          ),
           border: Border.all(
-            color: selected
-                ? AppColors.darkBurgundy
-                : AppColors.gold,
-
+            color: selected ? AppColors.darkBurgundy : AppColors.gold,
             width: selected ? 1.5 : 1,
           ),
-
           boxShadow: selected
               ? [
-            BoxShadow(
-              color:
-              AppColors.gold.withOpacity(0.15),
-              blurRadius: 8,
-              spreadRadius: 1,
-            ),
-          ]
+                  BoxShadow(
+                    color: AppColors.gold.withOpacity(0.15),
+                    blurRadius: 8,
+                    spreadRadius: 1,
+                  ),
+                ]
               : null,
         ),
-
         child: Row(
-          mainAxisAlignment:
-          MainAxisAlignment.center,
-
+          mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Icon(
               icon,
               color: AppColors.darkBurgundy,
-              size: 23,
+              size: AppDimensions.loginRoleIconSize,
             ),
 
-            const SizedBox(width: 9),
+            SizedBox(width: AppDimensions.loginRoleIconTextGap),
 
             Text(
               label,
               style: const TextStyle(
                 color: AppColors.darkBurgundy,
                 fontSize: 15,
-                fontWeight:
-                FontWeight.w600,
+                fontWeight: FontWeight.w600,
               ),
             ),
 
             if (selected) ...[
-              const SizedBox(width: 7),
+              SizedBox(width: AppDimensions.loginRoleSelectedGap),
 
-              const Icon(
+              Icon(
                 Icons.check_circle,
                 color: AppColors.darkBurgundy,
-                size: 17,
+                size: AppDimensions.loginRoleSelectedIconSize,
               ),
             ],
           ],

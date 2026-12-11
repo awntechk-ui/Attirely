@@ -49,24 +49,25 @@ class _PaymentSecurityPageState extends State<PaymentSecurityPage> {
   set wardrobeExpanded(bool value) {
     if (logic.wardrobeExpanded != value) logic.toggleWardrobe();
   }
+
   bool get isSubmitting => logic.isSubmitting;
   set isSubmitting(bool value) => logic.setSubmitting(value);
-  final TextEditingController couponController =
-  TextEditingController(text: 'HAUTE10');
+  final TextEditingController couponController = TextEditingController(
+    text: 'HAUTE10',
+  );
 
   // double get discount => logic.discount;
 
   static const double platformFeePerOutfit = 50;
 
-  double get platformFee =>
-      widget.outfits.length * platformFeePerOutfit;
+  double get platformFee => widget.outfits.length * platformFeePerOutfit;
 
   double get totalDue =>
       widget.rentalFee -
-          // discount +
-          widget.coutureCareFee +
-          widget.securityDeposit +
-          platformFee;
+      // discount +
+      widget.coutureCareFee +
+      widget.securityDeposit +
+      platformFee;
 
   @override
   void initState() {
@@ -83,18 +84,31 @@ class _PaymentSecurityPageState extends State<PaymentSecurityPage> {
 
   String shortDate(DateTime date) {
     const months = [
-      'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
-      'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'
+      'Jan',
+      'Feb',
+      'Mar',
+      'Apr',
+      'May',
+      'Jun',
+      'Jul',
+      'Aug',
+      'Sep',
+      'Oct',
+      'Nov',
+      'Dec',
     ];
     return '${months[date.month - 1]} ${date.day}';
   }
 
   DateTime startFor(Map<String, dynamic> outfit) =>
-      DateTime.tryParse(outfit['rental_start_date']?.toString() ?? '') ?? DateTime.now();
+      DateTime.tryParse(outfit['rental_start_date']?.toString() ?? '') ??
+      DateTime.now();
 
   int daysFor(Map<String, dynamic> outfit) {
     final value = outfit['rental_days'];
-    final days = value is num ? value.toInt() : int.tryParse(value?.toString() ?? '');
+    final days = value is num
+        ? value.toInt()
+        : int.tryParse(value?.toString() ?? '');
     return (days == null || days < 1) ? 4 : days;
   }
 
@@ -103,8 +117,8 @@ class _PaymentSecurityPageState extends State<PaymentSecurityPage> {
 
   String isoDate(DateTime date) =>
       '${date.year.toString().padLeft(4, '0')}-'
-          '${date.month.toString().padLeft(2, '0')}-'
-          '${date.day.toString().padLeft(2, '0')}';
+      '${date.month.toString().padLeft(2, '0')}-'
+      '${date.day.toString().padLeft(2, '0')}';
 
   String addressText() {
     final parts = [
@@ -211,10 +225,7 @@ class _PaymentSecurityPageState extends State<PaymentSecurityPage> {
                   SizedBox(height: 3),
                   Text(
                     'Payment & Booking',
-                    style: TextStyle(
-                      color: muted,
-                      fontSize: 10,
-                    ),
+                    style: TextStyle(color: muted, fontSize: 10),
                   ),
                 ],
               ),
@@ -235,7 +246,10 @@ class _PaymentSecurityPageState extends State<PaymentSecurityPage> {
     );
   }
 
-  Widget _panel({required Widget child, EdgeInsets padding = const EdgeInsets.all(14)}) {
+  Widget _panel({
+    required Widget child,
+    EdgeInsets padding = const EdgeInsets.all(14),
+  }) {
     return Container(
       padding: padding,
       decoration: BoxDecoration(
@@ -270,8 +284,11 @@ class _PaymentSecurityPageState extends State<PaymentSecurityPage> {
                     color: const Color(0xFFF1F4EF),
                     borderRadius: BorderRadius.circular(7),
                   ),
-                  child: const Icon(Icons.workspace_premium_outlined,
-                      color: darkGreen, size: 17),
+                  child: const Icon(
+                    Icons.workspace_premium_outlined,
+                    color: darkGreen,
+                    size: 17,
+                  ),
                 ),
                 const SizedBox(width: 13),
                 Expanded(
@@ -298,7 +315,9 @@ class _PaymentSecurityPageState extends State<PaymentSecurityPage> {
                   ),
                 ),
                 Icon(
-                  wardrobeExpanded ? Icons.keyboard_arrow_down : Icons.chevron_right,
+                  wardrobeExpanded
+                      ? Icons.keyboard_arrow_down
+                      : Icons.chevron_right,
                   color: darkGreen,
                 ),
               ],
@@ -322,7 +341,10 @@ class _PaymentSecurityPageState extends State<PaymentSecurityPage> {
                             width: 32,
                             height: 46,
                             decoration: BoxDecoration(
-                              border: Border.all(color: Colors.white, width: 1.2),
+                              border: Border.all(
+                                color: Colors.white,
+                                width: 1.2,
+                              ),
                               borderRadius: BorderRadius.circular(2),
                             ),
                             clipBehavior: Clip.antiAlias,
@@ -339,12 +361,19 @@ class _PaymentSecurityPageState extends State<PaymentSecurityPage> {
                     children: [
                       Text(
                         '${widget.outfits.length} outfits • dates selected individually',
-                        style: const TextStyle(fontSize: 14, color: Colors.black87),
+                        style: const TextStyle(
+                          fontSize: 14,
+                          color: Colors.black87,
+                        ),
                       ),
                       const SizedBox(height: 6),
                       Row(
                         children: [
-                          const Icon(Icons.near_me_outlined, size: 11, color: darkGreen),
+                          const Icon(
+                            Icons.near_me_outlined,
+                            size: 11,
+                            color: darkGreen,
+                          ),
                           const SizedBox(width: 4),
                           Expanded(
                             child: Text(
@@ -353,7 +382,10 @@ class _PaymentSecurityPageState extends State<PaymentSecurityPage> {
                                   : addressText(),
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
-                              style: const TextStyle(fontSize: 11, color: muted),
+                              style: const TextStyle(
+                                fontSize: 11,
+                                color: muted,
+                              ),
                             ),
                           ),
                         ],
@@ -372,7 +404,10 @@ class _PaymentSecurityPageState extends State<PaymentSecurityPage> {
               return Container(
                 width: double.infinity,
                 margin: const EdgeInsets.only(bottom: 8),
-                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 9),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 10,
+                  vertical: 9,
+                ),
                 decoration: BoxDecoration(
                   color: const Color(0xFFF7F9F6),
                   border: Border.all(color: border),
@@ -381,11 +416,21 @@ class _PaymentSecurityPageState extends State<PaymentSecurityPage> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(name, maxLines: 1, overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w600, color: darkGreen)),
+                    Text(
+                      name,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
+                        fontSize: 11,
+                        fontWeight: FontWeight.w600,
+                        color: darkGreen,
+                      ),
+                    ),
                     const SizedBox(height: 4),
-                    Text('${shortDate(start)} – ${shortDate(end)}  •  $days days',
-                        style: const TextStyle(fontSize: 10, color: muted)),
+                    Text(
+                      '${shortDate(start)} – ${shortDate(end)}  •  $days days',
+                      style: const TextStyle(fontSize: 10, color: muted),
+                    ),
                   ],
                 ),
               );
@@ -432,7 +477,11 @@ class _PaymentSecurityPageState extends State<PaymentSecurityPage> {
               color: Color(0xFFDCE8DF),
               shape: BoxShape.circle,
             ),
-            child: const Icon(Icons.lock_clock_outlined, color: darkGreen, size: 17),
+            child: const Icon(
+              Icons.lock_clock_outlined,
+              color: darkGreen,
+              size: 17,
+            ),
           ),
           const SizedBox(width: 12),
           Expanded(
@@ -444,12 +493,18 @@ class _PaymentSecurityPageState extends State<PaymentSecurityPage> {
                     const Expanded(
                       child: Text(
                         '100% Refundable Security Deposit',
-                        style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
+                        style: TextStyle(
+                          fontSize: 13,
+                          fontWeight: FontWeight.w600,
+                        ),
                       ),
                     ),
                     Text(
                       money(widget.securityDeposit),
-                      style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700),
+                      style: const TextStyle(
+                        fontSize: 13,
+                        fontWeight: FontWeight.w700,
+                      ),
                     ),
                   ],
                 ),
@@ -540,7 +595,12 @@ class _PaymentSecurityPageState extends State<PaymentSecurityPage> {
   //   );
   // }
 
-  Widget _priceLine(String label, String amount, {bool emphasized = false, Widget? trailing}) {
+  Widget _priceLine(
+    String label,
+    String amount, {
+    bool emphasized = false,
+    Widget? trailing,
+  }) {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 9),
       child: Row(
@@ -556,14 +616,17 @@ class _PaymentSecurityPageState extends State<PaymentSecurityPage> {
               ),
             ),
           ),
-          if (trailing != null) trailing else Text(
-            amount,
-            style: TextStyle(
-              fontSize: emphasized ? 23 : 13,
-              color: emphasized ? darkGreen : Colors.black87,
-              fontWeight: emphasized ? FontWeight.w700 : FontWeight.w500,
+          if (trailing != null)
+            trailing
+          else
+            Text(
+              amount,
+              style: TextStyle(
+                fontSize: emphasized ? 23 : 13,
+                color: emphasized ? darkGreen : Colors.black87,
+                fontWeight: emphasized ? FontWeight.w700 : FontWeight.w500,
+              ),
             ),
-          ),
         ],
       ),
     );
@@ -575,14 +638,26 @@ class _PaymentSecurityPageState extends State<PaymentSecurityPage> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text('Atelier Investment Breakdown',
-              style: TextStyle(fontFamily: 'serif', fontSize: 18, color: Color(0xFF24352C))),
+          const Text(
+            'Atelier Investment Breakdown',
+            style: TextStyle(
+              fontFamily: 'serif',
+              fontSize: 18,
+              color: Color(0xFF24352C),
+            ),
+          ),
           const Divider(height: 19, color: border),
-          _priceLine('Rental Fee (individual outfit durations)', money(widget.rentalFee)),
+          _priceLine(
+            'Rental Fee (individual outfit durations)',
+            money(widget.rentalFee),
+          ),
           // if (couponApplied)
           //   _priceLine('HAUTE10 Special Privilege', '- ${money(discount)}'),
           if (widget.coutureCareEnabled)
-            _priceLine('Couture Care™ Damage Protection  ⓘ', money(widget.coutureCareFee)),
+            _priceLine(
+              'Couture Care™ Damage Protection  ⓘ',
+              money(widget.coutureCareFee),
+            ),
           _priceLine(
             'Platform Fee (${widget.outfits.length} outfits)',
             money(platformFee),
@@ -590,8 +665,15 @@ class _PaymentSecurityPageState extends State<PaymentSecurityPage> {
           _priceLine(
             'White-Glove Hand Courier & Pickup',
             'COMPLIMENTARY',
-            trailing: const Text('COMPLIMENTARY',
-                style: TextStyle(fontSize: 8, color: darkGreen, letterSpacing: .5, fontWeight: FontWeight.w600)),
+            trailing: const Text(
+              'COMPLIMENTARY',
+              style: TextStyle(
+                fontSize: 8,
+                color: darkGreen,
+                letterSpacing: .5,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
           ),
           const Divider(height: 18, color: border),
           _priceLine(
@@ -600,12 +682,19 @@ class _PaymentSecurityPageState extends State<PaymentSecurityPage> {
             trailing: Column(
               crossAxisAlignment: CrossAxisAlignment.end,
               children: [
-                const Text('(Returned post-\nrental)',
-                    textAlign: TextAlign.right,
-                    style: TextStyle(fontSize: 8, color: muted, height: 1.3)),
+                const Text(
+                  '(Returned post-\nrental)',
+                  textAlign: TextAlign.right,
+                  style: TextStyle(fontSize: 8, color: muted, height: 1.3),
+                ),
                 const SizedBox(height: 2),
-                Text(money(widget.securityDeposit),
-                    style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w600)),
+                Text(
+                  money(widget.securityDeposit),
+                  style: const TextStyle(
+                    fontSize: 11,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
               ],
             ),
           ),
@@ -617,11 +706,24 @@ class _PaymentSecurityPageState extends State<PaymentSecurityPage> {
             trailing: Column(
               crossAxisAlignment: CrossAxisAlignment.end,
               children: [
-                Text(money(totalDue),
-                    style: const TextStyle(fontFamily: 'serif', fontSize: 25, color: darkGreen, fontWeight: FontWeight.bold)),
+                Text(
+                  money(totalDue),
+                  style: const TextStyle(
+                    fontFamily: 'serif',
+                    fontSize: 25,
+                    color: darkGreen,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
                 const SizedBox(height: 2),
-                const Text('INCLUDES REFUNDABLE DEPOSIT',
-                    style: TextStyle(fontSize: 7, color: muted, letterSpacing: .3)),
+                const Text(
+                  'INCLUDES REFUNDABLE DEPOSIT',
+                  style: TextStyle(
+                    fontSize: 7,
+                    color: muted,
+                    letterSpacing: .3,
+                  ),
+                ),
               ],
             ),
           ),
@@ -638,7 +740,11 @@ class _PaymentSecurityPageState extends State<PaymentSecurityPage> {
         decoration: BoxDecoration(
           color: Colors.white,
           boxShadow: [
-            BoxShadow(color: Colors.black.withOpacity(.07), blurRadius: 12, offset: const Offset(0, -3)),
+            BoxShadow(
+              color: Colors.black.withOpacity(.07),
+              blurRadius: 12,
+              offset: const Offset(0, -3),
+            ),
           ],
         ),
         child: Column(
@@ -647,21 +753,43 @@ class _PaymentSecurityPageState extends State<PaymentSecurityPage> {
             Row(
               children: [
                 const Expanded(
-                  child: Text('NET PAYABLE',
-                      style: TextStyle(fontSize: 10, letterSpacing: .9, color: muted)),
+                  child: Text(
+                    'NET PAYABLE',
+                    style: TextStyle(
+                      fontSize: 10,
+                      letterSpacing: .9,
+                      color: muted,
+                    ),
+                  ),
                 ),
                 Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 4),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 7,
+                    vertical: 4,
+                  ),
                   color: paleGreen,
-                  child: Text('${money(widget.securityDeposit)} REFUNDABLE',
-                      style: const TextStyle(fontSize: 9, color: darkGreen, fontWeight: FontWeight.w600)),
+                  child: Text(
+                    '${money(widget.securityDeposit)} REFUNDABLE',
+                    style: const TextStyle(
+                      fontSize: 9,
+                      color: darkGreen,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
                 ),
               ],
             ),
             Row(
               children: [
-                Text(money(totalDue),
-                    style: const TextStyle(fontFamily: 'serif', fontSize: 25, color: darkGreen, fontWeight: FontWeight.bold)),
+                Text(
+                  money(totalDue),
+                  style: const TextStyle(
+                    fontFamily: 'serif',
+                    fontSize: 25,
+                    color: darkGreen,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
               ],
             ),
             const SizedBox(height: 8),
@@ -671,19 +799,35 @@ class _PaymentSecurityPageState extends State<PaymentSecurityPage> {
               child: ElevatedButton.icon(
                 onPressed: isSubmitting ? null : _confirmBooking,
                 icon: isSubmitting
-                    ? const SizedBox(width: 15, height: 15, child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white))
+                    ? const SizedBox(
+                        width: 15,
+                        height: 15,
+                        child: CircularProgressIndicator(
+                          strokeWidth: 2,
+                          color: Colors.white,
+                        ),
+                      )
                     : const Icon(Icons.check_circle_outline, size: 15),
                 label: Text(
                   isSubmitting
-                      ? (_checkout.hasPendingPayment ? 'Confirming payment…' : 'Opening checkout…')
+                      ? (_checkout.hasPendingPayment
+                            ? 'Confirming payment…'
+                            : 'Opening checkout…')
                       : _checkout.hasPendingPayment
-                          ? 'CHECK BOOKING STATUS'
-                          : 'PAY WITH RAZORPAY',
-                    style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700, letterSpacing: .3)),
+                      ? 'CHECK BOOKING STATUS'
+                      : 'PAY WITH RAZORPAY',
+                  style: const TextStyle(
+                    fontSize: 12,
+                    fontWeight: FontWeight.w700,
+                    letterSpacing: .3,
+                  ),
+                ),
                 style: ElevatedButton.styleFrom(
                   backgroundColor: green,
                   foregroundColor: Colors.white,
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(4)),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(4),
+                  ),
                   elevation: 0,
                 ),
               ),
@@ -694,9 +838,15 @@ class _PaymentSecurityPageState extends State<PaymentSecurityPage> {
                 style: TextStyle(fontSize: 8, color: muted),
                 children: [
                   TextSpan(text: 'By confirming, you agree to ATTIRELY’s '),
-                  TextSpan(text: 'Rental Agreement', style: TextStyle(decoration: TextDecoration.underline)),
+                  TextSpan(
+                    text: 'Rental Agreement',
+                    style: TextStyle(decoration: TextDecoration.underline),
+                  ),
                   TextSpan(text: ' & '),
-                  TextSpan(text: 'Care Policy', style: TextStyle(decoration: TextDecoration.underline)),
+                  TextSpan(
+                    text: 'Care Policy',
+                    style: TextStyle(decoration: TextDecoration.underline),
+                  ),
                   TextSpan(text: '.'),
                 ],
               ),
@@ -758,28 +908,26 @@ class _PaymentSecurityPageState extends State<PaymentSecurityPage> {
         },
       );
 
-      final successfulItems =
-      (response['successful_items'] as List? ?? [])
+      final successfulItems = (response['successful_items'] as List? ?? [])
           .whereType<Map>()
           .map((item) => Map<String, dynamic>.from(item))
           .toList();
 
-      final failedItems =
-      (response['failed_items'] as List? ?? [])
+      final failedItems = (response['failed_items'] as List? ?? [])
           .whereType<Map>()
           .map((item) => Map<String, dynamic>.from(item))
           .toList();
 
       final successfulCount =
           (response['successful_count'] as num?)?.toInt() ??
-              successfulItems.length;
+          successfulItems.length;
 
       if (successfulCount == 0 || successfulItems.isEmpty) {
         await _showBookingResultDialog(
           successfulCount: 0,
           failedItems: failedItems,
-          message: response['message']?.toString() ??
-              'No outfits could be booked.',
+          message:
+              response['message']?.toString() ?? 'No outfits could be booked.',
           hasSuccess: false,
         );
         return;
@@ -810,17 +958,15 @@ class _PaymentSecurityPageState extends State<PaymentSecurityPage> {
       await _showBookingResultDialog(
         successfulCount: successfulCount,
         failedItems: failedItems,
-        message: response['message']?.toString() ??
+        message:
+            response['message']?.toString() ??
             '$successfulCount outfit(s) booked successfully.',
         hasSuccess: true,
         // cartRemovalFailures: cartRemovalFailures,
       );
-
     } catch (error) {
       if (mounted) {
-        showMessage(
-          error.toString().replaceFirst('Exception: ', ''),
-        );
+        showMessage(error.toString().replaceFirst('Exception: ', ''));
       }
     } finally {
       if (mounted) {
@@ -851,7 +997,9 @@ class _PaymentSecurityPageState extends State<PaymentSecurityPage> {
             const SizedBox(width: 9),
             Expanded(
               child: Text(
-                hasSuccess ? 'Rental booked successfully' : 'Booking unsuccessful',
+                hasSuccess
+                    ? 'Rental booked successfully'
+                    : 'Booking unsuccessful',
               ),
             ),
           ],
@@ -884,7 +1032,7 @@ class _PaymentSecurityPageState extends State<PaymentSecurityPage> {
                   ...failedItems.map((item) {
                     final outfitId = item['outfit_id']?.toString() ?? '';
                     final outfit = widget.outfits.firstWhere(
-                          (outfit) => outfit['id']?.toString() == outfitId,
+                      (outfit) => outfit['id']?.toString() == outfitId,
                       orElse: () => <String, dynamic>{},
                     );
                     final name = outfit['name']?.toString() ?? 'Outfit';
@@ -902,21 +1050,15 @@ class _PaymentSecurityPageState extends State<PaymentSecurityPage> {
                   const SizedBox(height: 10),
                   const Text(
                     'Some booked outfits could not be removed from your cart. '
-                        'Please refresh your cart before trying again.',
-                    style: TextStyle(
-                      color: Colors.deepOrange,
-                      fontSize: 12,
-                    ),
+                    'Please refresh your cart before trying again.',
+                    style: TextStyle(color: Colors.deepOrange, fontSize: 12),
                   ),
                 ],
                 if (hasSuccess) ...[
                   const SizedBox(height: 12),
                   const Text(
                     'Payment confirmed',
-                    style: TextStyle(
-                      color: green,
-                      fontWeight: FontWeight.w600,
-                    ),
+                    style: TextStyle(color: green, fontWeight: FontWeight.w600),
                   ),
                 ],
               ],
@@ -991,5 +1133,3 @@ class _PaymentSecurityPageState extends State<PaymentSecurityPage> {
     );
   }
 }
-
-

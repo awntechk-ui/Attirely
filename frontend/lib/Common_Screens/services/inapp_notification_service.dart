@@ -4,22 +4,21 @@ import 'notification_store.dart';
 class InAppNotificationService {
   // ── Singleton ──────────────────────────────────────────
   InAppNotificationService._();
-  static final InAppNotificationService instance =
-  InAppNotificationService._();
+  static final InAppNotificationService instance = InAppNotificationService._();
 
   OverlayEntry? _currentEntry;
 
   // ── Show Banner + Save to Store ────────────────────────
   void show(
-      BuildContext context, {
-        required String title,
-        required String body,
-        required String type,          // ← 'cart' | 'rental' | 'promo' | 'general'
-        IconData icon = Icons.notifications_rounded,
-        Color iconBgColor = const Color(0xFF8E2945),
-        Duration duration = const Duration(seconds: 6),
-        VoidCallback? onTap,
-      }) {
+    BuildContext context, {
+    required String title,
+    required String body,
+    required String type, // ← 'cart' | 'rental' | 'promo' | 'general'
+    IconData icon = Icons.notifications_rounded,
+    Color iconBgColor = const Color(0xFF8E2945),
+    Duration duration = const Duration(seconds: 6),
+    VoidCallback? onTap,
+  }) {
     // ✅ 1. Save to store (shows in NotificationsScreen)
     NotificationStore.instance.add(
       title: title,
@@ -86,7 +85,6 @@ class _InAppBanner extends StatefulWidget {
 
 class _InAppBannerState extends State<_InAppBanner>
     with SingleTickerProviderStateMixin {
-
   static const Color darkBurgundy = Color(0xFF4C1026);
   static const Color gold = Color(0xFFE9D8B0);
 
@@ -106,10 +104,7 @@ class _InAppBannerState extends State<_InAppBanner>
     _slideAnimation = Tween<Offset>(
       begin: const Offset(0, -1.5),
       end: Offset.zero,
-    ).animate(CurvedAnimation(
-      parent: _controller,
-      curve: Curves.easeOutCubic,
-    ));
+    ).animate(CurvedAnimation(parent: _controller, curve: Curves.easeOutCubic));
 
     _fadeAnimation = CurvedAnimation(
       parent: _controller,
@@ -160,10 +155,7 @@ class _InAppBannerState extends State<_InAppBanner>
                 decoration: BoxDecoration(
                   color: Colors.white,
                   borderRadius: BorderRadius.circular(18),
-                  border: Border.all(
-                    color: gold.withOpacity(0.6),
-                    width: 1.2,
-                  ),
+                  border: Border.all(color: gold.withOpacity(0.6), width: 1.2),
                   boxShadow: [
                     BoxShadow(
                       color: darkBurgundy.withOpacity(0.18),
@@ -187,11 +179,7 @@ class _InAppBannerState extends State<_InAppBanner>
                         color: widget.iconBgColor,
                         borderRadius: BorderRadius.circular(13),
                       ),
-                      child: Icon(
-                        widget.icon,
-                        color: Colors.white,
-                        size: 22,
-                      ),
+                      child: Icon(widget.icon, color: Colors.white, size: 22),
                     ),
 
                     const SizedBox(width: 12),

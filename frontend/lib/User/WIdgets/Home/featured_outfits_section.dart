@@ -181,7 +181,6 @@
 //   }
 // }
 
-
 import 'package:flutter/material.dart';
 import 'package:attirely/User/U_Ui/rent_outfit_details.dart';
 import '../../../app_colors.dart';
@@ -202,7 +201,6 @@ class FeaturedOutfitsSection extends StatelessWidget {
     required this.onRetry,
     required this.onViewMore,
   });
-
 
   static const Color mutedText = Color(0xFF82777A);
 
@@ -231,10 +229,7 @@ class FeaturedOutfitsSection extends StatelessWidget {
                     SizedBox(height: 4),
                     Text(
                       'Looks worth falling in love with.',
-                      style: TextStyle(
-                        fontSize: 12,
-                        color: mutedText,
-                      ),
+                      style: TextStyle(fontSize: 12, color: mutedText),
                     ),
                   ],
                 ),
@@ -264,9 +259,9 @@ class FeaturedOutfitsSection extends StatelessWidget {
         else if (error != null)
           _buildError()
         else if (outfits.isEmpty)
-            _buildEmpty()
-          else
-            _buildOutfitList(context),
+          _buildEmpty()
+        else
+          _buildOutfitList(context),
       ],
     );
   }
@@ -308,11 +303,7 @@ class FeaturedOutfitsSection extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            const Icon(
-              Icons.cloud_off_outlined,
-              color: mutedText,
-              size: 32,
-            ),
+            const Icon(Icons.cloud_off_outlined, color: mutedText, size: 32),
             const SizedBox(height: 8),
             const Text(
               'Could not load outfits',
@@ -342,18 +333,11 @@ class FeaturedOutfitsSection extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(
-              Icons.checkroom_outlined,
-              size: 38,
-              color: Color(0xFFB9A5A9),
-            ),
+            Icon(Icons.checkroom_outlined, size: 38, color: Color(0xFFB9A5A9)),
             SizedBox(height: 10),
             Text(
               'No outfits available right now',
-              style: TextStyle(
-                color: mutedText,
-                fontSize: 13,
-              ),
+              style: TextStyle(color: mutedText, fontSize: 13),
             ),
           ],
         ),

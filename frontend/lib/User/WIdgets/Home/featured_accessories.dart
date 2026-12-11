@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 
 import '../../../app_colors.dart';
@@ -46,10 +45,7 @@ class FeaturedAccessories extends StatelessWidget {
               SizedBox(height: 4),
               Text(
                 'The little details that complete your look.',
-                style: TextStyle(
-                  fontSize: 12,
-                  color: mutedText,
-                ),
+                style: TextStyle(fontSize: 12, color: mutedText),
               ),
             ],
           ),
@@ -88,29 +84,22 @@ class FeaturedAccessories extends StatelessWidget {
               itemBuilder: (context, index) {
                 final accessory = accessories[index];
 
-                final imageUrl =
-                    accessory['cover_image_url']?.toString() ?? '';
+                final imageUrl = accessory['cover_image_url']?.toString() ?? '';
 
-                final name =
-                    accessory['name']?.toString() ?? 'Accessory';
+                final name = accessory['name']?.toString() ?? 'Accessory';
 
-                final category =
-                    accessory['category']?.toString() ?? '';
+                final category = accessory['category']?.toString() ?? '';
 
-                final price =
-                    accessory['rental_price']?.toString() ?? '0';
+                final price = accessory['rental_price']?.toString() ?? '0';
 
-                final brand =
-                    accessory['brand']?.toString() ?? '';
+                final brand = accessory['brand']?.toString() ?? '';
 
                 return Container(
                   width: 148,
                   decoration: BoxDecoration(
                     color: Colors.white,
                     borderRadius: BorderRadius.circular(15),
-                    border: Border.all(
-                      color: const Color(0xFFEDE5E1),
-                    ),
+                    border: Border.all(color: const Color(0xFFEDE5E1)),
                     boxShadow: [
                       BoxShadow(
                         color: Colors.black.withOpacity(0.04),
@@ -128,11 +117,11 @@ class FeaturedAccessories extends StatelessWidget {
                         width: double.infinity,
                         child: imageUrl.isNotEmpty
                             ? Image.network(
-                          imageUrl,
-                          fit: BoxFit.cover,
-                          errorBuilder: (_, __, ___) =>
-                              _imagePlaceholder(),
-                        )
+                                imageUrl,
+                                fit: BoxFit.cover,
+                                errorBuilder: (_, __, ___) =>
+                                    _imagePlaceholder(),
+                              )
                             : _imagePlaceholder(),
                       ),
                       Padding(

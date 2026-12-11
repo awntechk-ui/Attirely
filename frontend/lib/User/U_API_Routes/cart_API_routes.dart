@@ -1,4 +1,3 @@
-
 import 'dart:convert';
 
 import 'package:http/http.dart' as http;
@@ -48,16 +47,13 @@ class CartApiRoutes {
   // =========================================================
 
   static void _checkResponse(http.Response response) {
-    if (response.statusCode >= 200 &&
-        response.statusCode < 300) {
+    if (response.statusCode >= 200 && response.statusCode < 300) {
       return;
     }
 
     final data = _decodeResponse(response.body);
 
-    final message = data['detail'] ??
-        data['message'] ??
-        'Cart request failed.';
+    final message = data['detail'] ?? data['message'] ?? 'Cart request failed.';
 
     throw Exception(message.toString());
   }
@@ -71,10 +67,7 @@ class CartApiRoutes {
 
     final response = await http.get(
       Uri.parse(_baseUrl),
-      headers: {
-        'Authorization': 'Bearer $token',
-        'Accept': 'application/json',
-      },
+      headers: {'Authorization': 'Bearer $token', 'Accept': 'application/json'},
     );
 
     _checkResponse(response);
@@ -99,10 +92,7 @@ class CartApiRoutes {
         'Accept': 'application/json',
         'Content-Type': 'application/json',
       },
-      body: jsonEncode({
-        'outfit_id': outfitId,
-        'selected_size': selectedSize,
-      }),
+      body: jsonEncode({'outfit_id': outfitId, 'selected_size': selectedSize}),
     );
 
     _checkResponse(response);
@@ -123,10 +113,7 @@ class CartApiRoutes {
 
     final response = await http.delete(
       Uri.parse('$_baseUrl/items/$encodedId'),
-      headers: {
-        'Authorization': 'Bearer $token',
-        'Accept': 'application/json',
-      },
+      headers: {'Authorization': 'Bearer $token', 'Accept': 'application/json'},
     );
 
     _checkResponse(response);
@@ -143,10 +130,7 @@ class CartApiRoutes {
 
     final response = await http.delete(
       Uri.parse(_baseUrl),
-      headers: {
-        'Authorization': 'Bearer $token',
-        'Accept': 'application/json',
-      },
+      headers: {'Authorization': 'Bearer $token', 'Accept': 'application/json'},
     );
 
     _checkResponse(response);

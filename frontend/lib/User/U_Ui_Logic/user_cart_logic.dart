@@ -1,4 +1,3 @@
-
 import 'package:flutter/foundation.dart';
 
 import '../U_API_Routes/Cart_Api_routes.dart';
@@ -26,15 +25,13 @@ class UserCartLogic extends ChangeNotifier {
   bool isUpdating = false;
   String? errorMessage;
 
-  List<Map<String, dynamic>> get items =>
-      List.unmodifiable(_items);
+  List<Map<String, dynamic>> get items => List.unmodifiable(_items);
 
   int get itemCount => _items.length;
 
-
   // =========================================================
-// LOAD SIMILAR OUTFITS
-// =========================================================
+  // LOAD SIMILAR OUTFITS
+  // =========================================================
 
   Future<void> loadSimilarOutfits() async {
     if (isLoadingSimilar) return;
@@ -135,9 +132,7 @@ class UserCartLogic extends ChangeNotifier {
   // GET OUTFIT FROM CART ITEM
   // =========================================================
 
-  Map<String, dynamic>? _getOutfit(
-      Map<String, dynamic> cartItem,
-      ) {
+  Map<String, dynamic>? _getOutfit(Map<String, dynamic> cartItem) {
     final value = cartItem['outfit'];
 
     if (value is! Map) return null;
@@ -145,8 +140,7 @@ class UserCartLogic extends ChangeNotifier {
     final outfit = Map<String, dynamic>.from(value);
 
     // Normalize image URL.
-    String imageUrl =
-        outfit['cover_image_url']?.toString() ?? '';
+    String imageUrl = outfit['cover_image_url']?.toString() ?? '';
 
     final images = outfit['images'];
 
@@ -156,8 +150,7 @@ class UserCartLogic extends ChangeNotifier {
           final imageMap = Map<String, dynamic>.from(image);
 
           if (imageMap['is_cover'] == true) {
-            imageUrl =
-                imageMap['image_url']?.toString() ?? '';
+            imageUrl = imageMap['image_url']?.toString() ?? '';
             break;
           }
         }
@@ -168,8 +161,7 @@ class UserCartLogic extends ChangeNotifier {
         final first = images.first;
 
         if (first is Map) {
-          imageUrl =
-              first['image_url']?.toString() ?? '';
+          imageUrl = first['image_url']?.toString() ?? '';
         }
       }
     }
@@ -197,8 +189,7 @@ class UserCartLogic extends ChangeNotifier {
 
   bool isAvailable(String outfitId) {
     final item = _items.firstWhere(
-          (item) =>
-      _getOutfit(item)?['id']?.toString() == outfitId,
+      (item) => _getOutfit(item)?['id']?.toString() == outfitId,
       orElse: () => {},
     );
 
@@ -251,9 +242,9 @@ class UserCartLogic extends ChangeNotifier {
 
         debugPrint(
           'ITEM: ${outfit?['name']} | '
-              'RENT: ${outfit?['rental_price']} | '
-              'MRP: ${outfit?['mrp']} | '
-              'IMAGE: ${outfit?['cover_image_url']}',
+          'RENT: ${outfit?['rental_price']} | '
+          'MRP: ${outfit?['mrp']} | '
+          'IMAGE: ${outfit?['cover_image_url']}',
         );
       }
     } catch (error) {
@@ -269,9 +260,7 @@ class UserCartLogic extends ChangeNotifier {
   // ADD OUTFIT TO CART
   // =========================================================
 
-  Future<bool> addOutfit(
-      Map<String, dynamic> outfit,
-      ) async {
+  Future<bool> addOutfit(Map<String, dynamic> outfit) async {
     final outfitId = outfit['id']?.toString();
 
     if (outfitId == null || outfitId.isEmpty) {
@@ -341,13 +330,10 @@ class UserCartLogic extends ChangeNotifier {
     notifyListeners();
 
     try {
-      await CartApiRoutes.removeFromCart(
-        outfitId: outfitId,
-      );
+      await CartApiRoutes.removeFromCart(outfitId: outfitId);
 
       _items.removeWhere((item) {
-        return _getOutfit(item)?['id']?.toString() ==
-            outfitId;
+        return _getOutfit(item)?['id']?.toString() == outfitId;
       });
 
       return true;
@@ -393,34 +379,23 @@ class UserCartLogic extends ChangeNotifier {
   double _number(dynamic value) {
     if (value is num) return value.toDouble();
 
-    return double.tryParse(
-      value?.toString() ?? '',
-    ) ??
-        0;
+    return double.tryParse(value?.toString() ?? '') ?? 0;
   }
 
   double get rentalSubtotal {
-    return _items.fold<double>(
-      0,
-          (total, item) {
-        final outfit = _getOutfit(item);
+    return _items.fold<double>(0, (total, item) {
+      final outfit = _getOutfit(item);
 
-        return total +
-            _number(outfit?['rental_price']);
-      },
-    );
+      return total + _number(outfit?['rental_price']);
+    });
   }
 
   double get securityDepositTotal {
-    return _items.fold<double>(
-      0,
-          (total, item) {
-        final outfit = _getOutfit(item);
+    return _items.fold<double>(0, (total, item) {
+      final outfit = _getOutfit(item);
 
-        return total +
-            _number(outfit?['security_deposit']);
-      },
-    );
+      return total + _number(outfit?['security_deposit']);
+    });
   }
 
   double get totalRentalPayable {
@@ -444,9 +419,6 @@ class UserCartLogic extends ChangeNotifier {
   }
 
   String _cleanError(Object error) {
-    return error.toString().replaceFirst(
-      'Exception: ',
-      '',
-    );
+    return error.toString().replaceFirst('Exception: ', '');
   }
 }

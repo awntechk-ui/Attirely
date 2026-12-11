@@ -1,4 +1,3 @@
-
 import 'dart:convert';
 import 'dart:io';
 
@@ -26,14 +25,11 @@ class UserProfileApiRoutes {
 
     final data = jsonDecode(response.body);
 
-    if (response.statusCode >= 200 &&
-        response.statusCode < 300) {
+    if (response.statusCode >= 200 && response.statusCode < 300) {
       return Map<String, dynamic>.from(data['profile']);
     }
 
-    throw Exception(
-      data['detail'] ?? 'Failed to fetch profile',
-    );
+    throw Exception(data['detail'] ?? 'Failed to fetch profile');
   }
 
   // =========================================================
@@ -67,14 +63,11 @@ class UserProfileApiRoutes {
 
     final data = jsonDecode(response.body);
 
-    if (response.statusCode >= 200 &&
-        response.statusCode < 300) {
+    if (response.statusCode >= 200 && response.statusCode < 300) {
       return Map<String, dynamic>.from(data['profile']);
     }
 
-    throw Exception(
-      data['detail'] ?? 'Failed to update profile',
-    );
+    throw Exception(data['detail'] ?? 'Failed to update profile');
   }
 
   // =========================================================
@@ -82,42 +75,30 @@ class UserProfileApiRoutes {
   // POST /users/me/profile-image
   // =========================================================
 
-  static Future<String> uploadProfileImage(
-      File imageFile,
-      ) async {
+  static Future<String> uploadProfileImage(File imageFile) async {
     final token = await _getToken();
 
     final request = http.MultipartRequest(
       'POST',
-      Uri.parse(
-        '${AppConfig.baseUrl}/users/me/profile-image',
-      ),
+      Uri.parse('${AppConfig.baseUrl}/users/me/profile-image'),
     );
 
     request.headers['Authorization'] = 'Bearer $token';
 
     request.files.add(
-      await http.MultipartFile.fromPath(
-        'file',
-        imageFile.path,
-      ),
+      await http.MultipartFile.fromPath('file', imageFile.path),
     );
 
     final streamedResponse = await request.send();
-    final response = await http.Response.fromStream(
-      streamedResponse,
-    );
+    final response = await http.Response.fromStream(streamedResponse);
 
     final data = jsonDecode(response.body);
 
-    if (response.statusCode >= 200 &&
-        response.statusCode < 300) {
+    if (response.statusCode >= 200 && response.statusCode < 300) {
       return data['profile_image_url'];
     }
 
-    throw Exception(
-      data['detail'] ?? 'Failed to upload profile image',
-    );
+    throw Exception(data['detail'] ?? 'Failed to upload profile image');
   }
 
   // =========================================================
@@ -130,9 +111,7 @@ class UserProfileApiRoutes {
     token ??= await SessionManager.loadToken();
 
     if (token == null || token.isEmpty) {
-      throw Exception(
-        'Session expired. Please login again.',
-      );
+      throw Exception('Session expired. Please login again.');
     }
 
     return token;

@@ -1,4 +1,3 @@
-
 import 'package:flutter/foundation.dart';
 
 import '../U_API_Routes/u_rental_api_routes.dart';
@@ -23,8 +22,7 @@ class MyRentalsLogic extends ChangeNotifier {
     'Cancelled',
   ];
 
-  List<Map<String, dynamic>> get rentals =>
-      List.unmodifiable(_rentals);
+  List<Map<String, dynamic>> get rentals => List.unmodifiable(_rentals);
 
   Future<void> loadRentals() async {
     if (isLoading) return;
@@ -43,14 +41,16 @@ class MyRentalsLogic extends ChangeNotifier {
     }
   }
 
-
-  Future<void> cancelRental({required String rentalId, required String reason}) async {
+  Future<void> cancelRental({
+    required String rentalId,
+    required String reason,
+  }) async {
     if (rentalId.trim().isEmpty) {
       throw Exception('Invalid rental ID.');
     }
 
     final rental = _rentals.firstWhere(
-          (item) => item['id']?.toString() == rentalId,
+      (item) => item['id']?.toString() == rentalId,
       orElse: () => {},
     );
 
@@ -60,9 +60,7 @@ class MyRentalsLogic extends ChangeNotifier {
 
     // Only pending rentals can be cancelled.
     if (statusOf(rental) != 'pending') {
-      throw Exception(
-        'Only pending rentals can be cancelled.',
-      );
+      throw Exception('Only pending rentals can be cancelled.');
     }
 
     if (reason.trim().isEmpty) {
@@ -87,7 +85,6 @@ class MyRentalsLogic extends ChangeNotifier {
       notifyListeners();
     }
   }
-
 
   void setFilter(String filter) {
     selectedFilter = filter;
@@ -115,8 +112,8 @@ class MyRentalsLogic extends ChangeNotifier {
     return _rentals.where((rental) {
       final status = statusOf(rental);
 
-      final matchesFilter = selectedFilter == 'All' ||
-          status == selectedFilter.toLowerCase();
+      final matchesFilter =
+          selectedFilter == 'All' || status == selectedFilter.toLowerCase();
 
       final searchable = [
         rental['booking_reference'],
@@ -136,8 +133,7 @@ class MyRentalsLogic extends ChangeNotifier {
     final groups = <String, List<Map<String, dynamic>>>{};
 
     for (final rental in filteredRentals) {
-      final reference =
-          rental['booking_reference']?.toString() ?? 'Unknown';
+      final reference = rental['booking_reference']?.toString() ?? 'Unknown';
 
       groups.putIfAbsent(reference, () => []).add(rental);
     }
@@ -146,15 +142,10 @@ class MyRentalsLogic extends ChangeNotifier {
       final rows = entry.value;
 
       rows.sort((a, b) {
-        final aDate = DateTime.tryParse(
-          a['created_at']?.toString() ?? '',
-        );
-        final bDate = DateTime.tryParse(
-          b['created_at']?.toString() ?? '',
-        );
+        final aDate = DateTime.tryParse(a['created_at']?.toString() ?? '');
+        final bDate = DateTime.tryParse(b['created_at']?.toString() ?? '');
 
-        return (bDate ?? DateTime(2000))
-            .compareTo(aDate ?? DateTime(2000));
+        return (bDate ?? DateTime(2000)).compareTo(aDate ?? DateTime(2000));
       });
 
       return <String, dynamic>{
@@ -166,15 +157,10 @@ class MyRentalsLogic extends ChangeNotifier {
     }).toList();
 
     result.sort((a, b) {
-      final aDate = DateTime.tryParse(
-        a['booked_on']?.toString() ?? '',
-      );
-      final bDate = DateTime.tryParse(
-        b['booked_on']?.toString() ?? '',
-      );
+      final aDate = DateTime.tryParse(a['booked_on']?.toString() ?? '');
+      final bDate = DateTime.tryParse(b['booked_on']?.toString() ?? '');
 
-      return (bDate ?? DateTime(2000))
-          .compareTo(aDate ?? DateTime(2000));
+      return (bDate ?? DateTime(2000)).compareTo(aDate ?? DateTime(2000));
     });
 
     return result;
@@ -205,8 +191,18 @@ class MyRentalsLogic extends ChangeNotifier {
     if (date == null) return value.toString();
 
     const months = [
-      'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
-      'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec',
+      'Jan',
+      'Feb',
+      'Mar',
+      'Apr',
+      'May',
+      'Jun',
+      'Jul',
+      'Aug',
+      'Sep',
+      'Oct',
+      'Nov',
+      'Dec',
     ];
 
     return '${date.day} ${months[date.month - 1]} ${date.year}';
@@ -240,18 +236,19 @@ class MyRentalsLogic extends ChangeNotifier {
     final address = addressOf(rental);
 
     return [
-      address['house'],
-      address['street'],
-      address['landmark'],
-      address['city'],
-      address['state'],
-      address['pincode'],
-    ].where((part) {
-      return part != null && part.toString().trim().isNotEmpty;
-    }).join(', ');
+          address['house'],
+          address['street'],
+          address['landmark'],
+          address['city'],
+          address['state'],
+          address['pincode'],
+        ]
+        .where((part) {
+          return part != null && part.toString().trim().isNotEmpty;
+        })
+        .join(', ');
   }
 }
-
 
 //
 // import 'package:flutter/foundation.dart';

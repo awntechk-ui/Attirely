@@ -19,7 +19,6 @@ class UserCartPage extends StatefulWidget {
 class _UserCartPageState extends State<UserCartPage> {
   final UserCartLogic cart = UserCartLogic.instance;
 
-  
   static const Color mutedRose = Color(0xFFFCE9E9);
   static const Color mutedText = Color(0xFF796B6B);
 
@@ -79,48 +78,52 @@ class _UserCartPageState extends State<UserCartPage> {
 
   int get _availableCount => cart.items.where(_available).length;
 
-
   List<Map<String, dynamic>> get _availableOutfits {
     return cart.items
         .where(_available)
         .map((item) {
-      final outfit = _outfit(item);
+          final outfit = _outfit(item);
 
-      // Preserve the selected size from the cart item.
-      outfit['selected_size'] = _firstText([
-        item['selected_size'],
-        item['size'],
-        outfit['selected_size'],
-        outfit['size'],
-      ]);
+          // Preserve the selected size from the cart item.
+          outfit['selected_size'] = _firstText([
+            item['selected_size'],
+            item['size'],
+            outfit['selected_size'],
+            outfit['size'],
+          ]);
 
-      return outfit;
-    })
-        .where((outfit) =>
-    outfit['id'] != null &&
-        (outfit['selected_size'] as String).isNotEmpty)
+          return outfit;
+        })
+        .where(
+          (outfit) =>
+              outfit['id'] != null &&
+              (outfit['selected_size'] as String).isNotEmpty,
+        )
         .toList();
   }
-
 
   void _message(String message) {
     if (!mounted) return;
     ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar()
-      ..showSnackBar(SnackBar(
-        content: Text(message),
-        behavior: SnackBarBehavior.floating,
-        duration: const Duration(seconds: 2),
-      ));
+      ..showSnackBar(
+        SnackBar(
+          content: Text(message),
+          behavior: SnackBarBehavior.floating,
+          duration: const Duration(seconds: 2),
+        ),
+      );
   }
 
   Future<void> _removeItem(String id) async {
     if (id.isEmpty || cart.isUpdating) return;
     final success = await cart.removeOutfit(id);
     if (!mounted) return;
-    _message(success
-        ? 'Outfit removed from your cart.'
-        : cart.errorMessage ?? 'Could not remove outfit.');
+    _message(
+      success
+          ? 'Outfit removed from your cart.'
+          : cart.errorMessage ?? 'Could not remove outfit.',
+    );
     if (success) await cart.loadSimilarOutfits();
   }
 
@@ -154,18 +157,18 @@ class _UserCartPageState extends State<UserCartPage> {
     final outfits = cart.items
         .where(_available)
         .map((item) {
-      final outfit = _outfit(item);
+          final outfit = _outfit(item);
 
-      // Preserve the size selected in the cart.
-      outfit['selected_size'] = _firstText([
-        item['selected_size'],
-        item['size'],
-        outfit['selected_size'],
-        outfit['size'],
-      ]);
+          // Preserve the size selected in the cart.
+          outfit['selected_size'] = _firstText([
+            item['selected_size'],
+            item['size'],
+            outfit['selected_size'],
+            outfit['size'],
+          ]);
 
-      return outfit;
-    })
+          return outfit;
+        })
         .where((outfit) => outfit['id'] != null)
         .toList();
 
@@ -176,11 +179,7 @@ class _UserCartPageState extends State<UserCartPage> {
 
     Navigator.push(
       context,
-      MaterialPageRoute(
-        builder: (_) => RentOutPage(
-          outfits: outfits,
-        ),
-      ),
+      MaterialPageRoute(builder: (_) => RentOutPage(outfits: outfits)),
     );
   }
 
@@ -211,19 +210,14 @@ class _UserCartPageState extends State<UserCartPage> {
 
     switch (index) {
       case 0:
-        Navigator.popUntil(
-          context,
-              (route) => route.isFirst,
-        );
+        Navigator.popUntil(context, (route) => route.isFirst);
         break;
 
       case 1:
         Navigator.pushAndRemoveUntil(
           context,
-          MaterialPageRoute(
-            builder: (_) => const Outfits(),
-          ),
-              (route) => route.isFirst,
+          MaterialPageRoute(builder: (_) => const Outfits()),
+          (route) => route.isFirst,
         );
         break;
 
@@ -233,19 +227,15 @@ class _UserCartPageState extends State<UserCartPage> {
           MaterialPageRoute(
             builder: (_) => UserRentals(
               onBackToHome: () {
-                Navigator.popUntil(
-                  context,
-                      (route) => route.isFirst,
-                );
+                Navigator.popUntil(context, (route) => route.isFirst);
               },
             ),
           ),
-              (route) => route.isFirst,
+          (route) => route.isFirst,
         );
         break;
     }
   }
-
 
   @override
   Widget build(BuildContext context) {
@@ -353,10 +343,7 @@ class _UserCartPageState extends State<UserCartPage> {
                   'Your selected styles, all in one place.',
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    fontSize: 12,
-                    color: Color(0xFF65595A),
-                  ),
+                  style: TextStyle(fontSize: 12, color: Color(0xFF65595A)),
                 ),
               ],
             ),
@@ -390,7 +377,9 @@ class _UserCartPageState extends State<UserCartPage> {
 
   Widget _buildBody() {
     if (cart.isLoading && cart.items.isEmpty) {
-      return const Center(child: CircularProgressIndicator(color: AppColors.burgundy));
+      return const Center(
+        child: CircularProgressIndicator(color: AppColors.burgundy),
+      );
     }
 
     if (cart.errorMessage != null && cart.items.isEmpty) {
@@ -421,10 +410,12 @@ class _UserCartPageState extends State<UserCartPage> {
           child: ListView(
             padding: const EdgeInsets.fromLTRB(16, 15, 16, 150),
             children: [
-              ...cart.items.map((item) => Padding(
-                padding: const EdgeInsets.only(bottom: 14),
-                child: _cartProductCard(item),
-              )),
+              ...cart.items.map(
+                (item) => Padding(
+                  padding: const EdgeInsets.only(bottom: 14),
+                  child: _cartProductCard(item),
+                ),
+              ),
               // const SizedBox(height: 2),
               // _orderSummary(),
             ],
@@ -500,7 +491,8 @@ class _UserCartPageState extends State<UserCartPage> {
             onTap: () => Navigator.push(
               context,
               MaterialPageRoute(
-                builder: (_) => RentOutfitDetails(outfitId: id, initialOutfit: outfit),
+                builder: (_) =>
+                    RentOutfitDetails(outfitId: id, initialOutfit: outfit),
               ),
             ),
             child: Stack(
@@ -578,7 +570,11 @@ class _UserCartPageState extends State<UserCartPage> {
                       borderRadius: BorderRadius.circular(20),
                       child: const Padding(
                         padding: EdgeInsets.only(left: 6, top: 1),
-                        child: Icon(Icons.delete_outline, color: Color(0xFF8A7779), size: 21),
+                        child: Icon(
+                          Icons.delete_outline,
+                          color: Color(0xFF8A7779),
+                          size: 21,
+                        ),
                       ),
                     ),
                   ],
@@ -595,25 +591,25 @@ class _UserCartPageState extends State<UserCartPage> {
                     ),
                   ),
                 ],
-                // Keep Rental Outfit container commented
-// Container(
-//   padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 6),
-//   decoration: BoxDecoration(
-//     color: mutedRose,
-//     borderRadius: BorderRadius.circular(20),
-//   ),
-//   child: Text(
-//     available ? 'Rental Outfit' : 'Currently Unavailable',
-//     maxLines: 1,
-//     overflow: TextOverflow.ellipsis,
-//     style: const TextStyle(
-//       color: AppColors.darkBurgundy,
-//       fontSize: 10,
-//       fontWeight: FontWeight.w500,
-//     ),
-//   ),
-// ),
 
+                // Keep Rental Outfit container commented
+                // Container(
+                //   padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 6),
+                //   decoration: BoxDecoration(
+                //     color: mutedRose,
+                //     borderRadius: BorderRadius.circular(20),
+                //   ),
+                //   child: Text(
+                //     available ? 'Rental Outfit' : 'Currently Unavailable',
+                //     maxLines: 1,
+                //     overflow: TextOverflow.ellipsis,
+                //     style: const TextStyle(
+                //       color: AppColors.darkBurgundy,
+                //       fontSize: 10,
+                //       fontWeight: FontWeight.w500,
+                //     ),
+                //   ),
+                // ),
                 const SizedBox(height: 8),
 
                 Row(
@@ -633,15 +629,12 @@ class _UserCartPageState extends State<UserCartPage> {
 
                     const Text(
                       'Rental Price',
-                      style: TextStyle(
-                        color: mutedText,
-                        fontSize: 10,
-                      ),
+                      style: TextStyle(color: mutedText, fontSize: 10),
                     ),
                   ],
                 ),
 
-// MRP and discount below rental price
+                // MRP and discount below rental price
                 if (mrp > 0) ...[
                   const SizedBox(height: 4),
 
@@ -701,14 +694,23 @@ class _UserCartPageState extends State<UserCartPage> {
       ),
     );
   }
-  Widget _productImage(String url, {required double width, required double height}) {
+
+  Widget _productImage(
+    String url, {
+    required double width,
+    required double height,
+  }) {
     if (url.isEmpty) {
       return Container(
         width: width,
         height: height,
         color: const Color(0xFFF5ECE9),
         alignment: Alignment.center,
-        child: const Icon(Icons.checkroom_outlined, size: 36, color: AppColors.burgundy),
+        child: const Icon(
+          Icons.checkroom_outlined,
+          size: 36,
+          color: AppColors.burgundy,
+        ),
       );
     }
     return Image.network(
@@ -721,7 +723,11 @@ class _UserCartPageState extends State<UserCartPage> {
         height: height,
         color: const Color(0xFFF5ECE9),
         alignment: Alignment.center,
-        child: const Icon(Icons.broken_image_outlined, color: AppColors.burgundy, size: 30),
+        child: const Icon(
+          Icons.broken_image_outlined,
+          color: AppColors.burgundy,
+          size: 30,
+        ),
       ),
       loadingBuilder: (context, child, progress) {
         if (progress == null) return child;
@@ -730,7 +736,10 @@ class _UserCartPageState extends State<UserCartPage> {
           height: height,
           color: const Color(0xFFF5ECE9),
           alignment: Alignment.center,
-          child: const CircularProgressIndicator(color: AppColors.burgundy, strokeWidth: 2),
+          child: const CircularProgressIndicator(
+            color: AppColors.burgundy,
+            strokeWidth: 2,
+          ),
         );
       },
     );
@@ -742,13 +751,7 @@ class _UserCartPageState extends State<UserCartPage> {
       right: 0,
       bottom: 0,
       child: Container(
-        padding: EdgeInsets.fromLTRB(
-          16,
-          12,
-          16,
-          10,
-
-        ),
+        padding: EdgeInsets.fromLTRB(16, 12, 16, 10),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
@@ -758,14 +761,24 @@ class _UserCartPageState extends State<UserCartPage> {
                   child: SizedBox(
                     height: 47,
                     child: OutlinedButton.icon(
-                      onPressed: cart.isUpdating || _availableCount == 0 ? null : _openTrialPage,
+                      onPressed: cart.isUpdating || _availableCount == 0
+                          ? null
+                          : _openTrialPage,
                       icon: const Icon(Icons.calendar_month_outlined, size: 19),
                       label: const Text('Book a Trail'),
                       style: OutlinedButton.styleFrom(
                         foregroundColor: AppColors.darkBurgundy,
-                        side: const BorderSide(color: AppColors.darkBurgundy, width: 1.5),
-                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(9)),
-                        textStyle: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700),
+                        side: const BorderSide(
+                          color: AppColors.darkBurgundy,
+                          width: 1.5,
+                        ),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(9),
+                        ),
+                        textStyle: const TextStyle(
+                          fontSize: 14,
+                          fontWeight: FontWeight.w700,
+                        ),
                       ),
                     ),
                   ),
@@ -775,15 +788,22 @@ class _UserCartPageState extends State<UserCartPage> {
                   child: SizedBox(
                     height: 47,
                     child: ElevatedButton.icon(
-                      onPressed: cart.isUpdating || _availableCount == 0 ? null : _rentOut,
+                      onPressed: cart.isUpdating || _availableCount == 0
+                          ? null
+                          : _rentOut,
                       icon: const Icon(Icons.shopping_bag_outlined, size: 19),
                       label: const Text('Rent Outfits'),
                       style: ElevatedButton.styleFrom(
                         backgroundColor: AppColors.burgundy,
                         foregroundColor: Colors.white,
                         elevation: 2,
-                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(9)),
-                        textStyle: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(9),
+                        ),
+                        textStyle: const TextStyle(
+                          fontSize: 14,
+                          fontWeight: FontWeight.w700,
+                        ),
                       ),
                     ),
                   ),
@@ -837,8 +857,11 @@ class _UserCartPageState extends State<UserCartPage> {
               ),
             ),
             const SizedBox(height: 9),
-            Text(subtitle, textAlign: TextAlign.center,
-                style: const TextStyle(color: Colors.black54, height: 1.4)),
+            Text(
+              subtitle,
+              textAlign: TextAlign.center,
+              style: const TextStyle(color: Colors.black54, height: 1.4),
+            ),
             const SizedBox(height: 20),
             ElevatedButton(
               onPressed: onPressed,

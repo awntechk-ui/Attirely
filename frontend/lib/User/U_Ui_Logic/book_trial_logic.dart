@@ -1,13 +1,10 @@
-
 import 'package:flutter/foundation.dart';
 
 import 'booking_checkout.dart';
 import 'trial_address_logic.dart';
 
 class BookTrialLogic extends ChangeNotifier {
-  BookTrialLogic({
-    required List<Map<String, dynamic>> outfits,
-  }) {
+  BookTrialLogic({required List<Map<String, dynamic>> outfits}) {
     _selectedOutfits = List<Map<String, dynamic>>.from(outfits);
   }
 
@@ -48,32 +45,27 @@ class BookTrialLogic extends ChangeNotifier {
 
   int get outfitCount => _selectedOutfits.length;
 
-  double get totalTrialCharge =>
-      outfitCount * trialChargePerOutfit;
+  double get totalTrialCharge => outfitCount * trialChargePerOutfit;
 
-  double get totalPlatformFee =>
-      outfitCount * platformFeePerOutfit;
+  double get totalPlatformFee => outfitCount * platformFeePerOutfit;
 
-  double get totalPayable =>
-      totalTrialCharge + totalPlatformFee;
+  double get totalPayable => totalTrialCharge + totalPlatformFee;
 
-  double get refundableAmount =>
-      totalPayable - totalPlatformFee;
+  double get refundableAmount => totalPayable - totalPlatformFee;
 
   bool get canContinue =>
       _selectedOutfits.isNotEmpty &&
-          selectedAddress != null &&
-          hasCompleteSchedule &&
-          !isSubmitting;
+      selectedAddress != null &&
+      hasCompleteSchedule &&
+      !isSubmitting;
 
-  bool get hasCompleteSchedule =>
-      _selectedOutfits.every((outfit) {
-        final id = outfit['id']?.toString() ?? '';
+  bool get hasCompleteSchedule => _selectedOutfits.every((outfit) {
+    final id = outfit['id']?.toString() ?? '';
 
-        return id.isNotEmpty &&
-            _trialDates.containsKey(id) &&
-            (_trialTimeSlots[id]?.isNotEmpty ?? false);
-      });
+    return id.isNotEmpty &&
+        _trialDates.containsKey(id) &&
+        (_trialTimeSlots[id]?.isNotEmpty ?? false);
+  });
 
   // =========================================================
   // ADDRESS MANAGEMENT
@@ -131,8 +123,7 @@ class BookTrialLogic extends ChangeNotifier {
     ];
 
     return parts
-        .where((part) =>
-    part != null && part.toString().trim().isNotEmpty)
+        .where((part) => part != null && part.toString().trim().isNotEmpty)
         .join(', ');
   }
 
@@ -142,7 +133,7 @@ class BookTrialLogic extends ChangeNotifier {
 
   void removeOutfit(String outfitId) {
     _selectedOutfits.removeWhere(
-          (outfit) => outfit['id']?.toString() == outfitId,
+      (outfit) => outfit['id']?.toString() == outfitId,
     );
 
     _trialDates.remove(outfitId);
@@ -179,11 +170,9 @@ class BookTrialLogic extends ChangeNotifier {
   // DATE AND TIME MANAGEMENT
   // =========================================================
 
-  DateTime? trialDateFor(String outfitId) =>
-      _trialDates[outfitId];
+  DateTime? trialDateFor(String outfitId) => _trialDates[outfitId];
 
-  String? timeSlotFor(String outfitId) =>
-      _trialTimeSlots[outfitId];
+  String? timeSlotFor(String outfitId) => _trialTimeSlots[outfitId];
 
   void setTrialDate(String outfitId, DateTime date) {
     _trialDates[outfitId] = date;
@@ -224,20 +213,15 @@ class BookTrialLogic extends ChangeNotifier {
     }
 
     if (!hasCompleteSchedule) {
-      throw Exception(
-        'Please select a date and time for every outfit.',
-      );
+      throw Exception('Please select a date and time for every outfit.');
     }
 
     for (final outfit in _selectedOutfits) {
       final outfitId = outfit['id']?.toString() ?? '';
-      final selectedSize =
-          outfit['selected_size']?.toString().trim() ?? '';
+      final selectedSize = outfit['selected_size']?.toString().trim() ?? '';
 
       if (outfitId.isEmpty || selectedSize.isEmpty) {
-        throw Exception(
-          'An outfit is missing its ID or selected size.',
-        );
+        throw Exception('An outfit is missing its ID or selected size.');
       }
     }
   }
@@ -275,7 +259,9 @@ class BookTrialLogic extends ChangeNotifier {
 
   bool get hasPendingPayment => _checkout.hasPendingPayment;
 
-  Future<Map<String, dynamic>> submitBooking({VoidCallback? onConfirming}) async {
+  Future<Map<String, dynamic>> submitBooking({
+    VoidCallback? onConfirming,
+  }) async {
     if (isSubmitting) {
       throw Exception('Booking is already being submitted.');
     }
@@ -313,7 +299,6 @@ class BookTrialLogic extends ChangeNotifier {
     return '₹${number.toStringAsFixed(0)}';
   }
 }
-
 
 //
 // import 'package:flutter/foundation.dart';

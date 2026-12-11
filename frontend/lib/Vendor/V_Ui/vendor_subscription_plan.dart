@@ -1,5 +1,3 @@
-
-
 import 'package:flutter/material.dart';
 import '../../Common_Screens/session_manager.dart';
 import '../../app_colors.dart';
@@ -27,9 +25,7 @@ class _VendorUpgradeState extends State<VendorUpgrade> {
 
     if (accessToken == null || accessToken.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Session expired. Please login again.'),
-        ),
+        const SnackBar(content: Text('Session expired. Please login again.')),
       );
       return;
     }
@@ -54,20 +50,13 @@ class _VendorUpgradeState extends State<VendorUpgrade> {
 
       // CASE 4: ACTIVE SUBSCRIPTION EXISTS
 
-      Navigator.pushReplacementNamed(
-        context,
-        AppRoutes.vendorMain,
-      );
+      Navigator.pushReplacementNamed(context, AppRoutes.vendorMain);
       return;
     } catch (e) {
       if (!mounted) return;
 
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(
-            e.toString().replaceFirst('Exception: ', ''),
-          ),
-        ),
+        SnackBar(content: Text(e.toString().replaceFirst('Exception: ', ''))),
       );
     } finally {
       if (mounted) {
@@ -106,11 +95,7 @@ class _VendorUpgradeState extends State<VendorUpgrade> {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Icon(
-            Icons.check_circle,
-            color: AppColors.gold,
-            size: 15,
-          ),
+          const Icon(Icons.check_circle, color: AppColors.gold, size: 15),
           const SizedBox(width: 9),
           Expanded(
             child: Text(
@@ -127,10 +112,7 @@ class _VendorUpgradeState extends State<VendorUpgrade> {
     );
   }
 
-  Widget planButton({
-    required String title,
-    required bool isFree,
-  }) {
+  Widget planButton({required String title, required bool isFree}) {
     return SizedBox(
       width: double.infinity,
       height: 43,
@@ -138,14 +120,16 @@ class _VendorUpgradeState extends State<VendorUpgrade> {
         onPressed: isFree
             ? (isActivating ? null : continueFreePlan)
             : () {
-          ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(
-              content: Text('This subscription plan is coming soon!'),
-            ),
-          );
-        },
+                ScaffoldMessenger.of(context).showSnackBar(
+                  const SnackBar(
+                    content: Text('This subscription plan is coming soon!'),
+                  ),
+                );
+              },
         style: ElevatedButton.styleFrom(
-          backgroundColor: isFree ? AppColors.darkBurgundy : const Color(0xFF7D354B),
+          backgroundColor: isFree
+              ? AppColors.darkBurgundy
+              : const Color(0xFF7D354B),
           foregroundColor: Colors.white,
           elevation: 2,
           shape: RoundedRectangleBorder(
@@ -154,32 +138,32 @@ class _VendorUpgradeState extends State<VendorUpgrade> {
         ),
         child: isFree && isActivating
             ? const Center(
-          child: SizedBox(
-            height: 19,
-            width: 19,
-            child: CircularProgressIndicator(
-              color: Colors.white,
-              strokeWidth: 2,
-            ),
-          ),
-        )
+                child: SizedBox(
+                  height: 19,
+                  width: 19,
+                  child: CircularProgressIndicator(
+                    color: Colors.white,
+                    strokeWidth: 2,
+                  ),
+                ),
+              )
             : Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Text(
-              title,
-              style: const TextStyle(
-                fontSize: 11,
-                fontWeight: FontWeight.bold,
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Text(
+                    title,
+                    style: const TextStyle(
+                      fontSize: 11,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                  const SizedBox(width: 7),
+                  Icon(
+                    isFree ? Icons.arrow_forward : Icons.lock_outline,
+                    size: 16,
+                  ),
+                ],
               ),
-            ),
-            const SizedBox(width: 7),
-            Icon(
-              isFree ? Icons.arrow_forward : Icons.lock_outline,
-              size: 16,
-            ),
-          ],
-        ),
       ),
     );
   }
@@ -298,10 +282,7 @@ class _VendorUpgradeState extends State<VendorUpgrade> {
                     padding: const EdgeInsets.only(bottom: 4),
                     child: Text(
                       priceSuffix,
-                      style: const TextStyle(
-                        fontSize: 11,
-                        color: textColor,
-                      ),
+                      style: const TextStyle(fontSize: 11, color: textColor),
                     ),
                   ),
                 ],
@@ -327,10 +308,7 @@ class _VendorUpgradeState extends State<VendorUpgrade> {
 
               const SizedBox(height: 10),
 
-              planButton(
-                title: buttonText,
-                isFree: isFree,
-              ),
+              planButton(title: buttonText, isFree: isFree),
 
               if (isFree)
                 const Padding(
@@ -338,10 +316,7 @@ class _VendorUpgradeState extends State<VendorUpgrade> {
                   child: Center(
                     child: Text(
                       'No credit card required. Upgrade anytime.',
-                      style: TextStyle(
-                        fontSize: 10,
-                        color: Color(0xFF986F79),
-                      ),
+                      style: TextStyle(fontSize: 10, color: Color(0xFF986F79)),
                     ),
                   ),
                 ),
@@ -354,10 +329,7 @@ class _VendorUpgradeState extends State<VendorUpgrade> {
             top: -10,
             right: 13,
             child: Container(
-              padding: const EdgeInsets.symmetric(
-                horizontal: 11,
-                vertical: 5,
-              ),
+              padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 5),
               decoration: BoxDecoration(
                 color: AppColors.gold,
                 borderRadius: BorderRadius.circular(20),
@@ -416,10 +388,7 @@ class _VendorUpgradeState extends State<VendorUpgrade> {
                         ),
                         Text(
                           'Feature breakdown across tiers',
-                          style: TextStyle(
-                            color: Colors.brown,
-                            fontSize: 10,
-                          ),
+                          style: TextStyle(color: Colors.brown, fontSize: 10),
                         ),
                       ],
                     ),
@@ -456,11 +425,11 @@ class _VendorUpgradeState extends State<VendorUpgrade> {
   }
 
   Widget comparisonRow(
-      String title,
-      String starter,
-      String growth,
-      String elite,
-      ) {
+    String title,
+    String starter,
+    String growth,
+    String elite,
+  ) {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 9),
       child: Row(
@@ -640,7 +609,7 @@ class _VendorUpgradeState extends State<VendorUpgrade> {
                     label: 'Free Forever',
                     name: 'Starter Atelier',
                     description:
-                    'Ideal for boutique designers & independent curators entering fashion rental.',
+                        'Ideal for boutique designers & independent curators entering fashion rental.',
                     price: '₹0',
                     priceSuffix: '/ month forever',
                     features: [
@@ -662,7 +631,7 @@ class _VendorUpgradeState extends State<VendorUpgrade> {
                     label: 'Grow Your Business',
                     name: 'Growth Boutique',
                     description:
-                    'For expanding rental labels aiming for higher velocity & elevated platform discovery.',
+                        'For expanding rental labels aiming for higher velocity & elevated platform discovery.',
                     price: '₹1,499',
                     priceSuffix: '/ month',
                     priceNote: 'Billed Monthly',
@@ -688,7 +657,7 @@ class _VendorUpgradeState extends State<VendorUpgrade> {
                     label: 'For Established Stores',
                     name: 'Elite Fashion House',
                     description:
-                    'Full-scale enterprise solution for premier rental houses & celebrity stylists.',
+                        'Full-scale enterprise solution for premier rental houses & celebrity stylists.',
                     price: '₹3,999',
                     priceSuffix: '/ month',
                     priceNote: 'Coming Soon',
@@ -718,9 +687,7 @@ class _VendorUpgradeState extends State<VendorUpgrade> {
                     decoration: BoxDecoration(
                       color: const Color(0xFFF4F1EE),
                       borderRadius: BorderRadius.circular(12),
-                      border: Border.all(
-                        color: const Color(0xFFECE2DF),
-                      ),
+                      border: Border.all(color: const Color(0xFFECE2DF)),
                     ),
                     child: const Row(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -782,10 +749,7 @@ class _VendorUpgradeState extends State<VendorUpgrade> {
                     child: Text(
                       'ATTIRELY © Luxury Rental Atelier Network. All Rights Reserved.',
                       textAlign: TextAlign.center,
-                      style: TextStyle(
-                        color: Color(0xFFAD8B94),
-                        fontSize: 9,
-                      ),
+                      style: TextStyle(color: Color(0xFFAD8B94), fontSize: 9),
                     ),
                   ),
                 ],

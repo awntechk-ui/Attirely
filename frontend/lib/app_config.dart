@@ -1,4 +1,3 @@
 class AppConfig {
-  static const String baseUrl =
-      'https://attirely.awntechk.com/api';
+  static const String baseUrl = 'http://192.168.1.7:8000';
 }

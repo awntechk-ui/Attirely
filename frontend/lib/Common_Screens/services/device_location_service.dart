@@ -28,8 +28,7 @@ class DeviceLocationService {
         ),
       );
 
-      final placemarks =
-      await _geocoding.placemarkFromCoordinates(
+      final placemarks = await _geocoding.placemarkFromCoordinates(
         position.latitude,
         position.longitude,
       );
@@ -52,8 +51,7 @@ class DeviceLocationService {
       final uniqueParts = <String>[];
 
       for (final part in parts) {
-        if (part.isNotEmpty &&
-            !uniqueParts.contains(part)) {
+        if (part.isNotEmpty && !uniqueParts.contains(part)) {
           uniqueParts.add(part);
         }
       }

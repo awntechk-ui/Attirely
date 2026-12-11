@@ -1,4 +1,3 @@
-
 import 'dart:io';
 
 import 'package:flutter/material.dart';
@@ -43,8 +42,7 @@ class ProfileLogic extends ChangeNotifier {
     notifyListeners();
 
     try {
-      final imageUrl =
-      await UserProfileApiRoutes.uploadProfileImage(imageFile);
+      final imageUrl = await UserProfileApiRoutes.uploadProfileImage(imageFile);
 
       profile ??= {};
 
@@ -101,7 +99,7 @@ class ProfileLogic extends ChangeNotifier {
     Navigator.pushNamedAndRemoveUntil(
       context,
       AppRoutes.login,
-          (route) => false,
+      (route) => false,
     );
   }
 }

@@ -1,4 +1,3 @@
-
 import 'dart:convert';
 
 import 'package:http/http.dart' as http;
@@ -7,8 +6,7 @@ import '../../Common_Screens/session_manager.dart';
 import '../../app_config.dart';
 
 class UserAddressApiRoutes {
-  static String get _baseUrl =>
-      '${AppConfig.baseUrl}/addresses';
+  static String get _baseUrl => '${AppConfig.baseUrl}/addresses';
 
   // =========================================================
   // GET AUTHENTICATION TOKEN
@@ -49,16 +47,14 @@ class UserAddressApiRoutes {
   // =========================================================
 
   static void _checkResponse(http.Response response) {
-    if (response.statusCode >= 200 &&
-        response.statusCode < 300) {
+    if (response.statusCode >= 200 && response.statusCode < 300) {
       return;
     }
 
     final data = _decodeResponse(response.body);
 
-    final message = data['detail'] ??
-        data['message'] ??
-        'Address request failed.';
+    final message =
+        data['detail'] ?? data['message'] ?? 'Address request failed.';
 
     throw Exception(message.toString());
   }
@@ -72,10 +68,7 @@ class UserAddressApiRoutes {
 
     final response = await http.get(
       Uri.parse(_baseUrl),
-      headers: {
-        'Authorization': 'Bearer $token',
-        'Accept': 'application/json',
-      },
+      headers: {'Authorization': 'Bearer $token', 'Accept': 'application/json'},
     );
 
     _checkResponse(response);
@@ -147,10 +140,7 @@ class UserAddressApiRoutes {
 
     final response = await http.patch(
       Uri.parse('$_baseUrl/$encodedId/default'),
-      headers: {
-        'Authorization': 'Bearer $token',
-        'Accept': 'application/json',
-      },
+      headers: {'Authorization': 'Bearer $token', 'Accept': 'application/json'},
     );
 
     _checkResponse(response);
@@ -171,10 +161,7 @@ class UserAddressApiRoutes {
 
     final response = await http.delete(
       Uri.parse('$_baseUrl/$encodedId'),
-      headers: {
-        'Authorization': 'Bearer $token',
-        'Accept': 'application/json',
-      },
+      headers: {'Authorization': 'Bearer $token', 'Accept': 'application/json'},
     );
 
     _checkResponse(response);

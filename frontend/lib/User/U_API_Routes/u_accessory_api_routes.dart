@@ -1,4 +1,3 @@
-
 import 'dart:convert';
 
 import 'package:http/http.dart' as http;
@@ -9,9 +8,7 @@ class UAccessoryApiRoutes {
   static Future<List<Map<String, dynamic>>> getCatalogue() async {
     final response = await http.get(
       Uri.parse('${AppConfig.baseUrl}/accessories/catalogue'),
-      headers: {
-        'Accept': 'application/json',
-      },
+      headers: {'Accept': 'application/json'},
     );
 
     Map<String, dynamic> data = {};
@@ -37,9 +34,7 @@ class UAccessoryApiRoutes {
     }
 
     throw Exception(
-      (data['detail'] ??
-              data['message'] ??
-              'Failed to load accessories.')
+      (data['detail'] ?? data['message'] ?? 'Failed to load accessories.')
           .toString(),
     );
   }

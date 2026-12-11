@@ -13,11 +13,9 @@ class LoginLogic {
   // CONTROLLERS
   // =========================================================
 
-  final TextEditingController emailController =
-  TextEditingController();
+  final TextEditingController emailController = TextEditingController();
 
-  final TextEditingController passwordController =
-  TextEditingController();
+  final TextEditingController passwordController = TextEditingController();
 
   // =========================================================
   // ACCOUNT TYPE
@@ -29,8 +27,7 @@ class LoginLogic {
   Future<bool> _ensureLocationSetup(BuildContext context) async {
     final location = await LocationApiRoutes.getMyLocation();
 
-    final isCompleted =
-        location['location_setup_completed'] == true;
+    final isCompleted = location['location_setup_completed'] == true;
 
     if (isCompleted) {
       return true;
@@ -38,13 +35,11 @@ class LoginLogic {
 
     if (!context.mounted) return false;
 
-    final result = await Navigator.pushNamed(
-      context,
-      AppRoutes.locationPicker,
-    );
+    final result = await Navigator.pushNamed(context, AppRoutes.locationPicker);
 
     return result == true;
   }
+
   Future<void> login(BuildContext context) async {
     final email = emailController.text.trim();
     final password = passwordController.text;
@@ -83,8 +78,7 @@ class LoginLogic {
 
       final accessToken = response['access_token'];
 
-      if (accessToken == null ||
-          accessToken.toString().isEmpty) {
+      if (accessToken == null || accessToken.toString().isEmpty) {
         throw Exception('Access token not received');
       }
 
@@ -92,18 +86,13 @@ class LoginLogic {
       // 2. SAVE SESSION
       // =====================================================
 
-      final role = response['role']
-          ?.toString()
-          .toLowerCase();
+      final role = response['role']?.toString().toLowerCase();
 
       if (role != selectedRole) {
         throw Exception('Selected account role does not match');
       }
 
-      await SessionManager.setToken(
-        accessToken.toString(),
-        role!,
-      );
+      await SessionManager.setToken(accessToken.toString(), role!);
 
       if (!context.mounted) return;
 
@@ -117,15 +106,11 @@ class LoginLogic {
       // =====================================================
 
       if (role == 'user') {
-        final locationCompleted =
-        await _ensureLocationSetup(context);
+        final locationCompleted = await _ensureLocationSetup(context);
 
         if (!locationCompleted || !context.mounted) return;
 
-        Navigator.pushReplacementNamed(
-          context,
-          AppRoutes.userMain,
-        );
+        Navigator.pushReplacementNamed(context, AppRoutes.userMain);
         return;
       }
 
@@ -134,8 +119,7 @@ class LoginLogic {
       // =====================================================
 
       if (role == 'vendor') {
-        final vendorResponse =
-        await VendorAuthApiRoutes.getMyVendor(
+        final vendorResponse = await VendorAuthApiRoutes.getMyVendor(
           accessToken: accessToken.toString(),
         );
 
@@ -148,14 +132,10 @@ class LoginLogic {
         // ---------------------------------------------------
 
         if (!vendorExists) {
-          Navigator.pushReplacementNamed(
-            context,
-            AppRoutes.vendorRegister,
-          );
+          Navigator.pushReplacementNamed(context, AppRoutes.vendorRegister);
           return;
         }
-        final locationCompleted =
-        await _ensureLocationSetup(context);
+        final locationCompleted = await _ensureLocationSetup(context);
 
         if (!locationCompleted || !context.mounted) return;
 
@@ -164,9 +144,9 @@ class LoginLogic {
         // ---------------------------------------------------
 
         final subscriptionResponse =
-        await VendorSubscriptionApiRoutes.getCurrentSubscription(
-          accessToken: accessToken.toString(),
-        );
+            await VendorSubscriptionApiRoutes.getCurrentSubscription(
+              accessToken: accessToken.toString(),
+            );
 
         if (!context.mounted) return;
 
@@ -188,10 +168,7 @@ class LoginLogic {
             );
             return;
           }
-          Navigator.pushReplacementNamed(
-            context,
-            AppRoutes.vendorUpgrade,
-          );
+          Navigator.pushReplacementNamed(context, AppRoutes.vendorUpgrade);
           return;
         }
 
@@ -199,23 +176,15 @@ class LoginLogic {
         // CASE 4: ACTIVE SUBSCRIPTION EXISTS
         // ---------------------------------------------------
 
-        Navigator.pushReplacementNamed(
-          context,
-          AppRoutes.vendorMain,
-        );
+        Navigator.pushReplacementNamed(context, AppRoutes.vendorMain);
         return;
       }
 
       throw Exception('Unknown account role');
-
     } catch (e) {
       if (!context.mounted) return;
 
-      _showMessage(
-        context,
-        e.toString().replaceFirst('Exception: ', ''),
-      );
-
+      _showMessage(context, e.toString().replaceFirst('Exception: ', ''));
     } finally {
       isLoading = false;
     }
@@ -224,15 +193,10 @@ class LoginLogic {
   // MESSAGE
   // =========================================================
 
-  void _showMessage(
-      BuildContext context,
-      String message,
-      ) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text(message),
-      ),
-    );
+  void _showMessage(BuildContext context, String message) {
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(SnackBar(content: Text(message)));
   }
 
   // =========================================================

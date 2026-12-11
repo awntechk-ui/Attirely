@@ -1,17 +1,15 @@
-
 import 'package:flutter/material.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
+
 import '../../User/U_API_Routes/u_address_api_routes.dart';
 import '../../app_colors.dart';
+import '../../core/app_dimensions.dart';
 import 'location_picker_page.dart';
 
 class AddAddressPage extends StatefulWidget {
   final Map<String, dynamic>? address;
 
-  const AddAddressPage({
-    super.key,
-    this.address,
-  });
+  const AddAddressPage({super.key, this.address});
 
   @override
   State<AddAddressPage> createState() => _AddAddressPageState();
@@ -45,32 +43,16 @@ class _AddAddressPageState extends State<AddAddressPage> {
     final address = widget.address;
 
     if (address != null) {
-      _fullNameController.text =
-          address['full_name']?.toString() ?? '';
+      _fullNameController.text = address['full_name']?.toString() ?? '';
+      _mobileController.text = address['mobile']?.toString() ?? '';
+      _houseController.text = address['house']?.toString() ?? '';
+      _streetController.text = address['street']?.toString() ?? '';
+      _landmarkController.text = address['landmark']?.toString() ?? '';
+      _cityController.text = address['city']?.toString() ?? '';
+      _stateController.text = address['state']?.toString() ?? '';
+      _pincodeController.text = address['pincode']?.toString() ?? '';
 
-      _mobileController.text =
-          address['mobile']?.toString() ?? '';
-
-      _houseController.text =
-          address['house']?.toString() ?? '';
-
-      _streetController.text =
-          address['street']?.toString() ?? '';
-
-      _landmarkController.text =
-          address['landmark']?.toString() ?? '';
-
-      _cityController.text =
-          address['city']?.toString() ?? '';
-
-      _stateController.text =
-          address['state']?.toString() ?? '';
-
-      _pincodeController.text =
-          address['pincode']?.toString() ?? '';
-
-      _addressType =
-          address['address_type']?.toString() ?? 'Home';
+      _addressType = address['address_type']?.toString() ?? 'Home';
 
       _latitude = (address['latitude'] as num?)?.toDouble();
       _longitude = (address['longitude'] as num?)?.toDouble();
@@ -96,9 +78,7 @@ class _AddAddressPageState extends State<AddAddressPage> {
     final result = await Navigator.push<LatLng>(
       context,
       MaterialPageRoute(
-        builder: (_) => const LocationPickerPage(
-          returnLocationOnly: true,
-        ),
+        builder: (_) => const LocationPickerPage(returnLocationOnly: true),
       ),
     );
 
@@ -110,9 +90,7 @@ class _AddAddressPageState extends State<AddAddressPage> {
     });
 
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(
-        content: Text('Map location selected successfully.'),
-      ),
+      const SnackBar(content: Text('Map location selected successfully.')),
     );
   }
 
@@ -124,24 +102,27 @@ class _AddAddressPageState extends State<AddAddressPage> {
     int maxLines = 1,
   }) {
     return Padding(
-      padding: const EdgeInsets.only(bottom: 16),
+      padding: EdgeInsets.only(bottom: AppDimensions.addressFieldBottomGap),
       child: TextFormField(
         controller: controller,
         keyboardType: keyboardType,
         maxLines: maxLines,
+        style: TextStyle(fontSize: AppDimensions.addressInputFontSize),
         decoration: InputDecoration(
           labelText: label,
+          labelStyle: TextStyle(fontSize: AppDimensions.addressLabelFontSize),
           border: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(12),
+            borderRadius: BorderRadius.circular(
+              AppDimensions.addressFieldRadius,
+            ),
           ),
-          contentPadding: const EdgeInsets.symmetric(
-            horizontal: 14,
-            vertical: 16,
+          contentPadding: EdgeInsets.symmetric(
+            horizontal: AppDimensions.addressInputHorizontalPadding,
+            vertical: AppDimensions.addressInputVerticalPadding,
           ),
         ),
         validator: (value) {
-          if (requiredField &&
-              (value == null || value.trim().isEmpty)) {
+          if (requiredField && (value == null || value.trim().isEmpty)) {
             return 'Please enter $label';
           }
 
@@ -190,9 +171,7 @@ class _AddAddressPageState extends State<AddAddressPage> {
           address: addressData,
         );
       } else {
-        await UserAddressApiRoutes.addAddress(
-          address: addressData,
-        );
+        await UserAddressApiRoutes.addAddress(address: addressData);
       }
 
       if (!mounted) return;
@@ -212,11 +191,7 @@ class _AddAddressPageState extends State<AddAddressPage> {
       if (!mounted) return;
 
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(
-            e.toString().replaceFirst('Exception: ', ''),
-          ),
-        ),
+        SnackBar(content: Text(e.toString().replaceFirst('Exception: ', ''))),
       );
     } finally {
       if (mounted) {
@@ -225,16 +200,22 @@ class _AddAddressPageState extends State<AddAddressPage> {
     }
   }
 
+  Widget _sectionTitle(String title) {
+    return Text(
+      title,
+      style: TextStyle(
+        fontSize: AppDimensions.addressSectionTitleSize,
+        fontWeight: FontWeight.bold,
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
-    // const AppColors.darkBurgundy = Color(0xFF7B263A);
-
     return Scaffold(
       backgroundColor: const Color(0xFFF8F7F7),
       appBar: AppBar(
-        title: Text(
-          _isEditing ? 'Edit Address' : 'Add Address',
-        ),
+        title: Text(_isEditing ? 'Edit Address' : 'Add Address'),
         backgroundColor: Colors.white,
         foregroundColor: Colors.black,
         elevation: 0,
@@ -243,17 +224,11 @@ class _AddAddressPageState extends State<AddAddressPage> {
         child: Form(
           key: _formKey,
           child: ListView(
-            padding: const EdgeInsets.all(18),
+            padding: EdgeInsets.all(AppDimensions.addressPagePadding),
             children: [
-              const Text(
-                'Contact Details',
-                style: TextStyle(
-                  fontSize: 17,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
+              _sectionTitle('Contact Details'),
 
-              const SizedBox(height: 16),
+              SizedBox(height: AppDimensions.addressSectionTitleBottomGap),
 
               _buildTextField(
                 label: 'Full Name',
@@ -266,17 +241,11 @@ class _AddAddressPageState extends State<AddAddressPage> {
                 keyboardType: TextInputType.phone,
               ),
 
-              const SizedBox(height: 8),
+              SizedBox(height: AppDimensions.addressSectionGap),
 
-              const Text(
-                'Address Details',
-                style: TextStyle(
-                  fontSize: 17,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
+              _sectionTitle('Address Details'),
 
-              const SizedBox(height: 16),
+              SizedBox(height: AppDimensions.addressSectionTitleBottomGap),
 
               _buildTextField(
                 label: 'House / Flat / Building',
@@ -294,15 +263,9 @@ class _AddAddressPageState extends State<AddAddressPage> {
                 requiredField: false,
               ),
 
-              _buildTextField(
-                label: 'City',
-                controller: _cityController,
-              ),
+              _buildTextField(label: 'City', controller: _cityController),
 
-              _buildTextField(
-                label: 'State',
-                controller: _stateController,
-              ),
+              _buildTextField(label: 'State', controller: _stateController),
 
               _buildTextField(
                 label: 'Pincode',
@@ -310,27 +273,29 @@ class _AddAddressPageState extends State<AddAddressPage> {
                 keyboardType: TextInputType.number,
               ),
 
-              const SizedBox(height: 8),
+              SizedBox(height: AppDimensions.addressSectionGap),
 
-              const Text(
-                'Address Type',
-                style: TextStyle(
-                  fontSize: 17,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
+              _sectionTitle('Address Type'),
 
-              const SizedBox(height: 12),
+              SizedBox(height: AppDimensions.addressTypeTitleBottomGap),
 
               Wrap(
-                spacing: 10,
+                spacing: AppDimensions.addressTypeChipGap,
+                runSpacing: AppDimensions.addressTypeChipRunGap,
                 children: ['Home', 'Work', 'Other'].map((type) {
                   final selected = _addressType == type;
 
                   return ChoiceChip(
-                    label: Text(type),
+                    label: Text(
+                      type,
+                      style: TextStyle(
+                        fontSize: AppDimensions.addressChipFontSize,
+                      ),
+                    ),
                     selected: selected,
-                    selectedColor: AppColors.darkBurgundy.withValues(alpha: 0.15),
+                    selectedColor: AppColors.darkBurgundy.withValues(
+                      alpha: 0.15,
+                    ),
                     onSelected: (_) {
                       setState(() => _addressType = type);
                     },
@@ -338,66 +303,79 @@ class _AddAddressPageState extends State<AddAddressPage> {
                 }).toList(),
               ),
 
-              const SizedBox(height: 24),
+              SizedBox(height: AppDimensions.addressMapSectionTopGap),
 
-              const Text(
-                'Pin Your Address',
-                style: TextStyle(
-                  fontSize: 17,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
+              _sectionTitle('Pin Your Address'),
 
-              const SizedBox(height: 8),
+              SizedBox(height: AppDimensions.addressMapTitleBottomGap),
 
-              const Text(
+              Text(
                 'Choose the exact location of this address on the map.',
                 style: TextStyle(
                   color: Colors.black54,
+                  fontSize: AppDimensions.addressDescriptionFontSize,
                 ),
               ),
 
-              const SizedBox(height: 14),
+              SizedBox(height: AppDimensions.addressMapDescriptionBottomGap),
 
               OutlinedButton.icon(
                 onPressed: _chooseLocation,
-                icon: const Icon(Icons.location_on),
+                icon: Icon(
+                  Icons.location_on,
+                  size: AppDimensions.addressMapButtonIconSize,
+                ),
                 label: Text(
                   _latitude == null
                       ? 'Choose Location on Map'
                       : 'Change Selected Location',
+                  style: TextStyle(
+                    fontSize: AppDimensions.addressMapButtonFontSize,
+                  ),
                 ),
                 style: OutlinedButton.styleFrom(
                   foregroundColor: AppColors.darkBurgundy,
-                  minimumSize: const Size(double.infinity, 52),
+                  minimumSize: Size(
+                    double.infinity,
+                    AppDimensions.addressMapButtonHeight,
+                  ),
                   side: const BorderSide(color: AppColors.darkBurgundy),
                   shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12),
+                    borderRadius: BorderRadius.circular(
+                      AppDimensions.addressMapButtonRadius,
+                    ),
                   ),
                 ),
               ),
 
               if (_latitude != null && _longitude != null) ...[
-                const SizedBox(height: 12),
+                SizedBox(height: AppDimensions.addressLocationCardTopGap),
                 Container(
-                  padding: const EdgeInsets.all(12),
+                  padding: EdgeInsets.all(
+                    AppDimensions.addressLocationCardPadding,
+                  ),
                   decoration: BoxDecoration(
                     color: Colors.green.withValues(alpha: 0.08),
-                    borderRadius: BorderRadius.circular(10),
+                    borderRadius: BorderRadius.circular(
+                      AppDimensions.addressLocationCardRadius,
+                    ),
                   ),
                   child: Row(
                     children: [
-                      const Icon(
+                      Icon(
                         Icons.check_circle,
                         color: Colors.green,
+                        size: AppDimensions.addressLocationIconSize,
                       ),
-                      const SizedBox(width: 10),
+                      SizedBox(width: AppDimensions.addressLocationIconTextGap),
                       Expanded(
                         child: Text(
                           'Location selected\n'
-                              'Lat: ${_latitude!.toStringAsFixed(6)}\n'
-                              'Lng: ${_longitude!.toStringAsFixed(6)}',
-                          style: const TextStyle(fontSize: 13),
+                          'Lat: ${_latitude!.toStringAsFixed(6)}\n'
+                          'Lng: ${_longitude!.toStringAsFixed(6)}',
+                          style: TextStyle(
+                            fontSize: AppDimensions.addressLocationTextSize,
+                          ),
                         ),
                       ),
                     ],
@@ -405,31 +383,38 @@ class _AddAddressPageState extends State<AddAddressPage> {
                 ),
               ],
 
-              const SizedBox(height: 30),
+              SizedBox(height: AppDimensions.addressSaveButtonTopGap),
 
               ElevatedButton(
                 onPressed: _isSaving ? null : _saveAddress,
                 style: ElevatedButton.styleFrom(
                   backgroundColor: AppColors.darkBurgundy,
                   foregroundColor: Colors.white,
-                  minimumSize: const Size(double.infinity, 54),
+                  minimumSize: Size(
+                    double.infinity,
+                    AppDimensions.addressSaveButtonHeight,
+                  ),
                   shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12),
+                    borderRadius: BorderRadius.circular(
+                      AppDimensions.addressSaveButtonRadius,
+                    ),
                   ),
                 ),
                 child: _isSaving
-                    ? const CircularProgressIndicator(
-                  color: Colors.white,
-                )
+                    ? SizedBox(
+                        height: AppDimensions.addressLoaderSize,
+                        width: AppDimensions.addressLoaderSize,
+                        child: const CircularProgressIndicator(
+                          color: Colors.white,
+                        ),
+                      )
                     : Text(
-                  _isEditing
-                      ? 'Update Address'
-                      : 'Save Address',
-                  style: const TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
+                        _isEditing ? 'Update Address' : 'Save Address',
+                        style: TextStyle(
+                          fontSize: AppDimensions.addressSaveButtonFontSize,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
               ),
             ],
           ),

@@ -37,12 +37,10 @@ class NotificationStore extends ChangeNotifier {
   final List<AppNotification> _notifications = [];
 
   // ── Public read-only list ──────────────────────────────
-  List<AppNotification> get notifications =>
-      List.unmodifiable(_notifications);
+  List<AppNotification> get notifications => List.unmodifiable(_notifications);
 
   // ── Unread count ───────────────────────────────────────
-  int get unreadCount =>
-      _notifications.where((n) => !n.isRead).length;
+  int get unreadCount => _notifications.where((n) => !n.isRead).length;
 
   // ── Add a new notification ─────────────────────────────
   void add({

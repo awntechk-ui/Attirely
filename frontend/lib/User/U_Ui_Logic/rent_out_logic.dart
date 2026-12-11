@@ -7,13 +7,13 @@ class RentOutLogic extends ChangeNotifier {
     required List<Map<String, dynamic>> outfits,
     DateTime? defaultStart,
   }) : selectedOutfits = outfits.map((source) {
-    final outfit = Map<String, dynamic>.from(source);
-    outfit['rental_start_date'] ??= isoDate(
-      (defaultStart ?? DateTime.now()).add(const Duration(days: 1)),
-    );
-    outfit['rental_days'] ??= 4;
-    return outfit;
-  }).toList();
+         final outfit = Map<String, dynamic>.from(source);
+         outfit['rental_start_date'] ??= isoDate(
+           (defaultStart ?? DateTime.now()).add(const Duration(days: 1)),
+         );
+         outfit['rental_days'] ??= 4;
+         return outfit;
+       }).toList();
 
   final List<Map<String, dynamic>> selectedOutfits;
   Map<String, dynamic>? selectedAddress;
@@ -27,12 +27,12 @@ class RentOutLogic extends ChangeNotifier {
 
   static String isoDate(DateTime date) =>
       '${date.year.toString().padLeft(4, '0')}-'
-          '${date.month.toString().padLeft(2, '0')}-'
-          '${date.day.toString().padLeft(2, '0')}';
+      '${date.month.toString().padLeft(2, '0')}-'
+      '${date.day.toString().padLeft(2, '0')}';
 
   static DateTime startFor(Map<String, dynamic> outfit) =>
       DateTime.tryParse(outfit['rental_start_date']?.toString() ?? '') ??
-          DateTime.now().add(const Duration(days: 1));
+      DateTime.now().add(const Duration(days: 1));
 
   static int daysFor(Map<String, dynamic> outfit) {
     final value = outfit['rental_days'];
@@ -50,8 +50,7 @@ class RentOutLogic extends ChangeNotifier {
     return double.tryParse(value?.toString() ?? '') ?? 0;
   }
 
-  static String money(dynamic value) =>
-      '₹${number(value).toStringAsFixed(0)}';
+  static String money(dynamic value) => '₹${number(value).toStringAsFixed(0)}';
 
   static String image(Map<String, dynamic> outfit) {
     final cover = outfit['cover_image_url']?.toString() ?? '';
@@ -83,19 +82,18 @@ class RentOutLogic extends ChangeNotifier {
 
   double get rentalTotal => selectedOutfits.fold<double>(
     0,
-        (sum, outfit) =>
-    sum + number(outfit['rental_price']) * daysFor(outfit),
+    (sum, outfit) => sum + number(outfit['rental_price']) * daysFor(outfit),
   );
 
   double get securityDeposit => selectedOutfits.fold<double>(
     0,
-        (sum, outfit) => sum + depositFor(outfit),
+    (sum, outfit) => sum + depositFor(outfit),
   );
 
   double get careTotal => coutureCare ? careFee : 0;
 
-
-  double get totalPayable => rentalTotal + securityDeposit + careTotal + platformFee;
+  double get totalPayable =>
+      rentalTotal + securityDeposit + careTotal + platformFee;
   // double get totalPayable => rentalTotal + securityDeposit + platformFee;
 
   void setStartDate(int index, DateTime date) {
@@ -135,28 +133,49 @@ class RentOutLogic extends ChangeNotifier {
 
   static String date(DateTime date) {
     const months = [
-      'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
-      'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec',
+      'Jan',
+      'Feb',
+      'Mar',
+      'Apr',
+      'May',
+      'Jun',
+      'Jul',
+      'Aug',
+      'Sep',
+      'Oct',
+      'Nov',
+      'Dec',
     ];
-    const weekdays = [
-      'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun',
-    ];
+    const weekdays = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
     return '${weekdays[date.weekday - 1]}, ${months[date.month - 1]} ${date.day}';
   }
 
   static String fullDate(DateTime date) {
     const months = [
-      'January', 'February', 'March', 'April',
-      'May', 'June', 'July', 'August',
-      'September', 'October', 'November', 'December',
+      'January',
+      'February',
+      'March',
+      'April',
+      'May',
+      'June',
+      'July',
+      'August',
+      'September',
+      'October',
+      'November',
+      'December',
     ];
     return '${months[date.month - 1]} ${date.year}';
   }
 
   static String addressText(Map<String, dynamic> address) {
     final parts = [
-      address['house'], address['street'], address['landmark'],
-      address['city'], address['state'], address['pincode'],
+      address['house'],
+      address['street'],
+      address['landmark'],
+      address['city'],
+      address['state'],
+      address['pincode'],
     ];
     return parts
         .where((part) => part != null && part.toString().trim().isNotEmpty)

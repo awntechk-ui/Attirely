@@ -21,8 +21,6 @@ import 'User/U_Ui/profile.dart';
 import 'Vendor/V_Ui/vendor_requests.dart';
 import 'Vendor/V_Ui/vendor_subscription_plan.dart';
 
-
-
 class AppRoutes {
   static const String login = '/login';
   static const String register = '/register';
@@ -46,7 +44,6 @@ class AppRoutes {
   static const String addressList = '/address-list';
   static const String vendorNotifications = '/vendor-notifications';
 
-
   static final Map<String, WidgetBuilder> routes = {
     login: (context) => const LoginPage(),
     register: (context) => const RegisterPage(),
@@ -62,8 +59,8 @@ class AppRoutes {
     vendorProfile: (context) => const VendorProfile(),
     userCart: (context) => const UserCartPage(),
     outfitDetails: (context) {
-      final args = ModalRoute.of(context)!.settings.arguments
-      as Map<String, dynamic>;
+      final args =
+          ModalRoute.of(context)!.settings.arguments as Map<String, dynamic>;
 
       return RentOutfitDetails(
         outfitId: args['outfitId'].toString(),
@@ -72,7 +69,7 @@ class AppRoutes {
     },
     editListing: (context) {
       final args =
-      ModalRoute.of(context)!.settings.arguments as Map<String, dynamic>;
+          ModalRoute.of(context)!.settings.arguments as Map<String, dynamic>;
 
       return EditListingPage(
         listingId: args['listingId'].toString(),
@@ -85,7 +82,5 @@ class AppRoutes {
     locationPicker: (context) => const LocationPickerPage(),
     addressList: (context) => const AddressListPage(),
     vendorNotifications: (context) => const VendorNotifications(),
-
-
   };
 }

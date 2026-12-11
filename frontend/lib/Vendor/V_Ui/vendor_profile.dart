@@ -14,10 +14,7 @@ import '../profile_widgets/vendor_analytics.dart';
 class VendorProfile extends StatefulWidget {
   final ValueChanged<int>? onTabSelected;
 
-  const VendorProfile({
-    super.key,
-    this.onTabSelected,
-  });
+  const VendorProfile({super.key, this.onTabSelected});
 
   @override
   State<VendorProfile> createState() => _VendorProfileState();
@@ -47,21 +44,18 @@ class _VendorProfileState extends State<VendorProfile> {
     // Uses VendorMain's existing IndexedStack and footer.
     widget.onTabSelected?.call(index);
   }
+
   void _openDeleteAccountPage() {
     Navigator.push(
       context,
-      MaterialPageRoute(
-        builder: (context) => const DeleteVendorAccountPage(),
-      ),
+      MaterialPageRoute(builder: (context) => const DeleteVendorAccountPage()),
     );
   }
 
   void _openManageStoreInformation() {
     Navigator.push(
       context,
-      MaterialPageRoute(
-        builder: (_) => const ManageStoreInformation(),
-      ),
+      MaterialPageRoute(builder: (_) => const ManageStoreInformation()),
     );
   }
 
@@ -96,20 +90,14 @@ class _VendorProfileState extends State<VendorProfile> {
           ),
           content: const Text(
             'Are you sure you want to logout of your vendor account?',
-            style: TextStyle(
-              color: textColor,
-              fontSize: 14,
-            ),
+            style: TextStyle(color: textColor, fontSize: 14),
           ),
           actions: [
             TextButton(
               onPressed: () {
                 Navigator.pop(dialogContext, false);
               },
-              child: const Text(
-                'Cancel',
-                style: TextStyle(color: muted),
-              ),
+              child: const Text('Cancel', style: TextStyle(color: muted)),
             ),
             ElevatedButton(
               onPressed: () {
@@ -135,7 +123,7 @@ class _VendorProfileState extends State<VendorProfile> {
     Navigator.pushNamedAndRemoveUntil(
       context,
       AppRoutes.login,
-          (route) => false,
+      (route) => false,
     );
   }
 
@@ -159,11 +147,7 @@ class _VendorProfileState extends State<VendorProfile> {
             ),
           ),
 
-          Positioned.fill(
-            child: Container(
-              color: const Color(0xEFFFFFFF),
-            ),
-          ),
+          Positioned.fill(child: Container(color: const Color(0xEFFFFFFF))),
 
           SafeArea(
             bottom: false,
@@ -181,12 +165,7 @@ class _VendorProfileState extends State<VendorProfile> {
                     _buildHeader(),
 
                     Padding(
-                      padding: const EdgeInsets.fromLTRB(
-                        16,
-                        22,
-                        16,
-                        20,
-                      ),
+                      padding: const EdgeInsets.fromLTRB(16, 22, 16, 20),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
@@ -198,10 +177,9 @@ class _VendorProfileState extends State<VendorProfile> {
 
                           _buildUpgradePlanCard(),
 
-// BUSINESS OVERVIEW intentionally removed                          // from the visible profile page.
+                          // BUSINESS OVERVIEW intentionally removed                          // from the visible profile page.
                           // Previous implementation is retained below
                           // in comments.
-
                           const SizedBox(height: 25),
 
                           _sectionHeading(
@@ -251,7 +229,6 @@ class _VendorProfileState extends State<VendorProfile> {
                           _buildLogoutButton(),
 
                           const SizedBox(height: 18),
-
 
                           const Center(
                             child: Text(
@@ -304,7 +281,7 @@ class _VendorProfileState extends State<VendorProfile> {
             children: [
               _headerButton(
                 Icons.arrow_back,
-                    () => Navigator.maybePop(context),
+                () => Navigator.maybePop(context),
               ),
 
               const Spacer(),
@@ -322,7 +299,7 @@ class _VendorProfileState extends State<VendorProfile> {
 
               _headerButton(
                 Icons.settings_outlined,
-                    () => _showComingSoon('Settings'),
+                () => _showComingSoon('Settings'),
               ),
             ],
           ),
@@ -335,10 +312,7 @@ class _VendorProfileState extends State<VendorProfile> {
             padding: const EdgeInsets.all(3),
             decoration: BoxDecoration(
               shape: BoxShape.circle,
-              border: Border.all(
-                color: AppColors.gold,
-                width: 2,
-              ),
+              border: Border.all(color: AppColors.gold, width: 2),
             ),
             child: ClipOval(
               child: Container(
@@ -368,34 +342,22 @@ class _VendorProfileState extends State<VendorProfile> {
           const Text(
             'Manage your store and grow your business',
             textAlign: TextAlign.center,
-            style: TextStyle(
-              color: Color(0xFFEADDE0),
-              fontSize: 13,
-            ),
+            style: TextStyle(color: Color(0xFFEADDE0), fontSize: 13),
           ),
 
           const SizedBox(height: 13),
 
           Container(
-            padding: const EdgeInsets.symmetric(
-              horizontal: 15,
-              vertical: 7,
-            ),
+            padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 7),
             decoration: BoxDecoration(
               color: const Color(0x33FFFFFF),
               borderRadius: BorderRadius.circular(30),
-              border: Border.all(
-                color: const Color(0x66E9D8B0),
-              ),
+              border: Border.all(color: const Color(0x66E9D8B0)),
             ),
             child: const Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Icon(
-                  Icons.verified_outlined,
-                  color: AppColors.gold,
-                  size: 16,
-                ),
+                Icon(Icons.verified_outlined, color: AppColors.gold, size: 16),
 
                 SizedBox(width: 7),
 
@@ -418,10 +380,7 @@ class _VendorProfileState extends State<VendorProfile> {
     );
   }
 
-  Widget _headerButton(
-      IconData icon,
-      VoidCallback onTap,
-      ) {
+  Widget _headerButton(IconData icon, VoidCallback onTap) {
     return InkWell(
       onTap: onTap,
       borderRadius: BorderRadius.circular(30),
@@ -431,15 +390,9 @@ class _VendorProfileState extends State<VendorProfile> {
         decoration: BoxDecoration(
           color: const Color(0x22FFFFFF),
           shape: BoxShape.circle,
-          border: Border.all(
-            color: const Color(0x44FFFFFF),
-          ),
+          border: Border.all(color: const Color(0x44FFFFFF)),
         ),
-        child: Icon(
-          icon,
-          color: Colors.white,
-          size: 20,
-        ),
+        child: Icon(icon, color: Colors.white, size: 20),
       ),
     );
   }
@@ -505,11 +458,7 @@ class _VendorProfileState extends State<VendorProfile> {
 
           const Text(
             'Manage your store information, business description and location.',
-            style: TextStyle(
-              color: muted,
-              fontSize: 13,
-              height: 1.5,
-            ),
+            style: TextStyle(color: muted, fontSize: 13, height: 1.5),
           ),
 
           const SizedBox(height: 15),
@@ -528,9 +477,7 @@ class _VendorProfileState extends State<VendorProfile> {
               ),
               child: const Text(
                 'Manage Store Information',
-                style: TextStyle(
-                  fontWeight: FontWeight.w600,
-                ),
+                style: TextStyle(fontWeight: FontWeight.w600),
               ),
             ),
           ),
@@ -546,10 +493,7 @@ class _VendorProfileState extends State<VendorProfile> {
       decoration: BoxDecoration(
         gradient: topGradient,
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(
-          color: AppColors.gold.withOpacity(0.75),
-          width: 1.2,
-        ),
+        border: Border.all(color: AppColors.gold.withOpacity(0.75), width: 1.2),
         boxShadow: [
           BoxShadow(
             color: AppColors.darkBurgundy.withOpacity(0.15),
@@ -569,9 +513,7 @@ class _VendorProfileState extends State<VendorProfile> {
                 decoration: BoxDecoration(
                   color: Colors.white.withOpacity(0.12),
                   borderRadius: BorderRadius.circular(13),
-                  border: Border.all(
-                    color: AppColors.gold.withOpacity(0.6),
-                  ),
+                  border: Border.all(color: AppColors.gold.withOpacity(0.6)),
                 ),
                 child: const Icon(
                   Icons.workspace_premium_outlined,
@@ -609,11 +551,7 @@ class _VendorProfileState extends State<VendorProfile> {
                 ),
               ),
 
-              const Icon(
-                Icons.auto_awesome,
-                color: AppColors.gold,
-                size: 25,
-              ),
+              const Icon(Icons.auto_awesome, color: AppColors.gold, size: 25),
             ],
           ),
 
@@ -621,12 +559,8 @@ class _VendorProfileState extends State<VendorProfile> {
 
           const Text(
             'Upgrade your plan to unlock more listing capacity '
-                'and grow your collection.',
-            style: TextStyle(
-              color: Colors.white70,
-              fontSize: 12,
-              height: 1.6,
-            ),
+            'and grow your collection.',
+            style: TextStyle(color: Colors.white70, fontSize: 12, height: 1.6),
           ),
 
           const SizedBox(height: 20),
@@ -637,21 +571,14 @@ class _VendorProfileState extends State<VendorProfile> {
               onPressed: () {
                 Navigator.push(
                   context,
-                  MaterialPageRoute(
-                    builder: (_) => const Upgrade(),
-                  ),
+                  MaterialPageRoute(builder: (_) => const Upgrade()),
                 );
               },
               style: OutlinedButton.styleFrom(
                 foregroundColor: AppColors.gold,
-                side: const BorderSide(
-                  color: AppColors.gold,
-                  width: 1.4,
-                ),
+                side: const BorderSide(color: AppColors.gold, width: 1.4),
                 backgroundColor: Colors.white.withOpacity(0.04),
-                padding: const EdgeInsets.symmetric(
-                  vertical: 14,
-                ),
+                padding: const EdgeInsets.symmetric(vertical: 14),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(12),
                 ),
@@ -668,10 +595,7 @@ class _VendorProfileState extends State<VendorProfile> {
                     ),
                   ),
                   SizedBox(width: 9),
-                  Icon(
-                    Icons.arrow_forward_rounded,
-                    size: 16,
-                  ),
+                  Icon(Icons.arrow_forward_rounded, size: 16),
                 ],
               ),
             ),
@@ -680,7 +604,6 @@ class _VendorProfileState extends State<VendorProfile> {
       ),
     );
   }
-
 
   // ---------------------------------------------------------
   // BUSINESS OVERVIEW - RETAINED, NOT DISPLAYED
@@ -787,16 +710,15 @@ class _VendorProfileState extends State<VendorProfile> {
         Icons.inventory_2_outlined,
         'My Listings',
         'Manage your outfits and accessories',
-            () => _openTab(1),
+        () => _openTab(1),
       ),
 
       // Add New Listing intentionally removed.
-
       _menuTile(
         Icons.calendar_month_outlined,
         'Manage Availability',
         'Update available and unavailable dates',
-            () => _showComingSoon('Manage Availability'),
+        () => _showComingSoon('Manage Availability'),
       ),
 
       _menuTile(
@@ -818,40 +740,38 @@ class _VendorProfileState extends State<VendorProfile> {
         Icons.receipt_long_outlined,
         'Rental Requests',
         'View and respond to incoming requests',
-            () => _openTab(2),
+        () => _openTab(2),
       ),
 
       _menuTile(
         Icons.shopping_bag_outlined,
         'Bookings',
         'View confirmed and ongoing bookings',
-            () => _openTab(3),
+        () => _openTab(3),
       ),
 
       _menuTile(
         Icons.account_balance_wallet_outlined,
         'My Earnings',
         'Track revenue and payouts',
-            () => _showComingSoon('My Earnings'),
+        () => _showComingSoon('My Earnings'),
       ),
 
       _menuTile(
         Icons.rate_review_outlined,
         'Vendor Reviews',
         'Read customer ratings and feedback',
-            () => _showComingSoon('Vendor Reviews'),
+        () => _showComingSoon('Vendor Reviews'),
       ),
 
       _menuTile(
         Icons.analytics_outlined,
         'Vendor Analytics',
         'Explore views, rentals and performance',
-            () {
+        () {
           Navigator.push(
             context,
-            MaterialPageRoute(
-              builder: (_) => const VendorAnalytics(),
-            ),
+            MaterialPageRoute(builder: (_) => const VendorAnalytics()),
           );
         },
       ),
@@ -877,26 +797,25 @@ class _VendorProfileState extends State<VendorProfile> {
       //   'Manage your store location',
       //   _openManageStoreInformation,
       // ),
-
       _menuTile(
         Icons.badge_outlined,
         'Business Verification',
         'Manage your business documents',
-            () => _showComingSoon('Business Verification'),
+        () => _showComingSoon('Business Verification'),
       ),
 
       _menuTile(
         Icons.account_balance_outlined,
         'Bank & Payout Details',
         'Manage payment and payout information',
-            () => _showComingSoon('Bank & Payout Details'),
+        () => _showComingSoon('Bank & Payout Details'),
       ),
 
       _menuTile(
         Icons.notifications_none_outlined,
         'Notifications',
         'Manage your alerts and updates',
-            () => _showComingSoon('Notifications'),
+        () => _showComingSoon('Notifications'),
       ),
     ]);
   }
@@ -911,7 +830,7 @@ class _VendorProfileState extends State<VendorProfile> {
         Icons.lock_outline,
         'Privacy & Security',
         'Password and account security',
-            () => _showComingSoon('Privacy & Security'),
+        () => _showComingSoon('Privacy & Security'),
       ),
       _menuTile(
         Icons.delete_forever_outlined,
@@ -924,19 +843,17 @@ class _VendorProfileState extends State<VendorProfile> {
         Icons.support_agent_outlined,
         'Help & Support',
         'Get assistance with your vendor account',
-            () => _showComingSoon('Help & Support'),
+        () => _showComingSoon('Help & Support'),
       ),
 
       _menuTile(
         Icons.info_outline,
         'About Attirely',
         'Discover our story and vision',
-            () {
+        () {
           Navigator.push(
             context,
-            MaterialPageRoute(
-              builder: (_) => const AboutAttirely(),
-            ),
+            MaterialPageRoute(builder: (_) => const AboutAttirely()),
           );
         },
       ),
@@ -945,12 +862,10 @@ class _VendorProfileState extends State<VendorProfile> {
         Icons.policy_outlined,
         'Terms & Policies',
         'Read our guidelines and policies',
-            () {
+        () {
           Navigator.push(
             context,
-            MaterialPageRoute(
-              builder: (_) => const TermsPolicies(),
-            ),
+            MaterialPageRoute(builder: (_) => const TermsPolicies()),
           );
         },
       ),
@@ -961,10 +876,7 @@ class _VendorProfileState extends State<VendorProfile> {
   // REUSABLE WIDGETS
   // ---------------------------------------------------------
 
-  Widget _sectionHeading(
-      String title,
-      String subtitle,
-      ) {
+  Widget _sectionHeading(String title, String subtitle) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -980,13 +892,7 @@ class _VendorProfileState extends State<VendorProfile> {
 
         const SizedBox(height: 4),
 
-        Text(
-          subtitle,
-          style: const TextStyle(
-            color: muted,
-            fontSize: 12,
-          ),
-        ),
+        Text(subtitle, style: const TextStyle(color: muted, fontSize: 12)),
       ],
     );
   }
@@ -995,9 +901,7 @@ class _VendorProfileState extends State<VendorProfile> {
     return BoxDecoration(
       color: Colors.white.withOpacity(0.96),
       borderRadius: BorderRadius.circular(17),
-      border: Border.all(
-        color: const Color(0xFFEFE8E5),
-      ),
+      border: Border.all(color: const Color(0xFFEFE8E5)),
       boxShadow: const [
         BoxShadow(
           color: Color(0x08000000),
@@ -1011,9 +915,7 @@ class _VendorProfileState extends State<VendorProfile> {
   Widget _menuCard(List<Widget> children) {
     return Container(
       decoration: _cardDecoration(),
-      child: Column(
-        children: children,
-      ),
+      child: Column(children: children),
     );
   }
 
@@ -1025,31 +927,22 @@ class _VendorProfileState extends State<VendorProfile> {
         color: const Color(0xFFF7EDEF),
         borderRadius: BorderRadius.circular(12),
       ),
-      child: Icon(
-        icon,
-        color: AppColors.burgundy,
-        size: 22,
-      ),
+      child: Icon(icon, color: AppColors.burgundy, size: 22),
     );
   }
 
   Widget _menuTile(
-      IconData icon,
-      String title,
-      String subtitle,
-      VoidCallback onTap,
-      ) {
+    IconData icon,
+    String title,
+    String subtitle,
+    VoidCallback onTap,
+  ) {
     return InkWell(
       onTap: onTap,
       borderRadius: BorderRadius.circular(15),
       child: Container(
-        constraints: const BoxConstraints(
-          minHeight: 70,
-        ),
-        padding: const EdgeInsets.symmetric(
-          horizontal: 13,
-          vertical: 11,
-        ),
+        constraints: const BoxConstraints(minHeight: 70),
+        padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 11),
         child: Row(
           children: [
             _iconBox(icon),
@@ -1088,11 +981,7 @@ class _VendorProfileState extends State<VendorProfile> {
 
             const SizedBox(width: 5),
 
-            const Icon(
-              Icons.chevron_right,
-              color: Color(0xFFD0A5AA),
-              size: 21,
-            ),
+            const Icon(Icons.chevron_right, color: Color(0xFFD0A5AA), size: 21),
           ],
         ),
       ),
@@ -1109,10 +998,7 @@ class _VendorProfileState extends State<VendorProfile> {
       height: 52,
       child: OutlinedButton.icon(
         onPressed: _confirmLogout,
-        icon: const Icon(
-          Icons.logout,
-          color: AppColors.burgundy,
-        ),
+        icon: const Icon(Icons.logout, color: AppColors.burgundy),
         label: const Text(
           'Logout',
           style: TextStyle(
@@ -1122,10 +1008,7 @@ class _VendorProfileState extends State<VendorProfile> {
           ),
         ),
         style: OutlinedButton.styleFrom(
-          side: const BorderSide(
-            color: AppColors.gold,
-            width: 1.5,
-          ),
+          side: const BorderSide(color: AppColors.gold, width: 1.5),
           backgroundColor: Colors.white.withOpacity(0.80),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(14),

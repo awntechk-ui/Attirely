@@ -10,10 +10,7 @@ class SessionManager {
   // SET TOKEN
   // =========================================================
 
-  static Future<void> setToken(
-      String token,
-      String role,
-      ) async {
+  static Future<void> setToken(String token, String role) async {
     accessToken = token;
     selectedRole = role;
 
@@ -22,6 +19,7 @@ class SessionManager {
     await prefs.setString('access_token', token);
     await prefs.setString('selected_role', role);
   }
+
   static Future<String?> loadRole() async {
     final prefs = await SharedPreferences.getInstance();
 
@@ -45,9 +43,7 @@ class SessionManager {
   static Future<String?> loadToken() async {
     final prefs = await SharedPreferences.getInstance();
 
-    final token = prefs.getString(
-      'access_token',
-    );
+    final token = prefs.getString('access_token');
 
     accessToken = token;
 
@@ -91,17 +87,12 @@ class SessionManager {
       // Handle Base64 URL padding
       payload += '=' * ((4 - payload.length % 4) % 4);
 
-      final decodedPayload =
-      utf8.decode(base64Url.decode(payload));
+      final decodedPayload = utf8.decode(base64Url.decode(payload));
 
-      final Map<String, dynamic> data =
-      jsonDecode(decodedPayload);
+      final Map<String, dynamic> data = jsonDecode(decodedPayload);
 
       // Extract the user ID from the JWT payload
-      return (data['sub'] ??
-          data['user_id'] ??
-          data['id'])
-          ?.toString();
+      return (data['sub'] ?? data['user_id'] ?? data['id'])?.toString();
     } catch (e) {
       print('GET USER ID ERROR: $e');
       return null;

@@ -29,8 +29,7 @@ class _OutfitsState extends State<Outfits> {
   static const Color palePink = Color(0xFFF5E8E8);
   static const Color mutedText = Color(0xFF858080);
 
-  static const SystemUiOverlayStyle systemStyle =
-  SystemUiOverlayStyle(
+  static const SystemUiOverlayStyle systemStyle = SystemUiOverlayStyle(
     statusBarColor: AppColors.burgundy,
     statusBarIconBrightness: Brightness.light,
     statusBarBrightness: Brightness.dark,
@@ -83,8 +82,9 @@ class _OutfitsState extends State<Outfits> {
                       ),
                       Positioned.fill(
                         child: Container(
-                          color: const Color(0xFFFCF9F6)
-                              .withValues(alpha: 0.90),
+                          color: const Color(
+                            0xFFFCF9F6,
+                          ).withValues(alpha: 0.90),
                         ),
                       ),
                       RefreshIndicator(
@@ -106,7 +106,8 @@ class _OutfitsState extends State<Outfits> {
                               const SizedBox(height: 9),
                               _buildMainContent(),
                               SizedBox(
-                                height: 24 +
+                                height:
+                                    24 +
                                     MediaQuery.of(context).viewPadding.bottom,
                               ),
                             ],
@@ -137,7 +138,11 @@ class _OutfitsState extends State<Outfits> {
       padding: const EdgeInsets.fromLTRB(20, 10, 20, 34),
       decoration: BoxDecoration(
         gradient: LinearGradient(
-          colors: [AppColors.darkBurgundy, AppColors.burgundy, AppColors.darkBurgundy],
+          colors: [
+            AppColors.darkBurgundy,
+            AppColors.burgundy,
+            AppColors.darkBurgundy,
+          ],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),
@@ -288,15 +293,10 @@ class _OutfitsState extends State<Outfits> {
           onTap: onTap,
           borderRadius: BorderRadius.circular(13),
           child: Container(
-            padding: const EdgeInsets.symmetric(
-              horizontal: 7,
-              vertical: 9,
-            ),
+            padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 9),
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(13),
-              border: Border.all(
-                color: AppColors.gold.withValues(alpha: 0.40),
-              ),
+              border: Border.all(color: AppColors.gold.withValues(alpha: 0.40)),
             ),
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
@@ -353,27 +353,20 @@ class _OutfitsState extends State<Outfits> {
   Widget _buildStatistics() {
     final isAccessories = logic.showAccessories;
 
-    final total = isAccessories
-        ? logic.accessoryCount
-        : logic.allCount;
+    final total = isAccessories ? logic.accessoryCount : logic.allCount;
 
     final active = isAccessories
         ? logic.availableAccessoryCount
         : logic.availableCount;
 
-    final categories = isAccessories
-        ? _accessoryCategoryCount
-        : _categoryCount;
+    final categories = isAccessories ? _accessoryCategoryCount : _categoryCount;
 
     return Transform.translate(
       offset: const Offset(0, -21),
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 19),
         child: Container(
-          padding: const EdgeInsets.symmetric(
-            horizontal: 10,
-            vertical: 12,
-          ),
+          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 12),
           decoration: BoxDecoration(
             color: Colors.white,
             borderRadius: BorderRadius.circular(30),
@@ -469,11 +462,7 @@ class _OutfitsState extends State<Outfits> {
   }
 
   Widget _statDivider() {
-    return Container(
-      height: 32,
-      width: 1,
-      color: const Color(0xFFF0E9E7),
-    );
+    return Container(height: 32, width: 1, color: const Color(0xFFF0E9E7));
   }
 
   // =========================================================
@@ -491,8 +480,7 @@ class _OutfitsState extends State<Outfits> {
         );
       }
 
-      if (logic.accessoriesError != null &&
-          logic.accessories.isEmpty) {
+      if (logic.accessoriesError != null && logic.accessories.isEmpty) {
         return _accessoryErrorContent();
       }
     } else {
@@ -513,7 +501,6 @@ class _OutfitsState extends State<Outfits> {
     return _populatedWardrobeContent();
   }
 
-
   // =========================================================
   // POPULATED COLLECTION
   // =========================================================
@@ -525,9 +512,7 @@ class _OutfitsState extends State<Outfits> {
         ? logic.filteredAccessories
         : logic.filteredOutfits;
 
-    final totalCount = isAccessories
-        ? logic.accessoryCount
-        : logic.allCount;
+    final totalCount = isAccessories ? logic.accessoryCount : logic.allCount;
 
     return Padding(
       padding: const EdgeInsets.fromLTRB(17, 0, 17, 0),
@@ -597,10 +582,7 @@ class _OutfitsState extends State<Outfits> {
             isAccessories
                 ? 'The finishing touches in your collection.'
                 : 'Every piece has a story. Here’s yours.',
-            style: const TextStyle(
-              color: mutedText,
-              fontSize: 10,
-            ),
+            style: const TextStyle(color: mutedText, fontSize: 10),
           ),
 
           const SizedBox(height: 12),
@@ -610,9 +592,7 @@ class _OutfitsState extends State<Outfits> {
               padding: const EdgeInsets.symmetric(vertical: 45),
               child: Center(
                 child: Text(
-                  isAccessories
-                      ? 'No accessories found.'
-                      : 'No outfits found.',
+                  isAccessories ? 'No accessories found.' : 'No outfits found.',
                   style: const TextStyle(color: mutedText),
                 ),
               ),
@@ -622,8 +602,7 @@ class _OutfitsState extends State<Outfits> {
               shrinkWrap: true,
               physics: const NeverScrollableScrollPhysics(),
               itemCount: items.length,
-              gridDelegate:
-              const SliverGridDelegateWithFixedCrossAxisCount(
+              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
                 crossAxisCount: 2,
                 crossAxisSpacing: 11,
                 mainAxisSpacing: 13,
@@ -683,8 +662,7 @@ class _OutfitsState extends State<Outfits> {
 
     final images = accessory['images'];
 
-    String imageUrl =
-    (accessory['cover_image_url'] ?? '').toString();
+    String imageUrl = (accessory['cover_image_url'] ?? '').toString();
 
     if (imageUrl.isEmpty &&
         images is List &&
@@ -717,11 +695,10 @@ class _OutfitsState extends State<Outfits> {
               children: [
                 imageUrl.isNotEmpty && imageUrl != 'null'
                     ? Image.network(
-                  imageUrl,
-                  fit: BoxFit.cover,
-                  errorBuilder: (_, __, ___) =>
-                      _imagePlaceholder(),
-                )
+                        imageUrl,
+                        fit: BoxFit.cover,
+                        errorBuilder: (_, __, ___) => _imagePlaceholder(),
+                      )
                     : _imagePlaceholder(),
 
                 Positioned(
@@ -734,10 +711,7 @@ class _OutfitsState extends State<Outfits> {
                       gradient: LinearGradient(
                         begin: Alignment.topCenter,
                         end: Alignment.bottomCenter,
-                        colors: [
-                          Colors.transparent,
-                          Color(0xCC000000),
-                        ],
+                        colors: [Colors.transparent, Color(0xCC000000)],
                       ),
                     ),
                     child: Text(
@@ -815,10 +789,7 @@ class _OutfitsState extends State<Outfits> {
                     const SizedBox(width: 3),
                     const Text(
                       '/ rental',
-                      style: TextStyle(
-                        color: mutedText,
-                        fontSize: 9,
-                      ),
+                      style: TextStyle(color: mutedText, fontSize: 9),
                     ),
                   ],
                 ),
@@ -828,14 +799,10 @@ class _OutfitsState extends State<Outfits> {
                 Align(
                   alignment: Alignment.centerRight,
                   child: TextButton.icon(
-                    onPressed: () => _editAccessory(
-                      (accessory['id'] ?? '').toString(),
-                    ),
+                    onPressed: () =>
+                        _editAccessory((accessory['id'] ?? '').toString()),
                     icon: const Icon(Icons.edit_outlined, size: 13),
-                    label: const Text(
-                      'Edit',
-                      style: TextStyle(fontSize: 10),
-                    ),
+                    label: const Text('Edit', style: TextStyle(fontSize: 10)),
                     style: TextButton.styleFrom(
                       foregroundColor: AppColors.burgundy,
                       padding: EdgeInsets.zero,
@@ -854,10 +821,7 @@ class _OutfitsState extends State<Outfits> {
 
   Widget _accessoryErrorContent() {
     return Padding(
-      padding: const EdgeInsets.symmetric(
-        horizontal: 25,
-        vertical: 65,
-      ),
+      padding: const EdgeInsets.symmetric(horizontal: 25, vertical: 65),
       child: Column(
         children: [
           const Icon(
@@ -869,10 +833,7 @@ class _OutfitsState extends State<Outfits> {
           Text(
             logic.accessoriesError ?? 'Unable to load accessories.',
             textAlign: TextAlign.center,
-            style: const TextStyle(
-              color: mutedText,
-              fontSize: 12,
-            ),
+            style: const TextStyle(color: mutedText, fontSize: 12),
           ),
           const SizedBox(height: 15),
           ElevatedButton(
@@ -901,8 +862,7 @@ class _OutfitsState extends State<Outfits> {
 
     final images = outfit['images'];
 
-    String imageUrl =
-    (outfit['cover_image_url'] ?? '').toString();
+    String imageUrl = (outfit['cover_image_url'] ?? '').toString();
 
     if (imageUrl.isEmpty &&
         images is List &&
@@ -912,34 +872,33 @@ class _OutfitsState extends State<Outfits> {
     }
 
     return Container(
-        decoration: BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.circular(12),
-          border: Border.all(color: const Color(0xFFECE5E1)),
-          boxShadow: [
-            BoxShadow(
-              color: Colors.black.withValues(alpha: 0.055),
-              blurRadius: 8,
-              offset: const Offset(0, 3),
-            ),
-          ],
-        ),
-        clipBehavior: Clip.antiAlias,
-        child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-            Expanded(
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: const Color(0xFFECE5E1)),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: 0.055),
+            blurRadius: 8,
+            offset: const Offset(0, 3),
+          ),
+        ],
+      ),
+      clipBehavior: Clip.antiAlias,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Expanded(
             flex: 7,
             child: Stack(
-                fit: StackFit.expand,
+              fit: StackFit.expand,
               children: [
                 imageUrl.isNotEmpty && imageUrl != 'null'
                     ? Image.network(
-                  imageUrl,
-                  fit: BoxFit.cover,
-                  errorBuilder: (_, __, ___) =>
-                      _imagePlaceholder(),
-                )
+                        imageUrl,
+                        fit: BoxFit.cover,
+                        errorBuilder: (_, __, ___) => _imagePlaceholder(),
+                      )
                     : _imagePlaceholder(),
 
                 Positioned(
@@ -952,10 +911,7 @@ class _OutfitsState extends State<Outfits> {
                       gradient: LinearGradient(
                         begin: Alignment.topCenter,
                         end: Alignment.bottomCenter,
-                        colors: [
-                          Colors.transparent,
-                          Color(0xCC000000),
-                        ],
+                        colors: [Colors.transparent, Color(0xCC000000)],
                       ),
                     ),
                     child: Text(
@@ -999,101 +955,95 @@ class _OutfitsState extends State<Outfits> {
                 ),
               ],
             ),
-            ),
+          ),
 
-              Padding(
-                padding: const EdgeInsets.fromLTRB(8, 8, 8, 7),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
+          Padding(
+            padding: const EdgeInsets.fromLTRB(8, 8, 8, 7),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  name,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(
+                    color: Color(0xFF383033),
+                    fontSize: 11,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+                const SizedBox(height: 4),
+                Row(
                   children: [
-                    Text(
-                      name,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
-                        color: Color(0xFF383033),
-                        fontSize: 11,
-                        fontWeight: FontWeight.w600,
+                    Flexible(
+                      child: Text(
+                        '₹${_formatPrice(price)}',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(
+                          color: AppColors.burgundy,
+                          fontSize: 12,
+                          fontWeight: FontWeight.w800,
+                        ),
                       ),
                     ),
-                    const SizedBox(height: 4),
-                    Row(
-                      children: [
-                        Flexible(
-                          child: Text(
-                            '₹${_formatPrice(price)}',
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: const TextStyle(
-                              color: AppColors.burgundy,
-                              fontSize: 12,
-                              fontWeight: FontWeight.w800,
-                            ),
-                          ),
-                        ),
-                        const SizedBox(width: 3),
-                        const Text(
-                          '/ rental',
-                          style: TextStyle(
-                            color: mutedText,
-                            fontSize: 9,
-                          ),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 7),
-                    Row(
-                      children: [
-                        Expanded(
-                          child: Text(
-                            'Size ${_displaySize(outfit)}',
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: const TextStyle(
-                              color: mutedText,
-                              fontSize: 9,
-                            ),
-                          ),
-                        ),
-                        InkWell(
-                          onTap: () => _editOutfit(id),
-                          borderRadius: BorderRadius.circular(20),
-                          child: Container(
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 9,
-                              vertical: 5,
-                            ),
-                            decoration: BoxDecoration(
-                              color: palePink,
-                              borderRadius: BorderRadius.circular(20),
-                            ),
-                            child: const Row(
-                              children: [
-                                Icon(
-                                  Icons.edit_outlined,
-                                  color: AppColors.burgundy,
-                                  size: 10,
-                                ),
-                                SizedBox(width: 3),
-                                Text(
-                                  'Edit',
-                                  style: TextStyle(
-                                    color: AppColors.burgundy,
-                                    fontSize: 9,
-                                    fontWeight: FontWeight.w700,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                        ),
-                      ],
+                    const SizedBox(width: 3),
+                    const Text(
+                      '/ rental',
+                      style: TextStyle(color: mutedText, fontSize: 9),
                     ),
                   ],
                 ),
-              ),
-            ],
-        ),
+                const SizedBox(height: 7),
+                Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        'Size ${_displaySize(outfit)}',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(color: mutedText, fontSize: 9),
+                      ),
+                    ),
+                    InkWell(
+                      onTap: () => _editOutfit(id),
+                      borderRadius: BorderRadius.circular(20),
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 9,
+                          vertical: 5,
+                        ),
+                        decoration: BoxDecoration(
+                          color: palePink,
+                          borderRadius: BorderRadius.circular(20),
+                        ),
+                        child: const Row(
+                          children: [
+                            Icon(
+                              Icons.edit_outlined,
+                              color: AppColors.burgundy,
+                              size: 10,
+                            ),
+                            SizedBox(width: 3),
+                            Text(
+                              'Edit',
+                              style: TextStyle(
+                                color: AppColors.burgundy,
+                                fontSize: 9,
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
     );
   }
 
@@ -1139,10 +1089,7 @@ class _OutfitsState extends State<Outfits> {
   Widget _thankYouMessage() {
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.symmetric(
-        horizontal: 15,
-        vertical: 18,
-      ),
+      padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 18),
       decoration: BoxDecoration(
         color: palePink,
         borderRadius: BorderRadius.circular(17),
@@ -1165,13 +1112,9 @@ class _OutfitsState extends State<Outfits> {
           SizedBox(height: 7),
           Text(
             'Every outfit you share creates a new story. '
-                'Thank you for being part of ours.',
+            'Thank you for being part of ours.',
             textAlign: TextAlign.center,
-            style: TextStyle(
-              color: mutedText,
-              fontSize: 10,
-              height: 1.5,
-            ),
+            style: TextStyle(color: mutedText, fontSize: 10, height: 1.5),
           ),
         ],
       ),
@@ -1184,10 +1127,7 @@ class _OutfitsState extends State<Outfits> {
 
   Widget _errorContent() {
     return Padding(
-      padding: const EdgeInsets.symmetric(
-        horizontal: 25,
-        vertical: 65,
-      ),
+      padding: const EdgeInsets.symmetric(horizontal: 25, vertical: 65),
       child: Column(
         children: [
           const Icon(
@@ -1199,10 +1139,7 @@ class _OutfitsState extends State<Outfits> {
           Text(
             logic.error ?? 'Unable to load outfits.',
             textAlign: TextAlign.center,
-            style: const TextStyle(
-              color: mutedText,
-              fontSize: 12,
-            ),
+            style: const TextStyle(color: mutedText, fontSize: 12),
           ),
           const SizedBox(height: 15),
           ElevatedButton(
@@ -1222,7 +1159,6 @@ class _OutfitsState extends State<Outfits> {
   // BOTTOM NAVIGATION
   // =========================================================
 
-
   void _openTab(int index) {
     if (index == 1) return;
 
@@ -1237,29 +1173,23 @@ class _OutfitsState extends State<Outfits> {
           MaterialPageRoute(
             builder: (_) => UserRentals(
               onBackToHome: () {
-                Navigator.popUntil(
-                  context,
-                      (route) => route.isFirst,
-                );
+                Navigator.popUntil(context, (route) => route.isFirst);
               },
             ),
           ),
-              (route) => route.isFirst,
+          (route) => route.isFirst,
         );
         break;
 
       case 3:
         Navigator.pushAndRemoveUntil(
           context,
-          MaterialPageRoute(
-            builder: (_) => const UserCartPage(),
-          ),
-              (route) => route.isFirst,
+          MaterialPageRoute(builder: (_) => const UserCartPage()),
+          (route) => route.isFirst,
         );
         break;
     }
   }
-
 
   // =========================================================
   // NAVIGATION
@@ -1273,9 +1203,7 @@ class _OutfitsState extends State<Outfits> {
     showDialog<void>(
       context: context,
       builder: (dialogContext) => AlertDialog(
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(18),
-        ),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
         title: const Text(
           'Upload limit reached',
           style: TextStyle(
@@ -1285,7 +1213,7 @@ class _OutfitsState extends State<Outfits> {
         ),
         content: const Text(
           'You can upload only 5 outfits. To add another, delete an outfit '
-              'that has zero trial requests and zero rental bookings.',
+          'that has zero trial requests and zero rental bookings.',
         ),
         actions: [
           TextButton(
@@ -1316,9 +1244,7 @@ class _OutfitsState extends State<Outfits> {
 
     await Navigator.push(
       context,
-      MaterialPageRoute(
-        builder: (_) => const AddMenOutfitPage(),
-      ),
+      MaterialPageRoute(builder: (_) => const AddMenOutfitPage()),
     );
 
     if (mounted) {
@@ -1327,7 +1253,6 @@ class _OutfitsState extends State<Outfits> {
   }
 
   Future<void> _openAccessories() async {
-
     // Refresh accessory count before allowing navigation.
     if (!logic.isLoadingAccessories) {
       await logic.loadAccessories();
@@ -1337,7 +1262,6 @@ class _OutfitsState extends State<Outfits> {
 
     // Maximum 3 accessories for a regular user.
     if (logic.accessoryCount >= 2) {
-
       showDialog(
         context: context,
         builder: (dialogContext) {
@@ -1362,12 +1286,9 @@ class _OutfitsState extends State<Outfits> {
 
             content: const Text(
               'You can upload only 2 accessories.\n\n'
-                  'Please delete an old accessory and add a new one.',
+              'Please delete an old accessory and add a new one.',
               textAlign: TextAlign.center,
-              style: TextStyle(
-                fontSize: 13,
-                height: 1.5,
-              ),
+              style: TextStyle(fontSize: 13, height: 1.5),
             ),
 
             actions: [
@@ -1393,9 +1314,7 @@ class _OutfitsState extends State<Outfits> {
       // Limit not reached: open Add Accessories page.
       await Navigator.push(
         context,
-        MaterialPageRoute(
-          builder: (_) => const AddAccessoriesPage(),
-        ),
+        MaterialPageRoute(builder: (_) => const AddAccessoriesPage()),
       );
 
       if (mounted) {
@@ -1409,9 +1328,7 @@ class _OutfitsState extends State<Outfits> {
 
     await Navigator.push(
       context,
-      MaterialPageRoute(
-        builder: (_) => const AddKidsOutfitPage(),
-      ),
+      MaterialPageRoute(builder: (_) => const AddKidsOutfitPage()),
     );
 
     if (mounted) {
@@ -1425,10 +1342,7 @@ class _OutfitsState extends State<Outfits> {
     final updated = await Navigator.pushNamed(
       context,
       AppRoutes.editListing,
-      arguments: {
-        'listingId': id,
-        'listingType': 'outfit',
-      },
+      arguments: {'listingId': id, 'listingType': 'outfit'},
     );
 
     if (updated == true && mounted) {
@@ -1442,10 +1356,7 @@ class _OutfitsState extends State<Outfits> {
     final updated = await Navigator.pushNamed(
       context,
       AppRoutes.editListing,
-      arguments: {
-        'listingId': id,
-        'listingType': 'accessory',
-      },
+      arguments: {'listingId': id, 'listingType': 'accessory'},
     );
 
     if (updated == true && mounted) {

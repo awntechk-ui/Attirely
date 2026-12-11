@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 
 class AboutAttirely extends StatefulWidget {
@@ -36,31 +35,18 @@ class _AboutAttirelyState extends State<AboutAttirely> {
             elevation: 0,
             title: const Text(
               'About Attirely',
-              style: TextStyle(
-                fontWeight: FontWeight.w600,
-                fontSize: 18,
-              ),
+              style: TextStyle(fontWeight: FontWeight.w600, fontSize: 18),
             ),
           ),
           SliverToBoxAdapter(
             child: Column(
               children: [
                 _heroSection(),
-                _reveal(
-                  child: _storySection(),
-                ),
-                _reveal(
-                  child: _missionVisionSection(),
-                ),
-                _reveal(
-                  child: _howItWorksSection(),
-                ),
-                _reveal(
-                  child: _whyAttirelySection(),
-                ),
-                _reveal(
-                  child: _closingSection(),
-                ),
+                _reveal(child: _storySection()),
+                _reveal(child: _missionVisionSection()),
+                _reveal(child: _howItWorksSection()),
+                _reveal(child: _whyAttirelySection()),
+                _reveal(child: _closingSection()),
                 const SizedBox(height: 35),
               ],
             ),
@@ -166,15 +152,15 @@ class _AboutAttirelyState extends State<AboutAttirely> {
           const SizedBox(height: 15),
           _body(
             'Attirely is a fashion rental platform created to make '
-                'beautiful outfits more accessible. We bring customers '
-                'and fashion vendors together, making it easier to discover '
-                'and experience outfits for special moments.',
+            'beautiful outfits more accessible. We bring customers '
+            'and fashion vendors together, making it easier to discover '
+            'and experience outfits for special moments.',
           ),
           const SizedBox(height: 12),
           _body(
             'From celebrations and weddings to parties and memorable '
-                'occasions, Attirely encourages people to explore more styles '
-                'without needing to own every outfit they wear.',
+            'occasions, Attirely encourages people to explore more styles '
+            'without needing to own every outfit they wear.',
           ),
           const SizedBox(height: 22),
           _photoBanner(
@@ -217,8 +203,8 @@ class _AboutAttirelyState extends State<AboutAttirely> {
           const SizedBox(height: 9),
           _body(
             'To make fashion more accessible by connecting people '
-                'with outfits they love and helping vendors reach customers '
-                'who appreciate their collections.',
+            'with outfits they love and helping vendors reach customers '
+            'who appreciate their collections.',
             light: true,
           ),
           const SizedBox(height: 30),
@@ -237,8 +223,8 @@ class _AboutAttirelyState extends State<AboutAttirely> {
           const SizedBox(height: 9),
           _body(
             'To build a trusted fashion rental community where '
-                'customers discover new looks and vendors grow their '
-                'businesses through meaningful connections.',
+            'customers discover new looks and vendors grow their '
+            'businesses through meaningful connections.',
             light: true,
           ),
         ],
@@ -340,23 +326,14 @@ class _AboutAttirelyState extends State<AboutAttirely> {
     return Container(
       width: double.infinity,
       margin: const EdgeInsets.fromLTRB(22, 32, 22, 0),
-      padding: const EdgeInsets.symmetric(
-        horizontal: 22,
-        vertical: 32,
-      ),
+      padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 32),
       decoration: BoxDecoration(
-        gradient: const LinearGradient(
-          colors: [darkBurgundy, burgundy],
-        ),
+        gradient: const LinearGradient(colors: [darkBurgundy, burgundy]),
         borderRadius: BorderRadius.circular(20),
       ),
       child: Column(
         children: [
-          const Icon(
-            Icons.auto_awesome,
-            color: gold,
-            size: 30,
-          ),
+          const Icon(Icons.auto_awesome, color: gold, size: 30),
           const SizedBox(height: 14),
           const Text(
             'Wear the moment.\nKeep the memories.',
@@ -372,22 +349,14 @@ class _AboutAttirelyState extends State<AboutAttirely> {
           const Text(
             'Attirely — Your style, your story.',
             textAlign: TextAlign.center,
-            style: TextStyle(
-              color: gold,
-              fontSize: 13,
-              letterSpacing: 0.5,
-            ),
+            style: TextStyle(color: gold, fontSize: 13, letterSpacing: 0.5),
           ),
         ],
       ),
     );
   }
 
-  Widget _photoBanner(
-      String url,
-      String caption, {
-        double height = 200,
-      }) {
+  Widget _photoBanner(String url, String caption, {double height = 200}) {
     return ClipRRect(
       borderRadius: BorderRadius.circular(18),
       child: SizedBox(
@@ -415,10 +384,7 @@ class _AboutAttirelyState extends State<AboutAttirely> {
                 gradient: LinearGradient(
                   begin: Alignment.topCenter,
                   end: Alignment.bottomCenter,
-                  colors: [
-                    Colors.transparent,
-                    darkBurgundy.withOpacity(0.75),
-                  ],
+                  colors: [Colors.transparent, darkBurgundy.withOpacity(0.75)],
                 ),
               ),
               child: Text(
@@ -436,12 +402,7 @@ class _AboutAttirelyState extends State<AboutAttirely> {
     );
   }
 
-  Widget _step(
-      String number,
-      IconData icon,
-      String title,
-      String description,
-      ) {
+  Widget _step(String number, IconData icon, String title, String description) {
     return Padding(
       padding: const EdgeInsets.only(bottom: 22),
       child: Row(
@@ -480,11 +441,7 @@ class _AboutAttirelyState extends State<AboutAttirely> {
     );
   }
 
-  Widget _benefit(
-      IconData icon,
-      String title,
-      String description,
-      ) {
+  Widget _benefit(IconData icon, String title, String description) {
     return Padding(
       padding: const EdgeInsets.only(bottom: 19),
       child: Row(
@@ -538,10 +495,7 @@ class _AboutAttirelyState extends State<AboutAttirely> {
   }
 
   Widget _reveal({required Widget child}) {
-    return _ScrollReveal(
-      controller: _scrollController,
-      child: child,
-    );
+    return _ScrollReveal(controller: _scrollController, child: child);
   }
 }
 
@@ -549,10 +503,7 @@ class _ScrollReveal extends StatefulWidget {
   final ScrollController controller;
   final Widget child;
 
-  const _ScrollReveal({
-    required this.controller,
-    required this.child,
-  });
+  const _ScrollReveal({required this.controller, required this.child});
 
   @override
   State<_ScrollReveal> createState() => _ScrollRevealState();
@@ -581,7 +532,8 @@ class _ScrollRevealState extends State<_ScrollReveal> {
     final position = renderObject.localToGlobal(Offset.zero);
     final screenHeight = MediaQuery.of(context).size.height;
 
-    final isVisible = position.dy < screenHeight * 0.88 &&
+    final isVisible =
+        position.dy < screenHeight * 0.88 &&
         position.dy + renderObject.size.height > 70;
 
     if (isVisible) {
