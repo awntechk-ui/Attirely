@@ -1,4 +1,3 @@
-
 import 'dart:io';
 
 import 'package:flutter/material.dart';
@@ -73,8 +72,7 @@ class VAddKidsOutfitLogic extends ChangeNotifier {
 
     final remaining = maxPhotos - photos.length;
 
-    final List<XFile> selectedImages =
-    await _picker.pickMultiImage(
+    final List<XFile> selectedImages = await _picker.pickMultiImage(
       imageQuality: 85,
       limit: remaining,
     );
@@ -108,11 +106,7 @@ class VAddKidsOutfitLogic extends ChangeNotifier {
   String? selectedSize;
   String? selectedMaterial;
 
-  final List<String> genders = [
-    'Girls',
-    'Boys',
-    'Unisex',
-  ];
+  final List<String> genders = ['Girls', 'Boys', 'Unisex'];
 
   final List<String> ages = [
     '0–1 Years',

@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 
 Route<T> createSlideFadeRoute<T>(Widget page) {
@@ -10,9 +9,7 @@ Route<T> createSlideFadeRoute<T>(Widget page) {
     transitionDuration: const Duration(milliseconds: 2000),
     reverseTransitionDuration: const Duration(milliseconds: 1600),
 
-    transitionsBuilder:
-        (context, animation, secondaryAnimation, child) {
-
+    transitionsBuilder: (context, animation, secondaryAnimation, child) {
       final curved = CurvedAnimation(
         parent: animation,
         curve: Curves.easeInOutCubic,
@@ -26,10 +23,7 @@ Route<T> createSlideFadeRoute<T>(Widget page) {
 
       return FadeTransition(
         opacity: curved,
-        child: SlideTransition(
-          position: slide,
-          child: child,
-        ),
+        child: SlideTransition(position: slide, child: child),
       );
     },
   );

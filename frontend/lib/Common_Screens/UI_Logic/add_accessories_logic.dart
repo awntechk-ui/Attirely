@@ -1,4 +1,3 @@
-
 import 'dart:io';
 
 import 'package:flutter/material.dart';
@@ -70,12 +69,7 @@ class AddAccessoriesLogic extends ChangeNotifier {
       'Anklet',
       'Jewellery Set',
     ],
-    'Watches': [
-      'Analog Watch',
-      'Digital Watch',
-      'Luxury Watch',
-      'Smart Watch',
-    ],
+    'Watches': ['Analog Watch', 'Digital Watch', 'Luxury Watch', 'Smart Watch'],
     'Footwear': [
       'Heels',
       'Flats',
@@ -85,10 +79,7 @@ class AddAccessoriesLogic extends ChangeNotifier {
       'Ethnic Footwear',
       'Boots',
     ],
-    'Eyewear': [
-      'Sunglasses',
-      'Optical Frames',
-    ],
+    'Eyewear': ['Sunglasses', 'Optical Frames'],
     'Hair Accessories': [
       'Hair Clip',
       'Tiara',
@@ -96,20 +87,9 @@ class AddAccessoriesLogic extends ChangeNotifier {
       'Hair Chain',
       'Decorative Pin',
     ],
-    'Belts & Wallets': [
-      'Belt',
-      'Wallet',
-      'Card Holder',
-    ],
-    'Scarves & Wraps': [
-      'Scarf',
-      'Stole',
-      'Shawl',
-      'Dupatta',
-    ],
-    'Other': [
-      'Accessory',
-    ],
+    'Belts & Wallets': ['Belt', 'Wallet', 'Card Holder'],
+    'Scarves & Wraps': ['Scarf', 'Stole', 'Shawl', 'Dupatta'],
+    'Other': ['Accessory'],
   };
 
   final materials = const [
@@ -159,9 +139,7 @@ class AddAccessoriesLogic extends ChangeNotifier {
 
     if (remaining <= 0) return;
 
-    final picked = await _picker.pickMultiImage(
-      imageQuality: 85,
-    );
+    final picked = await _picker.pickMultiImage(imageQuality: 85);
 
     for (final image in picked.take(remaining)) {
       photos.add(File(image.path));
@@ -227,17 +205,13 @@ class AddAccessoriesLogic extends ChangeNotifier {
         return null;
 
       case 2:
-        final price = double.tryParse(
-          rentalPriceController.text.trim(),
-        );
+        final price = double.tryParse(rentalPriceController.text.trim());
 
         if (price == null || price <= 0) {
           return 'Enter a valid rental price.';
         }
 
-        final deposit = double.tryParse(
-          securityDepositController.text.trim(),
-        );
+        final deposit = double.tryParse(securityDepositController.text.trim());
 
         if (deposit == null || deposit < 0) {
           return 'Enter a valid security deposit.';
@@ -256,9 +230,7 @@ class AddAccessoriesLogic extends ChangeNotifier {
         return null;
 
       case 3:
-        final quantity = int.tryParse(
-          quantityController.text.trim(),
-        );
+        final quantity = int.tryParse(quantityController.text.trim());
 
         if (quantity == null || quantity < 1) {
           return 'Enter an available quantity of at least 1.';
@@ -296,17 +268,13 @@ class AddAccessoriesLogic extends ChangeNotifier {
       return 'Please add a short description.';
     }
 
-    final price = double.tryParse(
-      rentalPriceController.text.trim(),
-    );
+    final price = double.tryParse(rentalPriceController.text.trim());
 
     if (price == null || price <= 0) {
       return 'Enter a valid rental price.';
     }
 
-    final deposit = double.tryParse(
-      securityDepositController.text.trim(),
-    );
+    final deposit = double.tryParse(securityDepositController.text.trim());
 
     if (deposit == null || deposit < 0) {
       return 'Enter a valid security deposit.';
@@ -322,9 +290,7 @@ class AddAccessoriesLogic extends ChangeNotifier {
       }
     }
 
-    final quantity = int.tryParse(
-      quantityController.text.trim(),
-    );
+    final quantity = int.tryParse(quantityController.text.trim());
 
     if (quantity == null || quantity < 1) {
       return 'Enter an available quantity of at least 1.';
@@ -337,9 +303,7 @@ class AddAccessoriesLogic extends ChangeNotifier {
   // PUBLISH ACCESSORY
   // =========================================================
 
-  Future<bool> publishAccessory({
-    required String accessToken,
-  }) async {
+  Future<bool> publishAccessory({required String accessToken}) async {
     if (isPublishing) return false;
 
     final validationError = validateAllFields();
@@ -370,29 +334,23 @@ class AddAccessoriesLogic extends ChangeNotifier {
         category: category!,
         accessoryType: subcategory!,
         collection: collectionValue,
-        rentalPrice: double.parse(
-          rentalPriceController.text.trim(),
-        ),
+        rentalPrice: double.parse(rentalPriceController.text.trim()),
         mrp: mrpController.text.trim().isEmpty
             ? null
             : double.parse(mrpController.text.trim()),
-        securityDeposit: double.parse(
-          securityDepositController.text.trim(),
-        ),
+        securityDeposit: double.parse(securityDepositController.text.trim()),
         brand: brandController.text.trim().isEmpty
             ? null
             : brandController.text.trim(),
         colorName: colour,
         material: material,
-        quantity: int.parse(
-          quantityController.text.trim(),
-        ),
+        quantity: int.parse(quantityController.text.trim()),
         photos: photos,
       );
 
       if (!success) {
-        errorMessage = _accessoryLogic.errorMessage ??
-            'Failed to publish accessory.';
+        errorMessage =
+            _accessoryLogic.errorMessage ?? 'Failed to publish accessory.';
       }
 
       return success;

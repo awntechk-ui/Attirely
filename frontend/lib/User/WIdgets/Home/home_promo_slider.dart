@@ -1,4 +1,3 @@
-
 import 'dart:async';
 import 'package:flutter/material.dart';
 
@@ -7,27 +6,19 @@ import '../../../app_colors.dart';
 class HomePromoSlider extends StatefulWidget {
   final VoidCallback onExploreRentals;
 
-  const HomePromoSlider({
-    super.key,
-    required this.onExploreRentals,
-  });
+  const HomePromoSlider({super.key, required this.onExploreRentals});
 
   @override
   State<HomePromoSlider> createState() => _HomePromoSliderState();
 }
 
 class _HomePromoSliderState extends State<HomePromoSlider> {
-
   static const Color ivory = Color(0xFFFFFCF8);
 
   static const LinearGradient cardGradient = LinearGradient(
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
-    colors: [
-      Color(0xFF8E2945),
-      Color(0xFF64172F),
-      Color(0xFF4C1026),
-    ],
+    colors: [Color(0xFF8E2945), Color(0xFF64172F), Color(0xFF4C1026)],
   );
 
   final PageController _controller = PageController();
@@ -63,17 +54,14 @@ class _HomePromoSliderState extends State<HomePromoSlider> {
   void initState() {
     super.initState();
 
-    _timer = Timer.periodic(
-      const Duration(seconds: 3),
-          (_) {
-        if (!mounted || !_controller.hasClients) return;
+    _timer = Timer.periodic(const Duration(seconds: 3), (_) {
+      if (!mounted || !_controller.hasClients) return;
 
-        _controller.nextPage(
-          duration: const Duration(milliseconds: 750),
-          curve: Curves.easeInOutCubic,
-        );
-      },
-    );
+      _controller.nextPage(
+        duration: const Duration(milliseconds: 750),
+        curve: Curves.easeInOutCubic,
+      );
+    });
   }
 
   @override
@@ -111,7 +99,6 @@ class _HomePromoSliderState extends State<HomePromoSlider> {
           width: double.infinity,
           clipBehavior: Clip.antiAlias,
           decoration: BoxDecoration(
-
             gradient: cardGradient,
             borderRadius: BorderRadius.circular(22),
             // border: Border.all(
@@ -128,10 +115,7 @@ class _HomePromoSliderState extends State<HomePromoSlider> {
           ),
           foregroundDecoration: BoxDecoration(
             borderRadius: BorderRadius.circular(22),
-            border: Border.all(
-              color: AppColors.gold,
-              width: 1.3,
-            ),
+            border: Border.all(color: AppColors.gold, width: 1.3),
           ),
           child: Stack(
             children: [
@@ -148,11 +132,7 @@ class _HomePromoSliderState extends State<HomePromoSlider> {
                 itemBuilder: (context, index) {
                   final slide = _slides[index % _slides.length];
 
-                  return _buildSlide(
-                    slide,
-                    width,
-                    index % _slides.length,
-                  );
+                  return _buildSlide(slide, width, index % _slides.length);
                 },
               ),
 
@@ -162,25 +142,22 @@ class _HomePromoSliderState extends State<HomePromoSlider> {
                 right: 17,
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
-                  children: List.generate(
-                    _slides.length,
-                        (index) {
-                      final selected = _currentPage == index;
+                  children: List.generate(_slides.length, (index) {
+                    final selected = _currentPage == index;
 
-                      return AnimatedContainer(
-                        duration: const Duration(milliseconds: 250),
-                        margin: const EdgeInsets.only(left: 5),
-                        height: 6,
-                        width: selected ? 20 : 6,
-                        decoration: BoxDecoration(
-                          color: selected
-                              ? AppColors.gold
-                              : Colors.white.withOpacity(0.65),
-                          borderRadius: BorderRadius.circular(20),
-                        ),
-                      );
-                    },
-                  ),
+                    return AnimatedContainer(
+                      duration: const Duration(milliseconds: 250),
+                      margin: const EdgeInsets.only(left: 5),
+                      height: 6,
+                      width: selected ? 20 : 6,
+                      decoration: BoxDecoration(
+                        color: selected
+                            ? AppColors.gold
+                            : Colors.white.withOpacity(0.65),
+                        borderRadius: BorderRadius.circular(20),
+                      ),
+                    );
+                  }),
                 ),
               ),
             ],
@@ -190,11 +167,7 @@ class _HomePromoSliderState extends State<HomePromoSlider> {
     );
   }
 
-  Widget _buildSlide(
-      Map<String, dynamic> slide,
-      double width,
-      int index,
-      ) {
+  Widget _buildSlide(Map<String, dynamic> slide, double width, int index) {
     return Stack(
       fit: StackFit.expand,
       children: [
@@ -204,9 +177,7 @@ class _HomePromoSliderState extends State<HomePromoSlider> {
           fit: BoxFit.cover,
           errorBuilder: (_, __, ___) {
             return Container(
-              decoration: const BoxDecoration(
-                gradient: cardGradient,
-              ),
+              decoration: const BoxDecoration(gradient: cardGradient),
               child: const Center(
                 child: Icon(
                   Icons.checkroom_rounded,
@@ -267,9 +238,7 @@ class _HomePromoSliderState extends State<HomePromoSlider> {
                 children: [
                   // EYEBROW
                   Container(
-                    constraints: BoxConstraints(
-                      maxWidth: width * 0.68,
-                    ),
+                    constraints: BoxConstraints(maxWidth: width * 0.68),
                     padding: const EdgeInsets.symmetric(
                       horizontal: 11,
                       vertical: 6,
@@ -326,7 +295,7 @@ class _HomePromoSliderState extends State<HomePromoSlider> {
                   // CTA BUTTON
                   _buildButton(
                     slide['button'] as String,
-                        () => _onSlideButton(index),
+                    () => _onSlideButton(index),
                     width,
                   ),
                 ],
@@ -338,11 +307,7 @@ class _HomePromoSliderState extends State<HomePromoSlider> {
     );
   }
 
-  Widget _buildButton(
-      String text,
-      VoidCallback onTap,
-      double width,
-      ) {
+  Widget _buildButton(String text, VoidCallback onTap, double width) {
     return Material(
       color: AppColors.gold,
       borderRadius: BorderRadius.circular(25),
@@ -350,17 +315,12 @@ class _HomePromoSliderState extends State<HomePromoSlider> {
         onTap: onTap,
         borderRadius: BorderRadius.circular(25),
         child: Padding(
-          padding: const EdgeInsets.symmetric(
-            horizontal: 13,
-            vertical: 9,
-          ),
+          padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 9),
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
               ConstrainedBox(
-                constraints: BoxConstraints(
-                  maxWidth: width * 0.48,
-                ),
+                constraints: BoxConstraints(maxWidth: width * 0.48),
                 child: Text(
                   text,
                   maxLines: 1,

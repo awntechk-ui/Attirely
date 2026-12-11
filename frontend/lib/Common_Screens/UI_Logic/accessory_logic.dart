@@ -1,8 +1,6 @@
-
 import 'dart:io';
 
 import '../API_Routes/accessory_api_routes.dart';
-
 
 class AccessoryLogic {
   bool isLoading = false;

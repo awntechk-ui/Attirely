@@ -8,20 +8,16 @@ class RegisterLogic {
   // COMMON ACCOUNT DETAILS
   // =========================================================
 
-  final TextEditingController emailController =
-  TextEditingController();
+  final TextEditingController emailController = TextEditingController();
 
-  final TextEditingController passwordController =
-  TextEditingController();
+  final TextEditingController passwordController = TextEditingController();
 
   final TextEditingController confirmPasswordController =
-  TextEditingController();
+      TextEditingController();
 
-  final TextEditingController fullNameController =
-  TextEditingController();
+  final TextEditingController fullNameController = TextEditingController();
 
-  final TextEditingController phoneNumberController =
-  TextEditingController();
+  final TextEditingController phoneNumberController = TextEditingController();
 
   DateTime? dateOfBirth;
   String? gender;
@@ -31,32 +27,24 @@ class RegisterLogic {
   // VENDOR DETAILS
   // =========================================================
 
-  final TextEditingController storeNameController =
-  TextEditingController();
+  final TextEditingController storeNameController = TextEditingController();
 
   final TextEditingController businessDescriptionController =
-  TextEditingController();
+      TextEditingController();
 
-  final TextEditingController addressController =
-  TextEditingController();
+  final TextEditingController addressController = TextEditingController();
 
-  final TextEditingController cityController =
-  TextEditingController();
+  final TextEditingController cityController = TextEditingController();
 
-  final TextEditingController stateController =
-  TextEditingController();
+  final TextEditingController stateController = TextEditingController();
 
-  final TextEditingController pincodeController =
-  TextEditingController();
+  final TextEditingController pincodeController = TextEditingController();
 
-  final TextEditingController instagramController =
-  TextEditingController();
+  final TextEditingController instagramController = TextEditingController();
 
-  final TextEditingController aadhaarController =
-  TextEditingController();
+  final TextEditingController aadhaarController = TextEditingController();
 
-  final TextEditingController panController =
-  TextEditingController();
+  final TextEditingController panController = TextEditingController();
 
   String? ownerType;
 
@@ -85,26 +73,17 @@ class RegisterLogic {
         dateOfBirth == null ||
         gender == null ||
         hasStore == null) {
-      _showMessage(
-        context,
-        'Please fill all required fields',
-      );
+      _showMessage(context, 'Please fill all required fields');
       return;
     }
 
     if (password.length < 6) {
-      _showMessage(
-        context,
-        'Password must be at least 6 characters',
-      );
+      _showMessage(context, 'Password must be at least 6 characters');
       return;
     }
 
     if (password != confirmPassword) {
-      _showMessage(
-        context,
-        'Passwords do not match',
-      );
+      _showMessage(context, 'Passwords do not match');
       return;
     }
 
@@ -120,10 +99,7 @@ class RegisterLogic {
           cityController.text.trim().isEmpty ||
           stateController.text.trim().isEmpty ||
           pincodeController.text.trim().isEmpty) {
-        _showMessage(
-          context,
-          'Please fill all required store details',
-        );
+        _showMessage(context, 'Please fill all required store details');
         return;
       }
     }
@@ -138,51 +114,34 @@ class RegisterLogic {
         password: password,
         fullName: fullName,
         phoneNumber: phoneNumber,
-        dateOfBirth:
-        dateOfBirth!.toIso8601String().split('T')[0],
+        dateOfBirth: dateOfBirth!.toIso8601String().split('T')[0],
         gender: gender!,
         hasStore: hasStore!,
 
         // Vendor details
-        storeName: hasStore == true
-            ? storeNameController.text.trim()
-            : null,
+        storeName: hasStore == true ? storeNameController.text.trim() : null,
 
         businessDescription: hasStore == true
             ? businessDescriptionController.text.trim()
             : null,
 
-        ownerType: hasStore == true
-            ? ownerType
-            : null,
+        ownerType: hasStore == true ? ownerType : null,
 
-        address: hasStore == true
-            ? addressController.text.trim()
-            : null,
+        address: hasStore == true ? addressController.text.trim() : null,
 
-        city: hasStore == true
-            ? cityController.text.trim()
-            : null,
+        city: hasStore == true ? cityController.text.trim() : null,
 
-        state: hasStore == true
-            ? stateController.text.trim()
-            : null,
+        state: hasStore == true ? stateController.text.trim() : null,
 
-        pincode: hasStore == true
-            ? pincodeController.text.trim()
-            : null,
+        pincode: hasStore == true ? pincodeController.text.trim() : null,
 
         instagram: hasStore == true
             ? _optionalValue(instagramController)
             : null,
 
-        aadhaar: hasStore == true
-            ? _optionalValue(aadhaarController)
-            : null,
+        aadhaar: hasStore == true ? _optionalValue(aadhaarController) : null,
 
-        pan: hasStore == true
-            ? _optionalValue(panController)
-            : null,
+        pan: hasStore == true ? _optionalValue(panController) : null,
       );
 
       if (!context.mounted) return;
@@ -194,17 +153,11 @@ class RegisterLogic {
             : 'Registration successful',
       );
 
-      Navigator.pushReplacementNamed(
-        context,
-        AppRoutes.login,
-      );
+      Navigator.pushReplacementNamed(context, AppRoutes.login);
     } catch (e) {
       if (!context.mounted) return;
 
-      _showMessage(
-        context,
-        e.toString().replaceFirst('Exception: ', ''),
-      );
+      _showMessage(context, e.toString().replaceFirst('Exception: ', ''));
     }
   }
 
@@ -212,9 +165,7 @@ class RegisterLogic {
   // HELPERS
   // =========================================================
 
-  String? _optionalValue(
-      TextEditingController controller,
-      ) {
+  String? _optionalValue(TextEditingController controller) {
     final value = controller.text.trim();
 
     if (value.isEmpty) {
@@ -224,15 +175,10 @@ class RegisterLogic {
     return value;
   }
 
-  void _showMessage(
-      BuildContext context,
-      String message,
-      ) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text(message),
-      ),
-    );
+  void _showMessage(BuildContext context, String message) {
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(SnackBar(content: Text(message)));
   }
 
   // =========================================================

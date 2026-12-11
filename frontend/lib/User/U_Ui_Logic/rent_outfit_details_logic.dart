@@ -14,7 +14,10 @@ class RentOutfitDetailsLogic extends ChangeNotifier {
   List<Map<String, dynamic>> vendorOutfits = [];
   bool isLoadingVendorOutfits = false;
 
-  Future<void> loadDetails(String outfitId, {Map<String, dynamic>? initialOutfit}) async {
+  Future<void> loadDetails(
+    String outfitId, {
+    Map<String, dynamic>? initialOutfit,
+  }) async {
     if (initialOutfit != null) {
       outfit = initialOutfit;
     }
@@ -24,15 +27,15 @@ class RentOutfitDetailsLogic extends ChangeNotifier {
     notifyListeners();
 
     try {
-      final result =
-      await UOutfitApiRoutes.getOutfitDetails(outfitId);
+      final result = await UOutfitApiRoutes.getOutfitDetails(outfitId);
 
       outfit = result;
       // Check whether the logged-in user owns this outfit
       final currentUserId = await SessionManager.getUserId();
       final uploadedBy = outfit?['uploaded_by']?.toString();
 
-      isOwnOutfit = currentUserId != null &&
+      isOwnOutfit =
+          currentUserId != null &&
           uploadedBy != null &&
           currentUserId.toString() == uploadedBy;
 
@@ -41,13 +44,11 @@ class RentOutfitDetailsLogic extends ChangeNotifier {
 
       final availableSizes = sizes();
 
-      if (selectedSize != null &&
-          !availableSizes.contains(selectedSize)) {
+      if (selectedSize != null && !availableSizes.contains(selectedSize)) {
         selectedSize = null;
       }
 
       await loadVendorOutfits();
-
     } catch (e) {
       isLoading = false;
       errorMessage = e.toString().replaceFirst('Exception: ', '');
@@ -82,7 +83,6 @@ class RentOutfitDetailsLogic extends ChangeNotifier {
     }
   }
 
-
   void selectSize(String size) {
     selectedSize = size;
     notifyListeners();
@@ -96,9 +96,7 @@ class RentOutfitDetailsLogic extends ChangeNotifier {
   String text(dynamic value, [String fallback = '']) {
     final result = value?.toString().trim() ?? '';
 
-    return result.isEmpty || result.toLowerCase() == 'null'
-        ? fallback
-        : result;
+    return result.isEmpty || result.toLowerCase() == 'null' ? fallback : result;
   }
 
   String money(dynamic value) {
@@ -169,9 +167,11 @@ class RentOutfitDetailsLogic extends ChangeNotifier {
     return value
         .replaceAll('_', ' ')
         .split(' ')
-        .map((part) => part.isEmpty
-        ? ''
-        : '${part[0].toUpperCase()}${part.substring(1)}')
+        .map(
+          (part) => part.isEmpty
+              ? ''
+              : '${part[0].toUpperCase()}${part.substring(1)}',
+        )
         .join(' ');
   }
 }

@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 
 import '../../Common_Screens/services/device_location_service.dart';
@@ -20,8 +19,7 @@ class _VendorDashboardState extends State<VendorDashboard> {
   String _currentLocation = 'Getting current location...';
 
   Future<void> _loadCurrentLocation() async {
-    final location =
-    await DeviceLocationService.getCurrentLocationLabel();
+    final location = await DeviceLocationService.getCurrentLocationLabel();
 
     if (!mounted) return;
 
@@ -29,8 +27,6 @@ class _VendorDashboardState extends State<VendorDashboard> {
       _currentLocation = location;
     });
   }
-
- 
 
   static const LinearGradient topGradient = LinearGradient(
     begin: Alignment.topLeft,
@@ -48,8 +44,6 @@ class _VendorDashboardState extends State<VendorDashboard> {
     logic = DashboardLogic();
     logic.loadDashboard();
     _loadCurrentLocation();
-
-
   }
 
   @override
@@ -77,9 +71,7 @@ class _VendorDashboardState extends State<VendorDashboard> {
           ),
 
           Positioned.fill(
-            child: Container(
-              color: AppColors.cream.withOpacity(0.16),
-            ),
+            child: Container(color: AppColors.cream.withOpacity(0.16)),
           ),
 
           SafeArea(
@@ -91,12 +83,7 @@ class _VendorDashboardState extends State<VendorDashboard> {
                   onRefresh: logic.loadDashboard,
                   child: SingleChildScrollView(
                     physics: const AlwaysScrollableScrollPhysics(),
-                    padding: const EdgeInsets.fromLTRB(
-                      16,
-                      9,
-                      16,
-                      125,
-                    ),
+                    padding: const EdgeInsets.fromLTRB(16, 9, 16, 125),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
@@ -104,10 +91,7 @@ class _VendorDashboardState extends State<VendorDashboard> {
 
                         const SizedBox(height: 13),
 
-                        _heading(
-                          'Store Overview',
-                          'Your listings at a glance',
-                        ),
+                        _heading('Store Overview', 'Your listings at a glance'),
 
                         const SizedBox(height: 7),
 
@@ -172,27 +156,15 @@ class _VendorDashboardState extends State<VendorDashboard> {
               ),
             ),
 
-            _headerButton(
-              Icons.notifications_none_rounded,
-                  () {
-                Navigator.pushNamed(
-                  context,
-                  AppRoutes.vendorNotifications,
-                );
-              },
-            ),
+            _headerButton(Icons.notifications_none_rounded, () {
+              Navigator.pushNamed(context, AppRoutes.vendorNotifications);
+            }),
 
             const SizedBox(width: 8),
 
-            _headerButton(
-              Icons.person_outline_rounded,
-                  () {
-                Navigator.pushNamed(
-                  context,
-                  AppRoutes.vendorProfile,
-                );
-              },
-            ),
+            _headerButton(Icons.person_outline_rounded, () {
+              Navigator.pushNamed(context, AppRoutes.vendorProfile);
+            }),
           ],
         ),
 
@@ -232,10 +204,7 @@ class _VendorDashboardState extends State<VendorDashboard> {
 
             const SizedBox(width: 4),
 
-            const Text(
-              '👋',
-              style: TextStyle(fontSize: 13),
-            ),
+            const Text('👋', style: TextStyle(fontSize: 13)),
           ],
         ),
         const SizedBox(height: 4),
@@ -268,10 +237,7 @@ class _VendorDashboardState extends State<VendorDashboard> {
                 color: AppColors.burgundy,
                 size: 17,
               ),
-              constraints: const BoxConstraints(
-                minWidth: 30,
-                minHeight: 30,
-              ),
+              constraints: const BoxConstraints(minWidth: 30, minHeight: 30),
               padding: EdgeInsets.zero,
             ),
           ],
@@ -284,10 +250,7 @@ class _VendorDashboardState extends State<VendorDashboard> {
     );
   }
 
-  Widget _headerButton(
-      IconData icon,
-      VoidCallback onTap,
-      ) {
+  Widget _headerButton(IconData icon, VoidCallback onTap) {
     return InkWell(
       onTap: onTap,
       borderRadius: BorderRadius.circular(12),
@@ -299,11 +262,7 @@ class _VendorDashboardState extends State<VendorDashboard> {
           borderRadius: BorderRadius.circular(12),
           border: Border.all(color: AppColors.gold),
         ),
-        child: Icon(
-          icon,
-          color: AppColors.darkBurgundy,
-          size: 19,
-        ),
+        child: Icon(icon, color: AppColors.darkBurgundy, size: 19),
       ),
     );
   }
@@ -343,8 +302,7 @@ class _VendorDashboardState extends State<VendorDashboard> {
   // --------------------------------------------------
 
   Widget _subscriptionCard() {
-    if (!logic.hasActiveSubscription ||
-        logic.subscription == null) {
+    if (!logic.hasActiveSubscription || logic.subscription == null) {
       return Container(
         width: double.infinity,
         padding: const EdgeInsets.all(13),
@@ -376,10 +334,7 @@ class _VendorDashboardState extends State<VendorDashboard> {
 
                   Text(
                     'Choose a vendor plan to manage your listing capacity.',
-                    style: TextStyle(
-                      color: AppColors.burgundy,
-                      fontSize: 10,
-                    ),
+                    style: TextStyle(color: AppColors.burgundy, fontSize: 10),
                   ),
                 ],
               ),
@@ -395,9 +350,7 @@ class _VendorDashboardState extends State<VendorDashboard> {
       decoration: BoxDecoration(
         gradient: topGradient,
         borderRadius: BorderRadius.circular(17),
-        border: Border.all(
-          color: AppColors.gold.withOpacity(0.85),
-        ),
+        border: Border.all(color: AppColors.gold.withOpacity(0.85)),
         boxShadow: [
           BoxShadow(
             color: AppColors.darkBurgundy.withOpacity(0.15),
@@ -459,7 +412,7 @@ class _VendorDashboardState extends State<VendorDashboard> {
 
           Text(
             '₹${logic.subscriptionPrice}'
-                '${logic.billingInterval.isNotEmpty ? ' / ${logic.billingInterval}' : ''}',
+            '${logic.billingInterval.isNotEmpty ? ' / ${logic.billingInterval}' : ''}',
             style: const TextStyle(
               color: AppColors.gold,
               fontSize: 12,
@@ -489,10 +442,7 @@ class _VendorDashboardState extends State<VendorDashboard> {
 
           const SizedBox(height: 11),
 
-          Divider(
-            color: AppColors.cream.withOpacity(0.22),
-            height: 1,
-          ),
+          Divider(color: AppColors.cream.withOpacity(0.22), height: 1),
 
           const SizedBox(height: 9),
 
@@ -523,10 +473,7 @@ class _VendorDashboardState extends State<VendorDashboard> {
 
             Text(
               'Valid until: ${_formatDateValue(logic.subscriptionEndDate)}',
-              style: const TextStyle(
-                color: AppColors.cream,
-                fontSize: 10,
-              ),
+              style: const TextStyle(color: AppColors.cream, fontSize: 10),
             ),
           ],
         ],
@@ -535,12 +482,12 @@ class _VendorDashboardState extends State<VendorDashboard> {
   }
 
   Widget _usageBar(
-      String title,
-      int used,
-      int limit,
-      bool unlimited,
-      double progress,
-      ) {
+    String title,
+    int used,
+    int limit,
+    bool unlimited,
+    double progress,
+  ) {
     return Column(
       children: [
         Row(
@@ -575,8 +522,7 @@ class _VendorDashboardState extends State<VendorDashboard> {
             value: unlimited ? 0 : progress,
             minHeight: 6,
             backgroundColor: AppColors.cream.withOpacity(0.18),
-            valueColor:
-            const AlwaysStoppedAnimation<Color>(AppColors.gold),
+            valueColor: const AlwaysStoppedAnimation<Color>(AppColors.gold),
           ),
         ),
       ],
@@ -600,10 +546,7 @@ class _VendorDashboardState extends State<VendorDashboard> {
 
         Text(
           label,
-          style: const TextStyle(
-            color: AppColors.cream,
-            fontSize: 9,
-          ),
+          style: const TextStyle(color: AppColors.cream, fontSize: 9),
         ),
       ],
     );
@@ -617,10 +560,7 @@ class _VendorDashboardState extends State<VendorDashboard> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _heading(
-          'Quick Actions',
-          'Manage your rental business',
-        ),
+        _heading('Quick Actions', 'Manage your rental business'),
 
         const SizedBox(height: 7),
 
@@ -639,9 +579,7 @@ class _VendorDashboardState extends State<VendorDashboard> {
               onTap: () async {
                 final result = await Navigator.push(
                   context,
-                  MaterialPageRoute(
-                    builder: (context) => const VendorOutfit(),
-                  ),
+                  MaterialPageRoute(builder: (context) => const VendorOutfit()),
                 );
 
                 if (result == true) {
@@ -654,10 +592,7 @@ class _VendorDashboardState extends State<VendorDashboard> {
               title: 'View Requests',
               icon: Icons.receipt_long_outlined,
               onTap: () {
-                Navigator.pushNamed(
-                  context,
-                  AppRoutes.vendorRequests,
-                );
+                Navigator.pushNamed(context, AppRoutes.vendorRequests);
               },
             ),
 
@@ -665,10 +600,7 @@ class _VendorDashboardState extends State<VendorDashboard> {
               title: 'View Bookings',
               icon: Icons.calendar_month_outlined,
               onTap: () {
-                Navigator.pushNamed(
-                  context,
-                  AppRoutes.vendorBookings,
-                );
+                Navigator.pushNamed(context, AppRoutes.vendorBookings);
               },
             ),
 
@@ -678,9 +610,7 @@ class _VendorDashboardState extends State<VendorDashboard> {
               onTap: () {
                 ScaffoldMessenger.of(context).showSnackBar(
                   const SnackBar(
-                    content: Text(
-                      'Analytics will be available soon.',
-                    ),
+                    content: Text('Analytics will be available soon.'),
                   ),
                 );
               },
@@ -699,18 +629,12 @@ class _VendorDashboardState extends State<VendorDashboard> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _heading(
-          'Performance Summary',
-          'A quick look at your store',
-        ),
+        _heading('Performance Summary', 'A quick look at your store'),
 
         const SizedBox(height: 7),
 
         Container(
-          padding: const EdgeInsets.symmetric(
-            horizontal: 12,
-            vertical: 4,
-          ),
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
           decoration: _lightCard(),
           child: Column(
             children: [
@@ -720,10 +644,7 @@ class _VendorDashboardState extends State<VendorDashboard> {
                 '${logic.activeOutfits}',
               ),
 
-              const Divider(
-                height: 15,
-                color: AppColors.gold,
-              ),
+              const Divider(height: 15, color: AppColors.gold),
 
               _performanceRow(
                 Icons.shopping_bag_outlined,
@@ -731,10 +652,7 @@ class _VendorDashboardState extends State<VendorDashboard> {
                 '${logic.activeAccessories}',
               ),
 
-              const Divider(
-                height: 15,
-                color: AppColors.gold,
-              ),
+              const Divider(height: 15, color: AppColors.gold),
 
               _performanceRow(
                 Icons.inventory_2_outlined,
@@ -748,18 +666,10 @@ class _VendorDashboardState extends State<VendorDashboard> {
     );
   }
 
-  Widget _performanceRow(
-      IconData icon,
-      String label,
-      String value,
-      ) {
+  Widget _performanceRow(IconData icon, String label, String value) {
     return Row(
       children: [
-        Icon(
-          icon,
-          color: AppColors.burgundy,
-          size: 17,
-        ),
+        Icon(icon, color: AppColors.burgundy, size: 17),
 
         const SizedBox(width: 8),
 
@@ -793,89 +703,73 @@ class _VendorDashboardState extends State<VendorDashboard> {
   Widget _recentActivity() {
     final activities = [
       (
-      'Store dashboard refreshed',
-      'Your latest listing and plan information',
-      Icons.refresh_rounded,
+        'Store dashboard refreshed',
+        'Your latest listing and plan information',
+        Icons.refresh_rounded,
       ),
       (
-      'Manage your listings',
-      'Keep your outfit and accessory catalogue updated',
-      Icons.inventory_2_outlined,
+        'Manage your listings',
+        'Keep your outfit and accessory catalogue updated',
+        Icons.inventory_2_outlined,
       ),
       (
-      'Subscription overview',
-      'Check your plan usage and remaining slots',
-      Icons.workspace_premium_outlined,
+        'Subscription overview',
+        'Check your plan usage and remaining slots',
+        Icons.workspace_premium_outlined,
       ),
     ];
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _heading(
-          'Recent Activity',
-          'Stay on top of your store',
-        ),
+        _heading('Recent Activity', 'Stay on top of your store'),
 
         const SizedBox(height: 7),
 
         Container(
-          padding: const EdgeInsets.symmetric(
-            horizontal: 11,
-            vertical: 3,
-          ),
+          padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 3),
           decoration: _lightCard(),
           child: Column(
-            children: List.generate(
-              activities.length,
-                  (index) {
-                final item = activities[index];
+            children: List.generate(activities.length, (index) {
+              final item = activities[index];
 
-                return Column(
-                  children: [
-                    ListTile(
-                      dense: true,
-                      minVerticalPadding: 4,
-                      contentPadding: EdgeInsets.zero,
-                      leading: Container(
-                        width: 31,
-                        height: 31,
-                        decoration: BoxDecoration(
-                          color: AppColors.gold.withOpacity(0.48),
-                          borderRadius: BorderRadius.circular(9),
-                        ),
-                        child: Icon(
-                          item.$3,
-                          color: AppColors.burgundy,
-                          size: 17,
-                        ),
+              return Column(
+                children: [
+                  ListTile(
+                    dense: true,
+                    minVerticalPadding: 4,
+                    contentPadding: EdgeInsets.zero,
+                    leading: Container(
+                      width: 31,
+                      height: 31,
+                      decoration: BoxDecoration(
+                        color: AppColors.gold.withOpacity(0.48),
+                        borderRadius: BorderRadius.circular(9),
                       ),
-                      title: Text(
-                        item.$1,
-                        style: const TextStyle(
-                          color: AppColors.darkBurgundy,
-                          fontSize: 11,
-                          fontWeight: FontWeight.w700,
-                        ),
-                      ),
-                      subtitle: Text(
-                        item.$2,
-                        style: const TextStyle(
-                          color: AppColors.burgundy,
-                          fontSize: 9,
-                        ),
+                      child: Icon(item.$3, color: AppColors.burgundy, size: 17),
+                    ),
+                    title: Text(
+                      item.$1,
+                      style: const TextStyle(
+                        color: AppColors.darkBurgundy,
+                        fontSize: 11,
+                        fontWeight: FontWeight.w700,
                       ),
                     ),
-
-                    if (index != activities.length - 1)
-                      Divider(
-                        height: 1,
-                        color: AppColors.gold.withOpacity(0.8),
+                    subtitle: Text(
+                      item.$2,
+                      style: const TextStyle(
+                        color: AppColors.burgundy,
+                        fontSize: 9,
                       ),
-                  ],
-                );
-              },
-            ),
+                    ),
+                  ),
+
+                  if (index != activities.length - 1)
+                    Divider(height: 1, color: AppColors.gold.withOpacity(0.8)),
+                ],
+              );
+            }),
           ),
         ),
       ],
@@ -889,17 +783,11 @@ class _VendorDashboardState extends State<VendorDashboard> {
   Widget _thankYou() {
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.symmetric(
-        horizontal: 13,
-        vertical: 12,
-      ),
+      padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 12),
       decoration: BoxDecoration(
         color: AppColors.cream.withOpacity(0.94),
         borderRadius: BorderRadius.circular(15),
-        border: Border.all(
-          color: AppColors.gold,
-          width: 1.4,
-        ),
+        border: Border.all(color: AppColors.gold, width: 1.4),
       ),
       child: const Column(
         children: [
@@ -918,10 +806,7 @@ class _VendorDashboardState extends State<VendorDashboard> {
           Text(
             'We are happy to be part of your fashion journey.',
             textAlign: TextAlign.center,
-            style: TextStyle(
-              color: AppColors.burgundy,
-              fontSize: 10,
-            ),
+            style: TextStyle(color: AppColors.burgundy, fontSize: 10),
           ),
         ],
       ),
@@ -936,9 +821,7 @@ class _VendorDashboardState extends State<VendorDashboard> {
     return BoxDecoration(
       color: AppColors.cream.withOpacity(0.95),
       borderRadius: BorderRadius.circular(16),
-      border: Border.all(
-        color: AppColors.gold.withOpacity(0.9),
-      ),
+      border: Border.all(color: AppColors.gold.withOpacity(0.9)),
       boxShadow: [
         BoxShadow(
           color: AppColors.darkBurgundy.withOpacity(0.07),
@@ -1020,17 +903,13 @@ class _ActionButton extends StatelessWidget {
         onTap: onTap,
         borderRadius: BorderRadius.circular(12),
         child: Container(
-          padding: const EdgeInsets.symmetric(
-            horizontal: 7,
-          ),
+          padding: const EdgeInsets.symmetric(horizontal: 7),
           decoration: BoxDecoration(
             color: filled
                 ? const Color(0xFF8E2945)
                 : const Color(0xFFFFFCF8).withOpacity(0.95),
             borderRadius: BorderRadius.circular(12),
-            border: Border.all(
-              color: const Color(0xFFE9D8B0),
-            ),
+            border: Border.all(color: const Color(0xFFE9D8B0)),
           ),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.center,

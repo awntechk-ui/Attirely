@@ -1,4 +1,3 @@
-
 import 'package:flutter/foundation.dart';
 
 import '../U_API_Routes/u_address_api_routes.dart';
@@ -10,8 +9,7 @@ class TrialAddressLogic extends ChangeNotifier {
 
   final List<Map<String, dynamic>> _addresses = [];
 
-  List<Map<String, dynamic>> get addresses =>
-      List.unmodifiable(_addresses);
+  List<Map<String, dynamic>> get addresses => List.unmodifiable(_addresses);
 
   Map<String, dynamic>? selectedAddress;
 
@@ -42,9 +40,7 @@ class TrialAddressLogic extends ChangeNotifier {
       if (data is List) {
         for (final item in data) {
           if (item is Map) {
-            _addresses.add(
-              Map<String, dynamic>.from(item),
-            );
+            _addresses.add(Map<String, dynamic>.from(item));
           }
         }
       }
@@ -54,11 +50,10 @@ class TrialAddressLogic extends ChangeNotifier {
         final selectedId = selectedAddress!['id']?.toString();
 
         final matching = _addresses.where(
-              (address) => address['id']?.toString() == selectedId,
+          (address) => address['id']?.toString() == selectedId,
         );
 
-        selectedAddress =
-        matching.isNotEmpty ? matching.first : null;
+        selectedAddress = matching.isNotEmpty ? matching.first : null;
       }
 
       // Otherwise select the default address.
@@ -85,17 +80,13 @@ class TrialAddressLogic extends ChangeNotifier {
   // ADD ADDRESS
   // =========================================================
 
-  Future<Map<String, dynamic>> addAddress(
-      Map<String, dynamic> address,
-      ) async {
+  Future<Map<String, dynamic>> addAddress(Map<String, dynamic> address) async {
     isSaving = true;
     errorMessage = null;
     notifyListeners();
 
     try {
-      final response = await UserAddressApiRoutes.addAddress(
-        address: address,
-      );
+      final response = await UserAddressApiRoutes.addAddress(address: address);
 
       final saved = response['address'];
 
@@ -106,8 +97,7 @@ class TrialAddressLogic extends ChangeNotifier {
       final newAddress = Map<String, dynamic>.from(saved);
 
       _addresses.removeWhere(
-            (item) => item['id']?.toString() ==
-            newAddress['id']?.toString(),
+        (item) => item['id']?.toString() == newAddress['id']?.toString(),
       );
 
       _addresses.insert(0, newAddress);
@@ -128,9 +118,9 @@ class TrialAddressLogic extends ChangeNotifier {
   // =========================================================
 
   Future<Map<String, dynamic>> updateAddress(
-      String addressId,
-      Map<String, dynamic> address,
-      ) async {
+    String addressId,
+    Map<String, dynamic> address,
+  ) async {
     isSaving = true;
     errorMessage = null;
     notifyListeners();
@@ -150,7 +140,7 @@ class TrialAddressLogic extends ChangeNotifier {
       final updatedAddress = Map<String, dynamic>.from(updated);
 
       final index = _addresses.indexWhere(
-            (item) => item['id']?.toString() == addressId,
+        (item) => item['id']?.toString() == addressId,
       );
 
       if (index != -1) {
@@ -188,17 +178,14 @@ class TrialAddressLogic extends ChangeNotifier {
 
   Future<void> setDefaultAddress(String addressId) async {
     try {
-      await UserAddressApiRoutes.setDefaultAddress(
-        addressId: addressId,
-      );
+      await UserAddressApiRoutes.setDefaultAddress(addressId: addressId);
 
       for (final address in _addresses) {
-        address['is_default'] =
-            address['id']?.toString() == addressId;
+        address['is_default'] = address['id']?.toString() == addressId;
       }
 
       final selected = _addresses.where(
-            (address) => address['id']?.toString() == addressId,
+        (address) => address['id']?.toString() == addressId,
       );
 
       if (selected.isNotEmpty) {
@@ -218,12 +205,10 @@ class TrialAddressLogic extends ChangeNotifier {
 
   Future<void> deleteAddress(String addressId) async {
     try {
-      await UserAddressApiRoutes.deleteAddress(
-        addressId: addressId,
-      );
+      await UserAddressApiRoutes.deleteAddress(addressId: addressId);
 
       _addresses.removeWhere(
-            (address) => address['id']?.toString() == addressId,
+        (address) => address['id']?.toString() == addressId,
       );
 
       if (selectedAddress?['id']?.toString() == addressId) {

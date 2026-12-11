@@ -22,21 +22,14 @@ class VendorAuthApiRoutes {
 
     final data = jsonDecode(response.body);
 
-    if (response.statusCode >= 200 &&
-        response.statusCode < 300) {
-      return {
-        'exists': true,
-        'vendor': data,
-      };
+    if (response.statusCode >= 200 && response.statusCode < 300) {
+      return {'exists': true, 'vendor': data};
     }
 
     if (response.statusCode == 403 &&
         data is Map &&
         data['detail'] == 'Vendor profile not found') {
-      return {
-        'exists': false,
-        'vendor': null,
-      };
+      return {'exists': false, 'vendor': null};
     }
 
     throw Exception(
@@ -65,8 +58,7 @@ class VendorAuthApiRoutes {
 
     final data = jsonDecode(response.body);
 
-    if (response.statusCode >= 200 &&
-        response.statusCode < 300) {
+    if (response.statusCode >= 200 && response.statusCode < 300) {
       return data;
     }
 
@@ -118,8 +110,7 @@ class VendorAuthApiRoutes {
 
     final data = jsonDecode(response.body);
 
-    if (response.statusCode >= 200 &&
-        response.statusCode < 300) {
+    if (response.statusCode >= 200 && response.statusCode < 300) {
       return data;
     }
 
@@ -149,8 +140,7 @@ class VendorAuthApiRoutes {
         ? jsonDecode(response.body)
         : <String, dynamic>{};
 
-    if (response.statusCode >= 200 &&
-        response.statusCode < 300) {
+    if (response.statusCode >= 200 && response.statusCode < 300) {
       return data is Map<String, dynamic>
           ? data
           : <String, dynamic>{'success': true};

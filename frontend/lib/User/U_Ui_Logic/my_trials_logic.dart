@@ -1,8 +1,6 @@
-
 import 'package:flutter/foundation.dart';
 
 import '../U_API_Routes/u_trial_api_routes.dart';
-
 
 class MyTrialsLogic extends ChangeNotifier {
   List<Map<String, dynamic>> _trials = [];
@@ -21,8 +19,7 @@ class MyTrialsLogic extends ChangeNotifier {
     'Rejected',
   ];
 
-  List<Map<String, dynamic>> get trials =>
-      List.unmodifiable(_trials);
+  List<Map<String, dynamic>> get trials => List.unmodifiable(_trials);
 
   Future<void> loadTrials() async {
     if (isLoading) return;
@@ -60,17 +57,15 @@ class MyTrialsLogic extends ChangeNotifier {
   }
 
   String _status(Map<String, dynamic> trial) {
-    return (trial['status'] ?? 'pending')
-        .toString()
-        .toLowerCase();
+    return (trial['status'] ?? 'pending').toString().toLowerCase();
   }
 
   List<Map<String, dynamic>> get filteredTrials {
     return _trials.where((trial) {
       final status = _status(trial);
 
-      final matchesFilter = selectedFilter == 'All' ||
-          status == selectedFilter.toLowerCase();
+      final matchesFilter =
+          selectedFilter == 'All' || status == selectedFilter.toLowerCase();
 
       final outfit = _outfit(trial);
       final vendor = _vendor(trial);
@@ -94,8 +89,7 @@ class MyTrialsLogic extends ChangeNotifier {
     final groups = <String, List<Map<String, dynamic>>>{};
 
     for (final trial in filteredTrials) {
-      final reference =
-          trial['booking_reference']?.toString() ?? 'Unknown';
+      final reference = trial['booking_reference']?.toString() ?? 'Unknown';
 
       groups.putIfAbsent(reference, () => []).add(trial);
     }
@@ -104,15 +98,10 @@ class MyTrialsLogic extends ChangeNotifier {
       final rows = entry.value;
 
       rows.sort((a, b) {
-        final aDate = DateTime.tryParse(
-          a['created_at']?.toString() ?? '',
-        );
-        final bDate = DateTime.tryParse(
-          b['created_at']?.toString() ?? '',
-        );
+        final aDate = DateTime.tryParse(a['created_at']?.toString() ?? '');
+        final bDate = DateTime.tryParse(b['created_at']?.toString() ?? '');
 
-        return (bDate ?? DateTime(2000))
-            .compareTo(aDate ?? DateTime(2000));
+        return (bDate ?? DateTime(2000)).compareTo(aDate ?? DateTime(2000));
       });
 
       return {
@@ -124,11 +113,9 @@ class MyTrialsLogic extends ChangeNotifier {
     }).toList();
   }
 
-  Map<String, dynamic> outfitOf(Map<String, dynamic> trial) =>
-      _outfit(trial);
+  Map<String, dynamic> outfitOf(Map<String, dynamic> trial) => _outfit(trial);
 
-  Map<String, dynamic> vendorOf(Map<String, dynamic> trial) =>
-      _vendor(trial);
+  Map<String, dynamic> vendorOf(Map<String, dynamic> trial) => _vendor(trial);
 
   Map<String, dynamic> _outfit(Map<String, dynamic> trial) {
     final value = trial['outfit'];
@@ -174,15 +161,17 @@ class MyTrialsLogic extends ChangeNotifier {
     if (address is! Map) return '';
 
     return [
-      address['house'],
-      address['street'],
-      address['landmark'],
-      address['city'],
-      address['state'],
-      address['pincode'],
-    ].where((part) {
-      return part != null && part.toString().trim().isNotEmpty;
-    }).join(', ');
+          address['house'],
+          address['street'],
+          address['landmark'],
+          address['city'],
+          address['state'],
+          address['pincode'],
+        ]
+        .where((part) {
+          return part != null && part.toString().trim().isNotEmpty;
+        })
+        .join(', ');
   }
 
   String dateLabel(dynamic value) {
@@ -192,8 +181,18 @@ class MyTrialsLogic extends ChangeNotifier {
     if (date == null) return value.toString();
 
     const months = [
-      'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
-      'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec',
+      'Jan',
+      'Feb',
+      'Mar',
+      'Apr',
+      'May',
+      'Jun',
+      'Jul',
+      'Aug',
+      'Sep',
+      'Oct',
+      'Nov',
+      'Dec',
     ];
 
     return '${date.day} ${months[date.month - 1]} ${date.year}';

@@ -1,5 +1,3 @@
-
-
 import 'dart:io';
 
 import 'package:flutter/material.dart';
@@ -10,10 +8,7 @@ import '../API_Routes/accessory_api_routes.dart';
 import '../session_manager.dart';
 
 class EditListingLogic extends ChangeNotifier {
-  EditListingLogic({
-    required this.listingId,
-    required this.listingType,
-  });
+  EditListingLogic({required this.listingId, required this.listingType});
 
   final String listingId;
   final String listingType;
@@ -71,16 +66,14 @@ class EditListingLogic extends ChangeNotifier {
   List<Map<String, dynamic>> existingImages = [];
   List<File> newPhotos = [];
 
-  List<String> get keepImageIds => existingImages
-      .map((image) => image['id'].toString())
-      .toList();
+  List<String> get keepImageIds =>
+      existingImages.map((image) => image['id'].toString()).toList();
 
   bool isLoading = false;
   bool isSaving = false;
   String? errorMessage;
 
-  bool get canAddPhotos =>
-      existingImages.length + newPhotos.length < maxPhotos;
+  bool get canAddPhotos => existingImages.length + newPhotos.length < maxPhotos;
 
   int get totalPhotos => existingImages.length + newPhotos.length;
 
@@ -195,21 +188,16 @@ class EditListingLogic extends ChangeNotifier {
     existingImages = [];
 
     if (rawImages is List) {
-      existingImages = rawImages
-          .whereType<Map>()
-          .map((item) => Map<String, dynamic>.from(item))
-          .toList()
-        ..sort((a, b) {
-          final first = int.tryParse(
-            _value(a['display_order']),
-          ) ??
-              0;
-          final second = int.tryParse(
-            _value(b['display_order']),
-          ) ??
-              0;
-          return first.compareTo(second);
-        });
+      existingImages =
+          rawImages
+              .whereType<Map>()
+              .map((item) => Map<String, dynamic>.from(item))
+              .toList()
+            ..sort((a, b) {
+              final first = int.tryParse(_value(a['display_order'])) ?? 0;
+              final second = int.tryParse(_value(b['display_order'])) ?? 0;
+              return first.compareTo(second);
+            });
     }
 
     newPhotos.clear();
@@ -304,13 +292,9 @@ class EditListingLogic extends ChangeNotifier {
       final rental = double.parse(rentalPriceController.text.trim());
 
       final mrpText = mrpController.text.trim();
-      final mrp = mrpText.isEmpty
-          ? null
-          : double.parse(mrpText);
+      final mrp = mrpText.isEmpty ? null : double.parse(mrpText);
 
-      final deposit = double.parse(
-        securityDepositController.text.trim(),
-      );
+      final deposit = double.parse(securityDepositController.text.trim());
 
       if (isOutfit) {
         await _saveOutfit(
@@ -376,9 +360,7 @@ class EditListingLogic extends ChangeNotifier {
       colorName: colorName ?? '',
       colorHex: colorHex ?? '',
       sizeType: sizeType ?? 'standard',
-      sizes: sizeType == 'standard'
-          ? selectedSizes.toList()
-          : <String>[],
+      sizes: sizeType == 'standard' ? selectedSizes.toList() : <String>[],
       measurements: measurements,
       material: _optional(materialController.text),
       sleeve: sleeve ?? '',
@@ -431,8 +413,8 @@ class EditListingLogic extends ChangeNotifier {
     );
   }
   // --------------------------------------------------
-// DELETE LISTING
-// --------------------------------------------------
+  // DELETE LISTING
+  // --------------------------------------------------
 
   Future<bool> deleteListing() async {
     if (isDeleting || isSaving) return false;
@@ -501,9 +483,7 @@ class EditListingLogic extends ChangeNotifier {
       }
     }
 
-    final deposit = double.tryParse(
-      securityDepositController.text.trim(),
-    );
+    final deposit = double.tryParse(securityDepositController.text.trim());
 
     if (deposit == null || deposit < 0) {
       return 'Enter a valid security deposit.';

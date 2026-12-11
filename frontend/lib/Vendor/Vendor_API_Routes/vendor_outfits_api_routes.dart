@@ -1,5 +1,3 @@
-
-
 import 'dart:convert';
 import 'dart:io';
 
@@ -55,8 +53,7 @@ class VendorOutfitApiRoutes {
       'category': category,
       'mrp': mrp.toString(),
       'rental_percentage': rentalPercentage.toString(),
-      'security_deposit_percentage':
-      securityDepositPercentage.toString(),
+      'security_deposit_percentage': securityDepositPercentage.toString(),
       'color_name': colorName,
       'color_hex': colorHex,
       'size_type': sizeType,
@@ -83,9 +80,7 @@ class VendorOutfitApiRoutes {
       final mimeType = lookupMimeType(image.path);
 
       if (mimeType == null) {
-        throw Exception(
-          'Could not determine image type: ${image.path}',
-        );
+        throw Exception('Could not determine image type: ${image.path}');
       }
 
       final parts = mimeType.split('/');
@@ -108,9 +103,7 @@ class VendorOutfitApiRoutes {
     }
 
     throw Exception(
-      (data['detail'] ??
-          data['message'] ??
-          'Failed to publish outfit.')
+      (data['detail'] ?? data['message'] ?? 'Failed to publish outfit.')
           .toString(),
     );
   }
@@ -182,9 +175,7 @@ class VendorOutfitApiRoutes {
     }
 
     throw Exception(
-      (data['detail'] ??
-          data['message'] ??
-          'Failed to load outfit details.')
+      (data['detail'] ?? data['message'] ?? 'Failed to load outfit details.')
           .toString(),
     );
   }
@@ -207,9 +198,7 @@ class VendorOutfitApiRoutes {
         'Accept': 'application/json',
         'Content-Type': 'application/json',
       },
-      body: jsonEncode({
-        'is_available': isAvailable,
-      }),
+      body: jsonEncode({'is_available': isAvailable}),
     );
 
     final data = _decodeResponse(response.body);
@@ -219,9 +208,7 @@ class VendorOutfitApiRoutes {
     }
 
     throw Exception(
-      (data['detail'] ??
-          data['message'] ??
-          'Failed to update availability.')
+      (data['detail'] ?? data['message'] ?? 'Failed to update availability.')
           .toString(),
     );
   }
@@ -274,8 +261,7 @@ class VendorOutfitApiRoutes {
       'category': category,
       'mrp': mrp.toString(),
       'rental_percentage': rentalPercentage.toString(),
-      'security_deposit_percentage':
-      securityDepositPercentage.toString(),
+      'security_deposit_percentage': securityDepositPercentage.toString(),
       'color_name': colorName,
       'color_hex': colorHex,
       'size_type': sizeType,

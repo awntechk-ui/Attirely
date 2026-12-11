@@ -39,8 +39,7 @@ class HomeLogic extends ChangeNotifier {
       ];
 
       return searchableFields.any((value) {
-        return value != null &&
-            value.toString().toLowerCase().contains(query);
+        return value != null && value.toString().toLowerCase().contains(query);
       });
     }).toList();
   }
@@ -93,11 +92,9 @@ class HomeLogic extends ChangeNotifier {
     if (accessToken == null || accessToken.isEmpty) {
       if (!context.mounted) return;
 
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Please login again'),
-        ),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(const SnackBar(content: Text('Please login again')));
 
       return;
     }
@@ -115,25 +112,15 @@ class HomeLogic extends ChangeNotifier {
       final exists = response['exists'] == true;
 
       if (exists) {
-        Navigator.pushNamed(
-          context,
-          AppRoutes.vendorDashboard,
-        );
+        Navigator.pushNamed(context, AppRoutes.vendorDashboard);
       } else {
-        Navigator.pushNamed(
-          context,
-          AppRoutes.vendorRegister,
-        );
+        Navigator.pushNamed(context, AppRoutes.vendorRegister);
       }
     } catch (e) {
       if (!context.mounted) return;
 
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(
-            e.toString().replaceFirst('Exception: ', ''),
-          ),
-        ),
+        SnackBar(content: Text(e.toString().replaceFirst('Exception: ', ''))),
       );
     } finally {
       isCheckingVendor = false;

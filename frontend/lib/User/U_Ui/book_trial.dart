@@ -1,5 +1,9 @@
 
 import 'package:flutter/material.dart';
+
+import '../../core/app_dimensions.dart';
+import '../../Common_Screens/services/inapp_notification_service.dart';
+import '../../Common_Screens/services/notification_service.dart';
 import '../U_Ui_Logic/book_trial_logic.dart';
 import '../U_Ui_Logic/trial_address_logic.dart';
 import 'add_trial_address.dart';
@@ -7,17 +11,13 @@ import 'add_trial_address.dart';
 class BookTrialPage extends StatefulWidget {
   final List<Map<String, dynamic>> outfits;
 
-  const BookTrialPage({
-    super.key,
-    required this.outfits,
-  });
+  const BookTrialPage({super.key, required this.outfits});
 
   @override
   State<BookTrialPage> createState() => _BookTrialPageState();
 }
 
 class _BookTrialPageState extends State<BookTrialPage> {
-  // Green theme
   static const Color burgundy = Color(0xFF087443);
   static const Color lightBurgundy = Color(0xFFEAF6EF);
   static const Color pageBackground = Color(0xFFF5F8F5);
@@ -26,12 +26,14 @@ class _BookTrialPageState extends State<BookTrialPage> {
 
   late final BookTrialLogic logic;
 
+  double w(double value) => AppDimensions.w(value);
+  double h(double value) => AppDimensions.h(value);
+  double r(double value) => AppDimensions.r(value);
+
   @override
   void initState() {
     super.initState();
-
     logic = BookTrialLogic(outfits: widget.outfits);
-
     logic.loadSavedAddresses();
   }
 
@@ -46,7 +48,7 @@ class _BookTrialPageState extends State<BookTrialPage> {
       ..hideCurrentSnackBar()
       ..showSnackBar(
         SnackBar(
-          content: Text(message),
+          content: Text(message, style: TextStyle(fontSize: w(14))),
           behavior: SnackBarBehavior.floating,
         ),
       );
@@ -55,15 +57,10 @@ class _BookTrialPageState extends State<BookTrialPage> {
   Future<void> _addAddress({Map<String, dynamic>? address}) async {
     final result = await Navigator.push<Map<String, dynamic>>(
       context,
-      MaterialPageRoute(
-        builder: (_) => AddTrialAddressPage(
-          address: address,
-        ),
-      ),
+      MaterialPageRoute(builder: (_) => AddTrialAddressPage(address: address)),
     );
 
     if (!mounted || result == null) return;
-
     logic.setAddress(result);
   }
 
@@ -74,10 +71,8 @@ class _BookTrialPageState extends State<BookTrialPage> {
       context: context,
       isScrollControlled: true,
       backgroundColor: Colors.white,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(
-          top: Radius.circular(20),
-        ),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(r(20))),
       ),
       builder: (sheetContext) {
         return AnimatedBuilder(
@@ -85,49 +80,44 @@ class _BookTrialPageState extends State<BookTrialPage> {
           builder: (context, _) {
             return SafeArea(
               child: Padding(
-                padding: const EdgeInsets.all(18),
+                padding: EdgeInsets.all(w(18)),
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Text(
+                    Text(
                       'Select an Address',
                       style: TextStyle(
-                        fontSize: 18,
+                        fontSize: w(18),
                         fontWeight: FontWeight.bold,
                       ),
                     ),
-
-                    const SizedBox(height: 15),
-
+                    SizedBox(height: h(15)),
                     if (addressLogic.isLoading)
                       const Center(
-                        child: CircularProgressIndicator(
-                          color: burgundy,
-                        ),
+                        child: CircularProgressIndicator(color: burgundy),
                       )
                     else if (addressLogic.addresses.isEmpty)
-                      const Padding(
-                        padding: EdgeInsets.all(18),
-                        child: Text('No saved addresses yet.'),
+                      Padding(
+                        padding: EdgeInsets.all(w(18)),
+                        child: Text(
+                          'No saved addresses yet.',
+                          style: TextStyle(fontSize: w(14)),
+                        ),
                       )
                     else
                       ...addressLogic.addresses.map((address) {
                         final id = address['id']?.toString() ?? '';
-                        final isDefault =
-                            address['is_default'] == true;
+                        final isDefault = address['is_default'] == true;
                         final isSelected =
-                            logic.selectedAddress?['id']?.toString() ==
-                                id;
+                            logic.selectedAddress?['id']?.toString() == id;
 
                         return Card(
-                          color: isSelected
-                              ? lightBurgundy
-                              : Colors.white,
+                          color: isSelected ? lightBurgundy : Colors.white,
                           elevation: 0,
-                          margin: const EdgeInsets.only(bottom: 9),
+                          margin: EdgeInsets.only(bottom: h(9)),
                           shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(12),
+                            borderRadius: BorderRadius.circular(r(12)),
                             side: BorderSide(
                               color: isSelected
                                   ? burgundy
@@ -135,34 +125,42 @@ class _BookTrialPageState extends State<BookTrialPage> {
                             ),
                           ),
                           child: ListTile(
+                            contentPadding: EdgeInsets.symmetric(
+                              horizontal: w(12),
+                              vertical: h(3),
+                            ),
                             onTap: () {
                               addressLogic.selectAddress(address);
                               logic.setAddress(address);
                               Navigator.pop(sheetContext);
                             },
-                            leading: const Icon(
+                            leading: Icon(
                               Icons.location_on_outlined,
                               color: burgundy,
+                              size: r(23),
                             ),
                             title: Text(
                               '${address['address_type'] ?? 'Address'}'
                                   ' - ${address['full_name'] ?? ''}',
-                              style: const TextStyle(
+                              style: TextStyle(
                                 fontWeight: FontWeight.w600,
+                                fontSize: w(14),
                               ),
                             ),
                             subtitle: Column(
-                              crossAxisAlignment:
-                              CrossAxisAlignment.start,
+                              crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                Text(logic.addressText(address)),
+                                Text(
+                                  logic.addressText(address),
+                                  style: TextStyle(fontSize: w(12)),
+                                ),
                                 if (isDefault)
-                                  const Text(
+                                  Text(
                                     'Default address',
                                     style: TextStyle(
                                       color: burgundy,
                                       fontWeight: FontWeight.w600,
-                                      fontSize: 11,
+                                      fontSize: w(11),
                                     ),
                                   ),
                               ],
@@ -174,27 +172,26 @@ class _BookTrialPageState extends State<BookTrialPage> {
                                     Navigator.pop(sheetContext);
                                     await _addAddress(address: address);
                                   } else if (value == 'default') {
-                                    await addressLogic
-                                        .setDefaultAddress(id);
+                                    await addressLogic.setDefaultAddress(id);
 
                                     if (!mounted) return;
 
                                     logic.setAddress(
                                       addressLogic.selectedAddress!,
                                     );
-
                                     _message('Default address updated.');
                                   } else if (value == 'delete') {
-                                    final confirmed =
-                                    await showDialog<bool>(
+                                    final confirmed = await showDialog<bool>(
                                       context: context,
                                       builder: (dialogContext) {
                                         return AlertDialog(
-                                          title: const Text(
+                                          title: Text(
                                             'Delete Address?',
+                                            style: TextStyle(fontSize: w(18)),
                                           ),
-                                          content: const Text(
+                                          content: Text(
                                             'Are you sure you want to delete this address?',
+                                            style: TextStyle(fontSize: w(14)),
                                           ),
                                           actions: [
                                             TextButton(
@@ -203,7 +200,12 @@ class _BookTrialPageState extends State<BookTrialPage> {
                                                     dialogContext,
                                                     false,
                                                   ),
-                                              child: const Text('Cancel'),
+                                              child: Text(
+                                                'Cancel',
+                                                style: TextStyle(
+                                                  fontSize: w(14),
+                                                ),
+                                              ),
                                             ),
                                             TextButton(
                                               onPressed: () =>
@@ -211,10 +213,11 @@ class _BookTrialPageState extends State<BookTrialPage> {
                                                     dialogContext,
                                                     true,
                                                   ),
-                                              child: const Text(
+                                              child: Text(
                                                 'Delete',
                                                 style: TextStyle(
                                                   color: burgundy,
+                                                  fontSize: w(14),
                                                 ),
                                               ),
                                             ),
@@ -229,8 +232,7 @@ class _BookTrialPageState extends State<BookTrialPage> {
                                       if (!mounted) return;
 
                                       logic.setAddress(
-                                        addressLogic.selectedAddress ??
-                                            {},
+                                        addressLogic.selectedAddress ?? {},
                                       );
 
                                       if (logic.selectedAddress!.isEmpty) {
@@ -252,27 +254,34 @@ class _BookTrialPageState extends State<BookTrialPage> {
                                 }
                               },
                               itemBuilder: (_) => [
-                                const PopupMenuItem(
+                                PopupMenuItem(
                                   value: 'edit',
-                                  child: Text('Edit'),
+                                  child: Text(
+                                    'Edit',
+                                    style: TextStyle(fontSize: w(14)),
+                                  ),
                                 ),
                                 if (!isDefault)
-                                  const PopupMenuItem(
+                                  PopupMenuItem(
                                     value: 'default',
-                                    child: Text('Set as default'),
+                                    child: Text(
+                                      'Set as default',
+                                      style: TextStyle(fontSize: w(14)),
+                                    ),
                                   ),
-                                const PopupMenuItem(
+                                PopupMenuItem(
                                   value: 'delete',
-                                  child: Text('Delete'),
+                                  child: Text(
+                                    'Delete',
+                                    style: TextStyle(fontSize: w(14)),
+                                  ),
                                 ),
                               ],
                             ),
                           ),
                         );
                       }),
-
-                    const SizedBox(height: 10),
-
+                    SizedBox(height: h(10)),
                     SizedBox(
                       width: double.infinity,
                       child: OutlinedButton.icon(
@@ -280,11 +289,15 @@ class _BookTrialPageState extends State<BookTrialPage> {
                           Navigator.pop(sheetContext);
                           _addAddress();
                         },
-                        icon: const Icon(Icons.add),
-                        label: const Text('Add New Address'),
+                        icon: Icon(Icons.add, size: r(20)),
+                        label: Text(
+                          'Add New Address',
+                          style: TextStyle(fontSize: w(14)),
+                        ),
                         style: OutlinedButton.styleFrom(
                           foregroundColor: burgundy,
                           side: const BorderSide(color: burgundy),
+                          padding: EdgeInsets.symmetric(vertical: h(12)),
                         ),
                       ),
                     ),
@@ -298,25 +311,46 @@ class _BookTrialPageState extends State<BookTrialPage> {
     );
   }
 
-
   Future<void> _continuePayment() async {
     if (logic.isSubmitting) return;
 
     try {
-      final response = await logic.submitBooking(onConfirming: () {
-        if (mounted) setState(() {});
-      });
+      final response = await logic.submitBooking(
+        onConfirming: () {
+          if (mounted) setState(() {});
+        },
+      );
 
       if (!mounted) return;
 
       final bookingReference =
           response['booking_reference']?.toString() ?? '';
+      final totalOutfits = response['total_outfits'] ?? logic.outfitCount;
+      final amount = response['total_amount'] ?? logic.totalPayable;
 
-      final totalOutfits =
-          response['total_outfits'] ?? logic.outfitCount;
+      InAppNotificationService.instance.show(
+        context,
+        title: '🎉 Trial Booked Successfully!',
+        body:
+        '$totalOutfits ${totalOutfits == 1 ? 'outfit' : 'outfits'} '
+            'booked for trial · ₹$amount paid',
+        type: 'rental',
+        icon: Icons.event_available_rounded,
+        iconBgColor: const Color(0xFF087443),
+        duration: const Duration(seconds: 5),
+      );
 
-      final amount =
-          response['total_amount'] ?? logic.totalPayable;
+      await NotificationService.generalNotification(
+        title: '🎉 Trial Booked!',
+        body:
+        'Your trial for $totalOutfits '
+            '${totalOutfits == 1 ? 'outfit' : 'outfits'} '
+            'is confirmed. Ref: $bookingReference',
+        payload: {
+          'route': '/rentals',
+          'bookingReference': bookingReference,
+        },
+      );
 
       await showDialog<void>(
         context: context,
@@ -324,42 +358,53 @@ class _BookTrialPageState extends State<BookTrialPage> {
         builder: (dialogContext) {
           return AlertDialog(
             shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(18),
+              borderRadius: BorderRadius.circular(r(18)),
             ),
-            icon: const Icon(
+            icon: Icon(
               Icons.check_circle,
               color: Colors.green,
-              size: 55,
+              size: r(55),
             ),
-            title: const Text(
+            title: Text(
               'Trial Booked Successfully!',
               textAlign: TextAlign.center,
+              style: TextStyle(fontSize: w(18)),
             ),
             content: Column(
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text(
+                Text(
                   'Your trial requests have been sent to the respective vendors.',
                   textAlign: TextAlign.center,
+                  style: TextStyle(fontSize: w(14)),
                 ),
-                const SizedBox(height: 18),
-                Text('Outfits: $totalOutfits'),
-                const Text('Payment confirmed'),
-                Text('Amount: ₹$amount'),
-                const SizedBox(height: 12),
-                const Text(
+                SizedBox(height: h(18)),
+                Text(
+                  'Outfits: $totalOutfits',
+                  style: TextStyle(fontSize: w(14)),
+                ),
+                Text(
+                  'Payment confirmed',
+                  style: TextStyle(fontSize: w(14)),
+                ),
+                Text(
+                  'Amount: ₹$amount',
+                  style: TextStyle(fontSize: w(14)),
+                ),
+                SizedBox(height: h(12)),
+                Text(
                   'Booking Reference',
                   style: TextStyle(
                     fontWeight: FontWeight.bold,
-                    fontSize: 12,
+                    fontSize: w(12),
                   ),
                 ),
-                const SizedBox(height: 5),
+                SizedBox(height: h(5)),
                 SelectableText(
                   bookingReference,
-                  style: const TextStyle(
-                    fontSize: 11,
+                  style: TextStyle(
+                    fontSize: w(11),
                     color: darkGreen,
                   ),
                 ),
@@ -376,8 +421,9 @@ class _BookTrialPageState extends State<BookTrialPage> {
                   style: ElevatedButton.styleFrom(
                     backgroundColor: burgundy,
                     foregroundColor: Colors.white,
+                    padding: EdgeInsets.symmetric(vertical: h(12)),
                   ),
-                  child: const Text('Done'),
+                  child: Text('Done', style: TextStyle(fontSize: w(14))),
                 ),
               ),
             ],
@@ -386,30 +432,24 @@ class _BookTrialPageState extends State<BookTrialPage> {
       );
     } catch (e) {
       if (!mounted) return;
-
-      _message(
-        e.toString().replaceFirst('Exception: ', ''),
-      );
+      _message(e.toString().replaceFirst('Exception: ', ''));
     }
   }
-
 
   String _displayDate(DateTime date) {
     final day = date.day.toString().padLeft(2, '0');
     final month = date.month.toString().padLeft(2, '0');
-
     return '$day/$month/${date.year}';
   }
-
 
   Widget _outfitImage(String url) {
     if (url.isEmpty) {
       return Container(
         color: lightBurgundy,
         alignment: Alignment.center,
-        child: const Icon(
+        child: Icon(
           Icons.checkroom_outlined,
-          size: 38,
+          size: r(38),
           color: burgundy,
         ),
       );
@@ -421,9 +461,10 @@ class _BookTrialPageState extends State<BookTrialPage> {
       errorBuilder: (_, __, ___) => Container(
         color: lightBurgundy,
         alignment: Alignment.center,
-        child: const Icon(
+        child: Icon(
           Icons.broken_image_outlined,
           color: burgundy,
+          size: r(25),
         ),
       ),
     );
@@ -431,17 +472,16 @@ class _BookTrialPageState extends State<BookTrialPage> {
 
   Widget _sectionTitle(String title) {
     return Padding(
-      padding: const EdgeInsets.only(bottom: 12),
+      padding: EdgeInsets.only(bottom: h(12)),
       child: Text(
         title,
-        style: const TextStyle(
-          fontSize: 17,
+        style: TextStyle(
+          fontSize: w(17),
           fontWeight: FontWeight.bold,
         ),
       ),
     );
   }
-
 
   Widget _trialScheduleSection(Map<String, dynamic> outfit) {
     final outfitId = outfit['id']?.toString() ?? '';
@@ -449,24 +489,24 @@ class _BookTrialPageState extends State<BookTrialPage> {
     final selectedTime = logic.timeSlotFor(outfitId);
 
     return Container(
-      margin: const EdgeInsets.only(top: 12),
-      padding: const EdgeInsets.all(11),
+      margin: EdgeInsets.only(top: h(12)),
+      padding: EdgeInsets.all(w(11)),
       decoration: BoxDecoration(
         color: lightBurgundy,
-        borderRadius: BorderRadius.circular(11),
+        borderRadius: BorderRadius.circular(r(11)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text(
+          Text(
             'Preferred Trial Schedule',
             style: TextStyle(
-              fontSize: 12,
+              fontSize: w(12),
               fontWeight: FontWeight.bold,
               color: darkGreen,
             ),
           ),
-          const SizedBox(height: 10),
+          SizedBox(height: h(10)),
           Row(
             children: [
               Expanded(
@@ -495,42 +535,41 @@ class _BookTrialPageState extends State<BookTrialPage> {
                       logic.setTrialDate(outfitId, picked);
                     }
                   },
-                  icon: const Icon(Icons.calendar_month, size: 17),
+                  icon: Icon(Icons.calendar_month, size: r(17)),
                   label: Text(
                     selectedDate == null
                         ? 'Select Date'
                         : _displayDate(selectedDate),
                     overflow: TextOverflow.ellipsis,
+                    style: TextStyle(fontSize: w(12)),
                   ),
                   style: OutlinedButton.styleFrom(
                     foregroundColor: darkGreen,
                     side: const BorderSide(color: borderGreen),
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 8,
-                      vertical: 12,
+                    padding: EdgeInsets.symmetric(
+                      horizontal: w(8),
+                      vertical: h(12),
                     ),
                   ),
                 ),
               ),
-              const SizedBox(width: 8),
+              SizedBox(width: w(8)),
               Expanded(
                 child: DropdownButtonFormField<String>(
                   initialValue: selectedTime,
                   isExpanded: true,
                   decoration: InputDecoration(
-                    prefixIcon: const Icon(
-                      Icons.access_time,
-                      size: 17,
-                    ),
+                    prefixIcon: Icon(Icons.access_time, size: r(17)),
                     hintText: 'Select Time',
-                    contentPadding: const EdgeInsets.symmetric(
-                      horizontal: 8,
-                      vertical: 10,
+                    hintStyle: TextStyle(fontSize: w(11)),
+                    contentPadding: EdgeInsets.symmetric(
+                      horizontal: w(8),
+                      vertical: h(10),
                     ),
                     filled: true,
                     fillColor: Colors.white,
                     border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(9),
+                      borderRadius: BorderRadius.circular(r(9)),
                       borderSide: BorderSide.none,
                     ),
                   ),
@@ -539,7 +578,7 @@ class _BookTrialPageState extends State<BookTrialPage> {
                       value: slot,
                       child: Text(
                         slot,
-                        style: const TextStyle(fontSize: 11),
+                        style: TextStyle(fontSize: w(11)),
                       ),
                     );
                   }).toList(),
@@ -557,7 +596,6 @@ class _BookTrialPageState extends State<BookTrialPage> {
     );
   }
 
-
   Widget _priceRow(
       String label,
       String value, {
@@ -565,27 +603,26 @@ class _BookTrialPageState extends State<BookTrialPage> {
         Color? valueColor,
       }) {
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 7),
+      padding: EdgeInsets.symmetric(vertical: h(7)),
       child: Row(
         children: [
           Expanded(
             child: Text(
               label,
               style: TextStyle(
-                fontSize: 13,
-                fontWeight:
-                bold ? FontWeight.bold : FontWeight.normal,
+                fontSize: w(13),
+                fontWeight: bold ? FontWeight.bold : FontWeight.normal,
                 color: Colors.black87,
               ),
             ),
           ),
+          SizedBox(width: w(8)),
           Text(
             value,
             style: TextStyle(
-              fontSize: bold ? 17 : 14,
+              fontSize: w(bold ? 17 : 14),
               fontWeight: FontWeight.bold,
-              color: valueColor ??
-                  (bold ? burgundy : Colors.black87),
+              color: valueColor ?? (bold ? burgundy : Colors.black87),
             ),
           ),
         ],
@@ -597,10 +634,10 @@ class _BookTrialPageState extends State<BookTrialPage> {
     final address = logic.selectedAddress;
 
     return Container(
-      padding: const EdgeInsets.all(15),
+      padding: EdgeInsets.all(w(15)),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(r(14)),
         border: Border.all(color: Colors.grey.shade200),
       ),
       child: Column(
@@ -608,87 +645,89 @@ class _BookTrialPageState extends State<BookTrialPage> {
         children: [
           Row(
             children: [
-              const Icon(
+              Icon(
                 Icons.location_on_outlined,
                 color: burgundy,
+                size: r(22),
               ),
-              const SizedBox(width: 9),
-              const Expanded(
+              SizedBox(width: w(9)),
+              Expanded(
                 child: Text(
                   'Trial Address',
                   style: TextStyle(
                     fontWeight: FontWeight.bold,
-                    fontSize: 15,
+                    fontSize: w(15),
                   ),
                 ),
               ),
               TextButton(
-                onPressed: address == null
-                    ? _addAddress
-                    : _chooseSavedAddress,
+                onPressed: address == null ? _addAddress : _chooseSavedAddress,
                 child: Text(
                   address == null ? 'Add' : 'Change',
-                  style: const TextStyle(
+                  style: TextStyle(
                     color: burgundy,
                     fontWeight: FontWeight.bold,
+                    fontSize: w(13),
                   ),
                 ),
               ),
             ],
           ),
-
           if (address == null) ...[
-            const Text(
+            Text(
               'Add your address to continue with the trial booking.',
               style: TextStyle(
                 color: Colors.black54,
-                fontSize: 12,
+                fontSize: w(12),
               ),
             ),
-            const SizedBox(height: 12),
+            SizedBox(height: h(12)),
             OutlinedButton.icon(
               onPressed: _addAddress,
-              icon: const Icon(Icons.add_location_alt_outlined),
-              label: const Text('Add New Address'),
+              icon: Icon(Icons.add_location_alt_outlined, size: r(20)),
+              label: Text(
+                'Add New Address',
+                style: TextStyle(fontSize: w(13)),
+              ),
               style: OutlinedButton.styleFrom(
                 foregroundColor: burgundy,
                 side: const BorderSide(color: burgundy),
               ),
             ),
             TextButton.icon(
-              onPressed: () => _message(
-                'Current location feature is coming soon.',
+              onPressed: () =>
+                  _message('Current location feature is coming soon.'),
+              icon: Icon(Icons.my_location, size: r(17)),
+              label: Text(
+                'Use Current Location',
+                style: TextStyle(fontSize: w(13)),
               ),
-              icon: const Icon(Icons.my_location, size: 17),
-              label: const Text('Use Current Location'),
-              style: TextButton.styleFrom(
-                foregroundColor: burgundy,
-              ),
+              style: TextButton.styleFrom(foregroundColor: burgundy),
             ),
           ] else ...[
             Text(
               '${address['address_type'] ?? 'Address'} · '
                   '${address['full_name'] ?? ''}',
-              style: const TextStyle(
+              style: TextStyle(
                 fontWeight: FontWeight.w700,
-                fontSize: 14,
+                fontSize: w(14),
               ),
             ),
-            const SizedBox(height: 5),
+            SizedBox(height: h(5)),
             Text(
               logic.addressText(address),
-              style: const TextStyle(
+              style: TextStyle(
                 color: Colors.black54,
-                fontSize: 12,
+                fontSize: w(12),
                 height: 1.5,
               ),
             ),
-            const SizedBox(height: 5),
+            SizedBox(height: h(5)),
             Text(
               'Mobile: ${address['mobile'] ?? ''}',
-              style: const TextStyle(
+              style: TextStyle(
                 color: Colors.black54,
-                fontSize: 12,
+                fontSize: w(12),
               ),
             ),
           ],
@@ -699,37 +738,37 @@ class _BookTrialPageState extends State<BookTrialPage> {
 
   Widget _paymentSection() {
     return Container(
-      padding: const EdgeInsets.all(15),
+      padding: EdgeInsets.all(w(15)),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(r(14)),
         border: Border.all(color: Colors.grey.shade200),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           _sectionTitle('Payment Method'),
-
           Container(
-            padding: const EdgeInsets.all(13),
+            padding: EdgeInsets.all(w(13)),
             decoration: BoxDecoration(
               color: lightBurgundy,
-              borderRadius: BorderRadius.circular(12),
+              borderRadius: BorderRadius.circular(r(12)),
               border: Border.all(color: burgundy),
             ),
-            child: const Row(
+            child: Row(
               children: [
                 Icon(
                   Icons.radio_button_checked,
                   color: burgundy,
+                  size: r(21),
                 ),
-                SizedBox(width: 12),
+                SizedBox(width: w(12)),
                 Icon(
                   Icons.account_balance_wallet_outlined,
                   color: burgundy,
-                  size: 28,
+                  size: r(28),
                 ),
-                SizedBox(width: 10),
+                SizedBox(width: w(10)),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -738,15 +777,15 @@ class _BookTrialPageState extends State<BookTrialPage> {
                         'Razorpay',
                         style: TextStyle(
                           fontWeight: FontWeight.bold,
-                          fontSize: 14,
+                          fontSize: w(14),
                         ),
                       ),
-                      SizedBox(height: 3),
+                      SizedBox(height: h(3)),
                       Text(
                         'UPI, Cards, Net Banking and more',
                         style: TextStyle(
                           color: Colors.black54,
-                          fontSize: 11,
+                          fontSize: w(11),
                         ),
                       ),
                     ],
@@ -757,7 +796,7 @@ class _BookTrialPageState extends State<BookTrialPage> {
                   style: TextStyle(
                     color: burgundy,
                     fontWeight: FontWeight.w600,
-                    fontSize: 10,
+                    fontSize: w(10),
                   ),
                 ),
               ],
@@ -772,38 +811,44 @@ class _BookTrialPageState extends State<BookTrialPage> {
     if (logic.selectedOutfits.isEmpty) {
       return Center(
         child: Padding(
-          padding: const EdgeInsets.all(28),
+          padding: EdgeInsets.all(w(28)),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              const Icon(
+              Icon(
                 Icons.checkroom_outlined,
-                size: 65,
+                size: r(65),
                 color: burgundy,
               ),
-              const SizedBox(height: 15),
-              const Text(
+              SizedBox(height: h(15)),
+              Text(
                 'No outfits selected',
                 style: TextStyle(
-                  fontSize: 19,
+                  fontSize: w(19),
                   fontWeight: FontWeight.bold,
                 ),
               ),
-              const SizedBox(height: 8),
-              const Text(
+              SizedBox(height: h(8)),
+              Text(
                 'Go back to your cart and select available outfits '
                     'for your trial.',
                 textAlign: TextAlign.center,
-                style: TextStyle(color: Colors.black54),
+                style: TextStyle(
+                  color: Colors.black54,
+                  fontSize: w(14),
+                ),
               ),
-              const SizedBox(height: 18),
+              SizedBox(height: h(18)),
               ElevatedButton(
                 onPressed: () => Navigator.pop(context),
                 style: ElevatedButton.styleFrom(
                   backgroundColor: burgundy,
                   foregroundColor: Colors.white,
                 ),
-                child: const Text('Back to Cart'),
+                child: Text(
+                  'Back to Cart',
+                  style: TextStyle(fontSize: w(14)),
+                ),
               ),
             ],
           ),
@@ -812,41 +857,41 @@ class _BookTrialPageState extends State<BookTrialPage> {
     }
 
     return ListView(
-      padding: const EdgeInsets.fromLTRB(15, 15, 15, 125),
+      padding: EdgeInsets.fromLTRB(w(15), h(15), w(15), h(125)),
       children: [
         Container(
-          padding: const EdgeInsets.all(15),
+          padding: EdgeInsets.all(w(15)),
           decoration: BoxDecoration(
             color: lightBurgundy,
-            borderRadius: BorderRadius.circular(14),
+            borderRadius: BorderRadius.circular(r(14)),
           ),
           child: Row(
             children: [
-              const Icon(
+              Icon(
                 Icons.event_available_outlined,
                 color: burgundy,
-                size: 28,
+                size: r(28),
               ),
-              const SizedBox(width: 12),
+              SizedBox(width: w(12)),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Text(
+                    Text(
                       'Try before you decide',
                       style: TextStyle(
-                        fontSize: 16,
+                        fontSize: w(16),
                         fontWeight: FontWeight.bold,
                         color: burgundy,
                       ),
                     ),
-                    const SizedBox(height: 4),
+                    SizedBox(height: h(4)),
                     Text(
                       '${logic.outfitCount} '
                           '${logic.outfitCount == 1 ? 'outfit' : 'outfits'} '
                           'selected for trial',
-                      style: const TextStyle(
-                        fontSize: 12,
+                      style: TextStyle(
+                        fontSize: w(12),
                         color: Colors.black54,
                       ),
                     ),
@@ -856,35 +901,33 @@ class _BookTrialPageState extends State<BookTrialPage> {
             ],
           ),
         ),
-
-        const SizedBox(height: 22),
-
+        SizedBox(height: h(22)),
         _sectionTitle('Selected Outfits'),
-
         ...logic.selectedOutfits.map((outfit) {
           final id = outfit['id']?.toString() ?? '';
           final name = outfit['name']?.toString() ?? 'Outfit';
           final image = logic.imageUrl(outfit);
 
           return Container(
-            margin: const EdgeInsets.only(bottom: 12),
-            padding: const EdgeInsets.all(10),
+            margin: EdgeInsets.only(bottom: h(12)),
+            padding: EdgeInsets.all(w(10)),
             decoration: BoxDecoration(
               color: Colors.white,
-              borderRadius: BorderRadius.circular(13),
+              borderRadius: BorderRadius.circular(r(13)),
               border: Border.all(color: Colors.grey.shade200),
             ),
             child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 ClipRRect(
-                  borderRadius: BorderRadius.circular(9),
+                  borderRadius: BorderRadius.circular(r(9)),
                   child: SizedBox(
-                    width: 82,
-                    height: 105,
+                    width: w(82),
+                    height: h(105),
                     child: _outfitImage(image),
                   ),
                 ),
-                const SizedBox(width: 12),
+                SizedBox(width: w(12)),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -893,23 +936,21 @@ class _BookTrialPageState extends State<BookTrialPage> {
                         name,
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontWeight: FontWeight.bold,
-                          fontSize: 14,
+                          fontSize: w(14),
                         ),
                       ),
-                      const SizedBox(height: 6),
+                      SizedBox(height: h(6)),
                       Text(
-                        'Total trial amount: ${logic.money(
-                          BookTrialLogic.trialChargePerOutfit + BookTrialLogic.platformFeePerOutfit,
-                        )}',
-                        style: const TextStyle(
+                        'Total trial amount: ${logic.money(BookTrialLogic.trialChargePerOutfit + BookTrialLogic.platformFeePerOutfit)}',
+                        style: TextStyle(
                           color: burgundy,
                           fontWeight: FontWeight.bold,
-                          fontSize: 13,
+                          fontSize: w(13),
                         ),
                       ),
-                      const SizedBox(height: 9),
+                      SizedBox(height: h(9)),
                       _trialScheduleSection(outfit),
                       TextButton.icon(
                         onPressed: () => logic.removeOutfit(id),
@@ -917,11 +958,11 @@ class _BookTrialPageState extends State<BookTrialPage> {
                           foregroundColor: burgundy,
                           padding: EdgeInsets.zero,
                         ),
-                        icon: const Icon(
-                          Icons.delete_outline,
-                          size: 17,
+                        icon: Icon(Icons.delete_outline, size: r(17)),
+                        label: Text(
+                          'Remove from trial',
+                          style: TextStyle(fontSize: w(12)),
                         ),
-                        label: const Text('Remove from trial'),
                       ),
                     ],
                   ),
@@ -930,21 +971,16 @@ class _BookTrialPageState extends State<BookTrialPage> {
             ),
           );
         }),
-
-        const SizedBox(height: 12),
-
+        SizedBox(height: h(12)),
         _sectionTitle('Trial Address'),
         _addressSection(),
-
-        const SizedBox(height: 22),
-
+        SizedBox(height: h(22)),
         _sectionTitle('Payment Summary'),
-
         Container(
-          padding: const EdgeInsets.all(16),
+          padding: EdgeInsets.all(w(16)),
           decoration: BoxDecoration(
             color: Colors.white,
-            borderRadius: BorderRadius.circular(14),
+            borderRadius: BorderRadius.circular(r(14)),
             border: Border.all(color: borderGreen),
           ),
           child: Column(
@@ -957,20 +993,20 @@ class _BookTrialPageState extends State<BookTrialPage> {
                 'Platform fee (${logic.outfitCount} × ₹50)',
                 logic.money(logic.totalPlatformFee),
               ),
-              const Divider(height: 22),
+              Divider(height: h(22)),
               _priceRow(
                 'Total payable (${logic.outfitCount} × ₹200)',
                 logic.money(logic.totalPayable),
                 bold: true,
                 valueColor: darkGreen,
               ),
-              const SizedBox(height: 5),
+              SizedBox(height: h(5)),
               Container(
                 width: double.infinity,
-                padding: const EdgeInsets.all(12),
+                padding: EdgeInsets.all(w(12)),
                 decoration: BoxDecoration(
                   color: lightBurgundy,
-                  borderRadius: BorderRadius.circular(10),
+                  borderRadius: BorderRadius.circular(r(10)),
                 ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -981,12 +1017,12 @@ class _BookTrialPageState extends State<BookTrialPage> {
                       bold: true,
                       valueColor: darkGreen,
                     ),
-                    const Text(
+                    Text(
                       'Refundable amount = total payable − total platform fee. '
                           '₹150 is refundable for each outfit.',
                       style: TextStyle(
                         color: Colors.black54,
-                        fontSize: 10,
+                        fontSize: w(10),
                         height: 1.4,
                       ),
                     ),
@@ -996,9 +1032,7 @@ class _BookTrialPageState extends State<BookTrialPage> {
             ],
           ),
         ),
-
-        const SizedBox(height: 22),
-
+        SizedBox(height: h(22)),
         _paymentSection(),
       ],
     );
@@ -1015,9 +1049,12 @@ class _BookTrialPageState extends State<BookTrialPage> {
             backgroundColor: pageBackground,
             foregroundColor: burgundy,
             elevation: 0,
-            title: const Text(
+            title: Text(
               'Book a Trial',
-              style: TextStyle(fontWeight: FontWeight.bold),
+              style: TextStyle(
+                fontWeight: FontWeight.bold,
+                fontSize: w(18),
+              ),
             ),
           ),
           body: Container(
@@ -1034,38 +1071,45 @@ class _BookTrialPageState extends State<BookTrialPage> {
               : SafeArea(
             top: false,
             child: Container(
-              padding: const EdgeInsets.fromLTRB(
-                15, 12, 15, 12,
+              padding: EdgeInsets.fromLTRB(
+                w(15),
+                h(12),
+                w(15),
+                h(12),
               ),
               decoration: BoxDecoration(
                 color: Colors.white,
                 boxShadow: [
                   BoxShadow(
                     color: Colors.black.withValues(alpha: 0.07),
-                    blurRadius: 12,
-                    offset: const Offset(0, -3),
+                    blurRadius: r(12),
+                    offset: Offset(0, -h(3)),
                   ),
                 ],
               ),
               child: SizedBox(
-                height: 50,
+                height: h(50),
                 child: ElevatedButton(
                   style: ElevatedButton.styleFrom(
                     backgroundColor: burgundy,
                     foregroundColor: Colors.white,
                     elevation: 0,
                     shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12),
+                      borderRadius: BorderRadius.circular(r(12)),
                     ),
                   ),
-                  onPressed: logic.isSubmitting ? null : _continuePayment,
+                  onPressed:
+                  logic.isSubmitting ? null : _continuePayment,
                   child: logic.isSubmitting
                       ? logic.hasPendingPayment
-                          ? const Text('Confirming payment…')
-                          : const SizedBox(
-                    height: 22,
-                    width: 22,
-                    child: CircularProgressIndicator(
+                      ? Text(
+                    'Confirming payment…',
+                    style: TextStyle(fontSize: w(14)),
+                  )
+                      : SizedBox(
+                    height: r(22),
+                    width: r(22),
+                    child: const CircularProgressIndicator(
                       strokeWidth: 2,
                       color: Colors.white,
                     ),
@@ -1073,19 +1117,24 @@ class _BookTrialPageState extends State<BookTrialPage> {
                       : Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      Text(
-                        logic.hasPendingPayment ? 'Check booking status' : 'Pay with Razorpay',
-                        style: const TextStyle(
-                          fontWeight: FontWeight.bold,
-                          fontSize: 14,
+                      Flexible(
+                        child: Text(
+                          logic.hasPendingPayment
+                              ? 'Check booking status'
+                              : 'Pay with Razorpay',
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                            fontWeight: FontWeight.bold,
+                            fontSize: w(14),
+                          ),
                         ),
                       ),
-                      const SizedBox(width: 10),
+                      SizedBox(width: w(10)),
                       Text(
                         logic.money(logic.totalPayable),
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontWeight: FontWeight.bold,
-                          fontSize: 14,
+                          fontSize: w(14),
                         ),
                       ),
                     ],

@@ -1,9 +1,7 @@
-
 import 'package:flutter/material.dart';
 
 import '../../app_colors.dart';
 import '../V_Ui_Logic/v_men_outfit_logic.dart';
-
 
 class VAddMenOutfitPage extends StatefulWidget {
   const VAddMenOutfitPage({super.key});
@@ -21,7 +19,8 @@ class _VAddMenOutfitPageState extends State<VAddMenOutfitPage> {
   @override
   void initState() {
     super.initState();
-    logic = VMenOutfitLogic();  }
+    logic = VMenOutfitLogic();
+  }
 
   @override
   void dispose() {
@@ -81,10 +80,7 @@ class _VAddMenOutfitPageState extends State<VAddMenOutfitPage> {
                       const SizedBox(height: 14),
 
                       _label('Brand / Designer'),
-                      _field(
-                        logic.brandController,
-                        'E.g. Attirely Studio',
-                      ),
+                      _field(logic.brandController, 'E.g. Attirely Studio'),
                       const SizedBox(height: 14),
 
                       _label('Style category', required: true),
@@ -101,7 +97,7 @@ class _VAddMenOutfitPageState extends State<VAddMenOutfitPage> {
                         logic.outfitType,
                         'Choose an outfit type',
                         logic.availableOutfitTypes,
-                            (value) {
+                        (value) {
                           setState(() {
                             logic.outfitType = value;
                           });
@@ -114,7 +110,7 @@ class _VAddMenOutfitPageState extends State<VAddMenOutfitPage> {
                         logic.occasion,
                         'Where would this be worn?',
                         logic.occasions,
-                            (value) {
+                        (value) {
                           setState(() {
                             logic.occasion = value;
                           });
@@ -130,16 +126,13 @@ class _VAddMenOutfitPageState extends State<VAddMenOutfitPage> {
                       const SizedBox(height: 14),
 
                       _label('Fit'),
-                      _choiceDropdown(
-                        logic.fit,
-                        'Select fit',
-                        logic.fits,
-                            (value) {
-                          setState(() {
-                            logic.fit = value;
-                          });
-                        },
-                      ),
+                      _choiceDropdown(logic.fit, 'Select fit', logic.fits, (
+                        value,
+                      ) {
+                        setState(() {
+                          logic.fit = value;
+                        });
+                      }),
                       const SizedBox(height: 14),
 
                       _label('Pattern / detailing'),
@@ -147,7 +140,7 @@ class _VAddMenOutfitPageState extends State<VAddMenOutfitPage> {
                         logic.pattern,
                         'Select pattern',
                         logic.patterns,
-                            (value) {
+                        (value) {
                           setState(() {
                             logic.pattern = value;
                           });
@@ -160,7 +153,7 @@ class _VAddMenOutfitPageState extends State<VAddMenOutfitPage> {
                         logic.collar,
                         'Select collar style',
                         logic.collars,
-                            (value) {
+                        (value) {
                           setState(() {
                             logic.collar = value;
                           });
@@ -173,7 +166,7 @@ class _VAddMenOutfitPageState extends State<VAddMenOutfitPage> {
                         logic.sleeve,
                         'Select sleeve style',
                         logic.sleeves,
-                            (value) {
+                        (value) {
                           setState(() {
                             logic.sleeve = value;
                           });
@@ -186,7 +179,7 @@ class _VAddMenOutfitPageState extends State<VAddMenOutfitPage> {
                         logic.material,
                         'Select fabric',
                         logic.materials,
-                            (value) {
+                        (value) {
                           setState(() {
                             logic.material = value;
                           });
@@ -279,7 +272,9 @@ class _VAddMenOutfitPageState extends State<VAddMenOutfitPage> {
                                     ),
                                     border: OutlineInputBorder(
                                       borderRadius: BorderRadius.circular(12),
-                                      borderSide: const BorderSide(color: border),
+                                      borderSide: const BorderSide(
+                                        color: border,
+                                      ),
                                     ),
                                   ),
                                   items: const [15, 20, 25].map((value) {
@@ -311,7 +306,9 @@ class _VAddMenOutfitPageState extends State<VAddMenOutfitPage> {
                                     ),
                                     border: OutlineInputBorder(
                                       borderRadius: BorderRadius.circular(12),
-                                      borderSide: const BorderSide(color: border),
+                                      borderSide: const BorderSide(
+                                        color: border,
+                                      ),
                                     ),
                                   ),
                                   items: const [40, 45, 50].map((value) {
@@ -371,19 +368,13 @@ class _VAddMenOutfitPageState extends State<VAddMenOutfitPage> {
       children: [
         IconButton(
           onPressed: () => Navigator.pop(context),
-          icon: const Icon(
-            Icons.arrow_back_ios_new,
-            size: 19,
-          ),
+          icon: const Icon(Icons.arrow_back_ios_new, size: 19),
         ),
         const Expanded(
           child: Center(
             child: Text(
               'Add Men’s Outfit',
-              style: TextStyle(
-                fontSize: 17,
-                fontWeight: FontWeight.w800,
-              ),
+              style: TextStyle(fontSize: 17, fontWeight: FontWeight.w800),
             ),
           ),
         ),
@@ -400,10 +391,7 @@ class _VAddMenOutfitPageState extends State<VAddMenOutfitPage> {
     decoration: BoxDecoration(
       borderRadius: BorderRadius.circular(18),
       gradient: const LinearGradient(
-        colors: [
-          Color(0xFF800020),
-          Color(0xFF4E1022),
-        ],
+        colors: [Color(0xFF800020), Color(0xFF4E1022)],
         begin: Alignment.topLeft,
         end: Alignment.bottomRight,
       ),
@@ -445,68 +433,56 @@ class _VAddMenOutfitPageState extends State<VAddMenOutfitPage> {
             ],
           ),
         ),
-        const Icon(
-          Icons.checkroom_rounded,
-          color: Color(0xFFD9B86C),
-          size: 52,
-        ),
+        const Icon(Icons.checkroom_rounded, color: Color(0xFFD9B86C), size: 52),
       ],
     ),
   );
 
   // SECTION HEADING
 
-  Widget _sectionTitle(
-      String number,
-      String title,
-      String subtitle,
-      ) =>
-      Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Container(
-            width: 30,
-            height: 30,
-            alignment: Alignment.center,
-            decoration: BoxDecoration(
-              color: burgundy.withOpacity(.08),
-              borderRadius: BorderRadius.circular(9),
-            ),
-            child: Text(
-              number,
+  Widget _sectionTitle(String number, String title, String subtitle) => Row(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      Container(
+        width: 30,
+        height: 30,
+        alignment: Alignment.center,
+        decoration: BoxDecoration(
+          color: burgundy.withOpacity(.08),
+          borderRadius: BorderRadius.circular(9),
+        ),
+        child: Text(
+          number,
+          style: const TextStyle(
+            color: burgundy,
+            fontWeight: FontWeight.w800,
+            fontSize: 11,
+          ),
+        ),
+      ),
+      const SizedBox(width: 10),
+      Expanded(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              title,
               style: const TextStyle(
-                color: burgundy,
+                fontSize: 16,
                 fontWeight: FontWeight.w800,
-                fontSize: 11,
+                color: Color(0xFF292323),
               ),
             ),
-          ),
-          const SizedBox(width: 10),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  title,
-                  style: const TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.w800,
-                    color: Color(0xFF292323),
-                  ),
-                ),
-                const SizedBox(height: 3),
-                Text(
-                  subtitle,
-                  style: const TextStyle(
-                    fontSize: 11,
-                    color: Colors.black54,
-                  ),
-                ),
-              ],
+            const SizedBox(height: 3),
+            Text(
+              subtitle,
+              style: const TextStyle(fontSize: 11, color: Colors.black54),
             ),
-          ),
-        ],
-      );
+          ],
+        ),
+      ),
+    ],
+  );
 
   // PHOTO PICKER
 
@@ -537,18 +513,12 @@ class _VAddMenOutfitPageState extends State<VAddMenOutfitPage> {
               SizedBox(height: 8),
               Text(
                 'Add outfit photographs',
-                style: TextStyle(
-                  fontWeight: FontWeight.w700,
-                  fontSize: 13,
-                ),
+                style: TextStyle(fontWeight: FontWeight.w700, fontSize: 13),
               ),
               SizedBox(height: 4),
               Text(
                 'Upload up to 5 images · JPG or PNG',
-                style: TextStyle(
-                  color: Colors.black45,
-                  fontSize: 10,
-                ),
+                style: TextStyle(color: Colors.black45, fontSize: 10),
               ),
             ],
           ),
@@ -561,8 +531,7 @@ class _VAddMenOutfitPageState extends State<VAddMenOutfitPage> {
           child: ListView.separated(
             scrollDirection: Axis.horizontal,
             itemCount: logic.photos.length,
-            separatorBuilder: (_, __) =>
-            const SizedBox(width: 9),
+            separatorBuilder: (_, __) => const SizedBox(width: 9),
             itemBuilder: (_, index) => Stack(
               children: [
                 ClipRRect(
@@ -582,11 +551,7 @@ class _VAddMenOutfitPageState extends State<VAddMenOutfitPage> {
                     child: const CircleAvatar(
                       radius: 10,
                       backgroundColor: Colors.black54,
-                      child: Icon(
-                        Icons.close,
-                        size: 12,
-                        color: Colors.white,
-                      ),
+                      child: Icon(Icons.close, size: 12, color: Colors.white),
                     ),
                   ),
                 ),
@@ -597,9 +562,7 @@ class _VAddMenOutfitPageState extends State<VAddMenOutfitPage> {
                     child: DecoratedBox(
                       decoration: BoxDecoration(
                         color: burgundy,
-                        borderRadius: BorderRadius.all(
-                          Radius.circular(4),
-                        ),
+                        borderRadius: BorderRadius.all(Radius.circular(4)),
                       ),
                       child: Padding(
                         padding: EdgeInsets.symmetric(
@@ -627,59 +590,48 @@ class _VAddMenOutfitPageState extends State<VAddMenOutfitPage> {
 
   // LABEL
 
-  Widget _label(
-      String text, {
-        bool required = false,
-      }) =>
-      Padding(
-        padding: const EdgeInsets.only(bottom: 7),
-        child: RichText(
-          text: TextSpan(
-            style: const TextStyle(
-              color: Color(0xFF332D2D),
-              fontSize: 12,
-              fontWeight: FontWeight.w700,
-            ),
-            children: [
-              TextSpan(text: text),
-              if (required)
-                const TextSpan(
-                  text: ' *',
-                  style: TextStyle(color: burgundy),
-                ),
-            ],
-          ),
+  Widget _label(String text, {bool required = false}) => Padding(
+    padding: const EdgeInsets.only(bottom: 7),
+    child: RichText(
+      text: TextSpan(
+        style: const TextStyle(
+          color: Color(0xFF332D2D),
+          fontSize: 12,
+          fontWeight: FontWeight.w700,
         ),
-      );
+        children: [
+          TextSpan(text: text),
+          if (required)
+            const TextSpan(
+              text: ' *',
+              style: TextStyle(color: burgundy),
+            ),
+        ],
+      ),
+    ),
+  );
 
   // TEXT FIELD
 
   Widget _field(
-      TextEditingController controller,
-      String hint, {
-        int maxLines = 1,
-        TextInputType? keyboard,
-      }) =>
-      TextField(
-        controller: controller,
-        maxLines: maxLines,
-        keyboardType: keyboard,
-        style: const TextStyle(fontSize: 13),
-        decoration: _decoration(hint),
-      );
+    TextEditingController controller,
+    String hint, {
+    int maxLines = 1,
+    TextInputType? keyboard,
+  }) => TextField(
+    controller: controller,
+    maxLines: maxLines,
+    keyboardType: keyboard,
+    style: const TextStyle(fontSize: 13),
+    decoration: _decoration(hint),
+  );
 
   InputDecoration _decoration(String hint) => InputDecoration(
     hintText: hint,
-    hintStyle: const TextStyle(
-      color: Colors.black38,
-      fontSize: 12,
-    ),
+    hintStyle: const TextStyle(color: Colors.black38, fontSize: 12),
     filled: true,
     fillColor: Colors.white,
-    contentPadding: const EdgeInsets.symmetric(
-      horizontal: 14,
-      vertical: 13,
-    ),
+    contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 13),
     border: OutlineInputBorder(
       borderRadius: BorderRadius.circular(11),
       borderSide: const BorderSide(color: border),
@@ -690,54 +642,43 @@ class _VAddMenOutfitPageState extends State<VAddMenOutfitPage> {
     ),
     focusedBorder: OutlineInputBorder(
       borderRadius: BorderRadius.circular(11),
-      borderSide: const BorderSide(
-        color: burgundy,
-        width: 1.4,
-      ),
+      borderSide: const BorderSide(color: burgundy, width: 1.4),
     ),
   );
 
   // DROPDOWN
 
   Widget _dropdown(
-      String? value,
-      String hint,
-      List<String> items,
-      ValueChanged<String?> onChanged,
-      ) =>
-      DropdownButtonFormField<String>(
-        value: items.contains(value) ? value : null,
-        isExpanded: true,
-        menuMaxHeight: 320,
-        decoration: _decoration(''),
-        hint: Text(
-          hint,
-          style: const TextStyle(
-            fontSize: 12,
-            color: Colors.black38,
-          ),
-        ),
-        items: items
-            .map(
-              (item) => DropdownMenuItem(
+    String? value,
+    String hint,
+    List<String> items,
+    ValueChanged<String?> onChanged,
+  ) => DropdownButtonFormField<String>(
+    value: items.contains(value) ? value : null,
+    isExpanded: true,
+    menuMaxHeight: 320,
+    decoration: _decoration(''),
+    hint: Text(
+      hint,
+      style: const TextStyle(fontSize: 12, color: Colors.black38),
+    ),
+    items: items
+        .map(
+          (item) => DropdownMenuItem(
             value: item,
-            child: Text(
-              item,
-              style: const TextStyle(fontSize: 12),
-            ),
+            child: Text(item, style: const TextStyle(fontSize: 12)),
           ),
         )
-            .toList(),
-        onChanged: onChanged,
-      );
+        .toList(),
+    onChanged: onChanged,
+  );
 
   Widget _choiceDropdown(
-      String? value,
-      String hint,
-      List<String> items,
-      ValueChanged<String?> onChanged,
-      ) =>
-      _dropdown(value, hint, items, onChanged);
+    String? value,
+    String hint,
+    List<String> items,
+    ValueChanged<String?> onChanged,
+  ) => _dropdown(value, hint, items, onChanged);
 
   // COLOUR SELECTOR
 
@@ -766,16 +707,10 @@ class _VAddMenOutfitPageState extends State<VAddMenOutfitPage> {
           Expanded(
             child: Text(
               logic.selectedColorName ?? 'Choose colour',
-              style: const TextStyle(
-                fontSize: 12,
-                fontWeight: FontWeight.w600,
-              ),
+              style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600),
             ),
           ),
-          const Icon(
-            Icons.keyboard_arrow_down,
-            color: Colors.black54,
-          ),
+          const Icon(Icons.keyboard_arrow_down, color: Colors.black54),
         ],
       ),
     ),
@@ -786,9 +721,7 @@ class _VAddMenOutfitPageState extends State<VAddMenOutfitPage> {
     backgroundColor: Colors.white,
     isScrollControlled: true,
     shape: const RoundedRectangleBorder(
-      borderRadius: BorderRadius.vertical(
-        top: Radius.circular(22),
-      ),
+      borderRadius: BorderRadius.vertical(top: Radius.circular(22)),
     ),
     builder: (sheetContext) => SafeArea(
       child: Padding(
@@ -799,10 +732,7 @@ class _VAddMenOutfitPageState extends State<VAddMenOutfitPage> {
           children: [
             const Text(
               'Choose the primary colour',
-              style: TextStyle(
-                fontSize: 17,
-                fontWeight: FontWeight.w800,
-              ),
+              style: TextStyle(fontSize: 17, fontWeight: FontWeight.w800),
             ),
             const SizedBox(height: 18),
             Wrap(
@@ -811,8 +741,7 @@ class _VAddMenOutfitPageState extends State<VAddMenOutfitPage> {
               children: logic.colors.map((item) {
                 final color = item['color'] as Color;
                 final name = item['name'] as String;
-                final selected =
-                    logic.selectedColorName == name;
+                final selected = logic.selectedColorName == name;
 
                 return GestureDetector(
                   onTap: () {
@@ -830,20 +759,18 @@ class _VAddMenOutfitPageState extends State<VAddMenOutfitPage> {
                             color: color,
                             shape: BoxShape.circle,
                             border: Border.all(
-                              color: selected
-                                  ? burgundy
-                                  : Colors.black12,
+                              color: selected ? burgundy : Colors.black12,
                               width: selected ? 3 : 1,
                             ),
                           ),
                           child: selected
                               ? Icon(
-                            Icons.check,
-                            size: 18,
-                            color: color.computeLuminance() > .5
-                                ? Colors.black
-                                : Colors.white,
-                          )
+                                  Icons.check,
+                                  size: 18,
+                                  color: color.computeLuminance() > .5
+                                      ? Colors.black
+                                      : Colors.white,
+                                )
                               : null,
                         ),
                         const SizedBox(height: 5),
@@ -913,10 +840,7 @@ class _VAddMenOutfitPageState extends State<VAddMenOutfitPage> {
     children: [
       const Text(
         'Available sizes',
-        style: TextStyle(
-          fontSize: 11,
-          color: Colors.black54,
-        ),
+        style: TextStyle(fontSize: 11, color: Colors.black54),
       ),
       const SizedBox(height: 10),
       Wrap(
@@ -935,9 +859,7 @@ class _VAddMenOutfitPageState extends State<VAddMenOutfitPage> {
               decoration: BoxDecoration(
                 color: selected ? burgundy : Colors.white,
                 borderRadius: BorderRadius.circular(9),
-                border: Border.all(
-                  color: selected ? burgundy : border,
-                ),
+                border: Border.all(color: selected ? burgundy : border),
               ),
               child: Text(
                 size,
@@ -961,28 +883,17 @@ class _VAddMenOutfitPageState extends State<VAddMenOutfitPage> {
     children: [
       const Text(
         'Enter garment measurements (in inches)',
-        style: TextStyle(
-          fontSize: 11,
-          color: Colors.black54,
-        ),
+        style: TextStyle(fontSize: 11, color: Colors.black54),
       ),
       const SizedBox(height: 10),
       Row(
         children: [
           Expanded(
-            child: _measurementField(
-              'Chest',
-              logic.chestController,
-              '40',
-            ),
+            child: _measurementField('Chest', logic.chestController, '40'),
           ),
           const SizedBox(width: 10),
           Expanded(
-            child: _measurementField(
-              'Waist',
-              logic.waistController,
-              '34',
-            ),
+            child: _measurementField('Waist', logic.waistController, '34'),
           ),
         ],
       ),
@@ -1017,51 +928,38 @@ class _VAddMenOutfitPageState extends State<VAddMenOutfitPage> {
             ),
           ),
           const SizedBox(width: 10),
-          Expanded(
-            child: _measurementField(
-              'Hip',
-              logic.hipController,
-              '40',
-            ),
-          ),
+          Expanded(child: _measurementField('Hip', logic.hipController, '40')),
         ],
       ),
       const SizedBox(height: 10),
-      _measurementField(
-        'Inseam',
-        logic.inseamController,
-        '30',
-      ),
+      _measurementField('Inseam', logic.inseamController, '30'),
     ],
   );
 
   Widget _measurementField(
-      String label,
-      TextEditingController controller,
-      String hint,
-      ) =>
-      Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            label,
-            style: const TextStyle(
-              fontSize: 10,
-              fontWeight: FontWeight.w700,
-              color: Colors.black87,
-            ),
-          ),
-          const SizedBox(height: 6),
-          TextField(
-            controller: controller,
-            keyboardType:
-            const TextInputType.numberWithOptions(decimal: true),
-            style: const TextStyle(fontSize: 12),
-            decoration: _decoration(hint),
-          ),
-        ],
-      );
-
+    String label,
+    TextEditingController controller,
+    String hint,
+  ) => Column(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      Text(
+        label,
+        style: const TextStyle(
+          fontSize: 10,
+          fontWeight: FontWeight.w700,
+          color: Colors.black87,
+        ),
+      ),
+      const SizedBox(height: 6),
+      TextField(
+        controller: controller,
+        keyboardType: const TextInputType.numberWithOptions(decimal: true),
+        style: const TextStyle(fontSize: 12),
+        decoration: _decoration(hint),
+      ),
+    ],
+  );
 
   Widget _calculatedPriceField(String label, String value) {
     return Column(
@@ -1070,10 +968,7 @@ class _VAddMenOutfitPageState extends State<VAddMenOutfitPage> {
         _label(label),
         Container(
           width: double.infinity,
-          padding: const EdgeInsets.symmetric(
-            horizontal: 12,
-            vertical: 15,
-          ),
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 15),
           decoration: BoxDecoration(
             color: const Color(0xFFF8F2EF),
             borderRadius: BorderRadius.circular(12),
@@ -1092,7 +987,6 @@ class _VAddMenOutfitPageState extends State<VAddMenOutfitPage> {
     );
   }
 
-
   // PUBLISH BUTTON
 
   Widget _publishButton() => SizedBox(
@@ -1102,85 +996,70 @@ class _VAddMenOutfitPageState extends State<VAddMenOutfitPage> {
       onPressed: logic.isPublishing
           ? null
           : () async {
-        final error = logic.validate();
+              final error = logic.validate();
 
-        if (error != null) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              content: Text(error),
-              behavior: SnackBarBehavior.floating,
-            ),
-          );
-          return;
-        }
+              if (error != null) {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(
+                    content: Text(error),
+                    behavior: SnackBarBehavior.floating,
+                  ),
+                );
+                return;
+              }
 
-        try {
-          await logic.publishOutfit();
+              try {
+                await logic.publishOutfit();
 
-          if (!mounted) return;
+                if (!mounted) return;
 
-          ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(
-              content: Text(
-                'Men’s outfit published successfully!',
-              ),
-              behavior: SnackBarBehavior.floating,
-            ),
-          );
+                ScaffoldMessenger.of(context).showSnackBar(
+                  const SnackBar(
+                    content: Text('Men’s outfit published successfully!'),
+                    behavior: SnackBarBehavior.floating,
+                  ),
+                );
 
-          Navigator.pop(context, true);
-        } catch (e) {
-          if (!mounted) return;
+                Navigator.pop(context, true);
+              } catch (e) {
+                if (!mounted) return;
 
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              content: Text(
-                e.toString().replaceFirst('Exception: ', ''),
-              ),
-              behavior: SnackBarBehavior.floating,
-            ),
-          );
-        }
-      },
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(
+                    content: Text(e.toString().replaceFirst('Exception: ', '')),
+                    behavior: SnackBarBehavior.floating,
+                  ),
+                );
+              }
+            },
       style: ElevatedButton.styleFrom(
         backgroundColor: burgundy,
         foregroundColor: Colors.white,
         disabledBackgroundColor: burgundy.withOpacity(0.6),
         elevation: 0,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(12),
-        ),
-        side: const BorderSide(
-          color: AppColors.gold,
-          width: 1,
-        ),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+        side: const BorderSide(color: AppColors.gold, width: 1),
       ),
       child: logic.isPublishing
           ? const SizedBox(
-        height: 21,
-        width: 21,
-        child: CircularProgressIndicator(
-          color: Colors.white,
-          strokeWidth: 2,
-        ),
-      )
+              height: 21,
+              width: 21,
+              child: CircularProgressIndicator(
+                color: Colors.white,
+                strokeWidth: 2,
+              ),
+            )
           : const Row(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Icon(
-            Icons.cloud_upload_outlined,
-            size: 17,
-          ),
-          SizedBox(width: 9),
-          Text(
-            'Publish Outfit',
-            style: TextStyle(
-              fontWeight: FontWeight.w800,
-              fontSize: 14,
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Icon(Icons.cloud_upload_outlined, size: 17),
+                SizedBox(width: 9),
+                Text(
+                  'Publish Outfit',
+                  style: TextStyle(fontWeight: FontWeight.w800, fontSize: 14),
+                ),
+              ],
             ),
-          ),
-        ],
-      ),
     ),
   );
 }

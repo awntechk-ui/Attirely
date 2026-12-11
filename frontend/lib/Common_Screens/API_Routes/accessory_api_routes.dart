@@ -1,4 +1,3 @@
-
 import 'dart:convert';
 import 'dart:io';
 
@@ -66,9 +65,7 @@ class AccessoryApiRoutes {
       final mimeType = lookupMimeType(photo.path);
 
       if (mimeType == null) {
-        throw Exception(
-          'Could not determine image type: ${photo.path}',
-        );
+        throw Exception('Could not determine image type: ${photo.path}');
       }
 
       final parts = mimeType.split('/');
@@ -92,9 +89,7 @@ class AccessoryApiRoutes {
     }
 
     throw Exception(
-      (data['detail'] ??
-          data['message'] ??
-          'Failed to publish accessory.')
+      (data['detail'] ?? data['message'] ?? 'Failed to publish accessory.')
           .toString(),
     );
   }
@@ -130,9 +125,7 @@ class AccessoryApiRoutes {
     }
 
     throw Exception(
-      (data['detail'] ??
-          data['message'] ??
-          'Failed to load accessories.')
+      (data['detail'] ?? data['message'] ?? 'Failed to load accessories.')
           .toString(),
     );
   }
@@ -168,9 +161,7 @@ class AccessoryApiRoutes {
     }
 
     throw Exception(
-      (data['detail'] ??
-          data['message'] ??
-          'Failed to load accessory details.')
+      (data['detail'] ?? data['message'] ?? 'Failed to load accessory details.')
           .toString(),
     );
   }
@@ -193,9 +184,7 @@ class AccessoryApiRoutes {
         'Accept': 'application/json',
         'Content-Type': 'application/json',
       },
-      body: jsonEncode({
-        'is_available': isAvailable,
-      }),
+      body: jsonEncode({'is_available': isAvailable}),
     );
 
     final data = _decodeResponse(response.body);
@@ -206,14 +195,14 @@ class AccessoryApiRoutes {
 
     throw Exception(
       (data['detail'] ??
-          data['message'] ??
-          'Failed to update accessory availability.')
+              data['message'] ??
+              'Failed to update accessory availability.')
           .toString(),
     );
   }
   // =========================================================
-// UPDATE ACCESSORY
-// =========================================================
+  // UPDATE ACCESSORY
+  // =========================================================
 
   static Future<void> updateAccessory({
     required String accessToken,
@@ -238,7 +227,7 @@ class AccessoryApiRoutes {
       'PATCH',
       Uri.parse(
         '${AppConfig.baseUrl}/accessories/'
-            '${Uri.encodeComponent(accessoryId)}',
+        '${Uri.encodeComponent(accessoryId)}',
       ),
     );
 
@@ -268,9 +257,7 @@ class AccessoryApiRoutes {
       final mimeType = lookupMimeType(photo.path);
 
       if (mimeType == null) {
-        throw Exception(
-          'Could not determine image type: ${photo.path}',
-        );
+        throw Exception('Could not determine image type: ${photo.path}');
       }
 
       final parts = mimeType.split('/');
@@ -289,15 +276,12 @@ class AccessoryApiRoutes {
 
     final data = _decodeResponse(response.body);
 
-    if (response.statusCode >= 200 &&
-        response.statusCode < 300) {
+    if (response.statusCode >= 200 && response.statusCode < 300) {
       return;
     }
 
     throw Exception(
-      (data['detail'] ??
-          data['message'] ??
-          'Failed to update accessory.')
+      (data['detail'] ?? data['message'] ?? 'Failed to update accessory.')
           .toString(),
     );
   }
@@ -318,8 +302,8 @@ class AccessoryApiRoutes {
     return <String, dynamic>{};
   }
   // =========================================================
-// DELETE VENDOR ACCESSORY
-// =========================================================
+  // DELETE VENDOR ACCESSORY
+  // =========================================================
 
   static Future<void> deleteVendorAccessory({
     required String accessToken,
@@ -328,7 +312,7 @@ class AccessoryApiRoutes {
     final response = await http.delete(
       Uri.parse(
         '${AppConfig.baseUrl}/vendor/accessories/'
-            '${Uri.encodeComponent(accessoryId)}',
+        '${Uri.encodeComponent(accessoryId)}',
       ),
       headers: {
         'Authorization': 'Bearer $accessToken',
@@ -343,9 +327,7 @@ class AccessoryApiRoutes {
     }
 
     throw Exception(
-      (data['detail'] ??
-          data['message'] ??
-          'Failed to delete accessory.')
+      (data['detail'] ?? data['message'] ?? 'Failed to delete accessory.')
           .toString(),
     );
   }

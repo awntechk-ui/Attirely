@@ -1,11 +1,9 @@
-
 import 'package:flutter/material.dart';
 
 import '../../Common_Screens/session_manager.dart';
 import '../Vendor_API_Routes/trial_requests_api_routes.dart';
 import '../Vendor_API_Routes/vendor_accessories_api_routes.dart';
 import '../Vendor_API_Routes/vendor_outfits_api_routes.dart';
-
 
 class VendorAnalytics extends StatefulWidget {
   const VendorAnalytics({super.key});
@@ -23,11 +21,7 @@ class _VendorAnalyticsState extends State<VendorAnalytics> {
   static const LinearGradient topGradient = LinearGradient(
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
-    colors: [
-      Color(0xFF4C1026),
-      Color(0xFF64172F),
-      Color(0xFF4C1026),
-    ],
+    colors: [Color(0xFF4C1026), Color(0xFF64172F), Color(0xFF4C1026)],
   );
 
   bool _isLoading = true;
@@ -40,19 +34,16 @@ class _VendorAnalyticsState extends State<VendorAnalytics> {
   int get _totalListings => _outfits.length + _accessories.length;
 
   int get _publishedOutfits => _outfits.where((item) {
-    return (item['status'] ?? '').toString().toLowerCase() ==
-        'published';
+    return (item['status'] ?? '').toString().toLowerCase() == 'published';
   }).length;
 
   int get _publishedAccessories => _accessories.where((item) {
-    return (item['status'] ?? '').toString().toLowerCase() ==
-        'published';
+    return (item['status'] ?? '').toString().toLowerCase() == 'published';
   }).length;
 
   int get _availableOutfits => _outfits.where(_isAvailable).length;
 
-  int get _availableAccessories =>
-      _accessories.where(_isAvailable).length;
+  int get _availableAccessories => _accessories.where(_isAvailable).length;
 
   bool _isAvailable(Map<String, dynamic> item) {
     final value = item['is_available'];
@@ -76,10 +67,7 @@ class _VendorAnalyticsState extends State<VendorAnalytics> {
   }).length;
 
   String _requestStatus(Map<String, dynamic> request) {
-    return (request['status'] ?? '')
-        .toString()
-        .toLowerCase()
-        .trim();
+    return (request['status'] ?? '').toString().toLowerCase().trim();
   }
 
   @override
@@ -149,10 +137,7 @@ class _VendorAnalyticsState extends State<VendorAnalytics> {
     return entries.take(5).map((entry) {
       final outfit = outfitMap[entry.key];
 
-      return {
-        'name': outfit?['name'] ?? 'Outfit',
-        'count': entry.value,
-      };
+      return {'name': outfit?['name'] ?? 'Outfit', 'count': entry.value};
     }).toList();
   }
 
@@ -162,31 +147,29 @@ class _VendorAnalyticsState extends State<VendorAnalytics> {
       backgroundColor: cream,
       body: SafeArea(
         child: _isLoading
-            ? const Center(
-          child: CircularProgressIndicator(color: burgundy),
-        )
+            ? const Center(child: CircularProgressIndicator(color: burgundy))
             : _error != null
             ? _buildError()
             : RefreshIndicator(
-          color: burgundy,
-          onRefresh: _loadAnalytics,
-          child: SingleChildScrollView(
-            physics: const AlwaysScrollableScrollPhysics(),
-            padding: const EdgeInsets.only(bottom: 30),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                _buildHeader(),
-                const SizedBox(height: 22),
-                _buildOverview(),
-                _buildListingSection(),
-                _buildTryOnSection(),
-                _buildMostRequestedSection(),
-                _buildFutureAnalytics(),
-              ],
-            ),
-          ),
-        ),
+                color: burgundy,
+                onRefresh: _loadAnalytics,
+                child: SingleChildScrollView(
+                  physics: const AlwaysScrollableScrollPhysics(),
+                  padding: const EdgeInsets.only(bottom: 30),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      _buildHeader(),
+                      const SizedBox(height: 22),
+                      _buildOverview(),
+                      _buildListingSection(),
+                      _buildTryOnSection(),
+                      _buildMostRequestedSection(),
+                      _buildFutureAnalytics(),
+                    ],
+                  ),
+                ),
+              ),
       ),
     );
   }
@@ -197,20 +180,14 @@ class _VendorAnalyticsState extends State<VendorAnalytics> {
       padding: const EdgeInsets.fromLTRB(22, 22, 22, 28),
       decoration: const BoxDecoration(
         gradient: topGradient,
-        borderRadius: BorderRadius.vertical(
-          bottom: Radius.circular(28),
-        ),
+        borderRadius: BorderRadius.vertical(bottom: Radius.circular(28)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
-              const Icon(
-                Icons.analytics_outlined,
-                color: gold,
-                size: 27,
-              ),
+              const Icon(Icons.analytics_outlined, color: gold, size: 27),
               const SizedBox(width: 10),
               const Text(
                 'Vendor Analytics',
@@ -230,18 +207,12 @@ class _VendorAnalyticsState extends State<VendorAnalytics> {
           const SizedBox(height: 14),
           const Text(
             'Understand your store performance',
-            style: TextStyle(
-              color: Colors.white70,
-              fontSize: 14,
-            ),
+            style: TextStyle(color: Colors.white70, fontSize: 14),
           ),
           const SizedBox(height: 5),
           const Text(
             'Your listings and customer activity at a glance.',
-            style: TextStyle(
-              color: gold,
-              fontSize: 12,
-            ),
+            style: TextStyle(color: gold, fontSize: 12),
           ),
         ],
       ),
@@ -354,10 +325,7 @@ class _VendorAnalyticsState extends State<VendorAnalytics> {
           const SizedBox(height: 5),
           const Text(
             'Customer try-on requests only. These are not rental bookings.',
-            style: TextStyle(
-              fontSize: 11,
-              color: Colors.black54,
-            ),
+            style: TextStyle(fontSize: 11, color: Colors.black54),
           ),
           const SizedBox(height: 13),
           Row(
@@ -391,11 +359,7 @@ class _VendorAnalyticsState extends State<VendorAnalytics> {
           _whiteCard(
             child: Column(
               children: [
-                _statusRow(
-                  'Pending requests',
-                  _pendingRequests,
-                  burgundy,
-                ),
+                _statusRow('Pending requests', _pendingRequests, burgundy),
                 const SizedBox(height: 13),
                 _statusRow(
                   'Accepted requests',
@@ -428,69 +392,66 @@ class _VendorAnalyticsState extends State<VendorAnalytics> {
           const SizedBox(height: 5),
           const Text(
             'Based on try-on requests received.',
-            style: TextStyle(
-              fontSize: 11,
-              color: Colors.black54,
-            ),
+            style: TextStyle(fontSize: 11, color: Colors.black54),
           ),
           const SizedBox(height: 13),
           _whiteCard(
             child: items.isEmpty
                 ? _emptyMessage(
-              'No outfit requests yet',
-              'Outfits with try-on requests will appear here.',
-            )
+                    'No outfit requests yet',
+                    'Outfits with try-on requests will appear here.',
+                  )
                 : Column(
-              children: List.generate(items.length, (index) {
-                final item = items[index];
+                    children: List.generate(items.length, (index) {
+                      final item = items[index];
 
-                return Padding(
-                  padding: EdgeInsets.only(
-                    bottom: index == items.length - 1 ? 0 : 15,
+                      return Padding(
+                        padding: EdgeInsets.only(
+                          bottom: index == items.length - 1 ? 0 : 15,
+                        ),
+                        child: Row(
+                          children: [
+                            Container(
+                              width: 30,
+                              height: 30,
+                              alignment: Alignment.center,
+                              decoration: BoxDecoration(
+                                color: gold.withOpacity(0.45),
+                                borderRadius: BorderRadius.circular(9),
+                              ),
+                              child: Text(
+                                '${index + 1}',
+                                style: const TextStyle(
+                                  color: darkBurgundy,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                            ),
+                            const SizedBox(width: 12),
+                            Expanded(
+                              child: Text(
+                                item['name'].toString(),
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: const TextStyle(
+                                  color: darkBurgundy,
+                                  fontWeight: FontWeight.w600,
+                                ),
+                              ),
+                            ),
+                            Text(
+                              '${item['count']} requests',
+                              style: const TextStyle(
+                                color: burgundy,
+                                fontWeight: FontWeight.bold,
+                                fontSize: 12,
+                              ),
+                            ),
+                          ],
+                        ),
+                      );
+                    }),
                   ),
-                  child: Row(
-                    children: [
-                      Container(
-                        width: 30,
-                        height: 30,
-                        alignment: Alignment.center,
-                        decoration: BoxDecoration(
-                          color: gold.withOpacity(0.45),
-                          borderRadius: BorderRadius.circular(9),
-                        ),
-                        child: Text(
-                          '${index + 1}',
-                          style: const TextStyle(
-                            color: darkBurgundy,
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
-                      ),
-                      const SizedBox(width: 12),
-                      Expanded(
-                        child: Text(
-                          item['name'].toString(),
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(
-                            color: darkBurgundy,
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
-                      ),
-                      Text(
-                        '${item['count']} requests',
-                        style: const TextStyle(
-                          color: burgundy,
-                          fontWeight: FontWeight.bold,
-                          fontSize: 12,
-                        ),
-                      ),
-                    ],
-                  ),
-                );
-              }),
-            ),
           ),
         ],
       ),
@@ -512,22 +473,13 @@ class _VendorAnalyticsState extends State<VendorAnalytics> {
                   Icons.event_available_outlined,
                   'Confirmed Bookings',
                 ),
-                _futureItem(
-                  Icons.done_all,
-                  'Completed Rentals',
-                ),
+                _futureItem(Icons.done_all, 'Completed Rentals'),
                 _futureItem(
                   Icons.account_balance_wallet_outlined,
                   'Total Earnings',
                 ),
-                _futureItem(
-                  Icons.calendar_month_outlined,
-                  'Monthly Earnings',
-                ),
-                _futureItem(
-                  Icons.trending_up,
-                  'Rental Performance Charts',
-                ),
+                _futureItem(Icons.calendar_month_outlined, 'Monthly Earnings'),
+                _futureItem(Icons.trending_up, 'Rental Performance Charts'),
                 const SizedBox(height: 8),
                 const Text(
                   'These insights will be available after booking and payment integration.',
@@ -592,21 +544,14 @@ class _VendorAnalyticsState extends State<VendorAnalytics> {
           const SizedBox(height: 4),
           Text(
             title,
-            style: const TextStyle(
-              color: Colors.white70,
-              fontSize: 11,
-            ),
+            style: const TextStyle(color: Colors.white70, fontSize: 11),
           ),
         ],
       ),
     );
   }
 
-  Widget _smallStatCard(
-      String title,
-      int value,
-      IconData icon,
-      ) {
+  Widget _smallStatCard(String title, int value, IconData icon) {
     return Container(
       padding: const EdgeInsets.symmetric(vertical: 15, horizontal: 8),
       decoration: BoxDecoration(
@@ -629,10 +574,7 @@ class _VendorAnalyticsState extends State<VendorAnalytics> {
           const SizedBox(height: 3),
           Text(
             title,
-            style: const TextStyle(
-              fontSize: 10,
-              color: Colors.black54,
-            ),
+            style: const TextStyle(fontSize: 10, color: Colors.black54),
           ),
         ],
       ),
@@ -693,10 +635,7 @@ class _VendorAnalyticsState extends State<VendorAnalytics> {
               const SizedBox(height: 4),
               Text(
                 '$published published  •  $available available',
-                style: const TextStyle(
-                  color: Colors.black54,
-                  fontSize: 10,
-                ),
+                style: const TextStyle(color: Colors.black54, fontSize: 10),
               ),
             ],
           ),
@@ -766,19 +705,13 @@ class _VendorAnalyticsState extends State<VendorAnalytics> {
         Container(
           height: 9,
           width: 9,
-          decoration: BoxDecoration(
-            color: color,
-            shape: BoxShape.circle,
-          ),
+          decoration: BoxDecoration(color: color, shape: BoxShape.circle),
         ),
         const SizedBox(width: 10),
         Expanded(
           child: Text(
             label,
-            style: const TextStyle(
-              color: darkBurgundy,
-              fontSize: 12,
-            ),
+            style: const TextStyle(color: darkBurgundy, fontSize: 12),
           ),
         ),
         Text(
@@ -812,10 +745,7 @@ class _VendorAnalyticsState extends State<VendorAnalytics> {
           ),
           const Text(
             'Coming soon',
-            style: TextStyle(
-              color: Colors.black45,
-              fontSize: 10,
-            ),
+            style: TextStyle(color: Colors.black45, fontSize: 10),
           ),
         ],
       ),
@@ -827,11 +757,7 @@ class _VendorAnalyticsState extends State<VendorAnalytics> {
       padding: const EdgeInsets.symmetric(vertical: 12),
       child: Column(
         children: [
-          const Icon(
-            Icons.insert_chart_outlined,
-            color: burgundy,
-            size: 30,
-          ),
+          const Icon(Icons.insert_chart_outlined, color: burgundy, size: 30),
           const SizedBox(height: 9),
           Text(
             title,
@@ -845,10 +771,7 @@ class _VendorAnalyticsState extends State<VendorAnalytics> {
           Text(
             subtitle,
             textAlign: TextAlign.center,
-            style: const TextStyle(
-              color: Colors.black54,
-              fontSize: 11,
-            ),
+            style: const TextStyle(color: Colors.black54, fontSize: 11),
           ),
         ],
       ),
@@ -862,11 +785,7 @@ class _VendorAnalyticsState extends State<VendorAnalytics> {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Icon(
-              Icons.error_outline,
-              color: burgundy,
-              size: 42,
-            ),
+            const Icon(Icons.error_outline, color: burgundy, size: 42),
             const SizedBox(height: 12),
             const Text(
               'Unable to load analytics',
@@ -880,10 +799,7 @@ class _VendorAnalyticsState extends State<VendorAnalytics> {
             Text(
               _error ?? 'Something went wrong.',
               textAlign: TextAlign.center,
-              style: const TextStyle(
-                color: Colors.black54,
-                fontSize: 12,
-              ),
+              style: const TextStyle(color: Colors.black54, fontSize: 12),
             ),
             const SizedBox(height: 18),
             ElevatedButton(

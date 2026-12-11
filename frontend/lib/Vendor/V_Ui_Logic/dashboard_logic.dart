@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 
 import '../../Common_Screens/session_manager.dart';
@@ -31,28 +30,23 @@ class DashboardLogic extends ChangeNotifier {
 
   String get planName =>
       subscription?['plan_label']?.toString() ??
-          subscription?['plan_name']?.toString() ??
-          'No active plan';
+      subscription?['plan_name']?.toString() ??
+      'No active plan';
 
-  String get planCode =>
-      subscription?['plan_code']?.toString() ?? '';
+  String get planCode => subscription?['plan_code']?.toString() ?? '';
 
   String get billingInterval =>
       subscription?['billing_interval']?.toString() ?? '';
 
-  String get subscriptionStatus =>
-      subscription?['status']?.toString() ?? '';
+  String get subscriptionStatus => subscription?['status']?.toString() ?? '';
 
-  String get subscriptionPrice =>
-      subscription?['price']?.toString() ?? '0';
+  String get subscriptionPrice => subscription?['price']?.toString() ?? '0';
 
   int get outfitLimit => _toInt(subscription?['outfits_limit']) ?? 0;
 
-  int get accessoryLimit =>
-      _toInt(subscription?['accessories_limit']) ?? 0;
+  int get accessoryLimit => _toInt(subscription?['accessories_limit']) ?? 0;
 
-  bool get outfitsUnlimited =>
-      subscription?['outfits_unlimited'] == true;
+  bool get outfitsUnlimited => subscription?['outfits_unlimited'] == true;
 
   bool get accessoriesUnlimited =>
       subscription?['accessories_unlimited'] == true;
@@ -60,23 +54,19 @@ class DashboardLogic extends ChangeNotifier {
   int get remainingOutfitSlots =>
       outfitsUnlimited ? 0 : (outfitLimit - totalOutfits).clamp(0, outfitLimit);
 
-  int get remainingAccessorySlots =>
-      accessoriesUnlimited
-          ? 0
-          : (accessoryLimit - totalAccessories).clamp(0, accessoryLimit);
+  int get remainingAccessorySlots => accessoriesUnlimited
+      ? 0
+      : (accessoryLimit - totalAccessories).clamp(0, accessoryLimit);
 
-  double get outfitUsage =>
-      outfitsUnlimited || outfitLimit <= 0
-          ? 0
-          : (totalOutfits / outfitLimit).clamp(0.0, 1.0);
+  double get outfitUsage => outfitsUnlimited || outfitLimit <= 0
+      ? 0
+      : (totalOutfits / outfitLimit).clamp(0.0, 1.0);
 
-  double get accessoryUsage =>
-      accessoriesUnlimited || accessoryLimit <= 0
-          ? 0
-          : (totalAccessories / accessoryLimit).clamp(0.0, 1.0);
+  double get accessoryUsage => accessoriesUnlimited || accessoryLimit <= 0
+      ? 0
+      : (totalAccessories / accessoryLimit).clamp(0.0, 1.0);
 
-  String get subscriptionEndDate =>
-      subscription?['ends_at']?.toString() ?? '';
+  String get subscriptionEndDate => subscription?['ends_at']?.toString() ?? '';
 
   Future<void> loadDashboard() async {
     isLoading = true;
@@ -105,8 +95,7 @@ class DashboardLogic extends ChangeNotifier {
             brandName = storeName.trim();
           }
 
-          trialRequests =
-              _toInt(response['trial_requests']) ?? trialRequests;
+          trialRequests = _toInt(response['trial_requests']) ?? trialRequests;
 
           completedRentals =
               _toInt(response['completed_rentals']) ?? completedRentals;
@@ -149,12 +138,11 @@ class DashboardLogic extends ChangeNotifier {
       // 4. Current subscription
       try {
         final response =
-        await VendorSubscriptionApiRoutes.getCurrentSubscription(
-          accessToken: accessToken,
-        );
+            await VendorSubscriptionApiRoutes.getCurrentSubscription(
+              accessToken: accessToken,
+            );
 
-        hasActiveSubscription =
-            response['has_active_subscription'] == true;
+        hasActiveSubscription = response['has_active_subscription'] == true;
 
         final currentPlan = response['subscription'];
 

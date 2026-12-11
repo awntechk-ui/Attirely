@@ -1,4 +1,3 @@
-
 import 'dart:io';
 
 import 'package:flutter/material.dart';
@@ -33,11 +32,7 @@ class AddKidsOutfitLogic extends ChangeNotifier {
   String? selectedMaterial;
 
   // Dropdown options
-  final List<String> genders = [
-    'Girls',
-    'Boys',
-    'Unisex',
-  ];
+  final List<String> genders = ['Girls', 'Boys', 'Unisex'];
 
   final List<String> ages = [
     '0–1 Years',
@@ -102,15 +97,11 @@ class AddKidsOutfitLogic extends ChangeNotifier {
 
     if (remaining <= 0) return;
 
-    final selected = await _picker.pickMultiImage(
-      imageQuality: 85,
-    );
+    final selected = await _picker.pickMultiImage(imageQuality: 85);
 
     if (selected.isEmpty) return;
 
-    photos.addAll(
-      selected.take(remaining).map((image) => File(image.path)),
-    );
+    photos.addAll(selected.take(remaining).map((image) => File(image.path)));
 
     notifyListeners();
   }
@@ -187,17 +178,13 @@ class AddKidsOutfitLogic extends ChangeNotifier {
       return 'Please select an available size.';
     }
 
-    final rentalPrice = double.tryParse(
-      rentalController.text.trim(),
-    );
+    final rentalPrice = double.tryParse(rentalController.text.trim());
 
     if (rentalPrice == null || rentalPrice <= 0) {
       return 'Please enter a valid rental price.';
     }
 
-    final deposit = double.tryParse(
-      depositController.text.trim(),
-    );
+    final deposit = double.tryParse(depositController.text.trim());
 
     if (deposit == null || deposit < 0) {
       return 'Please enter a valid security deposit.';

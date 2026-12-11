@@ -42,8 +42,7 @@ class TrialRequestsApiRoutes {
 
     final data = _decodeResponse(response.body);
 
-    if (response.statusCode >= 200 &&
-        response.statusCode < 300) {
+    if (response.statusCode >= 200 && response.statusCode < 300) {
       final rawRequests = data['requests'];
 
       if (rawRequests is List) {
@@ -75,15 +74,12 @@ class TrialRequestsApiRoutes {
     }
 
     if (status == 'rejected' &&
-        (rejectionReason == null ||
-            rejectionReason.trim().isEmpty)) {
+        (rejectionReason == null || rejectionReason.trim().isEmpty)) {
       throw Exception('Please provide a rejection reason.');
     }
 
     final response = await http.patch(
-      Uri.parse(
-        '${AppConfig.baseUrl}$_endpoint/$requestId/status',
-      ),
+      Uri.parse('${AppConfig.baseUrl}$_endpoint/$requestId/status'),
       headers: {
         'Authorization': 'Bearer $accessToken',
         'Content-Type': 'application/json',
@@ -91,17 +87,14 @@ class TrialRequestsApiRoutes {
       },
       body: jsonEncode({
         'status': status,
-        if (status == 'accepted')
-          'trial_method': trialMethod,
-        if (status == 'rejected')
-          'rejection_reason': rejectionReason!.trim(),
+        if (status == 'accepted') 'trial_method': trialMethod,
+        if (status == 'rejected') 'rejection_reason': rejectionReason!.trim(),
       }),
     );
 
     final data = _decodeResponse(response.body);
 
-    if (response.statusCode >= 200 &&
-        response.statusCode < 300) {
+    if (response.statusCode >= 200 && response.statusCode < 300) {
       return data;
     }
 

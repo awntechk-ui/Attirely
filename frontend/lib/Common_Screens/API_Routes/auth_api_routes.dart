@@ -32,9 +32,7 @@ class AuthApiRoutes {
   }) async {
     final response = await http.post(
       Uri.parse('${AppConfig.baseUrl}/auth/register'),
-      headers: {
-        'Content-Type': 'application/json',
-      },
+      headers: {'Content-Type': 'application/json'},
       body: jsonEncode({
         // Common account details
         'email': email,
@@ -61,14 +59,11 @@ class AuthApiRoutes {
 
     final data = jsonDecode(response.body);
 
-    if (response.statusCode >= 200 &&
-        response.statusCode < 300) {
+    if (response.statusCode >= 200 && response.statusCode < 300) {
       return data;
     }
 
-    throw Exception(
-      data['detail'] ?? 'Registration failed',
-    );
+    throw Exception(data['detail'] ?? 'Registration failed');
   }
 
   // =========================
@@ -82,34 +77,23 @@ class AuthApiRoutes {
   }) async {
     final response = await http.post(
       Uri.parse('${AppConfig.baseUrl}/auth/login'),
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      body: jsonEncode({
-        'email': email,
-        'password': password,
-        'role': role,
-      }),
+      headers: {'Content-Type': 'application/json'},
+      body: jsonEncode({'email': email, 'password': password, 'role': role}),
     );
 
     final data = jsonDecode(response.body);
 
-    if (response.statusCode >= 200 &&
-        response.statusCode < 300) {
+    if (response.statusCode >= 200 && response.statusCode < 300) {
       return data;
     }
 
-    throw Exception(
-      data['detail'] ?? 'Login failed',
-    );
+    throw Exception(data['detail'] ?? 'Login failed');
   }
-
 
   static Future<Map<String, dynamic>> validateSession({
     required String accessToken,
     required String role,
   }) async {
-
     print('CALLING SESSION API');
 
     final response = await http.get(
@@ -125,18 +109,12 @@ class AuthApiRoutes {
     print('SESSION STATUS: ${response.statusCode}');
     print('SESSION BODY: ${response.body}');
 
-    final data = jsonDecode(
-      response.body,
-    );
+    final data = jsonDecode(response.body);
 
-    if (response.statusCode >= 200 &&
-        response.statusCode < 300) {
+    if (response.statusCode >= 200 && response.statusCode < 300) {
       return data;
     }
 
-    throw Exception(
-      data['detail'] ??
-          'Session validation failed',
-    );
+    throw Exception(data['detail'] ?? 'Session validation failed');
   }
 }

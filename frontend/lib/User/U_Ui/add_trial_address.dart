@@ -1,30 +1,26 @@
 
 import 'package:flutter/material.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
+
 import '../../Common_Screens/UI/location_picker_page.dart';
 import '../../app_colors.dart';
+import '../../core/app_dimensions.dart';
 import '../U_Ui_Logic/trial_address_logic.dart';
 
 class AddTrialAddressPage extends StatefulWidget {
   final Map<String, dynamic>? address;
 
-
-  const AddTrialAddressPage({
-    super.key,
-    this.address,
-  });
+  const AddTrialAddressPage({super.key, this.address});
 
   @override
-  State<AddTrialAddressPage> createState() =>
-      _AddTrialAddressPageState();
+  State<AddTrialAddressPage> createState() => _AddTrialAddressPageState();
 }
 
-class _AddTrialAddressPageState
-    extends State<AddTrialAddressPage> {
-  // static const Color AppColors.darkBurgundy = Color(0xFF8E2945);
+class _AddTrialAddressPageState extends State<AddTrialAddressPage> {
   double? _latitude;
   double? _longitude;
   String? _selectedLocationText;
+
   final _formKey = GlobalKey<FormState>();
 
   final _nameController = TextEditingController();
@@ -48,29 +44,25 @@ class _AddTrialAddressPageState
     final address = widget.address;
 
     if (address != null) {
-      _nameController.text =
-          address['full_name']?.toString() ?? '';
-      _mobileController.text =
-          address['mobile']?.toString() ?? '';
-      _houseController.text =
-          address['house']?.toString() ?? '';
-      _streetController.text =
-          address['street']?.toString() ?? '';
-      _landmarkController.text =
-          address['landmark']?.toString() ?? '';
-      _cityController.text =
-          address['city']?.toString() ?? '';
-      _stateController.text =
-          address['state']?.toString() ?? '';
-      _pincodeController.text =
-          address['pincode']?.toString() ?? '';
+      _nameController.text = address['full_name']?.toString() ?? '';
+      _mobileController.text = address['mobile']?.toString() ?? '';
+      _houseController.text = address['house']?.toString() ?? '';
+      _streetController.text = address['street']?.toString() ?? '';
+      _landmarkController.text = address['landmark']?.toString() ?? '';
+      _cityController.text = address['city']?.toString() ?? '';
+      _stateController.text = address['state']?.toString() ?? '';
+      _pincodeController.text = address['pincode']?.toString() ?? '';
 
-      addressType =
-          address['address_type']?.toString() ?? 'Home';
+      addressType = address['address_type']?.toString() ?? 'Home';
       _latitude = (address['latitude'] as num?)?.toDouble();
       _longitude = (address['longitude'] as num?)?.toDouble();
-    }
 
+      if (_latitude != null && _longitude != null) {
+        _selectedLocationText =
+        '${_latitude!.toStringAsFixed(6)}, '
+            '${_longitude!.toStringAsFixed(6)}';
+      }
+    }
   }
 
   @override
@@ -86,9 +78,9 @@ class _AddTrialAddressPageState
     super.dispose();
   }
 
-  // =========================================================
+  // ---------------------------------------------------------
   // SAVE ADDRESS THROUGH BACKEND
-  // =========================================================
+  // ---------------------------------------------------------
 
   Future<void> _saveAddress() async {
     if (!_formKey.currentState!.validate()) return;
@@ -136,6 +128,7 @@ class _AddTrialAddressPageState
             isEditing
                 ? 'Address updated successfully.'
                 : 'Address saved successfully.',
+            style: TextStyle(fontSize: AppDimensions.w(14)),
           ),
           behavior: SnackBarBehavior.floating,
         ),
@@ -149,6 +142,7 @@ class _AddTrialAddressPageState
         SnackBar(
           content: Text(
             e.toString().replaceFirst('Exception: ', ''),
+            style: TextStyle(fontSize: AppDimensions.w(14)),
           ),
           backgroundColor: AppColors.darkBurgundy,
           behavior: SnackBarBehavior.floating,
@@ -161,13 +155,15 @@ class _AddTrialAddressPageState
     }
   }
 
+  // ---------------------------------------------------------
+  // CHOOSE LOCATION
+  // ---------------------------------------------------------
+
   Future<void> _chooseLocation() async {
     final result = await Navigator.push<LatLng>(
       context,
       MaterialPageRoute(
-        builder: (_) => const LocationPickerPage(
-          returnLocationOnly: true,
-        ),
+        builder: (_) => const LocationPickerPage(returnLocationOnly: true),
       ),
     );
 
@@ -182,8 +178,11 @@ class _AddTrialAddressPageState
     });
 
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(
-        content: Text('Address location selected successfully.'),
+      SnackBar(
+        content: Text(
+          'Address location selected successfully.',
+          style: TextStyle(fontSize: AppDimensions.w(14)),
+        ),
       ),
     );
   }
@@ -195,6 +194,10 @@ class _AddTrialAddressPageState
     return null;
   }
 
+  // ---------------------------------------------------------
+  // REUSABLE FORM FIELD
+  // ---------------------------------------------------------
+
   Widget _field(
       String label,
       TextEditingController controller, {
@@ -203,40 +206,42 @@ class _AddTrialAddressPageState
         int maxLength = 100,
       }) {
     return Padding(
-      padding: const EdgeInsets.only(bottom: 14),
+      padding: EdgeInsets.only(bottom: AppDimensions.h(14)),
       child: TextFormField(
         controller: controller,
         keyboardType: keyboardType,
         maxLength: maxLength,
         validator: validator ?? _required,
+        style: TextStyle(fontSize: AppDimensions.w(14)),
         decoration: InputDecoration(
           labelText: label,
+          labelStyle: TextStyle(fontSize: AppDimensions.w(14)),
           counterText: '',
           filled: true,
           fillColor: Colors.white,
           border: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(12),
-            borderSide: BorderSide(
-              color: Colors.grey.shade300,
-            ),
+            borderRadius: BorderRadius.circular(AppDimensions.r(12)),
+            borderSide: BorderSide(color: Colors.grey.shade300),
           ),
           enabledBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(12),
-            borderSide: BorderSide(
-              color: Colors.grey.shade300,
-            ),
+            borderRadius: BorderRadius.circular(AppDimensions.r(12)),
+            borderSide: BorderSide(color: Colors.grey.shade300),
           ),
           focusedBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(12),
-            borderSide: const BorderSide(
+            borderRadius: BorderRadius.circular(AppDimensions.r(12)),
+            borderSide: BorderSide(
               color: AppColors.darkBurgundy,
-              width: 1.5,
+              width: AppDimensions.w(1.5),
             ),
           ),
         ),
       ),
     );
   }
+
+  // ---------------------------------------------------------
+  // BUILD
+  // ---------------------------------------------------------
 
   @override
   Widget build(BuildContext context) {
@@ -248,7 +253,8 @@ class _AddTrialAddressPageState
         elevation: 0,
         title: Text(
           isEditing ? 'Edit Address' : 'Add Address',
-          style: const TextStyle(
+          style: TextStyle(
+            fontSize: AppDimensions.w(18),
             fontWeight: FontWeight.bold,
           ),
         ),
@@ -256,26 +262,31 @@ class _AddTrialAddressPageState
       body: Form(
         key: _formKey,
         child: ListView(
-          padding: const EdgeInsets.all(18),
+          padding: EdgeInsets.symmetric(
+            horizontal: AppDimensions.w(18),
+            vertical: AppDimensions.h(18),
+          ),
           children: [
             Container(
-              padding: const EdgeInsets.all(15),
+              padding: EdgeInsets.all(AppDimensions.w(15)),
               decoration: BoxDecoration(
                 color: const Color(0xFFF8EDF1),
-                borderRadius: BorderRadius.circular(13),
+                borderRadius: BorderRadius.circular(AppDimensions.r(13)),
               ),
-              child: const Row(
+              child: Row(
                 children: [
                   Icon(
                     Icons.location_on_outlined,
                     color: AppColors.darkBurgundy,
+                    size: AppDimensions.r(23),
                   ),
-                  SizedBox(width: 10),
+                  SizedBox(width: AppDimensions.w(10)),
                   Expanded(
                     child: Text(
                       'Where should we arrange your outfit trial?',
                       style: TextStyle(
                         color: AppColors.darkBurgundy,
+                        fontSize: AppDimensions.w(14),
                         fontWeight: FontWeight.w600,
                       ),
                     ),
@@ -284,46 +295,59 @@ class _AddTrialAddressPageState
               ),
             ),
 
-            const SizedBox(height: 18),
+            SizedBox(height: AppDimensions.h(18)),
 
             OutlinedButton.icon(
               onPressed: _chooseLocation,
-              icon: const Icon(Icons.my_location),
+              icon: Icon(
+                Icons.my_location,
+                size: AppDimensions.r(20),
+              ),
               label: Text(
                 _latitude == null
                     ? 'Choose Location on Map'
                     : 'Change Selected Location',
+                style: TextStyle(fontSize: AppDimensions.w(14)),
               ),
               style: OutlinedButton.styleFrom(
                 foregroundColor: AppColors.darkBurgundy,
-                side: const BorderSide(color: AppColors.darkBurgundy),
-                padding: const EdgeInsets.symmetric(vertical: 14),
+                side: BorderSide(
+                  color: AppColors.darkBurgundy,
+                  width: AppDimensions.w(1),
+                ),
+                padding: EdgeInsets.symmetric(
+                  vertical: AppDimensions.h(14),
+                  horizontal: AppDimensions.w(12),
+                ),
                 shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(12),
+                  borderRadius: BorderRadius.circular(AppDimensions.r(12)),
                 ),
               ),
             ),
+
             if (_latitude != null && _longitude != null)
               Padding(
-                padding: const EdgeInsets.only(top: 10),
+                padding: EdgeInsets.only(top: AppDimensions.h(10)),
                 child: Text(
                   'Selected location: $_selectedLocationText',
-                  style: const TextStyle(
+                  style: TextStyle(
                     color: Colors.green,
-                    fontSize: 13,
+                    fontSize: AppDimensions.w(13),
                   ),
                 ),
               ),
-            const SizedBox(height: 22),
 
-            const Text(
+            SizedBox(height: AppDimensions.h(22)),
+
+            Text(
               'Contact Details',
               style: TextStyle(
-                fontSize: 16,
+                fontSize: AppDimensions.w(16),
                 fontWeight: FontWeight.bold,
               ),
             ),
-            const SizedBox(height: 14),
+
+            SizedBox(height: AppDimensions.h(14)),
 
             _field('Full Name', _nameController),
 
@@ -334,32 +358,34 @@ class _AddTrialAddressPageState
               maxLength: 10,
               validator: (value) {
                 if (value == null ||
-                    !RegExp(r'^[0-9]{10}$')
-                        .hasMatch(value.trim())) {
+                    !RegExp(r'^[0-9]{10}$').hasMatch(value.trim())) {
                   return 'Enter a valid 10-digit mobile number';
                 }
                 return null;
               },
             ),
 
-            const SizedBox(height: 8),
+            SizedBox(height: AppDimensions.h(8)),
 
-            const Text(
+            Text(
               'Address Details',
               style: TextStyle(
-                fontSize: 16,
+                fontSize: AppDimensions.w(16),
                 fontWeight: FontWeight.bold,
               ),
             ),
-            const SizedBox(height: 14),
+
+            SizedBox(height: AppDimensions.h(14)),
 
             _field('House / Flat / Building', _houseController),
             _field('Street / Area', _streetController),
+
             _field(
               'Landmark (Optional)',
               _landmarkController,
               validator: (_) => null,
             ),
+
             _field('City', _cityController),
             _field('State', _stateController),
 
@@ -370,36 +396,42 @@ class _AddTrialAddressPageState
               maxLength: 6,
               validator: (value) {
                 if (value == null ||
-                    !RegExp(r'^[0-9]{6}$')
-                        .hasMatch(value.trim())) {
+                    !RegExp(r'^[0-9]{6}$').hasMatch(value.trim())) {
                   return 'Enter a valid 6-digit pincode';
                 }
                 return null;
               },
             ),
 
-            const SizedBox(height: 8),
+            SizedBox(height: AppDimensions.h(8)),
 
-            const Text(
+            Text(
               'Save address as',
               style: TextStyle(
-                fontSize: 15,
+                fontSize: AppDimensions.w(15),
                 fontWeight: FontWeight.bold,
               ),
             ),
-            const SizedBox(height: 10),
+
+            SizedBox(height: AppDimensions.h(10)),
 
             Wrap(
-              spacing: 9,
+              spacing: AppDimensions.w(9),
+              runSpacing: AppDimensions.h(8),
               children: ['Home', 'Work', 'Other'].map((type) {
                 final selected = addressType == type;
 
                 return ChoiceChip(
-                  label: Text(type),
+                  label: Text(
+                    type,
+                    style: TextStyle(fontSize: AppDimensions.w(13)),
+                  ),
                   selected: selected,
                   selectedColor: const Color(0xFFF8EDF1),
                   labelStyle: TextStyle(
-                    color: selected ? AppColors.darkBurgundy : Colors.black87,
+                    color: selected
+                        ? AppColors.darkBurgundy
+                        : Colors.black87,
                     fontWeight: FontWeight.w600,
                   ),
                   side: BorderSide(
@@ -414,45 +446,42 @@ class _AddTrialAddressPageState
               }).toList(),
             ),
 
-            const SizedBox(height: 28),
+            SizedBox(height: AppDimensions.h(28)),
 
             SizedBox(
-              height: 50,
+              height: AppDimensions.h(50),
               child: ElevatedButton(
                 onPressed: isSaving ? null : _saveAddress,
                 style: ElevatedButton.styleFrom(
                   backgroundColor: AppColors.darkBurgundy,
                   foregroundColor: Colors.white,
-                  disabledBackgroundColor: AppColors.darkBurgundy.withValues(
-                    alpha: 0.5,
-                  ),
+                  disabledBackgroundColor:
+                  AppColors.darkBurgundy.withValues(alpha: 0.5),
                   elevation: 0,
                   shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12),
+                    borderRadius: BorderRadius.circular(AppDimensions.r(12)),
                   ),
                 ),
                 child: isSaving
-                    ? const SizedBox(
-                  height: 21,
-                  width: 21,
-                  child: CircularProgressIndicator(
+                    ? SizedBox(
+                  height: AppDimensions.r(21),
+                  width: AppDimensions.r(21),
+                  child: const CircularProgressIndicator(
                     color: Colors.white,
                     strokeWidth: 2,
                   ),
                 )
                     : Text(
-                  isEditing
-                      ? 'Update Address'
-                      : 'Save and Continue',
-                  style: const TextStyle(
-                    fontSize: 15,
+                  isEditing ? 'Update Address' : 'Save and Continue',
+                  style: TextStyle(
+                    fontSize: AppDimensions.w(15),
                     fontWeight: FontWeight.bold,
                   ),
                 ),
               ),
             ),
 
-            const SizedBox(height: 20),
+            SizedBox(height: AppDimensions.h(20)),
           ],
         ),
       ),

@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../Common_Screens/services/inapp_notification_service.dart';
+import '../../Common_Screens/services/notification_service.dart';
 import '../U_Ui_Logic/rent_outfit_details_logic.dart';
 import 'user_cart.dart';
 import '../U_Ui_Logic/user_cart_logic.dart';
@@ -31,17 +33,13 @@ class _RentOutfitDetailsPageState extends State<RentOutfitDetails> {
   int currentImage = 0;
   late final RentOutfitDetailsLogic logic;
 
-
   @override
   void initState() {
     super.initState();
 
     logic = RentOutfitDetailsLogic();
 
-    logic.loadDetails(
-      widget.outfitId,
-      initialOutfit: widget.initialOutfit,
-    );
+    logic.loadDetails(widget.outfitId, initialOutfit: widget.initialOutfit);
   }
 
   @override
@@ -50,9 +48,6 @@ class _RentOutfitDetailsPageState extends State<RentOutfitDetails> {
     _pageController.dispose();
     super.dispose();
   }
-
-
-
 
   Future<void> _addToCart() async {
     final outfit = logic.outfit;
@@ -90,11 +85,21 @@ class _RentOutfitDetailsPageState extends State<RentOutfitDetails> {
     messenger.hideCurrentSnackBar();
 
     if (success) {
+      InAppNotificationService.instance.show(
+        context,
+        title: '🛍️ Added to Cart!',
+        body:
+            '"${logic.text(outfit['name'], 'Selected Outfit')}" '
+            'is in your cart. Complete your rental!',
+        type: 'cart',
+        icon: Icons.shopping_bag_rounded,
+        iconBgColor: const Color(0xFF8E2945), // burgundy
+        duration: const Duration(seconds: 4),
+        onTap: _openCart, // Tap banner → opens cart
+      );
       messenger.showSnackBar(
         SnackBar(
-          content: const Text(
-            'Outfit added to your cart successfully!',
-          ),
+          content: const Text('Outfit added to your cart successfully!'),
           backgroundColor: AppColors.darkBurgundy,
           behavior: SnackBarBehavior.floating,
           duration: const Duration(seconds: 2),
@@ -105,6 +110,24 @@ class _RentOutfitDetailsPageState extends State<RentOutfitDetails> {
           ),
         ),
       );
+      // await NotificationService.itemAddedToCart(
+      //   outfitName: logic.text(outfit['name'], 'Selected Outfit'),
+      // );
+      // messenger.showSnackBar(
+      //   SnackBar(
+      //     content: const Text(
+      //       'Outfit added to your cart successfully!',
+      //     ),
+      //     backgroundColor: deepBurgundy,
+      //     behavior: SnackBarBehavior.floating,
+      //     duration: const Duration(seconds: 2),
+      //     action: SnackBarAction(
+      //       label: 'VIEW CART',
+      //       textColor: Colors.white,
+      //       onPressed: _openCart,
+      //     ),
+      //   ),
+      // );
     } else {
       messenger.showSnackBar(
         SnackBar(
@@ -122,13 +145,10 @@ class _RentOutfitDetailsPageState extends State<RentOutfitDetails> {
   void _openCart() {
     ScaffoldMessenger.of(context).hideCurrentSnackBar();
 
-    Navigator.of(context).push(
-      MaterialPageRoute(
-        builder: (context) => const UserCartPage(),
-      ),
-    );
+    Navigator.of(
+      context,
+    ).push(MaterialPageRoute(builder: (context) => const UserCartPage()));
   }
-
 
   @override
   Widget build(BuildContext context) {
@@ -239,10 +259,7 @@ class _RentOutfitDetailsPageState extends State<RentOutfitDetails> {
                     icon: Badge(
                       isLabelVisible: count > 0,
                       label: Text('$count'),
-                      child: const Icon(
-                        Icons.shopping_bag_outlined,
-                        size: 21,
-                      ),
+                      child: const Icon(Icons.shopping_bag_outlined, size: 21),
                     ),
                   );
                 },
@@ -290,47 +307,48 @@ class _RentOutfitDetailsPageState extends State<RentOutfitDetails> {
                       initiallyExpanded: false,
                       child: measurements.isEmpty
                           ? const Text(
-                        'Measurement details are not available for this outfit.',
-                        style: TextStyle(color: muted, fontSize: 12),
-                      )
+                              'Measurement details are not available for this outfit.',
+                              style: TextStyle(color: muted, fontSize: 12),
+                            )
                           : Column(
-                        children: measurements.entries.map((entry) {
-                          return Padding(
-                            padding:
-                            const EdgeInsets.symmetric(vertical: 7),
-                            child: Row(
-                              mainAxisAlignment:
-                              MainAxisAlignment.spaceBetween,
-                              children: [
-                                Text(
-                                  logic.prettyLabel(entry.key),
-                                  style: const TextStyle(
-                                    color: muted,
-                                    fontSize: 12,
+                              children: measurements.entries.map((entry) {
+                                return Padding(
+                                  padding: const EdgeInsets.symmetric(
+                                    vertical: 7,
                                   ),
-                                ),
-                                Text(
-                                  '${entry.value}',
-                                  style: const TextStyle(
-                                    color: AppColors.darkBurgundy,
-                                    fontWeight: FontWeight.w600,
-                                    fontSize: 12,
+                                  child: Row(
+                                    mainAxisAlignment:
+                                        MainAxisAlignment.spaceBetween,
+                                    children: [
+                                      Text(
+                                        logic.prettyLabel(entry.key),
+                                        style: const TextStyle(
+                                          color: muted,
+                                          fontSize: 12,
+                                        ),
+                                      ),
+                                      Text(
+                                        '${entry.value}',
+                                        style: const TextStyle(
+                                          color: AppColors.darkBurgundy,
+                                          fontWeight: FontWeight.w600,
+                                          fontSize: 12,
+                                        ),
+                                      ),
+                                    ],
                                   ),
-                                ),
-                              ],
+                                );
+                              }).toList(),
                             ),
-                          );
-                        }).toList(),
-                      ),
                     ),
                     const SizedBox(height: 20),
                     _buildComingSoonSection(
                       title: 'Real Brides & Reviews',
                       subtitle:
-                      'Customer ratings and verified rental experiences',
+                          'Customer ratings and verified rental experiences',
                       icon: Icons.star_outline_rounded,
                       message:
-                      'Reviews will appear here once the reviews API is connected.',
+                          'Reviews will appear here once the reviews API is connected.',
                     ),
                     const SizedBox(height: 18),
                     _buildMoreFromVendor(brand),
@@ -356,10 +374,7 @@ class _RentOutfitDetailsPageState extends State<RentOutfitDetails> {
                       const SizedBox(height: 12),
                       Text(
                         'Could not refresh details: ${logic.errorMessage}',
-                        style: const TextStyle(
-                          color: Colors.red,
-                          fontSize: 11,
-                        ),
+                        style: const TextStyle(color: Colors.red, fontSize: 11),
                       ),
                     ],
                   ],
@@ -454,8 +469,11 @@ class _RentOutfitDetailsPageState extends State<RentOutfitDetails> {
                     child: const Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        Icon(Icons.verified_outlined,
-                            color: AppColors.burgundy, size: 12),
+                        Icon(
+                          Icons.verified_outlined,
+                          color: AppColors.burgundy,
+                          size: 12,
+                        ),
                         SizedBox(width: 5),
                         Text(
                           'PREMIUM COLLECTION',
@@ -545,126 +563,116 @@ class _RentOutfitDetailsPageState extends State<RentOutfitDetails> {
   }
 
   Widget _buildBrandAndTitle(String brand, Map<String, dynamic> item) {
-    return
-      Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          // BRAND + VERIFIED ICON + BADGE
-          Row(
-            children: [
-              const Icon(
-                Icons.storefront_outlined,
-                color: AppColors.burgundy,
-                size: 18,
-              ),
-              const SizedBox(width: 7),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        // BRAND + VERIFIED ICON + BADGE
+        Row(
+          children: [
+            const Icon(
+              Icons.storefront_outlined,
+              color: AppColors.burgundy,
+              size: 18,
+            ),
+            const SizedBox(width: 7),
 
-              // Brand name and verified icon
-              Expanded(
-                child: Row(
-                  children: [
-                    Flexible(
-                      child: Text(
-                        brand, // Don't use toUpperCase()
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
-                          fontSize: 14,
-                          color: Colors.black,
-                          fontWeight: FontWeight.w700,
-                        ),
+            // Brand name and verified icon
+            Expanded(
+              child: Row(
+                children: [
+                  Flexible(
+                    child: Text(
+                      brand, // Don't use toUpperCase()
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
+                        fontSize: 14,
+                        color: Colors.black,
+                        fontWeight: FontWeight.w700,
                       ),
                     ),
-                    const SizedBox(width: 6),
-                    const Icon(
-                      Icons.verified_outlined,
-                      color: AppColors.burgundy,
-                      size: 18,
-                    ),
-                  ],
-                ),
-              ),
-
-              const SizedBox(width: 8),
-
-              // Collection badge
-              Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 10,
-                  vertical: 6,
-                ),
-                decoration: BoxDecoration(
-                  color: const Color(0xFFF5EBD5),
-                  borderRadius: BorderRadius.circular(20),
-                ),
-                child: const Text(
-                  'EXCLUSIVE ARCHIVE',
-                  style: TextStyle(
-                    color: Color(0xFF80612E),
-                    fontSize: 10,
-                    fontWeight: FontWeight.w700,
-                    letterSpacing: 0.4,
                   ),
+                  const SizedBox(width: 6),
+                  const Icon(
+                    Icons.verified_outlined,
+                    color: AppColors.burgundy,
+                    size: 18,
+                  ),
+                ],
+              ),
+            ),
+
+            const SizedBox(width: 8),
+
+            // Collection badge
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+              decoration: BoxDecoration(
+                color: const Color(0xFFF5EBD5),
+                borderRadius: BorderRadius.circular(20),
+              ),
+              child: const Text(
+                'EXCLUSIVE ARCHIVE',
+                style: TextStyle(
+                  color: Color(0xFF80612E),
+                  fontSize: 10,
+                  fontWeight: FontWeight.w700,
+                  letterSpacing: 0.4,
                 ),
               ),
-            ],
-          ),
-
-          const SizedBox(height: 14),
-
-          // OUTFIT NAME
-          Text(
-            logic.text(item['name'], 'Beautiful Outfit'),
-            maxLines: 2,
-            overflow: TextOverflow.ellipsis,
-            style: const TextStyle(
-              fontFamily: 'serif',
-              fontSize: 29,
-              height: 1.12,
-              fontWeight: FontWeight.w700,
-              color: AppColors.darkBurgundy,
             ),
-          ),
+          ],
+        ),
 
-          const SizedBox(height: 9),
+        const SizedBox(height: 14),
 
-          // DESCRIPTION
-          Text(
-            logic.text(
-              item['description'],
-              'Discover this beautiful outfit from our collection.',
-            ),
-            maxLines: 3,
-            overflow: TextOverflow.ellipsis,
-            style: const TextStyle(
-              color: muted,
-              height: 1.5,
-              fontSize: 14,
-              fontWeight: FontWeight.w400,
-            ),
+        // OUTFIT NAME
+        Text(
+          logic.text(item['name'], 'Beautiful Outfit'),
+          maxLines: 2,
+          overflow: TextOverflow.ellipsis,
+          style: const TextStyle(
+            fontFamily: 'serif',
+            fontSize: 29,
+            height: 1.12,
+            fontWeight: FontWeight.w700,
+            color: AppColors.darkBurgundy,
           ),
-        ],
-      );
+        ),
+
+        const SizedBox(height: 9),
+
+        // DESCRIPTION
+        Text(
+          logic.text(
+            item['description'],
+            'Discover this beautiful outfit from our collection.',
+          ),
+          maxLines: 3,
+          overflow: TextOverflow.ellipsis,
+          style: const TextStyle(
+            color: muted,
+            height: 1.5,
+            fontSize: 14,
+            fontWeight: FontWeight.w400,
+          ),
+        ),
+      ],
+    );
   }
 
   Widget _buildPriceCard(
-      double price,
-      double mrp,
-      double deposit,
-      int discount,
-      ) {
+    double price,
+    double mrp,
+    double deposit,
+    int discount,
+  ) {
     return Container(
-      padding: const EdgeInsets.symmetric(
-        horizontal: 17,
-        vertical: 17,
-      ),
+      padding: const EdgeInsets.symmetric(horizontal: 17, vertical: 17),
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(22),
-        border: Border.all(
-          color: const Color(0xFFF3EFEB),
-          width: 0.8,
-        ),
+        border: Border.all(color: const Color(0xFFF3EFEB), width: 0.8),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withOpacity(0.035),
@@ -795,7 +803,12 @@ class _RentOutfitDetailsPageState extends State<RentOutfitDetails> {
   }
 
   // PRICE COLUMN
-  Widget _priceColumn(String label, String value, {String trailing = '', IconData? icon}) {
+  Widget _priceColumn(
+    String label,
+    String value, {
+    String trailing = '',
+    IconData? icon,
+  }) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -804,11 +817,7 @@ class _RentOutfitDetailsPageState extends State<RentOutfitDetails> {
           mainAxisSize: MainAxisSize.min,
           children: [
             if (icon != null) ...[
-              Icon(
-                icon,
-                size: 14,
-                color: muted,
-              ),
+              Icon(icon, size: 14, color: muted),
               const SizedBox(width: 5),
             ],
 
@@ -862,7 +871,12 @@ class _RentOutfitDetailsPageState extends State<RentOutfitDetails> {
     );
   }
 
-  Widget _buildFabricCard(String material, String sleeve, String colorName, Map<String, dynamic> item) {
+  Widget _buildFabricCard(
+    String material,
+    String sleeve,
+    String colorName,
+    Map<String, dynamic> item,
+  ) {
     return _buildExpandableCard(
       title: 'Fabric and Material',
       icon: Icons.texture_outlined,
@@ -873,19 +887,9 @@ class _RentOutfitDetailsPageState extends State<RentOutfitDetails> {
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Expanded(
-                child: _detailGridItem(
-                  'FABRIC',
-                  material,
-                ),
-              ),
+              Expanded(child: _detailGridItem('FABRIC', material)),
               const SizedBox(width: 16),
-              Expanded(
-                child: _detailGridItem(
-                  'COLOUR HERITAGE',
-                  colorName,
-                ),
-              ),
+              Expanded(child: _detailGridItem('COLOUR HERITAGE', colorName)),
             ],
           ),
         ],
@@ -893,7 +897,7 @@ class _RentOutfitDetailsPageState extends State<RentOutfitDetails> {
     );
   }
 
-// INDIVIDUAL DETAIL ITEM
+  // INDIVIDUAL DETAIL ITEM
   Widget _detailGridItem(String label, String value) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -923,27 +927,19 @@ class _RentOutfitDetailsPageState extends State<RentOutfitDetails> {
     );
   }
 
-  Widget _buildSizesCard(List<String> sizes, Map<String, dynamic> measurements, Map<String, dynamic> item) {
+  Widget _buildSizesCard(
+    List<String> sizes,
+    Map<String, dynamic> measurements,
+    Map<String, dynamic> item,
+  ) {
     // All standard sizes
-    const List<String> allSizes = [
-      'XS',
-      'S',
-      'M',
-      'L',
-      'XL',
-      'XXL',
-      'XXXL',
-    ];
+    const List<String> allSizes = ['XS', 'S', 'M', 'L', 'XL', 'XXL', 'XXXL'];
 
-// Map available sizes from the database
+    // Map available sizes from the database
     final Map<String, String> availableSizes = {};
 
     for (final size in sizes) {
-      final key = size
-          .trim()
-          .toUpperCase()
-          .split(RegExp(r'[\s(]'))
-          .first;
+      final key = size.trim().toUpperCase().split(RegExp(r'[\s(]')).first;
 
       availableSizes[key] = size;
     }
@@ -954,131 +950,123 @@ class _RentOutfitDetailsPageState extends State<RentOutfitDetails> {
       child: SizedBox(
         width: double.infinity,
         child: Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        // INSTRUCTION TEXT
-        Text(
-          logic.text(item['size_type']) == 'measurements'
-              ? 'This outfit uses custom measurements.'
-              : 'Select standard sizing for optimal fit adjustments :',
-          style: const TextStyle(
-            color: muted,
-            fontSize: 12,
-            fontWeight: FontWeight.w400,
-            height: 1.4,
-          ),
-        ),
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            // INSTRUCTION TEXT
+            Text(
+              logic.text(item['size_type']) == 'measurements'
+                  ? 'This outfit uses custom measurements.'
+                  : 'Select standard sizing for optimal fit adjustments :',
+              style: const TextStyle(
+                color: muted,
+                fontSize: 12,
+                fontWeight: FontWeight.w400,
+                height: 1.4,
+              ),
+            ),
 
-        const SizedBox(height: 13),
+            const SizedBox(height: 13),
 
-        // SIZE OPTIONS
-        Wrap(
-          spacing: 9,
-          runSpacing: 10,
-          children: allSizes.map((size) {
-            final isAvailable = availableSizes.containsKey(size);
+            // SIZE OPTIONS
+            Wrap(
+              spacing: 9,
+              runSpacing: 10,
+              children: allSizes.map((size) {
+                final isAvailable = availableSizes.containsKey(size);
 
-            // Keep the original database value for selection
-            final actualSize = availableSizes[size] ?? size;
+                // Keep the original database value for selection
+                final actualSize = availableSizes[size] ?? size;
 
-            final selected = isAvailable &&
-                logic.selectedSize == actualSize;
+                final selected =
+                    isAvailable && logic.selectedSize == actualSize;
 
-            return InkWell(
-              borderRadius: BorderRadius.circular(25),
-
-              // Disable unavailable sizes
-              onTap: !isAvailable
-                  ? null
-                  : () {
-                logic.selectSize(
-                  selected ? '' : actualSize,
-                );
-              },
-
-              child: AnimatedContainer(
-                duration: const Duration(milliseconds: 180),
-                curve: Curves.easeInOut,
-
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 15,
-                  vertical: 9,
-                ),
-
-                decoration: BoxDecoration(
-                  color: selected
-                      ? AppColors.burgundy
-                      : isAvailable
-                      ? Colors.white
-                      : const Color(0xFFF1F0EE),
-
+                return InkWell(
                   borderRadius: BorderRadius.circular(25),
 
-                  border: Border.all(
-                    color: selected
-                        ? AppColors.burgundy
-                        : isAvailable
-                        ? const Color(0xFFE9E5E2)
-                        : const Color(0xFFF1F0EE),
-                  ),
+                  // Disable unavailable sizes
+                  onTap: !isAvailable
+                      ? null
+                      : () {
+                          logic.selectSize(selected ? '' : actualSize);
+                        },
 
-                  boxShadow: selected
-                      ? [
-                    BoxShadow(
-                      color: AppColors.burgundy.withOpacity(0.12),
-                      blurRadius: 7,
-                      offset: const Offset(0, 3),
+                  child: AnimatedContainer(
+                    duration: const Duration(milliseconds: 180),
+                    curve: Curves.easeInOut,
+
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 15,
+                      vertical: 9,
                     ),
-                  ]
-                      : [],
-                ),
 
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Text(
-                      isAvailable ? actualSize : size,
-                      style: TextStyle(
+                    decoration: BoxDecoration(
+                      color: selected
+                          ? AppColors.burgundy
+                          : isAvailable
+                          ? Colors.white
+                          : const Color(0xFFF1F0EE),
+
+                      borderRadius: BorderRadius.circular(25),
+
+                      border: Border.all(
                         color: selected
-                            ? Colors.white
+                            ? AppColors.burgundy
                             : isAvailable
-                            ? AppColors.darkBurgundy
-                            : const Color(0xFFB8B4B0),
-
-                        fontSize: 12,
-
-                        fontWeight: selected
-                            ? FontWeight.w700
-                            : FontWeight.w500,
+                            ? const Color(0xFFE9E5E2)
+                            : const Color(0xFFF1F0EE),
                       ),
+
+                      boxShadow: selected
+                          ? [
+                              BoxShadow(
+                                color: AppColors.burgundy.withOpacity(0.12),
+                                blurRadius: 7,
+                                offset: const Offset(0, 3),
+                              ),
+                            ]
+                          : [],
                     ),
-                  ],
-                ),
-              ),
-            );
-          }).toList(),
-        ),
 
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(
+                          isAvailable ? actualSize : size,
+                          style: TextStyle(
+                            color: selected
+                                ? Colors.white
+                                : isAvailable
+                                ? AppColors.darkBurgundy
+                                : const Color(0xFFB8B4B0),
 
-        // MEASUREMENT INFORMATION
-        if (measurements.isNotEmpty) ...[
-          const SizedBox(height: 13),
-          Text(
-            '${measurements.length} measurement details available. '
-                'Open the size guide below.',
-            style: const TextStyle(
-              color: muted,
-              fontSize: 11,
-              height: 1.4,
+                            fontSize: 12,
+
+                            fontWeight: selected
+                                ? FontWeight.w700
+                                : FontWeight.w500,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                );
+              }).toList(),
             ),
-          ),
-        ],
-      ],
-    ),
+
+            // MEASUREMENT INFORMATION
+            if (measurements.isNotEmpty) ...[
+              const SizedBox(height: 13),
+              Text(
+                '${measurements.length} measurement details available. '
+                'Open the size guide below.',
+                style: const TextStyle(color: muted, fontSize: 11, height: 1.4),
+              ),
+            ],
+          ],
+        ),
       ),
     );
   }
-
 
   Widget _buildExpandableCard({
     required String title,
@@ -1096,24 +1084,13 @@ class _RentOutfitDetailsPageState extends State<RentOutfitDetails> {
         ),
         child: ExpansionTile(
           initiallyExpanded: initiallyExpanded,
-          tilePadding: const EdgeInsets.symmetric(
-            horizontal: 16,
-          ),
-          childrenPadding: const EdgeInsets.fromLTRB(
-            16,
-            5,
-            16,
-            18,
-          ),
+          tilePadding: const EdgeInsets.symmetric(horizontal: 16),
+          childrenPadding: const EdgeInsets.fromLTRB(16, 5, 16, 18),
           expandedAlignment: Alignment.centerLeft,
           expandedCrossAxisAlignment: CrossAxisAlignment.start,
           visualDensity: VisualDensity.compact,
 
-          leading: Icon(
-            icon,
-            color: AppColors.burgundy,
-            size: 19,
-          ),
+          leading: Icon(icon, color: AppColors.burgundy, size: 19),
 
           title: Text(
             title,
@@ -1162,10 +1139,7 @@ class _RentOutfitDetailsPageState extends State<RentOutfitDetails> {
             ],
           ),
           const SizedBox(height: 5),
-          Text(
-            subtitle,
-            style: const TextStyle(color: muted, fontSize: 10),
-          ),
+          Text(subtitle, style: const TextStyle(color: muted, fontSize: 10)),
           const SizedBox(height: 13),
           Container(
             width: double.infinity,
@@ -1176,11 +1150,7 @@ class _RentOutfitDetailsPageState extends State<RentOutfitDetails> {
             ),
             child: Text(
               message,
-              style: const TextStyle(
-                color: muted,
-                fontSize: 10,
-                height: 1.5,
-              ),
+              style: const TextStyle(color: muted, fontSize: 10, height: 1.5),
             ),
           ),
         ],
@@ -1210,7 +1180,6 @@ class _RentOutfitDetailsPageState extends State<RentOutfitDetails> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-
           // SECTION HEADER
           Row(
             crossAxisAlignment: CrossAxisAlignment.center,
@@ -1231,10 +1200,7 @@ class _RentOutfitDetailsPageState extends State<RentOutfitDetails> {
                     const SizedBox(height: 4),
                     Text(
                       'Curated collection by $brand',
-                      style: const TextStyle(
-                        fontSize: 11,
-                        color: muted,
-                      ),
+                      style: const TextStyle(fontSize: 11, color: muted),
                     ),
                   ],
                 ),
@@ -1260,8 +1226,7 @@ class _RentOutfitDetailsPageState extends State<RentOutfitDetails> {
               scrollDirection: Axis.horizontal,
               physics: const BouncingScrollPhysics(),
               itemCount: logic.vendorOutfits.length,
-              separatorBuilder: (_, __) =>
-              const SizedBox(width: 12),
+              separatorBuilder: (_, __) => const SizedBox(width: 12),
               itemBuilder: (context, index) {
                 final outfit = logic.vendorOutfits[index];
 
@@ -1274,20 +1239,12 @@ class _RentOutfitDetailsPageState extends State<RentOutfitDetails> {
     );
   }
 
-  Widget _buildVendorOutfitCard(Map<String, dynamic> outfit,) {
-    final name = logic.text(
-      outfit['name'],
-      'Outfit',
-    );
+  Widget _buildVendorOutfitCard(Map<String, dynamic> outfit) {
+    final name = logic.text(outfit['name'], 'Outfit');
 
-    final category = logic.text(
-      outfit['category'],
-      'COLLECTION',
-    );
+    final category = logic.text(outfit['category'], 'COLLECTION');
 
-    final price = logic.number(
-      outfit['rental_price'],
-    );
+    final price = logic.number(outfit['rental_price']);
 
     final rating = outfit['rating'];
 
@@ -1302,10 +1259,8 @@ class _RentOutfitDetailsPageState extends State<RentOutfitDetails> {
         Navigator.push(
           context,
           MaterialPageRoute(
-            builder: (_) => RentOutfitDetails(
-              outfitId: outfitId,
-              initialOutfit: outfit,
-            ),
+            builder: (_) =>
+                RentOutfitDetails(outfitId: outfitId, initialOutfit: outfit),
           ),
         );
       },
@@ -1314,10 +1269,7 @@ class _RentOutfitDetailsPageState extends State<RentOutfitDetails> {
         decoration: BoxDecoration(
           color: Colors.white,
           borderRadius: BorderRadius.circular(17),
-          border: Border.all(
-            color: border,
-            width: 0.8,
-          ),
+          border: Border.all(color: border, width: 0.8),
           boxShadow: [
             BoxShadow(
               color: Colors.black.withOpacity(0.035),
@@ -1330,7 +1282,6 @@ class _RentOutfitDetailsPageState extends State<RentOutfitDetails> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-
             // OUTFIT IMAGE
             SizedBox(
               height: 190,
@@ -1340,43 +1291,39 @@ class _RentOutfitDetailsPageState extends State<RentOutfitDetails> {
                   Positioned.fill(
                     child: imageUrl.isEmpty
                         ? Container(
-                      color: paleRose,
-                      child: const Icon(
-                        Icons.checkroom_outlined,
-                        size: 50,
-                        color: AppColors.burgundy,
-                      ),
-                    )
+                            color: paleRose,
+                            child: const Icon(
+                              Icons.checkroom_outlined,
+                              size: 50,
+                              color: AppColors.burgundy,
+                            ),
+                          )
                         : Image.network(
-                      imageUrl,
-                      fit: BoxFit.cover,
-                      errorBuilder: (_, __, ___) {
-                        return Container(
-                          color: paleRose,
-                          child: const Icon(
-                            Icons.image_not_supported_outlined,
-                            color: AppColors.burgundy,
-                            size: 35,
-                          ),
-                        );
-                      },
-                      loadingBuilder: (
-                          context,
-                          child,
-                          progress,
-                          ) {
-                        if (progress == null) return child;
+                            imageUrl,
+                            fit: BoxFit.cover,
+                            errorBuilder: (_, __, ___) {
+                              return Container(
+                                color: paleRose,
+                                child: const Icon(
+                                  Icons.image_not_supported_outlined,
+                                  color: AppColors.burgundy,
+                                  size: 35,
+                                ),
+                              );
+                            },
+                            loadingBuilder: (context, child, progress) {
+                              if (progress == null) return child;
 
-                        return Container(
-                          color: paleRose,
-                          alignment: Alignment.center,
-                          child: const CircularProgressIndicator(
-                            color: AppColors.burgundy,
-                            strokeWidth: 2,
+                              return Container(
+                                color: paleRose,
+                                alignment: Alignment.center,
+                                child: const CircularProgressIndicator(
+                                  color: AppColors.burgundy,
+                                  strokeWidth: 2,
+                                ),
+                              );
+                            },
                           ),
-                        );
-                      },
-                    ),
                   ),
 
                   // HEART ICON
@@ -1404,13 +1351,10 @@ class _RentOutfitDetailsPageState extends State<RentOutfitDetails> {
             // OUTFIT INFORMATION
             Expanded(
               child: Padding(
-                padding: const EdgeInsets.fromLTRB(
-                  11, 9, 11, 8,
-                ),
+                padding: const EdgeInsets.fromLTRB(11, 9, 11, 8),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-
                     // CATEGORY AND RATING
                     Row(
                       children: [
@@ -1438,8 +1382,7 @@ class _RentOutfitDetailsPageState extends State<RentOutfitDetails> {
                               ),
                               const SizedBox(width: 2),
                               Text(
-                                logic.number(rating)
-                                    .toStringAsFixed(1),
+                                logic.number(rating).toStringAsFixed(1),
                                 style: const TextStyle(
                                   fontSize: 10,
                                   fontWeight: FontWeight.w700,
@@ -1484,10 +1427,7 @@ class _RentOutfitDetailsPageState extends State<RentOutfitDetails> {
                           padding: EdgeInsets.only(bottom: 3),
                           child: Text(
                             '/ day',
-                            style: TextStyle(
-                              color: muted,
-                              fontSize: 10,
-                            ),
+                            style: TextStyle(color: muted, fontSize: 10),
                           ),
                         ),
                       ],
@@ -1502,10 +1442,8 @@ class _RentOutfitDetailsPageState extends State<RentOutfitDetails> {
     );
   }
 
-  String _getVendorOutfitImage(Map<String, dynamic> outfit,) {
-    final cover = logic.text(
-      outfit['cover_image_url'],
-    );
+  String _getVendorOutfitImage(Map<String, dynamic> outfit) {
+    final cover = logic.text(outfit['cover_image_url']);
 
     if (cover.isNotEmpty) return cover;
 
@@ -1540,10 +1478,7 @@ class _RentOutfitDetailsPageState extends State<RentOutfitDetails> {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(24),
-        border: Border.all(
-          color: const Color(0xFFF0E8E8),
-          width: 1,
-        ),
+        border: Border.all(color: const Color(0xFFF0E8E8), width: 1),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withOpacity(0.035),
@@ -1593,7 +1528,7 @@ class _RentOutfitDetailsPageState extends State<RentOutfitDetails> {
 
                     const Text(
                       'Rent this outfit to unlock the option '
-                          'to share your experience.',
+                      'to share your experience.',
                       style: TextStyle(
                         color: muted,
                         fontSize: 13,
@@ -1609,10 +1544,7 @@ class _RentOutfitDetailsPageState extends State<RentOutfitDetails> {
           const SizedBox(height: 22),
 
           // DIVIDER
-          const Divider(
-            height: 1,
-            color: Color(0xFFF0EAEA),
-          ),
+          const Divider(height: 1, color: Color(0xFFF0EAEA)),
 
           const SizedBox(height: 20),
 
@@ -1635,7 +1567,7 @@ class _RentOutfitDetailsPageState extends State<RentOutfitDetails> {
               Row(
                 children: List.generate(
                   5,
-                      (index) => const Padding(
+                  (index) => const Padding(
                     padding: EdgeInsets.only(left: 3),
                     child: Icon(
                       Icons.star_rounded,
@@ -1656,17 +1588,14 @@ class _RentOutfitDetailsPageState extends State<RentOutfitDetails> {
             decoration: BoxDecoration(
               color: const Color(0xFFFAF8F7),
               borderRadius: BorderRadius.circular(13),
-              border: Border.all(
-                color: const Color(0xFFECE6E4),
-                width: 1,
-              ),
+              border: Border.all(color: const Color(0xFFECE6E4), width: 1),
             ),
             child: const TextField(
               enabled: false,
               maxLines: 3,
               decoration: InputDecoration(
                 hintText:
-                'Share details on comfort, fitting, and compliments...',
+                    'Share details on comfort, fitting, and compliments...',
                 hintStyle: TextStyle(
                   color: Color(0xFFC3BBBB),
                   fontSize: 13,
@@ -1745,9 +1674,7 @@ class _RentOutfitDetailsPageState extends State<RentOutfitDetails> {
         animation: UserCartLogic.instance,
         builder: (context, child) {
           // Check whether this outfit is already in cart
-          final isAdded = UserCartLogic.instance.contains(
-            widget.outfitId,
-          );
+          final isAdded = UserCartLogic.instance.contains(widget.outfitId);
 
           return Container(
             padding: const EdgeInsets.fromLTRB(14, 10, 14, 8),
@@ -1772,12 +1699,12 @@ class _RentOutfitDetailsPageState extends State<RentOutfitDetails> {
                       onPressed: logic.isOwnOutfit
                           ? null
                           : () {
-                        if (isAdded) {
-                          _openCart();
-                        } else {
-                          _addToCart();
-                        }
-                      },
+                              if (isAdded) {
+                                _openCart();
+                              } else {
+                                _addToCart();
+                              }
+                            },
 
                       icon: Icon(
                         isAdded
@@ -1790,8 +1717,8 @@ class _RentOutfitDetailsPageState extends State<RentOutfitDetails> {
                         logic.isOwnOutfit
                             ? "You can't add your own outfit"
                             : isAdded
-                              ? 'ADDED'
-                              : 'ADD TO CART',
+                            ? 'ADDED'
+                            : 'ADD TO CART',
                         style: const TextStyle(
                           fontSize: 13,
                           fontWeight: FontWeight.w700,
@@ -1814,10 +1741,7 @@ class _RentOutfitDetailsPageState extends State<RentOutfitDetails> {
                     isAdded
                         ? 'This outfit is already in your cart'
                         : 'Review rental details before checkout',
-                    style: const TextStyle(
-                      color: muted,
-                      fontSize: 9,
-                    ),
+                    style: const TextStyle(color: muted, fontSize: 9),
                   ),
                 ],
               ),
@@ -1842,5 +1766,4 @@ class _RentOutfitDetailsPageState extends State<RentOutfitDetails> {
       ],
     );
   }
-
 }

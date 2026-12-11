@@ -1195,20 +1195,15 @@
 //   }
 // }
 
-
 import 'package:flutter/material.dart';
 
 import '../../app_colors.dart';
 import '../V_Ui_Logic/v_add_women_logic.dart';
 
-
 class VAddWomenOutfit extends StatefulWidget {
   final String? outfitId;
 
-  const VAddWomenOutfit({
-    super.key,
-    this.outfitId,
-  });
+  const VAddWomenOutfit({super.key, this.outfitId});
 
   bool get isEditMode => outfitId != null;
 
@@ -1218,7 +1213,6 @@ class VAddWomenOutfit extends StatefulWidget {
 
 class _VAddWomenOutfitState extends State<VAddWomenOutfit> {
   late final VWomenOutfitLogic logic;
-
 
   static const ivory = Color(0xFFFFF9F5);
   static const muted = Color(0xFF8A7775);
@@ -1309,10 +1303,7 @@ class _VAddWomenOutfitState extends State<VAddWomenOutfit> {
                         ),
                         const SizedBox(height: 15),
                         _label('Brand / Designer'),
-                        _field(
-                          logic.brandController,
-                          'E.g. Attirely Studio',
-                        ),
+                        _field(logic.brandController, 'E.g. Attirely Studio'),
                         const SizedBox(height: 15),
                         _label('Style category', required: true),
                         _dropdown(
@@ -1340,7 +1331,6 @@ class _VAddWomenOutfitState extends State<VAddWomenOutfit> {
                         // =================================================
                         // MRP AND RENTAL PRICING
                         // =================================================
-
                         _sectionHeading(
                           '03',
                           'MRP & rental pricing',
@@ -1363,10 +1353,7 @@ class _VAddWomenOutfitState extends State<VAddWomenOutfit> {
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  _label(
-                                    'Rental percentage',
-                                    required: true,
-                                  ),
+                                  _label('Rental percentage', required: true),
                                   _dropdown(
                                     value: '${logic.rentalPercentage}%',
                                     hint: 'Select rental %',
@@ -1387,13 +1374,10 @@ class _VAddWomenOutfitState extends State<VAddWomenOutfit> {
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  _label(
-                                    'Security deposit %',
-                                    required: true,
-                                  ),
+                                  _label('Security deposit %', required: true),
                                   _dropdown(
                                     value:
-                                    '${logic.securityDepositPercentage}%',
+                                        '${logic.securityDepositPercentage}%',
                                     hint: 'Select deposit %',
                                     items: const ['40%', '45%', '50%'],
                                     onChanged: (value) {
@@ -1483,10 +1467,7 @@ class _VAddWomenOutfitState extends State<VAddWomenOutfit> {
                           child: Text(
                             'Your listing will be reviewed according to Attirely policies.',
                             textAlign: TextAlign.center,
-                            style: TextStyle(
-                              fontSize: 10,
-                              color: muted,
-                            ),
+                            style: TextStyle(fontSize: 10, color: muted),
                           ),
                         ),
                       ],
@@ -1539,10 +1520,7 @@ class _VAddWomenOutfitState extends State<VAddWomenOutfit> {
                   widget.isEditMode
                       ? 'Refine your collection'
                       : 'Women’s collection',
-                  style: const TextStyle(
-                    color: muted,
-                    fontSize: 11,
-                  ),
+                  style: const TextStyle(color: muted, fontSize: 11),
                 ),
               ],
             ),
@@ -1563,7 +1541,11 @@ class _VAddWomenOutfitState extends State<VAddWomenOutfit> {
       padding: const EdgeInsets.all(21),
       decoration: BoxDecoration(
         gradient: const LinearGradient(
-          colors: [AppColors.burgundy, AppColors.darkBurgundy, Color(0xFF9C405B)],
+          colors: [
+            AppColors.burgundy,
+            AppColors.darkBurgundy,
+            Color(0xFF9C405B),
+          ],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),
@@ -1610,11 +1592,7 @@ class _VAddWomenOutfitState extends State<VAddWomenOutfit> {
             ),
           ),
           const SizedBox(width: 12),
-          const Icon(
-            Icons.auto_awesome,
-            color: Color(0xFFE9D8B0),
-            size: 43,
-          ),
+          const Icon(Icons.auto_awesome, color: Color(0xFFE9D8B0), size: 43),
         ],
       ),
     );
@@ -1624,11 +1602,7 @@ class _VAddWomenOutfitState extends State<VAddWomenOutfit> {
   // SECTION HEADING
   // =========================================================
 
-  Widget _sectionHeading(
-      String number,
-      String title,
-      String subtitle,
-      ) {
+  Widget _sectionHeading(String number, String title, String subtitle) {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -1665,11 +1639,7 @@ class _VAddWomenOutfitState extends State<VAddWomenOutfit> {
               const SizedBox(height: 3),
               Text(
                 subtitle,
-                style: const TextStyle(
-                  color: muted,
-                  fontSize: 10,
-                  height: 1.4,
-                ),
+                style: const TextStyle(color: muted, fontSize: 10, height: 1.4),
               ),
             ],
           ),
@@ -1695,11 +1665,11 @@ class _VAddWomenOutfitState extends State<VAddWomenOutfit> {
           ),
           children: required
               ? const [
-            TextSpan(
-              text: ' *',
-              style: TextStyle(color: AppColors.darkBurgundy),
-            ),
-          ]
+                  TextSpan(
+                    text: ' *',
+                    style: TextStyle(color: AppColors.darkBurgundy),
+                  ),
+                ]
               : null,
         ),
       ),
@@ -1707,29 +1677,26 @@ class _VAddWomenOutfitState extends State<VAddWomenOutfit> {
   }
 
   Widget _field(
-      TextEditingController controller,
-      String hint, {
-        int maxLines = 1,
-        TextInputType? keyboardType,
-      }) {
+    TextEditingController controller,
+    String hint, {
+    int maxLines = 1,
+    TextInputType? keyboardType,
+  }) {
     return TextField(
       controller: controller,
       maxLines: maxLines,
       keyboardType: keyboardType,
-      style: const TextStyle(
-        color: AppColors.burgundy,
-        fontSize: 13,
-      ),
+      style: const TextStyle(color: AppColors.burgundy, fontSize: 13),
       decoration: _inputDecoration(hint),
     );
   }
 
   Widget _priceField(
-      String label,
-      TextEditingController controller,
-      String hint, {
-        bool required = false,
-      }) {
+    String label,
+    TextEditingController controller,
+    String hint, {
+    bool required = false,
+  }) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -1737,9 +1704,7 @@ class _VAddWomenOutfitState extends State<VAddWomenOutfit> {
         _field(
           controller,
           hint,
-          keyboardType: const TextInputType.numberWithOptions(
-            decimal: true,
-          ),
+          keyboardType: const TextInputType.numberWithOptions(decimal: true),
         ),
       ],
     );
@@ -1777,10 +1742,7 @@ class _VAddWomenOutfitState extends State<VAddWomenOutfit> {
           const SizedBox(height: 3),
           const Text(
             'Calculated from MRP',
-            style: TextStyle(
-              color: muted,
-              fontSize: 9,
-            ),
+            style: TextStyle(color: muted, fontSize: 9),
           ),
         ],
       ),
@@ -1790,16 +1752,10 @@ class _VAddWomenOutfitState extends State<VAddWomenOutfit> {
   InputDecoration _inputDecoration(String hint) {
     return InputDecoration(
       hintText: hint,
-      hintStyle: const TextStyle(
-        color: Color(0xFFB6A9A4),
-        fontSize: 12,
-      ),
+      hintStyle: const TextStyle(color: Color(0xFFB6A9A4), fontSize: 12),
       filled: true,
       fillColor: Colors.white,
-      contentPadding: const EdgeInsets.symmetric(
-        horizontal: 14,
-        vertical: 14,
-      ),
+      contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
       border: OutlineInputBorder(
         borderRadius: BorderRadius.circular(12),
         borderSide: const BorderSide(color: border),
@@ -1810,10 +1766,7 @@ class _VAddWomenOutfitState extends State<VAddWomenOutfit> {
       ),
       focusedBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(12),
-        borderSide: const BorderSide(
-          color: AppColors.darkBurgundy,
-          width: 1.4,
-        ),
+        borderSide: const BorderSide(color: AppColors.darkBurgundy, width: 1.4),
       ),
     );
   }
@@ -1837,10 +1790,7 @@ class _VAddWomenOutfitState extends State<VAddWomenOutfit> {
       decoration: _inputDecoration(''),
       hint: Text(
         hint,
-        style: const TextStyle(
-          color: Color(0xFFB6A9A4),
-          fontSize: 12,
-        ),
+        style: const TextStyle(color: Color(0xFFB6A9A4), fontSize: 12),
       ),
       icon: const Icon(
         Icons.keyboard_arrow_down_rounded,
@@ -1851,10 +1801,7 @@ class _VAddWomenOutfitState extends State<VAddWomenOutfit> {
           value: item,
           child: Text(
             item,
-            style: const TextStyle(
-              color: AppColors.burgundy,
-              fontSize: 12,
-            ),
+            style: const TextStyle(color: AppColors.burgundy, fontSize: 12),
           ),
         );
       }).toList(),
@@ -1910,18 +1857,12 @@ class _VAddWomenOutfitState extends State<VAddWomenOutfit> {
                 const SizedBox(height: 5),
                 Text(
                   '${logic.totalImageCount} / ${VWomenOutfitLogic.maxPhotos} selected',
-                  style: const TextStyle(
-                    color: muted,
-                    fontSize: 10,
-                  ),
+                  style: const TextStyle(color: muted, fontSize: 10),
                 ),
                 const SizedBox(height: 4),
                 const Text(
                   'JPG, PNG or WebP · Maximum 5 MB each',
-                  style: TextStyle(
-                    color: muted,
-                    fontSize: 9,
-                  ),
+                  style: TextStyle(color: muted, fontSize: 9),
                 ),
               ],
             ),
@@ -1939,9 +1880,7 @@ class _VAddWomenOutfitState extends State<VAddWomenOutfit> {
                 final isExisting = index < logic.existingImages.length;
 
                 final imageUrl = isExisting
-                    ? logic.existingImages[index]['image_url']
-                    ?.toString() ??
-                    ''
+                    ? logic.existingImages[index]['image_url']?.toString() ?? ''
                     : '';
 
                 final newIndex = index - logic.existingImages.length;
@@ -1952,19 +1891,18 @@ class _VAddWomenOutfitState extends State<VAddWomenOutfit> {
                       borderRadius: BorderRadius.circular(12),
                       child: isExisting
                           ? Image.network(
-                        imageUrl,
-                        width: 91,
-                        height: 91,
-                        fit: BoxFit.cover,
-                        errorBuilder: (_, __, ___) =>
-                            _imagePlaceholder(),
-                      )
+                              imageUrl,
+                              width: 91,
+                              height: 91,
+                              fit: BoxFit.cover,
+                              errorBuilder: (_, __, ___) => _imagePlaceholder(),
+                            )
                           : Image.file(
-                        logic.selectedPhotos[newIndex],
-                        width: 91,
-                        height: 91,
-                        fit: BoxFit.cover,
-                      ),
+                              logic.selectedPhotos[newIndex],
+                              width: 91,
+                              height: 91,
+                              fit: BoxFit.cover,
+                            ),
                     ),
                     Positioned(
                       right: 4,
@@ -2069,10 +2007,7 @@ class _VAddWomenOutfitState extends State<VAddWomenOutfit> {
                 children: [
                   const Text(
                     'Selected colour',
-                    style: TextStyle(
-                      color: muted,
-                      fontSize: 10,
-                    ),
+                    style: TextStyle(color: muted, fontSize: 10),
                   ),
                   const SizedBox(height: 3),
                   Text(
@@ -2101,9 +2036,7 @@ class _VAddWomenOutfitState extends State<VAddWomenOutfit> {
       context: context,
       backgroundColor: Colors.white,
       shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(
-          top: Radius.circular(25),
-        ),
+        borderRadius: BorderRadius.vertical(top: Radius.circular(25)),
       ),
       builder: (sheetContext) {
         return SafeArea(
@@ -2124,18 +2057,14 @@ class _VAddWomenOutfitState extends State<VAddWomenOutfit> {
                 const SizedBox(height: 7),
                 const Text(
                   'Select the closest colour to your product.',
-                  style: TextStyle(
-                    color: muted,
-                    fontSize: 11,
-                  ),
+                  style: TextStyle(color: muted, fontSize: 11),
                 ),
                 const SizedBox(height: 22),
                 GridView.builder(
                   shrinkWrap: true,
                   physics: const NeverScrollableScrollPhysics(),
                   itemCount: logic.colorOptions.length,
-                  gridDelegate:
-                  const SliverGridDelegateWithFixedCrossAxisCount(
+                  gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
                     crossAxisCount: 6,
                     mainAxisSpacing: 15,
                     crossAxisSpacing: 15,
@@ -2148,10 +2077,7 @@ class _VAddWomenOutfitState extends State<VAddWomenOutfit> {
 
                     return GestureDetector(
                       onTap: () {
-                        logic.setColor(
-                          color: color,
-                          name: name,
-                        );
+                        logic.setColor(color: color, name: name);
                         Navigator.pop(sheetContext);
                       },
                       child: Container(
@@ -2165,11 +2091,11 @@ class _VAddWomenOutfitState extends State<VAddWomenOutfit> {
                         ),
                         child: selected
                             ? Icon(
-                          Icons.check,
-                          color: color.computeLuminance() > 0.55
-                              ? Colors.black
-                              : Colors.white,
-                        )
+                                Icons.check,
+                                color: color.computeLuminance() > 0.55
+                                    ? Colors.black
+                                    : Colors.white,
+                              )
                             : null,
                       ),
                     );
@@ -2190,19 +2116,9 @@ class _VAddWomenOutfitState extends State<VAddWomenOutfit> {
   Widget _sizeSelector() {
     return Row(
       children: [
-        Expanded(
-          child: _sizeModeButton(
-            'Standard sizes',
-            'standard',
-          ),
-        ),
+        Expanded(child: _sizeModeButton('Standard sizes', 'standard')),
         const SizedBox(width: 10),
-        Expanded(
-          child: _sizeModeButton(
-            'Measurements',
-            'measurements',
-          ),
-        ),
+        Expanded(child: _sizeModeButton('Measurements', 'measurements')),
       ],
     );
   }
@@ -2217,9 +2133,7 @@ class _VAddWomenOutfitState extends State<VAddWomenOutfit> {
         decoration: BoxDecoration(
           color: selected ? AppColors.darkBurgundy : Colors.white,
           borderRadius: BorderRadius.circular(11),
-          border: Border.all(
-            color: selected ? AppColors.darkBurgundy : border,
-          ),
+          border: Border.all(color: selected ? AppColors.darkBurgundy : border),
         ),
         child: Center(
           child: Text(
@@ -2276,19 +2190,11 @@ class _VAddWomenOutfitState extends State<VAddWomenOutfit> {
         Row(
           children: [
             Expanded(
-              child: _measurementField(
-                'Bust',
-                logic.bustController,
-                '36',
-              ),
+              child: _measurementField('Bust', logic.bustController, '36'),
             ),
             const SizedBox(width: 11),
             Expanded(
-              child: _measurementField(
-                'Waist',
-                logic.waistController,
-                '30',
-              ),
+              child: _measurementField('Waist', logic.waistController, '30'),
             ),
           ],
         ),
@@ -2296,11 +2202,7 @@ class _VAddWomenOutfitState extends State<VAddWomenOutfit> {
         Row(
           children: [
             Expanded(
-              child: _measurementField(
-                'Hip',
-                logic.hipController,
-                '38',
-              ),
+              child: _measurementField('Hip', logic.hipController, '38'),
             ),
             const SizedBox(width: 11),
             Expanded(
@@ -2313,20 +2215,13 @@ class _VAddWomenOutfitState extends State<VAddWomenOutfit> {
           ],
         ),
         const SizedBox(height: 12),
-        _measurementField(
-          'Length',
-          logic.lengthController,
-          '52',
-        ),
+        _measurementField('Length', logic.lengthController, '52'),
         const SizedBox(height: 7),
         const Align(
           alignment: Alignment.centerLeft,
           child: Text(
             'Measurements are in inches.',
-            style: TextStyle(
-              color: muted,
-              fontSize: 10,
-            ),
+            style: TextStyle(color: muted, fontSize: 10),
           ),
         ),
       ],
@@ -2334,10 +2229,10 @@ class _VAddWomenOutfitState extends State<VAddWomenOutfit> {
   }
 
   Widget _measurementField(
-      String label,
-      TextEditingController controller,
-      String hint,
-      ) {
+    String label,
+    TextEditingController controller,
+    String hint,
+  ) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -2345,9 +2240,7 @@ class _VAddWomenOutfitState extends State<VAddWomenOutfit> {
         _field(
           controller,
           hint,
-          keyboardType: const TextInputType.numberWithOptions(
-            decimal: true,
-          ),
+          keyboardType: const TextInputType.numberWithOptions(decimal: true),
         ),
       ],
     );
@@ -2369,43 +2262,40 @@ class _VAddWomenOutfitState extends State<VAddWomenOutfit> {
           elevation: 0,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(14),
-            side: const BorderSide(
-              color: AppColors.gold,
-              width: 1,
-            ),
+            side: const BorderSide(color: AppColors.gold, width: 1),
           ),
         ),
         child: logic.isPublishing
             ? const SizedBox(
-          height: 22,
-          width: 22,
-          child: CircularProgressIndicator(
-            color: Colors.white,
-            strokeWidth: 2,
-          ),
-        )
+                height: 22,
+                width: 22,
+                child: CircularProgressIndicator(
+                  color: Colors.white,
+                  strokeWidth: 2,
+                ),
+              )
             : Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            const Icon(
-              Icons.auto_awesome,
-              color: Color(0xFFE9D8B0),
-              size: 17,
-            ),
-            const SizedBox(width: 9),
-            Text(
-              widget.isEditMode
-                  ? 'SAVE LISTING'
-                  : 'PUBLISH WOMEN’S OUTFIT',
-              style: const TextStyle(
-                color: Colors.white,
-                fontSize: 12,
-                letterSpacing: 1.1,
-                fontWeight: FontWeight.w800,
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  const Icon(
+                    Icons.auto_awesome,
+                    color: Color(0xFFE9D8B0),
+                    size: 17,
+                  ),
+                  const SizedBox(width: 9),
+                  Text(
+                    widget.isEditMode
+                        ? 'SAVE LISTING'
+                        : 'PUBLISH WOMEN’S OUTFIT',
+                    style: const TextStyle(
+                      color: Colors.white,
+                      fontSize: 12,
+                      letterSpacing: 1.1,
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
+                ],
               ),
-            ),
-          ],
-        ),
       ),
     );
   }
@@ -2419,9 +2309,7 @@ class _VAddWomenOutfitState extends State<VAddWomenOutfit> {
     }
 
     try {
-      final success = await logic.publishOutfit(
-        outfitId: widget.outfitId,
-      );
+      final success = await logic.publishOutfit(outfitId: widget.outfitId);
 
       if (!mounted) return;
 
@@ -2436,9 +2324,7 @@ class _VAddWomenOutfitState extends State<VAddWomenOutfit> {
     } catch (e) {
       if (!mounted) return;
 
-      _showMessage(
-        e.toString().replaceFirst('Exception: ', ''),
-      );
+      _showMessage(e.toString().replaceFirst('Exception: ', ''));
     }
   }
 
@@ -2462,10 +2348,7 @@ class _VAddWomenOutfitState extends State<VAddWomenOutfit> {
             Text(
               logic.loadingError ?? 'Unable to load this outfit.',
               textAlign: TextAlign.center,
-              style: const TextStyle(
-                color: muted,
-                fontSize: 12,
-              ),
+              style: const TextStyle(color: muted, fontSize: 12),
             ),
             const SizedBox(height: 15),
             ElevatedButton(
@@ -2482,10 +2365,7 @@ class _VAddWomenOutfitState extends State<VAddWomenOutfit> {
 
   void _showMessage(String message) {
     ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text(message),
-        behavior: SnackBarBehavior.floating,
-      ),
+      SnackBar(content: Text(message), behavior: SnackBarBehavior.floating),
     );
   }
 }

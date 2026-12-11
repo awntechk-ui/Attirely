@@ -16,29 +16,30 @@ class PaymentSecurityLogic extends ChangeNotifier {
   final Map<String, dynamic> deliveryAddress;
 
   String selectedMethod = 'card';
-  String couponInput = 'HAUTE10';
-  bool couponApplied = true;
+  // String couponInput = 'HAUTE10';
+  // bool couponApplied = true;
   bool wardrobeExpanded = true;
   bool isSubmitting = false;
   String selectedSavedCard = 'HDFC Bank Infinia Metal';
 
-  double get discount => couponApplied ? rentalFee * 0.10 : 0;
-  double get totalDue => rentalFee - discount + coutureCareFee + securityDeposit;
+  // double get discount => couponApplied ? rentalFee * 0.10 : 0;
+  // double get totalDue => rentalFee - discount + coutureCareFee + securityDeposit;
+  double get totalDue => rentalFee + coutureCareFee + securityDeposit;
 
   void selectMethod(String value) {
     selectedMethod = value;
     notifyListeners();
   }
 
-  void setCoupon(String value) {
-    couponInput = value;
-    notifyListeners();
-  }
-
-  void setCouponApplied(bool value) {
-    couponApplied = value;
-    notifyListeners();
-  }
+  // void setCoupon(String value) {
+  //   couponInput = value;
+  //   notifyListeners();
+  // }
+  //
+  // void setCouponApplied(bool value) {
+  //   couponApplied = value;
+  //   notifyListeners();
+  // }
 
   void toggleWardrobe() {
     wardrobeExpanded = !wardrobeExpanded;
@@ -59,15 +60,25 @@ class PaymentSecurityLogic extends ChangeNotifier {
 
   static String shortDate(DateTime date) {
     const months = [
-      'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
-      'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec',
+      'Jan',
+      'Feb',
+      'Mar',
+      'Apr',
+      'May',
+      'Jun',
+      'Jul',
+      'Aug',
+      'Sep',
+      'Oct',
+      'Nov',
+      'Dec',
     ];
     return '${months[date.month - 1]} ${date.day}';
   }
 
   static DateTime startFor(Map<String, dynamic> outfit) =>
       DateTime.tryParse(outfit['rental_start_date']?.toString() ?? '') ??
-          DateTime.now();
+      DateTime.now();
 
   static int daysFor(Map<String, dynamic> outfit) {
     final value = outfit['rental_days'];
@@ -82,14 +93,17 @@ class PaymentSecurityLogic extends ChangeNotifier {
 
   static String isoDate(DateTime date) =>
       '${date.year.toString().padLeft(4, '0')}-'
-          '${date.month.toString().padLeft(2, '0')}-'
-          '${date.day.toString().padLeft(2, '0')}';
+      '${date.month.toString().padLeft(2, '0')}-'
+      '${date.day.toString().padLeft(2, '0')}';
 
   String addressText() {
     final parts = [
-      deliveryAddress['house'], deliveryAddress['street'],
-      deliveryAddress['landmark'], deliveryAddress['city'],
-      deliveryAddress['state'], deliveryAddress['pincode'],
+      deliveryAddress['house'],
+      deliveryAddress['street'],
+      deliveryAddress['landmark'],
+      deliveryAddress['city'],
+      deliveryAddress['state'],
+      deliveryAddress['pincode'],
     ];
     return parts
         .where((part) => part != null && part.toString().trim().isNotEmpty)

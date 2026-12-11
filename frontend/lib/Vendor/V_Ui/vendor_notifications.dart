@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 
 import '../../app_colors.dart';
@@ -27,134 +26,110 @@ class VendorNotification {
 class VendorNotificationStore extends ChangeNotifier {
   VendorNotificationStore._();
 
-  static final VendorNotificationStore instance =
-  VendorNotificationStore._();
+  static final VendorNotificationStore instance = VendorNotificationStore._();
 
   final List<VendorNotification> notifications = [
     VendorNotification(
       id: '1',
       title: 'New rental request received!',
       message:
-      'A customer has raised a rental request for one of your outfits. Check your rental requests to review it.',
+          'A customer has raised a rental request for one of your outfits. Check your rental requests to review it.',
       type: 'request',
       priority: 'important',
-      createdAt: DateTime.now().subtract(
-        const Duration(minutes: 10),
-      ),
+      createdAt: DateTime.now().subtract(const Duration(minutes: 10)),
     ),
     VendorNotification(
       id: '2',
       title: 'Payment received successfully',
       message:
-      'Your payment has been successfully confirmed by Attirely. Thank you for choosing us.',
+          'Your payment has been successfully confirmed by Attirely. Thank you for choosing us.',
       type: 'payment',
       priority: 'important',
-      createdAt: DateTime.now().subtract(
-        const Duration(hours: 1),
-      ),
+      createdAt: DateTime.now().subtract(const Duration(hours: 1)),
     ),
     VendorNotification(
       id: '3',
       title: 'New booking received',
       message:
-      'You have a new booking! Visit your bookings section to check the details.',
+          'You have a new booking! Visit your bookings section to check the details.',
       type: 'booking',
       priority: 'important',
-      createdAt: DateTime.now().subtract(
-        const Duration(hours: 3),
-      ),
+      createdAt: DateTime.now().subtract(const Duration(hours: 3)),
     ),
     VendorNotification(
       id: '4',
       title: 'Your subscription expires soon',
       message:
-      'Your current subscription will expire in 5 days. Renew your plan to continue enjoying Attirely vendor benefits.',
+          'Your current subscription will expire in 5 days. Renew your plan to continue enjoying Attirely vendor benefits.',
       type: 'subscription',
       priority: 'urgent',
-      createdAt: DateTime.now().subtract(
-        const Duration(days: 1),
-      ),
+      createdAt: DateTime.now().subtract(const Duration(days: 1)),
     ),
     VendorNotification(
       id: '5',
       title: 'Upload more catalogues',
       message:
-      'Your catalogue is almost full! Add more outfits and showcase your collection to customers.',
+          'Your catalogue is almost full! Add more outfits and showcase your collection to customers.',
       type: 'catalogue',
       priority: 'reminder',
-      createdAt: DateTime.now().subtract(
-        const Duration(days: 1, hours: 3),
-      ),
+      createdAt: DateTime.now().subtract(const Duration(days: 1, hours: 3)),
       isRead: true,
     ),
     VendorNotification(
       id: '6',
       title: 'Subscription purchased successfully',
       message:
-      'Congratulations! Your vendor subscription has been activated successfully.',
+          'Congratulations! Your vendor subscription has been activated successfully.',
       type: 'payment',
       priority: 'important',
-      createdAt: DateTime.now().subtract(
-        const Duration(days: 2),
-      ),
+      createdAt: DateTime.now().subtract(const Duration(days: 2)),
       isRead: true,
     ),
     VendorNotification(
       id: '7',
       title: 'Listing limit reached',
       message:
-      'You have reached your current outfit listing limit. Upgrade your subscription to add more outfits.',
+          'You have reached your current outfit listing limit. Upgrade your subscription to add more outfits.',
       type: 'limit',
       priority: 'important',
-      createdAt: DateTime.now().subtract(
-        const Duration(days: 3),
-      ),
+      createdAt: DateTime.now().subtract(const Duration(days: 3)),
     ),
     VendorNotification(
       id: '8',
       title: 'Explore vendor subscription plans',
       message:
-      'Unlock more catalogue space and additional benefits with an Attirely vendor subscription.',
+          'Unlock more catalogue space and additional benefits with an Attirely vendor subscription.',
       type: 'subscription',
       priority: 'reminder',
-      createdAt: DateTime.now().subtract(
-        const Duration(days: 4),
-      ),
+      createdAt: DateTime.now().subtract(const Duration(days: 4)),
       isRead: true,
     ),
     VendorNotification(
       id: '9',
       title: 'Your subscription has expired',
       message:
-      'Your subscription has expired. Renew your plan to continue managing your catalogue.',
+          'Your subscription has expired. Renew your plan to continue managing your catalogue.',
       type: 'subscription',
       priority: 'urgent',
-      createdAt: DateTime.now().subtract(
-        const Duration(days: 7),
-      ),
+      createdAt: DateTime.now().subtract(const Duration(days: 7)),
       isRead: true,
     ),
     VendorNotification(
       id: '10',
       title: 'Welcome to Attirely!',
       message:
-      'Discover new opportunities, grow your rental business and reach more customers with Attirely.',
+          'Discover new opportunities, grow your rental business and reach more customers with Attirely.',
       type: 'announcement',
       priority: 'general',
-      createdAt: DateTime.now().subtract(
-        const Duration(days: 12),
-      ),
+      createdAt: DateTime.now().subtract(const Duration(days: 12)),
       isRead: true,
     ),
   ];
 
-  int get unreadCount =>
-      notifications.where((n) => !n.isRead).length;
+  int get unreadCount => notifications.where((n) => !n.isRead).length;
 
   void markAsRead(String id) {
-    final item = notifications.firstWhere(
-          (n) => n.id == id,
-    );
+    final item = notifications.firstWhere((n) => n.id == id);
     item.isRead = true;
     notifyListeners();
   }
@@ -171,12 +146,10 @@ class VendorNotifications extends StatefulWidget {
   const VendorNotifications({super.key});
 
   @override
-  State<VendorNotifications> createState() =>
-      _VendorNotificationsState();
+  State<VendorNotifications> createState() => _VendorNotificationsState();
 }
 
-class _VendorNotificationsState
-    extends State<VendorNotifications> {
+class _VendorNotificationsState extends State<VendorNotifications> {
   static const Color muted = Color(0xFF8D7379);
 
   final store = VendorNotificationStore.instance;
@@ -187,7 +160,7 @@ class _VendorNotificationsState
 
     // Keep only notifications from the last 60 days.
     store.notifications.removeWhere(
-          (n) => DateTime.now().difference(n.createdAt).inDays >= 60,
+      (n) => DateTime.now().difference(n.createdAt).inDays >= 60,
     );
   }
 
@@ -251,12 +224,10 @@ class _VendorNotificationsState
     final now = DateTime.now();
 
     final today = DateTime(now.year, now.month, now.day);
-    final notificationDate =
-    DateTime(date.year, date.month, date.day);
+    final notificationDate = DateTime(date.year, date.month, date.day);
 
     if (notificationDate == today) return 'Today';
-    if (notificationDate ==
-        today.subtract(const Duration(days: 1))) {
+    if (notificationDate == today.subtract(const Duration(days: 1))) {
       return 'Yesterday';
     }
     return 'Earlier';
@@ -280,7 +251,7 @@ class _VendorNotificationsState
         Navigator.pushNamed(context, AppRoutes.vendorUpgrade);
         break;
       default:
-      // Payment details and announcements are placeholders.
+        // Payment details and announcements are placeholders.
         break;
     }
   }
@@ -302,40 +273,37 @@ class _VendorNotificationsState
                   child: items.isEmpty
                       ? _emptyState()
                       : ListView(
-                    padding: const EdgeInsets.fromLTRB(
-                      18, 18, 18, 30,
-                    ),
-                    children: [
-                      Row(
-                        mainAxisAlignment:
-                        MainAxisAlignment.spaceBetween,
-                        children: [
-                          const Text(
-                            'Your activity',
-                            style: TextStyle(
-                              color: AppColors.darkBurgundy,
-                              fontSize: 19,
-                              fontWeight: FontWeight.w800,
-                            ),
-                          ),
-                          if (store.unreadCount > 0)
-                            TextButton(
-                              onPressed: store.markAllAsRead,
-                              child: const Text(
-                                'Mark all as read',
-                                style: TextStyle(
-                                  color: AppColors.darkBurgundy,
-                                  fontWeight: FontWeight.w700,
-                                  fontSize: 12,
+                          padding: const EdgeInsets.fromLTRB(18, 18, 18, 30),
+                          children: [
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                const Text(
+                                  'Your activity',
+                                  style: TextStyle(
+                                    color: AppColors.darkBurgundy,
+                                    fontSize: 19,
+                                    fontWeight: FontWeight.w800,
+                                  ),
                                 ),
-                              ),
+                                if (store.unreadCount > 0)
+                                  TextButton(
+                                    onPressed: store.markAllAsRead,
+                                    child: const Text(
+                                      'Mark all as read',
+                                      style: TextStyle(
+                                        color: AppColors.darkBurgundy,
+                                        fontWeight: FontWeight.w700,
+                                        fontSize: 12,
+                                      ),
+                                    ),
+                                  ),
+                              ],
                             ),
-                        ],
-                      ),
-                      const SizedBox(height: 12),
-                      ..._buildGroupedItems(items),
-                    ],
-                  ),
+                            const SizedBox(height: 12),
+                            ..._buildGroupedItems(items),
+                          ],
+                        ),
                 ),
               ],
             );
@@ -351,16 +319,11 @@ class _VendorNotificationsState
       padding: const EdgeInsets.fromLTRB(20, 16, 20, 23),
       decoration: const BoxDecoration(
         gradient: LinearGradient(
-          colors: [
-            Color(0xFF800020),
-            Color(0xFF541126),
-          ],
+          colors: [Color(0xFF800020), Color(0xFF541126)],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),
-        borderRadius: BorderRadius.vertical(
-          bottom: Radius.circular(27),
-        ),
+        borderRadius: BorderRadius.vertical(bottom: Radius.circular(27)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -413,10 +376,7 @@ class _VendorNotificationsState
             padding: EdgeInsets.only(left: 13),
             child: Text(
               'Stay updated with your store activity',
-              style: TextStyle(
-                color: Color(0xFFF1DDE3),
-                fontSize: 13,
-              ),
+              style: TextStyle(color: Color(0xFFF1DDE3), fontSize: 13),
             ),
           ),
         ],
@@ -424,9 +384,7 @@ class _VendorNotificationsState
     );
   }
 
-  List<Widget> _buildGroupedItems(
-      List<VendorNotification> items,
-      ) {
+  List<Widget> _buildGroupedItems(List<VendorNotification> items) {
     final groups = <String, List<VendorNotification>>{
       'Today': [],
       'Yesterday': [],
@@ -444,10 +402,7 @@ class _VendorNotificationsState
 
       widgets.add(
         Padding(
-          padding: const EdgeInsets.only(
-            top: 17,
-            bottom: 10,
-          ),
+          padding: const EdgeInsets.only(top: 17, bottom: 10),
           child: Text(
             group.key,
             style: const TextStyle(
@@ -503,11 +458,7 @@ class _VendorNotificationsState
                 color: color.withOpacity(0.11),
                 borderRadius: BorderRadius.circular(13),
               ),
-              child: Icon(
-                _icon(item.type),
-                color: color,
-                size: 22,
-              ),
+              child: Icon(_icon(item.type), color: color, size: 22),
             ),
             const SizedBox(width: 12),
             Expanded(
@@ -531,10 +482,7 @@ class _VendorNotificationsState
                         Container(
                           width: 8,
                           height: 8,
-                          margin: const EdgeInsets.only(
-                            top: 5,
-                            left: 5,
-                          ),
+                          margin: const EdgeInsets.only(top: 5, left: 5),
                           decoration: const BoxDecoration(
                             color: AppColors.darkBurgundy,
                             shape: BoxShape.circle,
@@ -556,10 +504,7 @@ class _VendorNotificationsState
                     children: [
                       Text(
                         _time(item.createdAt),
-                        style: const TextStyle(
-                          color: muted,
-                          fontSize: 10,
-                        ),
+                        style: const TextStyle(color: muted, fontSize: 10),
                       ),
                       const Spacer(),
                       Text(
@@ -612,10 +557,7 @@ class _VendorNotificationsState
           const SizedBox(height: 7),
           const Text(
             'New updates will appear here.',
-            style: TextStyle(
-              color: muted,
-              fontSize: 12,
-            ),
+            style: TextStyle(color: muted, fontSize: 12),
           ),
         ],
       ),

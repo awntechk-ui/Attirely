@@ -1,4 +1,3 @@
-
 import 'dart:convert';
 
 import 'package:http/http.dart' as http;
@@ -47,10 +46,7 @@ class LocationApiRoutes {
         'Authorization': 'Bearer $token',
         'Content-Type': 'application/json',
       },
-      body: jsonEncode({
-        'latitude': latitude,
-        'longitude': longitude,
-      }),
+      body: jsonEncode({'latitude': latitude, 'longitude': longitude}),
     );
 
     final data = jsonDecode(response.body);

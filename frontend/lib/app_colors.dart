@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 
 class AppColors {
@@ -19,10 +18,6 @@ class AppColors {
   static const LinearGradient topGradient = LinearGradient(
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
-    colors: [
-      darkBurgundy,
-      gradientMiddle,
-      darkBurgundy,
-    ],
+    colors: [darkBurgundy, gradientMiddle, darkBurgundy],
   );
 }

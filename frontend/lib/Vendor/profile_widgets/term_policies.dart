@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 
 class TermsPolicies extends StatelessWidget {
@@ -152,10 +151,7 @@ class TermsPolicies extends StatelessWidget {
         elevation: 0,
         title: const Text(
           'Terms & Policies',
-          style: TextStyle(
-            fontSize: 18,
-            fontWeight: FontWeight.w600,
-          ),
+          style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
         ),
       ),
       body: SingleChildScrollView(
@@ -186,11 +182,7 @@ class TermsPolicies extends StatelessWidget {
               ),
               child: const Column(
                 children: [
-                  Icon(
-                    Icons.support_agent,
-                    color: burgundy,
-                    size: 27,
-                  ),
+                  Icon(Icons.support_agent, color: burgundy, size: 27),
                   SizedBox(height: 9),
                   Text(
                     'Need assistance?',
@@ -203,7 +195,7 @@ class TermsPolicies extends StatelessWidget {
                   SizedBox(height: 6),
                   Text(
                     'For questions about these policies, please contact '
-                        'Attirely support through the available support channel.',
+                    'Attirely support through the available support channel.',
                     textAlign: TextAlign.center,
                     style: TextStyle(
                       color: Colors.black54,
@@ -235,11 +227,7 @@ class TermsPolicies extends StatelessWidget {
       child: const Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(
-            Icons.verified_user_outlined,
-            color: gold,
-            size: 29,
-          ),
+          Icon(Icons.verified_user_outlined, color: gold, size: 29),
           SizedBox(height: 15),
           Text(
             'Terms of Service',
@@ -263,13 +251,9 @@ class TermsPolicies extends StatelessWidget {
           SizedBox(height: 10),
           Text(
             'Please read the following guidelines to understand '
-                'how Attirely works and the responsibilities of '
-                'customers and vendors.',
-            style: TextStyle(
-              color: Colors.white70,
-              fontSize: 12,
-              height: 1.7,
-            ),
+            'how Attirely works and the responsibilities of '
+            'customers and vendors.',
+            style: TextStyle(color: Colors.white70, fontSize: 12, height: 1.7),
           ),
         ],
       ),
@@ -277,8 +261,7 @@ class TermsPolicies extends StatelessWidget {
   }
 
   Widget _policyTile(Map<String, dynamic> policy) {
-    final List<String> content =
-    List<String>.from(policy['content']);
+    final List<String> content = List<String>.from(policy['content']);
 
     return Container(
       margin: const EdgeInsets.only(bottom: 11),
@@ -293,16 +276,8 @@ class TermsPolicies extends StatelessWidget {
           splashColor: burgundy.withOpacity(0.05),
         ),
         child: ExpansionTile(
-          tilePadding: const EdgeInsets.symmetric(
-            horizontal: 16,
-            vertical: 5,
-          ),
-          childrenPadding: const EdgeInsets.fromLTRB(
-            17,
-            0,
-            17,
-            17,
-          ),
+          tilePadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 5),
+          childrenPadding: const EdgeInsets.fromLTRB(17, 0, 17, 17),
           leading: Container(
             height: 39,
             width: 39,
@@ -310,11 +285,7 @@ class TermsPolicies extends StatelessWidget {
               color: gold.withOpacity(0.4),
               borderRadius: BorderRadius.circular(11),
             ),
-            child: Icon(
-              policy['icon'] as IconData,
-              color: burgundy,
-              size: 21,
-            ),
+            child: Icon(policy['icon'] as IconData, color: burgundy, size: 21),
           ),
           title: Text(
             policy['title'].toString(),

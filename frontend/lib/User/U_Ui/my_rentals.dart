@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 
 import '../../app_colors.dart';
@@ -71,9 +70,7 @@ class _MyRentalsPageState extends State<MyRentalsPage> {
   void showSearchBox() {
     showSearch(
       context: context,
-      delegate: _RentalSearchDelegate(
-        onSearch: logic.setSearch,
-      ),
+      delegate: _RentalSearchDelegate(onSearch: logic.setSearch),
     );
   }
 
@@ -85,9 +82,7 @@ class _MyRentalsPageState extends State<MyRentalsPage> {
       isScrollControlled: true,
       backgroundColor: Colors.white,
       shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(
-          top: Radius.circular(22),
-        ),
+        borderRadius: BorderRadius.vertical(top: Radius.circular(22)),
       ),
       builder: (context) {
         return SafeArea(
@@ -121,18 +116,12 @@ class _MyRentalsPageState extends State<MyRentalsPage> {
 
                   const SizedBox(height: 15),
 
-                  _detailLine(
-                    'Outfit',
-                    logic.outfitName(rental),
-                  ),
+                  _detailLine('Outfit', logic.outfitName(rental)),
                   _detailLine(
                     'Booking reference',
                     logic.bookingLabel(rental['booking_reference']),
                   ),
-                  _detailLine(
-                    'Status',
-                    logic.titleCase(status),
-                  ),
+                  _detailLine('Status', logic.titleCase(status)),
                   _detailLine(
                     'Selected size',
                     rental['selected_size']?.toString() ?? '—',
@@ -199,20 +188,22 @@ class _MyRentalsPageState extends State<MyRentalsPage> {
                   if (rental['refund_status'] != null)
                     _detailLine(
                       'Refund status',
-                      logic.titleCase(
-                        rental['refund_status'].toString(),
-                      ),
+                      logic.titleCase(rental['refund_status'].toString()),
                     ),
 
                   if ((rental['rejection_reason'] ?? '')
-                      .toString().trim().isNotEmpty)
+                      .toString()
+                      .trim()
+                      .isNotEmpty)
                     _detailLine(
                       'Rejection reason',
                       rental['rejection_reason'].toString(),
                     ),
 
                   if ((rental['cancellation_reason'] ?? '')
-                      .toString().trim().isNotEmpty)
+                      .toString()
+                      .trim()
+                      .isNotEmpty)
                     _detailLine(
                       'Cancellation reason',
                       rental['cancellation_reason'].toString(),
@@ -278,10 +269,7 @@ class _MyRentalsPageState extends State<MyRentalsPage> {
             width: 125,
             child: Text(
               label,
-              style: const TextStyle(
-                color: muted,
-                fontSize: 12,
-              ),
+              style: const TextStyle(color: muted, fontSize: 12),
             ),
           ),
           Expanded(
@@ -394,8 +382,7 @@ class _MyRentalsPageState extends State<MyRentalsPage> {
                   padding: const EdgeInsets.symmetric(horizontal: 16),
                   scrollDirection: Axis.horizontal,
                   itemCount: logic.filters.length,
-                  separatorBuilder: (_, __) =>
-                  const SizedBox(width: 7),
+                  separatorBuilder: (_, __) => const SizedBox(width: 7),
                   itemBuilder: (context, index) {
                     final filter = logic.filters[index];
                     final selected = logic.selectedFilter == filter;
@@ -409,10 +396,14 @@ class _MyRentalsPageState extends State<MyRentalsPage> {
                           vertical: 8,
                         ),
                         decoration: BoxDecoration(
-                          color: selected ? AppColors.darkBurgundy : Colors.white,
+                          color: selected
+                              ? AppColors.darkBurgundy
+                              : Colors.white,
                           borderRadius: BorderRadius.circular(20),
                           border: Border.all(
-                            color: selected ? AppColors.darkBurgundy : AppColors.gold,
+                            color: selected
+                                ? AppColors.darkBurgundy
+                                : AppColors.gold,
                           ),
                         ),
                         child: Row(
@@ -421,7 +412,9 @@ class _MyRentalsPageState extends State<MyRentalsPage> {
                               filter,
                               style: TextStyle(
                                 fontSize: 10,
-                                color: selected ? Colors.white : AppColors.darkBurgundy,
+                                color: selected
+                                    ? Colors.white
+                                    : AppColors.darkBurgundy,
                                 fontWeight: FontWeight.w600,
                               ),
                             ),
@@ -543,10 +536,7 @@ class _MyRentalsPageState extends State<MyRentalsPage> {
                 ),
               ),
               Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 9,
-                  vertical: 4,
-                ),
+                padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
                 decoration: BoxDecoration(
                   color: const Color(0xFFF1ECE9),
                   borderRadius: BorderRadius.circular(15),
@@ -598,12 +588,12 @@ class _MyRentalsPageState extends State<MyRentalsPage> {
                 borderRadius: BorderRadius.circular(11),
                 child: imageUrl.isNotEmpty
                     ? Image.network(
-                  imageUrl,
-                  width: 91,
-                  height: 112,
-                  fit: BoxFit.cover,
-                  errorBuilder: (_, __, ___) => _imagePlaceholder(),
-                )
+                        imageUrl,
+                        width: 91,
+                        height: 112,
+                        fit: BoxFit.cover,
+                        errorBuilder: (_, __, ___) => _imagePlaceholder(),
+                      )
                     : _imagePlaceholder(),
               ),
               const SizedBox(width: 11),
@@ -635,20 +625,14 @@ class _MyRentalsPageState extends State<MyRentalsPage> {
 
                     Text(
                       'Size: ${rental['selected_size'] ?? '—'}',
-                      style: const TextStyle(
-                        fontSize: 10,
-                        color: muted,
-                      ),
+                      style: const TextStyle(fontSize: 10, color: muted),
                     ),
 
                     const SizedBox(height: 5),
 
                     Text(
                       '${rental['rental_days'] ?? 0} days rental',
-                      style: const TextStyle(
-                        fontSize: 10,
-                        color: muted,
-                      ),
+                      style: const TextStyle(fontSize: 10, color: muted),
                     ),
 
                     const SizedBox(height: 7),
@@ -666,10 +650,7 @@ class _MyRentalsPageState extends State<MyRentalsPage> {
 
                     const Text(
                       'Rental amount',
-                      style: TextStyle(
-                        fontSize: 9,
-                        color: muted,
-                      ),
+                      style: TextStyle(fontSize: 9, color: muted),
                     ),
                   ],
                 ),
@@ -690,10 +671,7 @@ class _MyRentalsPageState extends State<MyRentalsPage> {
               Expanded(
                 child: Text(
                   '${logic.dateLabel(rental['rental_start_date'])} – ${logic.dateLabel(rental['rental_return_date'])}',
-                  style: const TextStyle(
-                    fontSize: 10,
-                    color: muted,
-                  ),
+                  style: const TextStyle(fontSize: 10, color: muted),
                 ),
               ),
               Text(
@@ -723,10 +701,7 @@ class _MyRentalsPageState extends State<MyRentalsPage> {
               ),
               child: const Text(
                 'View Rental Details',
-                style: TextStyle(
-                  fontSize: 11,
-                  fontWeight: FontWeight.w600,
-                ),
+                style: TextStyle(fontSize: 11, fontWeight: FontWeight.w600),
               ),
             ),
           ),
@@ -738,21 +713,15 @@ class _MyRentalsPageState extends State<MyRentalsPage> {
               width: double.infinity,
               height: 36,
               child: OutlinedButton.icon(
-                onPressed: logic.cancellingRentalIds.contains(
-                  rental['id']?.toString(),
-                )
+                onPressed:
+                    logic.cancellingRentalIds.contains(rental['id']?.toString())
                     ? null
                     : () => _showCancelDialog(rental),
 
-                icon: const Icon(
-                  Icons.close_rounded,
-                  size: 16,
-                ),
+                icon: const Icon(Icons.close_rounded, size: 16),
 
                 label: Text(
-                  logic.cancellingRentalIds.contains(
-                    rental['id']?.toString(),
-                  )
+                  logic.cancellingRentalIds.contains(rental['id']?.toString())
                       ? 'Cancelling...'
                       : 'Cancel Rental',
                   style: const TextStyle(
@@ -763,9 +732,7 @@ class _MyRentalsPageState extends State<MyRentalsPage> {
 
                 style: OutlinedButton.styleFrom(
                   foregroundColor: const Color(0xFFB3262D),
-                  side: const BorderSide(
-                    color: Color(0xFFB3262D),
-                  ),
+                  side: const BorderSide(color: Color(0xFFB3262D)),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(9),
                   ),
@@ -773,18 +740,15 @@ class _MyRentalsPageState extends State<MyRentalsPage> {
               ),
             ),
           ],
-
         ],
       ),
     );
   }
 
-
   Future<void> _showCancelDialog(Map<String, dynamic> rental) async {
     final rentalId = rental['id']?.toString() ?? '';
 
-    if (rentalId.isEmpty ||
-        logic.statusOf(rental) != 'pending') {
+    if (rentalId.isEmpty || logic.statusOf(rental) != 'pending') {
       return;
     }
 
@@ -811,16 +775,13 @@ class _MyRentalsPageState extends State<MyRentalsPage> {
             children: [
               const Text(
                 'Are you sure you want to cancel this rental request? '
-                    'This action cannot be undone.',
+                'This action cannot be undone.',
                 style: TextStyle(fontSize: 13),
               ),
               const SizedBox(height: 16),
               const Text(
                 'Cancellation reason',
-                style: TextStyle(
-                  fontWeight: FontWeight.w600,
-                  fontSize: 12,
-                ),
+                style: TextStyle(fontWeight: FontWeight.w600, fontSize: 12),
               ),
               const SizedBox(height: 8),
               TextField(
@@ -836,9 +797,7 @@ class _MyRentalsPageState extends State<MyRentalsPage> {
                   ),
                   focusedBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(10),
-                    borderSide: const BorderSide(
-                      color: Color(0xFF6B1E2E),
-                    ),
+                    borderSide: const BorderSide(color: Color(0xFF6B1E2E)),
                   ),
                 ),
               ),
@@ -846,8 +805,7 @@ class _MyRentalsPageState extends State<MyRentalsPage> {
           ),
           actions: [
             TextButton(
-              onPressed: () =>
-                  Navigator.pop(dialogContext),
+              onPressed: () => Navigator.pop(dialogContext),
               child: const Text(
                 'Keep Rental',
                 style: TextStyle(color: Colors.grey),
@@ -860,21 +818,15 @@ class _MyRentalsPageState extends State<MyRentalsPage> {
               ),
               onPressed: () {
                 if (controller.text.trim().isEmpty) {
-                  ScaffoldMessenger.of(dialogContext)
-                      .showSnackBar(
+                  ScaffoldMessenger.of(dialogContext).showSnackBar(
                     const SnackBar(
-                      content: Text(
-                        'Please enter a cancellation reason.',
-                      ),
+                      content: Text('Please enter a cancellation reason.'),
                     ),
                   );
                   return;
                 }
 
-                Navigator.pop(
-                  dialogContext,
-                  controller.text.trim(),
-                );
+                Navigator.pop(dialogContext, controller.text.trim());
               },
               child: const Text('Confirm Cancel'),
             ),
@@ -891,10 +843,7 @@ class _MyRentalsPageState extends State<MyRentalsPage> {
     if (!mounted) return;
 
     try {
-      await logic.cancelRental(
-        rentalId: rentalId,
-        reason: reason,
-      );
+      await logic.cancelRental(rentalId: rentalId, reason: reason);
 
       if (!mounted) return;
 
@@ -909,22 +858,16 @@ class _MyRentalsPageState extends State<MyRentalsPage> {
 
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text(
-            e.toString().replaceFirst('Exception: ', ''),
-          ),
+          content: Text(e.toString().replaceFirst('Exception: ', '')),
           backgroundColor: Colors.red,
         ),
       );
     }
   }
 
-
   Widget _statusBadge(String status) {
     return Container(
-      padding: const EdgeInsets.symmetric(
-        horizontal: 8,
-        vertical: 5,
-      ),
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 5),
       decoration: BoxDecoration(
         color: statusBackground(status),
         borderRadius: BorderRadius.circular(20),
@@ -981,10 +924,7 @@ class _MyRentalsPageState extends State<MyRentalsPage> {
             Text(
               subtitle,
               textAlign: TextAlign.center,
-              style: const TextStyle(
-                color: muted,
-                fontSize: 11,
-              ),
+              style: const TextStyle(color: muted, fontSize: 11),
             ),
             const SizedBox(height: 18),
             ElevatedButton(

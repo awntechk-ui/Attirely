@@ -15,8 +15,7 @@ class VendorBookingLogic extends ChangeNotifier {
     notifyListeners();
 
     try {
-      final response =
-      await RentalsApiRoutes.getOwnerRentalRequests();
+      final response = await RentalsApiRoutes.getOwnerRentalRequests();
 
       bookings = response
           .whereType<Map>()
@@ -40,9 +39,7 @@ class VendorBookingLogic extends ChangeNotifier {
       case 'accepted':
       case 'handed_over':
       case 'rejected':
-        return bookings
-            .where((b) => b['status'] == category)
-            .toList();
+        return bookings.where((b) => b['status'] == category).toList();
 
       case 'customer_cancelled':
         return bookings.where((b) {
@@ -65,15 +62,9 @@ class VendorBookingLogic extends ChangeNotifier {
   // ACCEPT BOOKING
   // --------------------------------------------------
 
-  Future<bool> acceptBooking(
-      String rentalId,
-      String rentMethod,
-      ) async {
+  Future<bool> acceptBooking(String rentalId, String rentMethod) async {
     return _performAction(
-          () => RentalsApiRoutes.acceptRental(
-        rentalId,
-        rentMethod,
-      ),
+      () => RentalsApiRoutes.acceptRental(rentalId, rentMethod),
     );
   }
 
@@ -81,26 +72,16 @@ class VendorBookingLogic extends ChangeNotifier {
   // REJECT BOOKING
   // --------------------------------------------------
 
-  Future<bool> rejectBooking(
-      String id,
-      String reason,
-      ) async {
-    return _performAction(
-          () => RentalsApiRoutes.rejectRental(id, reason),
-    );
+  Future<bool> rejectBooking(String id, String reason) async {
+    return _performAction(() => RentalsApiRoutes.rejectRental(id, reason));
   }
 
   // --------------------------------------------------
   // CANCEL BOOKING
   // --------------------------------------------------
 
-  Future<bool> cancelBooking(
-      String id,
-      String reason,
-      ) async {
-    return _performAction(
-          () => RentalsApiRoutes.cancelOwnerRental(id, reason),
-    );
+  Future<bool> cancelBooking(String id, String reason) async {
+    return _performAction(() => RentalsApiRoutes.cancelOwnerRental(id, reason));
   }
 
   // --------------------------------------------------
@@ -108,9 +89,7 @@ class VendorBookingLogic extends ChangeNotifier {
   // --------------------------------------------------
 
   Future<bool> handoverBooking(String id) async {
-    return _performAction(
-          () => RentalsApiRoutes.handoverRental(id),
-    );
+    return _performAction(() => RentalsApiRoutes.handoverRental(id));
   }
 
   // --------------------------------------------------
@@ -118,9 +97,7 @@ class VendorBookingLogic extends ChangeNotifier {
   // --------------------------------------------------
 
   Future<bool> completeBooking(String id) async {
-    return _performAction(
-          () => RentalsApiRoutes.completeRental(id),
-    );
+    return _performAction(() => RentalsApiRoutes.completeRental(id));
   }
 
   // --------------------------------------------------
@@ -128,8 +105,8 @@ class VendorBookingLogic extends ChangeNotifier {
   // --------------------------------------------------
 
   Future<bool> _performAction(
-      Future<Map<String, dynamic>> Function() action,
-      ) async {
+    Future<Map<String, dynamic>> Function() action,
+  ) async {
     isActionLoading = true;
     errorMessage = null;
     notifyListeners();

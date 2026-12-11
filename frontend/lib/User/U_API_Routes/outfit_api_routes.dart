@@ -90,9 +90,7 @@ class OutfitApiRoutes {
       final mimeType = lookupMimeType(image.path);
 
       if (mimeType == null) {
-        throw Exception(
-          'Could not determine image type: ${image.path}',
-        );
+        throw Exception('Could not determine image type: ${image.path}');
       }
 
       final parts = mimeType.split('/');
@@ -116,9 +114,7 @@ class OutfitApiRoutes {
     }
 
     throw Exception(
-      data['detail'] ??
-          data['message'] ??
-          'Failed to publish outfit.',
+      data['detail'] ?? data['message'] ?? 'Failed to publish outfit.',
     );
   }
 
@@ -189,9 +185,7 @@ class OutfitApiRoutes {
     }
 
     throw Exception(
-      (data['detail'] ??
-          data['message'] ??
-          'Failed to load outfit details.')
+      (data['detail'] ?? data['message'] ?? 'Failed to load outfit details.')
           .toString(),
     );
   }
@@ -214,9 +208,7 @@ class OutfitApiRoutes {
         'Accept': 'application/json',
         'Content-Type': 'application/json',
       },
-      body: jsonEncode({
-        'is_available': isAvailable,
-      }),
+      body: jsonEncode({'is_available': isAvailable}),
     );
 
     final data = _decodeResponse(response.body);
@@ -226,9 +218,7 @@ class OutfitApiRoutes {
     }
 
     throw Exception(
-      (data['detail'] ??
-          data['message'] ??
-          'Failed to update availability.')
+      (data['detail'] ?? data['message'] ?? 'Failed to update availability.')
           .toString(),
     );
   }
@@ -361,9 +351,7 @@ class OutfitApiRoutes {
     }
 
     throw Exception(
-      (data['detail'] ??
-          data['message'] ??
-          'Failed to update outfit.')
+      (data['detail'] ?? data['message'] ?? 'Failed to update outfit.')
           .toString(),
     );
   }
@@ -379,7 +367,7 @@ class OutfitApiRoutes {
     final response = await http.delete(
       Uri.parse(
         '${AppConfig.baseUrl}/vendor/outfits/'
-            '${Uri.encodeComponent(outfitId)}',
+        '${Uri.encodeComponent(outfitId)}',
       ),
       headers: {
         'Authorization': 'Bearer $accessToken',
@@ -394,9 +382,7 @@ class OutfitApiRoutes {
     }
 
     throw Exception(
-      (data['detail'] ??
-          data['message'] ??
-          'Failed to delete outfit.')
+      (data['detail'] ?? data['message'] ?? 'Failed to delete outfit.')
           .toString(),
     );
   }

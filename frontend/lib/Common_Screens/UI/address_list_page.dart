@@ -1,24 +1,20 @@
-
 import 'package:flutter/material.dart';
 
 import '../../User/U_Ui_Logic/trial_address_logic.dart';
 import '../../app_colors.dart';
+import '../../core/app_dimensions.dart';
 import 'add_address_page.dart';
 
 class AddressListPage extends StatefulWidget {
   final bool selectionMode;
 
-  const AddressListPage({
-    super.key,
-    this.selectionMode = false,
-  });
+  const AddressListPage({super.key, this.selectionMode = false});
 
   @override
   State<AddressListPage> createState() => _AddressListPageState();
 }
 
 class _AddressListPageState extends State<AddressListPage> {
-
   final logic = TrialAddressLogic.instance;
 
   @override
@@ -31,13 +27,10 @@ class _AddressListPageState extends State<AddressListPage> {
   void _refresh() {
     if (mounted) setState(() {});
   }
+
   void _selectAddress(Map<String, dynamic> address) {
     logic.selectAddress(address);
-
-    Navigator.pop(
-      context,
-      address,
-    );
+    Navigator.pop(context, address);
   }
 
   @override
@@ -46,12 +39,14 @@ class _AddressListPageState extends State<AddressListPage> {
     super.dispose();
   }
 
+  // =========================================================
+  // ADD ADDRESS
+  // =========================================================
+
   Future<void> _openAddAddress() async {
     final result = await Navigator.push(
       context,
-      MaterialPageRoute(
-        builder: (_) => const AddAddressPage(),
-      ),
+      MaterialPageRoute(builder: (_) => const AddAddressPage()),
     );
 
     if (result != null && mounted) {
@@ -59,20 +54,24 @@ class _AddressListPageState extends State<AddressListPage> {
     }
   }
 
-  Future<void> _openEditAddress(
-      Map<String, dynamic> address,
-      ) async {
+  // =========================================================
+  // EDIT ADDRESS
+  // =========================================================
+
+  Future<void> _openEditAddress(Map<String, dynamic> address) async {
     final result = await Navigator.push(
       context,
-      MaterialPageRoute(
-        builder: (_) => AddAddressPage(address: address),
-      ),
+      MaterialPageRoute(builder: (_) => AddAddressPage(address: address)),
     );
 
     if (result != null && mounted) {
       await logic.loadAddresses(refresh: true);
     }
   }
+
+  // =========================================================
+  // SET DEFAULT ADDRESS
+  // =========================================================
 
   Future<void> _setDefault(String id) async {
     try {
@@ -80,19 +79,19 @@ class _AddressListPageState extends State<AddressListPage> {
 
       if (!mounted) return;
 
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Default address updated.'),
-        ),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(const SnackBar(content: Text('Default address updated.')));
     } catch (e) {
       _showError(e);
     }
   }
 
-  Future<void> _deleteAddress(
-      Map<String, dynamic> address,
-      ) async {
+  // =========================================================
+  // DELETE ADDRESS
+  // =========================================================
+
+  Future<void> _deleteAddress(Map<String, dynamic> address) async {
     final id = address['id']?.toString();
 
     if (id == null || id.isEmpty) return;
@@ -101,9 +100,7 @@ class _AddressListPageState extends State<AddressListPage> {
       context: context,
       builder: (context) => AlertDialog(
         title: const Text('Delete Address?'),
-        content: const Text(
-          'Are you sure you want to delete this address?',
-        ),
+        content: const Text('Are you sure you want to delete this address?'),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
@@ -111,10 +108,7 @@ class _AddressListPageState extends State<AddressListPage> {
           ),
           TextButton(
             onPressed: () => Navigator.pop(context, true),
-            child: const Text(
-              'Delete',
-              style: TextStyle(color: Colors.red),
-            ),
+            child: const Text('Delete', style: TextStyle(color: Colors.red)),
           ),
         ],
       ),
@@ -128,26 +122,28 @@ class _AddressListPageState extends State<AddressListPage> {
       if (!mounted) return;
 
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Address deleted successfully.'),
-        ),
+        const SnackBar(content: Text('Address deleted successfully.')),
       );
     } catch (e) {
       _showError(e);
     }
   }
 
+  // =========================================================
+  // ERROR MESSAGE
+  // =========================================================
+
   void _showError(Object error) {
     if (!mounted) return;
 
     ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text(
-          error.toString().replaceFirst('Exception: ', ''),
-        ),
-      ),
+      SnackBar(content: Text(error.toString().replaceFirst('Exception: ', ''))),
     );
   }
+
+  // =========================================================
+  // ADDRESS TEXT
+  // =========================================================
 
   String _addressText(Map<String, dynamic> address) {
     final parts = [
@@ -160,10 +156,13 @@ class _AddressListPageState extends State<AddressListPage> {
     ];
 
     return parts
-        .where((part) =>
-    part != null && part.toString().trim().isNotEmpty)
+        .where((part) => part != null && part.toString().trim().isNotEmpty)
         .join(', ');
   }
+
+  // =========================================================
+  // ADDRESS CARD
+  // =========================================================
 
   Widget _buildAddressCard(Map<String, dynamic> address) {
     final id = address['id']?.toString() ?? '';
@@ -171,11 +170,11 @@ class _AddressListPageState extends State<AddressListPage> {
     final type = address['address_type']?.toString() ?? 'Home';
 
     return Container(
-      margin: const EdgeInsets.only(bottom: 14),
-      padding: const EdgeInsets.all(16),
+      margin: EdgeInsets.only(bottom: AppDimensions.h(14)),
+      padding: EdgeInsets.all(AppDimensions.w(16)),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(AppDimensions.r(14)),
         border: Border.all(
           color: isDefault ? AppColors.darkBurgundy : Colors.grey.shade300,
           width: isDefault ? 1.5 : 1,
@@ -189,12 +188,19 @@ class _AddressListPageState extends State<AddressListPage> {
               if (widget.selectionMode)
                 TextButton.icon(
                   onPressed: () => _selectAddress(address),
-                  icon: const Icon(Icons.check_circle_outline),
-                  label: const Text('Select'),
+                  icon: Icon(
+                    Icons.check_circle_outline,
+                    size: AppDimensions.r(19),
+                  ),
+                  label: Text(
+                    'Select',
+                    style: TextStyle(fontSize: AppDimensions.r(13)),
+                  ),
                   style: TextButton.styleFrom(
                     foregroundColor: AppColors.darkBurgundy,
                   ),
                 ),
+
               Icon(
                 type == 'Work'
                     ? Icons.work_outline
@@ -202,31 +208,36 @@ class _AddressListPageState extends State<AddressListPage> {
                     ? Icons.home_outlined
                     : Icons.location_on_outlined,
                 color: AppColors.darkBurgundy,
+                size: AppDimensions.r(22),
               ),
-              const SizedBox(width: 9),
+
+              SizedBox(width: AppDimensions.w(9)),
+
               Text(
                 type,
-                style: const TextStyle(
+                style: TextStyle(
                   fontWeight: FontWeight.bold,
-                  fontSize: 16,
+                  fontSize: AppDimensions.r(16),
                 ),
               ),
+
               const Spacer(),
+
               if (isDefault)
                 Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 9,
-                    vertical: 5,
+                  padding: EdgeInsets.symmetric(
+                    horizontal: AppDimensions.w(9),
+                    vertical: AppDimensions.h(5),
                   ),
                   decoration: BoxDecoration(
                     color: const Color(0xFFF8EDF1),
-                    borderRadius: BorderRadius.circular(20),
+                    borderRadius: BorderRadius.circular(AppDimensions.r(20)),
                   ),
-                  child: const Text(
+                  child: Text(
                     'DEFAULT',
                     style: TextStyle(
                       color: AppColors.darkBurgundy,
-                      fontSize: 10,
+                      fontSize: AppDimensions.r(10),
                       fontWeight: FontWeight.bold,
                     ),
                   ),
@@ -234,78 +245,85 @@ class _AddressListPageState extends State<AddressListPage> {
             ],
           ),
 
-          const SizedBox(height: 12),
+          SizedBox(height: AppDimensions.h(12)),
 
           Text(
             address['full_name']?.toString() ?? '',
-            style: const TextStyle(
+            style: TextStyle(
               fontWeight: FontWeight.w600,
-              fontSize: 15,
+              fontSize: AppDimensions.r(15),
             ),
           ),
 
-          const SizedBox(height: 5),
+          SizedBox(height: AppDimensions.h(5)),
 
           Text(
             address['mobile']?.toString() ?? '',
-            style: TextStyle(color: Colors.grey.shade700),
+            style: TextStyle(
+              color: Colors.grey.shade700,
+              fontSize: AppDimensions.r(13),
+            ),
           ),
 
-          const SizedBox(height: 8),
+          SizedBox(height: AppDimensions.h(8)),
 
           Text(
             _addressText(address),
             style: TextStyle(
               color: Colors.grey.shade800,
+              fontSize: AppDimensions.r(13),
               height: 1.5,
             ),
           ),
 
-          if (address['latitude'] != null &&
-              address['longitude'] != null) ...[
-            const SizedBox(height: 7),
-            const Row(
+          if (address['latitude'] != null && address['longitude'] != null) ...[
+            SizedBox(height: AppDimensions.h(7)),
+            Row(
               children: [
                 Icon(
                   Icons.location_pin,
                   color: Colors.green,
-                  size: 16,
+                  size: AppDimensions.r(16),
                 ),
-                SizedBox(width: 5),
+                SizedBox(width: AppDimensions.w(5)),
                 Text(
                   'Map location saved',
                   style: TextStyle(
                     color: Colors.green,
-                    fontSize: 12,
+                    fontSize: AppDimensions.r(12),
                   ),
                 ),
               ],
             ),
           ],
 
-          const Divider(height: 25),
+          Divider(height: AppDimensions.h(25)),
 
           Wrap(
             alignment: WrapAlignment.spaceBetween,
             crossAxisAlignment: WrapCrossAlignment.center,
-            spacing: 8,
-            runSpacing: 8,
+            spacing: AppDimensions.w(8),
+            runSpacing: AppDimensions.h(8),
             children: [
               if (!isDefault)
                 TextButton(
-                  onPressed: id.isEmpty
-                      ? null
-                      : () => _setDefault(id),
-                  child: const Text(
+                  onPressed: id.isEmpty ? null : () => _setDefault(id),
+                  child: Text(
                     'Set as Default',
-                    style: TextStyle(color: AppColors.darkBurgundy),
+                    style: TextStyle(
+                      color: AppColors.darkBurgundy,
+                      fontSize: AppDimensions.r(12),
+                    ),
                   ),
                 ),
 
               TextButton.icon(
                 onPressed: () => _openEditAddress(address),
-                icon: const Icon(Icons.edit_outlined, size: 17),
-                label: const Text('Edit'),
+                icon: Icon(Icons.edit_outlined, size: AppDimensions.r(17)),
+                label: Text(
+                  'Edit',
+                  style: TextStyle(fontSize: AppDimensions.r(12)),
+                ),
                 style: TextButton.styleFrom(
                   foregroundColor: AppColors.darkBurgundy,
                 ),
@@ -313,11 +331,12 @@ class _AddressListPageState extends State<AddressListPage> {
 
               TextButton.icon(
                 onPressed: () => _deleteAddress(address),
-                icon: const Icon(Icons.delete_outline, size: 17),
-                label: const Text('Delete'),
-                style: TextButton.styleFrom(
-                  foregroundColor: Colors.red,
+                icon: Icon(Icons.delete_outline, size: AppDimensions.r(17)),
+                label: Text(
+                  'Delete',
+                  style: TextStyle(fontSize: AppDimensions.r(12)),
                 ),
+                style: TextButton.styleFrom(foregroundColor: Colors.red),
               ),
             ],
           ),
@@ -326,14 +345,123 @@ class _AddressListPageState extends State<AddressListPage> {
     );
   }
 
+  // =========================================================
+  // EMPTY ADDRESS STATE
+  // =========================================================
+
+  Widget _buildEmptyState() {
+    return ListView(
+      physics: const AlwaysScrollableScrollPhysics(),
+      children: [
+        SizedBox(height: AppDimensions.h(110)),
+        Icon(
+          Icons.location_off_outlined,
+          size: AppDimensions.r(65),
+          color: Colors.grey,
+        ),
+        SizedBox(height: AppDimensions.h(16)),
+        Center(
+          child: Text(
+            'No saved addresses yet.',
+            style: TextStyle(
+              fontSize: AppDimensions.r(16),
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+        ),
+        SizedBox(height: AppDimensions.h(8)),
+        Center(
+          child: Text(
+            'Add an address to get started.',
+            style: TextStyle(color: Colors.grey, fontSize: AppDimensions.r(13)),
+          ),
+        ),
+      ],
+    );
+  }
+
+  // =========================================================
+  // LOADING ERROR STATE
+  // =========================================================
+
+  Widget _buildErrorState() {
+    return Center(
+      child: Padding(
+        padding: EdgeInsets.all(AppDimensions.w(24)),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(
+              Icons.error_outline,
+              color: AppColors.darkBurgundy,
+              size: AppDimensions.r(45),
+            ),
+            SizedBox(height: AppDimensions.h(12)),
+            Text(
+              logic.errorMessage!,
+              textAlign: TextAlign.center,
+              style: TextStyle(fontSize: AppDimensions.r(13)),
+            ),
+            SizedBox(height: AppDimensions.h(12)),
+            ElevatedButton(
+              onPressed: () => logic.loadAddresses(refresh: true),
+              child: const Text('Retry'),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  // =========================================================
+  // ADDRESS LIST
+  // =========================================================
+
+  Widget _buildAddressList() {
+    return RefreshIndicator(
+      color: AppColors.darkBurgundy,
+      onRefresh: () => logic.loadAddresses(refresh: true),
+      child: logic.addresses.isEmpty
+          ? _buildEmptyState()
+          : ListView(
+              physics: const AlwaysScrollableScrollPhysics(),
+              padding: EdgeInsets.fromLTRB(
+                AppDimensions.pagePadding(context),
+                AppDimensions.h(18),
+                AppDimensions.pagePadding(context),
+                AppDimensions.h(100),
+              ),
+              children: [
+                Text(
+                  '${logic.addresses.length} Saved Address${logic.addresses.length == 1 ? '' : 'es'}',
+                  style: TextStyle(
+                    fontWeight: FontWeight.bold,
+                    fontSize: AppDimensions.r(16),
+                  ),
+                ),
+                SizedBox(height: AppDimensions.h(16)),
+                ...logic.addresses.map(_buildAddressCard),
+              ],
+            ),
+    );
+  }
+
+  // =========================================================
+  // BUILD
+  // =========================================================
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: const Color(0xFFFAF8F8),
+
       appBar: AppBar(
-        title: const Text(
+        title: Text(
           'My Addresses',
-          style: TextStyle(fontWeight: FontWeight.bold),
+          style: TextStyle(
+            fontWeight: FontWeight.bold,
+            fontSize: AppDimensions.r(18),
+          ),
         ),
         backgroundColor: Colors.white,
         foregroundColor: AppColors.darkBurgundy,
@@ -344,98 +472,30 @@ class _AddressListPageState extends State<AddressListPage> {
         onPressed: _openAddAddress,
         backgroundColor: AppColors.darkBurgundy,
         foregroundColor: Colors.white,
-        icon: const Icon(Icons.add_location_alt_outlined),
-        label: const Text('Add Address'),
+        icon: Icon(Icons.add_location_alt_outlined, size: AppDimensions.r(22)),
+        label: Text(
+          'Add Address',
+          style: TextStyle(
+            fontSize: AppDimensions.r(14),
+            fontWeight: FontWeight.w600,
+          ),
+        ),
       ),
 
-      body: logic.isLoading && logic.addresses.isEmpty
-          ? const Center(
-        child: CircularProgressIndicator(
-          color: AppColors.darkBurgundy,
-        ),
-      )
-          : logic.errorMessage != null && logic.addresses.isEmpty
-          ? Center(
-        child: Padding(
-          padding: const EdgeInsets.all(24),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              const Icon(
-                Icons.error_outline,
-                color: AppColors.darkBurgundy,
-                size: 45,
-              ),
-              const SizedBox(height: 12),
-              Text(
-                logic.errorMessage!,
-                textAlign: TextAlign.center,
-              ),
-              const SizedBox(height: 12),
-              ElevatedButton(
-                onPressed: () =>
-                    logic.loadAddresses(refresh: true),
-                child: const Text('Retry'),
-              ),
-            ],
+      body: Center(
+        child: ConstrainedBox(
+          constraints: BoxConstraints(
+            maxWidth: AppDimensions.contentMaxWidth(context),
           ),
-        ),
-      )
-          : RefreshIndicator(
-        color: AppColors.darkBurgundy,
-        onRefresh: () =>
-            logic.loadAddresses(refresh: true),
-        child: logic.addresses.isEmpty
-            ? ListView(
-          physics:
-          const AlwaysScrollableScrollPhysics(),
-          children: const [
-            SizedBox(height: 110),
-            Icon(
-              Icons.location_off_outlined,
-              size: 65,
-              color: Colors.grey,
-            ),
-            SizedBox(height: 16),
-            Center(
-              child: Text(
-                'No saved addresses yet.',
-                style: TextStyle(
-                  fontSize: 16,
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
-            ),
-            SizedBox(height: 8),
-            Center(
-              child: Text(
-                'Add an address to get started.',
-                style: TextStyle(
-                  color: Colors.grey,
-                ),
-              ),
-            ),
-          ],
-        )
-            : ListView(
-          physics:
-          const AlwaysScrollableScrollPhysics(),
-          padding: const EdgeInsets.fromLTRB(
-            16, 18, 16, 100,
-          ),
-          children: [
-            Text(
-              '${logic.addresses.length} Saved Address${logic.addresses.length == 1 ? '' : 'es'}',
-              style: const TextStyle(
-                fontWeight: FontWeight.bold,
-                fontSize: 16,
-              ),
-            ),
-            const SizedBox(height: 16),
-            ...logic.addresses.map(
-              _buildAddressCard,
-            ),
-          ],
+          child: logic.isLoading && logic.addresses.isEmpty
+              ? const Center(
+                  child: CircularProgressIndicator(
+                    color: AppColors.darkBurgundy,
+                  ),
+                )
+              : logic.errorMessage != null && logic.addresses.isEmpty
+              ? _buildErrorState()
+              : _buildAddressList(),
         ),
       ),
     );

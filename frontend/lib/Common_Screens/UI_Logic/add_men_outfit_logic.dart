@@ -44,35 +44,133 @@ class AddMenOutfitLogic extends ChangeNotifier {
   final Set<String> selectedSizes = {};
 
   final categories = const [
-    'Traditional', 'Ethnic', 'Indo-Western', 'Formal',
-    'Western', 'Casual', 'Party Wear', 'Wedding Wear',
+    'Traditional',
+    'Ethnic',
+    'Indo-Western',
+    'Formal',
+    'Western',
+    'Casual',
+    'Party Wear',
+    'Wedding Wear',
   ];
 
   final Map<String, List<String>> outfitTypes = const {
-    'Traditional': ['Sherwani', 'Kurta Set', 'Nehru Jacket', 'Dhoti Set', 'Pathani Suit'],
+    'Traditional': [
+      'Sherwani',
+      'Kurta Set',
+      'Nehru Jacket',
+      'Dhoti Set',
+      'Pathani Suit',
+    ],
     'Ethnic': ['Kurta', 'Kurta Pyjama', 'Angavastram Set', 'Veshti Set'],
-    'Indo-Western': ['Indo-Western Sherwani', 'Jacket Kurta Set', 'Asymmetric Kurta'],
-    'Formal': ['Two-Piece Suit', 'Three-Piece Suit', 'Blazer', 'Tuxedo', 'Formal Shirt & Trouser'],
+    'Indo-Western': [
+      'Indo-Western Sherwani',
+      'Jacket Kurta Set',
+      'Asymmetric Kurta',
+    ],
+    'Formal': [
+      'Two-Piece Suit',
+      'Three-Piece Suit',
+      'Blazer',
+      'Tuxedo',
+      'Formal Shirt & Trouser',
+    ],
     'Western': ['Shirt', 'T-Shirt', 'Jeans', 'Trousers', 'Jacket'],
-    'Casual': ['Casual Shirt', 'Polo T-Shirt', 'Casual Trousers', 'Shorts', 'Co-ord Set'],
-    'Party Wear': ['Party Shirt', 'Cocktail Suit', 'Statement Blazer', 'Designer Kurta'],
-    'Wedding Wear': ['Groom Sherwani', 'Reception Suit', 'Wedding Achkan', 'Wedding Kurta Set'],
+    'Casual': [
+      'Casual Shirt',
+      'Polo T-Shirt',
+      'Casual Trousers',
+      'Shorts',
+      'Co-ord Set',
+    ],
+    'Party Wear': [
+      'Party Shirt',
+      'Cocktail Suit',
+      'Statement Blazer',
+      'Designer Kurta',
+    ],
+    'Wedding Wear': [
+      'Groom Sherwani',
+      'Reception Suit',
+      'Wedding Achkan',
+      'Wedding Kurta Set',
+    ],
   };
 
   final occasions = const [
-    'Wedding', 'Reception', 'Marriage', 'Engagement', 'Groom Wear',
-    'Sangeet', 'Haldi', 'Mehendi', 'Party', 'Birthday', 'Festival',
-    'Formal Event', 'Office', 'Casual', 'Date Night', 'Other',
+    'Wedding',
+    'Reception',
+    'Marriage',
+    'Engagement',
+    'Groom Wear',
+    'Sangeet',
+    'Haldi',
+    'Mehendi',
+    'Party',
+    'Birthday',
+    'Festival',
+    'Formal Event',
+    'Office',
+    'Casual',
+    'Date Night',
+    'Other',
   ];
 
-  final fits = const ['Slim Fit', 'Regular Fit', 'Relaxed Fit', 'Tailored Fit', 'Oversized'];
-  final patterns = const ['Solid', 'Printed', 'Striped', 'Checked', 'Embroidered', 'Textured', 'Self-Design'];
-  final collars = const ['Mandarin / Chinese', 'Bandhgala', 'Spread', 'Button-Down', 'Notched Lapel', 'Peak Lapel', 'Shawl Lapel', 'Round Neck', 'V-Neck', 'Hooded', 'No Collar'];
-  final sleeves = const ['Sleeveless', 'Half Sleeve', '3/4 Sleeve', 'Full Sleeve', 'Roll-Up Sleeve'];
+  final fits = const [
+    'Slim Fit',
+    'Regular Fit',
+    'Relaxed Fit',
+    'Tailored Fit',
+    'Oversized',
+  ];
+  final patterns = const [
+    'Solid',
+    'Printed',
+    'Striped',
+    'Checked',
+    'Embroidered',
+    'Textured',
+    'Self-Design',
+  ];
+  final collars = const [
+    'Mandarin / Chinese',
+    'Bandhgala',
+    'Spread',
+    'Button-Down',
+    'Notched Lapel',
+    'Peak Lapel',
+    'Shawl Lapel',
+    'Round Neck',
+    'V-Neck',
+    'Hooded',
+    'No Collar',
+  ];
+  final sleeves = const [
+    'Sleeveless',
+    'Half Sleeve',
+    '3/4 Sleeve',
+    'Full Sleeve',
+    'Roll-Up Sleeve',
+  ];
   final materials = const [
-    'Cotton', 'Linen', 'Silk', 'Raw Silk', 'Velvet', 'Wool', 'Wool Blend',
-    'Rayon', 'Viscose', 'Polyester', 'Denim', 'Satin', 'Chanderi', 'Brocade',
-    'Jacquard', 'Georgette', 'Khadi', 'Other',
+    'Cotton',
+    'Linen',
+    'Silk',
+    'Raw Silk',
+    'Velvet',
+    'Wool',
+    'Wool Blend',
+    'Rayon',
+    'Viscose',
+    'Polyester',
+    'Denim',
+    'Satin',
+    'Chanderi',
+    'Brocade',
+    'Jacquard',
+    'Georgette',
+    'Khadi',
+    'Other',
   ];
   final sizes = const ['XS', 'S', 'M', 'L', 'XL', 'XXL', 'XXXL'];
   final colors = const <Map<String, dynamic>>[
@@ -113,7 +211,9 @@ class AddMenOutfitLogic extends ChangeNotifier {
   }
 
   void toggleSize(String value) {
-    selectedSizes.contains(value) ? selectedSizes.remove(value) : selectedSizes.add(value);
+    selectedSizes.contains(value)
+        ? selectedSizes.remove(value)
+        : selectedSizes.add(value);
     notifyListeners();
   }
 
@@ -195,13 +295,10 @@ class AddMenOutfitLogic extends ChangeNotifier {
         mrp: mrpController.text.trim().isEmpty
             ? null
             : double.parse(mrpController.text.trim()),
-        securityDeposit:
-        double.parse(securityDepositController.text.trim()),
+        securityDeposit: double.parse(securityDepositController.text.trim()),
         colorName: selectedColorName ?? '',
         colorHex: '#$colorHex',
-        sizeType: sizeMode == 'Standard sizes'
-            ? 'standard'
-            : 'measurements',
+        sizeType: sizeMode == 'Standard sizes' ? 'standard' : 'measurements',
         sizes: selectedSizes.toList(),
         measurements: measurements,
         material: material,
@@ -218,24 +315,34 @@ class AddMenOutfitLogic extends ChangeNotifier {
 
   String? validate() {
     if (photos.isEmpty) return 'Please add at least one product photo.';
-    if (nameController.text.trim().isEmpty) return 'Please enter the outfit name.';
-    if (descriptionController.text.trim().isEmpty) return 'Please enter a description.';
-    if (category == null || outfitType == null) return 'Please select a category and outfit type.';
+    if (nameController.text.trim().isEmpty)
+      return 'Please enter the outfit name.';
+    if (descriptionController.text.trim().isEmpty)
+      return 'Please enter a description.';
+    if (category == null || outfitType == null)
+      return 'Please select a category and outfit type.';
     if (occasion == null) return 'Please select an occasion.';
     if (material == null) return 'Please select a fabric.';
-    if (sizeMode == 'Standard sizes' && selectedSizes.isEmpty) return 'Please select at least one size.';
+    if (sizeMode == 'Standard sizes' && selectedSizes.isEmpty)
+      return 'Please select at least one size.';
     if (sizeMode == 'Measurements' &&
-        [chestController, waistController, garmentLengthController].any((c) => c.text.trim().isEmpty)) {
+        [
+          chestController,
+          waistController,
+          garmentLengthController,
+        ].any((c) => c.text.trim().isEmpty)) {
       return 'Please enter chest, waist and garment length.';
     }
     final price = double.tryParse(rentalPriceController.text.trim());
     if (price == null || price <= 0) return 'Enter a valid rental price.';
     final deposit = double.tryParse(securityDepositController.text.trim());
-    if (deposit == null || deposit < 0) return 'Enter a valid security deposit.';
+    if (deposit == null || deposit < 0)
+      return 'Enter a valid security deposit.';
     final mrpText = mrpController.text.trim();
     if (mrpText.isNotEmpty) {
       final mrp = double.tryParse(mrpText);
-      if (mrp == null || mrp <= 0 || mrp < price) return 'Enter a valid MRP equal to or above rental price.';
+      if (mrp == null || mrp <= 0 || mrp < price)
+        return 'Enter a valid MRP equal to or above rental price.';
     }
     return null;
   }
@@ -243,10 +350,19 @@ class AddMenOutfitLogic extends ChangeNotifier {
   @override
   void dispose() {
     for (final c in [
-      nameController, descriptionController, brandController,
-      rentalPriceController, mrpController, securityDepositController,
-      chestController, waistController, shoulderController,
-      sleeveLengthController, garmentLengthController, hipController, inseamController,
+      nameController,
+      descriptionController,
+      brandController,
+      rentalPriceController,
+      mrpController,
+      securityDepositController,
+      chestController,
+      waistController,
+      shoulderController,
+      sleeveLengthController,
+      garmentLengthController,
+      hipController,
+      inseamController,
     ]) {
       c.dispose();
     }

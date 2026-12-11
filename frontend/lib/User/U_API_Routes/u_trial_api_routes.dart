@@ -1,4 +1,3 @@
-
 import 'dart:convert';
 
 import 'package:http/http.dart' as http;
@@ -50,10 +49,7 @@ class UserTrialApiRoutes {
 
     final response = await http.get(
       Uri.parse('$_baseUrl/my'),
-      headers: {
-        'Authorization': 'Bearer $token',
-        'Accept': 'application/json',
-      },
+      headers: {'Authorization': 'Bearer $token', 'Accept': 'application/json'},
     );
 
     _checkResponse(response);

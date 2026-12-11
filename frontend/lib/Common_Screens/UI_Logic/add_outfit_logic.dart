@@ -44,7 +44,6 @@ class AddOutfitLogic extends ChangeNotifier {
 
   final Set<String> selectedSizes = {};
 
-
   // =========================================================
   // PHOTOS
   // =========================================================
@@ -61,12 +60,9 @@ class AddOutfitLogic extends ChangeNotifier {
   bool isLoadingOutfit = false;
   String? loadingError;
 
-
-// Only these existing image IDs will be retained
+  // Only these existing image IDs will be retained
   List<String> get keptImageIds {
-    return existingImages
-        .map((image) => image['id'].toString())
-        .toList();
+    return existingImages.map((image) => image['id'].toString()).toList();
   }
 
   int get totalImageCount => existingImages.length + selectedPhotos.length;
@@ -83,13 +79,7 @@ class AddOutfitLogic extends ChangeNotifier {
   // OPTIONS
   // =========================================================
 
-  final List<String> genders = const [
-    'Kids',
-    'Girls',
-    'Boys',
-    'Women',
-    'Men',
-  ];
+  final List<String> genders = const ['Kids', 'Girls', 'Boys', 'Women', 'Men'];
 
   final List<String> categories = const [
     'Traditional',
@@ -145,15 +135,7 @@ class AddOutfitLogic extends ChangeNotifier {
     'Other',
   ];
 
-  final List<String> sizes = const [
-    'XS',
-    'S',
-    'M',
-    'L',
-    'XL',
-    'XXL',
-    'XXXL',
-  ];
+  final List<String> sizes = const ['XS', 'S', 'M', 'L', 'XL', 'XXL', 'XXXL'];
 
   final List<Map<String, dynamic>> colorOptions = const [
     {'name': 'Black', 'color': Colors.black},
@@ -203,8 +185,7 @@ class AddOutfitLogic extends ChangeNotifier {
       descriptionController.text = data['description']?.toString() ?? '';
       brandController.text = data['brand']?.toString() ?? '';
 
-      rentalPriceController.text =
-          data['rental_price']?.toString() ?? '';
+      rentalPriceController.text = data['rental_price']?.toString() ?? '';
 
       mrpController.text = data['mrp']?.toString() ?? '';
 
@@ -227,9 +208,7 @@ class AddOutfitLogic extends ChangeNotifier {
       final hex = selectedColorHex.replaceFirst('#', '');
 
       if (RegExp(r'^[0-9a-fA-F]{6}$').hasMatch(hex)) {
-        selectedColor = Color(
-          int.parse('FF$hex', radix: 16),
-        );
+        selectedColor = Color(int.parse('FF$hex', radix: 16));
       }
 
       // Populate sizes
@@ -240,9 +219,7 @@ class AddOutfitLogic extends ChangeNotifier {
       final rawSizes = data['sizes'];
 
       if (rawSizes is List) {
-        selectedSizes.addAll(
-          rawSizes.map((e) => e.toString()),
-        );
+        selectedSizes.addAll(rawSizes.map((e) => e.toString()));
       }
 
       // Populate measurements
@@ -263,17 +240,15 @@ class AddOutfitLogic extends ChangeNotifier {
 
       if (rawImages is List) {
         existingImages.addAll(
-          rawImages
-              .whereType<Map>()
-              .map((e) => Map<String, dynamic>.from(e)),
+          rawImages.whereType<Map>().map((e) => Map<String, dynamic>.from(e)),
         );
       }
 
       existingImages.sort(
-            (a, b) => ((a['display_order'] ?? 0) as num)
-            .compareTo((b['display_order'] ?? 0) as num),
+        (a, b) => ((a['display_order'] ?? 0) as num).compareTo(
+          (b['display_order'] ?? 0) as num,
+        ),
       );
-
     } catch (e) {
       loadingError = e.toString().replaceFirst('Exception: ', '');
       debugPrint('LOAD OUTFIT FOR EDIT ERROR: $e');
@@ -295,9 +270,7 @@ class AddOutfitLogic extends ChangeNotifier {
 
     final remaining = maxPhotos - totalImageCount;
 
-    final images = await _picker.pickMultiImage(
-      imageQuality: 85,
-    );
+    final images = await _picker.pickMultiImage(imageQuality: 85);
 
     if (images.isEmpty) return;
 
@@ -332,17 +305,14 @@ class AddOutfitLogic extends ChangeNotifier {
   // COLOR
   // =========================================================
 
-  void setColor({
-    required Color color,
-    required String name,
-  }) {
+  void setColor({required Color color, required String name}) {
     selectedColor = color;
     selectedColorName = name;
 
     final rgb = color.value & 0xFFFFFF;
 
     selectedColorHex =
-    '#${rgb.toRadixString(16).padLeft(6, '0').toUpperCase()}';
+        '#${rgb.toRadixString(16).padLeft(6, '0').toUpperCase()}';
 
     notifyListeners();
   }
@@ -411,8 +381,7 @@ class AddOutfitLogic extends ChangeNotifier {
       return 'Please select sleeve type.';
     }
 
-    if (sizeType == 'standard' &&
-        selectedSizes.isEmpty) {
+    if (sizeType == 'standard' && selectedSizes.isEmpty) {
       return 'Please select at least one size.';
     }
 
@@ -425,9 +394,7 @@ class AddOutfitLogic extends ChangeNotifier {
       }
     }
 
-    final rentalPrice = double.tryParse(
-      rentalPriceController.text.trim(),
-    );
+    final rentalPrice = double.tryParse(rentalPriceController.text.trim());
 
     if (rentalPrice == null || rentalPrice <= 0) {
       return 'Please enter a valid rental price.';
@@ -447,9 +414,7 @@ class AddOutfitLogic extends ChangeNotifier {
       }
     }
 
-    final security = double.tryParse(
-      securityDepositController.text.trim(),
-    );
+    final security = double.tryParse(securityDepositController.text.trim());
 
     if (security == null || security < 0) {
       return 'Please enter a valid security deposit.';
@@ -472,9 +437,7 @@ class AddOutfitLogic extends ChangeNotifier {
     final accessToken = SessionManager.getToken();
 
     if (accessToken == null || accessToken.isEmpty) {
-      throw Exception(
-        'Your session has expired. Please login again.',
-      );
+      throw Exception('Your session has expired. Please login again.');
     }
 
     isPublishing = true;
@@ -483,12 +446,12 @@ class AddOutfitLogic extends ChangeNotifier {
     try {
       final measurements = sizeType == 'measurements'
           ? {
-        'bust': bustController.text.trim(),
-        'waist': waistController.text.trim(),
-        'hip': hipController.text.trim(),
-        'shoulder': shoulderController.text.trim(),
-        'length': lengthController.text.trim(),
-      }
+              'bust': bustController.text.trim(),
+              'waist': waistController.text.trim(),
+              'hip': hipController.text.trim(),
+              'shoulder': shoulderController.text.trim(),
+              'length': lengthController.text.trim(),
+            }
           : <String, String>{};
 
       if (outfitId == null) {
@@ -507,15 +470,11 @@ class AddOutfitLogic extends ChangeNotifier {
           mrp: mrpController.text.trim().isEmpty
               ? null
               : double.parse(mrpController.text.trim()),
-          securityDeposit: double.parse(
-            securityDepositController.text.trim(),
-          ),
+          securityDeposit: double.parse(securityDepositController.text.trim()),
           colorName: selectedColorName,
           colorHex: selectedColorHex,
           sizeType: sizeType,
-          sizes: sizeType == 'standard'
-              ? selectedSizes.toList()
-              : <String>[],
+          sizes: sizeType == 'standard' ? selectedSizes.toList() : <String>[],
           measurements: measurements,
           material: materialController.text.trim(),
           sleeve: selectedSleeve!,
@@ -538,15 +497,11 @@ class AddOutfitLogic extends ChangeNotifier {
           mrp: mrpController.text.trim().isEmpty
               ? null
               : double.parse(mrpController.text.trim()),
-          securityDeposit: double.parse(
-            securityDepositController.text.trim(),
-          ),
+          securityDeposit: double.parse(securityDepositController.text.trim()),
           colorName: selectedColorName,
           colorHex: selectedColorHex,
           sizeType: sizeType,
-          sizes: sizeType == 'standard'
-              ? selectedSizes.toList()
-              : <String>[],
+          sizes: sizeType == 'standard' ? selectedSizes.toList() : <String>[],
           measurements: measurements,
           material: materialController.text.trim(),
           sleeve: selectedSleeve!,

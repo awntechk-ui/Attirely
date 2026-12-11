@@ -14,11 +14,9 @@ class OutfitsLogic extends ChangeNotifier {
   List<Map<String, dynamic>> _outfits = [];
   List<Map<String, dynamic>> _accessories = [];
 
-  List<Map<String, dynamic>> get outfits =>
-      List.unmodifiable(_outfits);
+  List<Map<String, dynamic>> get outfits => List.unmodifiable(_outfits);
 
-  List<Map<String, dynamic>> get accessories =>
-      List.unmodifiable(_accessories);
+  List<Map<String, dynamic>> get accessories => List.unmodifiable(_accessories);
 
   // =========================================================
   // LOADING AND ERRORS
@@ -68,14 +66,9 @@ class OutfitsLogic extends ChangeNotifier {
     if (query.isEmpty) return _outfits;
 
     return _outfits.where((item) {
-      return [
-        item['name'],
-        item['category'],
-        item['brand'],
-        item['occasion'],
-      ].where((value) => value != null).any(
-            (value) => value.toString().toLowerCase().contains(query),
-      );
+      return [item['name'], item['category'], item['brand'], item['occasion']]
+          .where((value) => value != null)
+          .any((value) => value.toString().toLowerCase().contains(query));
     }).toList();
   }
 
@@ -86,15 +79,15 @@ class OutfitsLogic extends ChangeNotifier {
 
     return _accessories.where((item) {
       return [
-        item['name'],
-        item['category'],
-        item['accessory_type'],
-        item['brand'],
-        item['collection'],
-        item['material'],
-      ].where((value) => value != null).any(
-            (value) => value.toString().toLowerCase().contains(query),
-      );
+            item['name'],
+            item['category'],
+            item['accessory_type'],
+            item['brand'],
+            item['collection'],
+            item['material'],
+          ]
+          .where((value) => value != null)
+          .any((value) => value.toString().toLowerCase().contains(query));
     }).toList();
   }
 
@@ -104,14 +97,11 @@ class OutfitsLogic extends ChangeNotifier {
 
   int get allCount => _outfits.length;
 
-  int get availableCount =>
-      _outfits.where(_isAvailable).length;
+  int get availableCount => _outfits.where(_isAvailable).length;
 
-  int get unavailableCount =>
-      _outfits.length - availableCount;
+  int get unavailableCount => _outfits.length - availableCount;
 
-  bool _isAvailable(Map<String, dynamic> item) =>
-      item['is_available'] == true;
+  bool _isAvailable(Map<String, dynamic> item) => item['is_available'] == true;
 
   // =========================================================
   // ACCESSORY STATISTICS
@@ -119,8 +109,7 @@ class OutfitsLogic extends ChangeNotifier {
 
   int get accessoryCount => _accessories.length;
 
-  int get availableAccessoryCount =>
-      _accessories.where(_isAvailable).length;
+  int get availableAccessoryCount => _accessories.where(_isAvailable).length;
 
   int get unavailableAccessoryCount =>
       _accessories.length - availableAccessoryCount;
@@ -139,9 +128,7 @@ class OutfitsLogic extends ChangeNotifier {
     try {
       final token = await _getAccessToken();
 
-      _outfits = await OutfitApiRoutes.getMyOutfits(
-        accessToken: token,
-      );
+      _outfits = await OutfitApiRoutes.getMyOutfits(accessToken: token);
     } catch (e) {
       _error = e.toString().replaceFirst('Exception: ', '');
     } finally {
@@ -168,8 +155,7 @@ class OutfitsLogic extends ChangeNotifier {
         accessToken: token,
       );
     } catch (e) {
-      _accessoriesError =
-          e.toString().replaceFirst('Exception: ', '');
+      _accessoriesError = e.toString().replaceFirst('Exception: ', '');
     } finally {
       _isLoadingAccessories = false;
       notifyListeners();
@@ -181,10 +167,7 @@ class OutfitsLogic extends ChangeNotifier {
   // =========================================================
 
   Future<void> loadCollections() async {
-    await Future.wait([
-      loadOutfits(),
-      loadAccessories(),
-    ]);
+    await Future.wait([loadOutfits(), loadAccessories()]);
   }
 
   // =========================================================
@@ -197,9 +180,7 @@ class OutfitsLogic extends ChangeNotifier {
     token ??= await SessionManager.loadToken();
 
     if (token == null || token.isEmpty) {
-      throw Exception(
-        'Your session has expired. Please log in again.',
-      );
+      throw Exception('Your session has expired. Please log in again.');
     }
 
     return token;

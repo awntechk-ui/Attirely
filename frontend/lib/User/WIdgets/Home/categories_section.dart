@@ -1,11 +1,9 @@
-
 import 'package:flutter/material.dart';
 
 import '../../../app_colors.dart';
 
 class CategoriesSection extends StatelessWidget {
   const CategoriesSection({super.key});
-
 
   static const List<Map<String, dynamic>> categories = [
     {'name': 'Ethnic', 'icon': Icons.auto_awesome_rounded},
@@ -53,10 +51,7 @@ class CategoriesSection extends StatelessWidget {
                     SizedBox(height: 5),
                     Text(
                       'Find the look that speaks to you.',
-                      style: TextStyle(
-                        color: Color(0xFF92717A),
-                        fontSize: 12,
-                      ),
+                      style: TextStyle(color: Color(0xFF92717A), fontSize: 12),
                     ),
                   ],
                 ),
@@ -109,10 +104,7 @@ class CategoriesSection extends StatelessWidget {
                   decoration: BoxDecoration(
                     color: const Color(0xFFF2E5E8),
                     borderRadius: BorderRadius.circular(15),
-                    border: Border.all(
-                      color: AppColors.gold,
-                      width: 1,
-                    ),
+                    border: Border.all(color: AppColors.gold, width: 1),
                     boxShadow: [
                       BoxShadow(
                         color: AppColors.darkBurgundy.withOpacity(0.08),
@@ -141,10 +133,7 @@ class CategoriesSection extends StatelessWidget {
                           gradient: LinearGradient(
                             begin: Alignment.topCenter,
                             end: Alignment.bottomCenter,
-                            colors: [
-                              Colors.transparent,
-                              Color(0xDD4D1025),
-                            ],
+                            colors: [Colors.transparent, Color(0xDD4D1025)],
                           ),
                         ),
                       ),

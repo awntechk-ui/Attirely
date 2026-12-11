@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 
 import 'package:attirely/Common_Screens/session_manager.dart';
@@ -14,8 +13,7 @@ class DeleteVendorAccountPage extends StatefulWidget {
       _DeleteVendorAccountPageState();
 }
 
-class _DeleteVendorAccountPageState
-    extends State<DeleteVendorAccountPage> {
+class _DeleteVendorAccountPageState extends State<DeleteVendorAccountPage> {
   static const Color burgundy = Color(0xFF800020);
   static const Color darkBurgundy = Color(0xFF4C1026);
   static const Color gold = Color(0xFFE9D8B0);
@@ -24,13 +22,11 @@ class _DeleteVendorAccountPageState
   static const Color muted = Color(0xFF8C747B);
   static const Color danger = Color(0xFFB3261E);
 
-  final TextEditingController _confirmationController =
-  TextEditingController();
+  final TextEditingController _confirmationController = TextEditingController();
 
   bool _isDeleting = false;
 
-  bool get _canDelete =>
-      _confirmationController.text.trim() == 'DELETE';
+  bool get _canDelete => _confirmationController.text.trim() == 'DELETE';
 
   @override
   void dispose() {
@@ -69,13 +65,9 @@ class _DeleteVendorAccountPageState
           ),
           content: const Text(
             'This action cannot be undone. Your vendor account '
-                'and catalogues will be permanently removed.',
+            'and catalogues will be permanently removed.',
             textAlign: TextAlign.center,
-            style: TextStyle(
-              color: textColor,
-              fontSize: 14,
-              height: 1.5,
-            ),
+            style: TextStyle(color: textColor, fontSize: 14, height: 1.5),
           ),
           actionsAlignment: MainAxisAlignment.center,
           actions: [
@@ -85,10 +77,7 @@ class _DeleteVendorAccountPageState
               },
               child: const Text(
                 'Go Back',
-                style: TextStyle(
-                  color: muted,
-                  fontWeight: FontWeight.w600,
-                ),
+                style: TextStyle(color: muted, fontWeight: FontWeight.w600),
               ),
             ),
             ElevatedButton(
@@ -137,20 +126,16 @@ class _DeleteVendorAccountPageState
       token ??= await SessionManager.loadToken();
 
       if (token == null || token.isEmpty) {
-        throw Exception(
-          'Your session has expired. Please login again.',
-        );
+        throw Exception('Your session has expired. Please login again.');
       }
 
-      final result =
-      await VendorAuthApiRoutes.deleteMyVendorAccount(
+      final result = await VendorAuthApiRoutes.deleteMyVendorAccount(
         accessToken: token,
       );
 
       if (result['success'] != true) {
         throw Exception(
-          result['message'] ??
-              'Account deletion could not be completed.',
+          result['message'] ?? 'Account deletion could not be completed.',
         );
       }
 
@@ -163,7 +148,7 @@ class _DeleteVendorAccountPageState
       Navigator.pushNamedAndRemoveUntil(
         context,
         AppRoutes.login,
-            (route) => false,
+        (route) => false,
       );
     } catch (e) {
       if (!mounted) return;
@@ -172,10 +157,7 @@ class _DeleteVendorAccountPageState
         _isDeleting = false;
       });
 
-      final message = e.toString().replaceFirst(
-        'Exception: ',
-        '',
-      );
+      final message = e.toString().replaceFirst('Exception: ', '');
 
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
@@ -208,11 +190,7 @@ class _DeleteVendorAccountPageState
               color: const Color(0xFFF8EDEF),
               borderRadius: BorderRadius.circular(12),
             ),
-            child: Icon(
-              icon,
-              color: burgundy,
-              size: 20,
-            ),
+            child: Icon(icon, color: burgundy, size: 20),
           ),
           const SizedBox(width: 13),
           Expanded(
@@ -271,12 +249,7 @@ class _DeleteVendorAccountPageState
           children: [
             Positioned.fill(
               child: SingleChildScrollView(
-                padding: const EdgeInsets.fromLTRB(
-                  20,
-                  12,
-                  20,
-                  30,
-                ),
+                padding: const EdgeInsets.fromLTRB(20, 12, 20, 30),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -288,10 +261,7 @@ class _DeleteVendorAccountPageState
                         decoration: BoxDecoration(
                           color: const Color(0xFFF8EDEF),
                           shape: BoxShape.circle,
-                          border: Border.all(
-                            color: gold,
-                            width: 1.5,
-                          ),
+                          border: Border.all(color: gold, width: 1.5),
                         ),
                         child: const Icon(
                           Icons.delete_forever_outlined,
@@ -318,14 +288,10 @@ class _DeleteVendorAccountPageState
 
                     const Text(
                       'We are sorry to see you go. Please review '
-                          'what happens when you permanently delete '
-                          'your vendor account.',
+                      'what happens when you permanently delete '
+                      'your vendor account.',
                       textAlign: TextAlign.center,
-                      style: TextStyle(
-                        color: muted,
-                        fontSize: 13,
-                        height: 1.6,
-                      ),
+                      style: TextStyle(color: muted, fontSize: 13, height: 1.6),
                     ),
 
                     const SizedBox(height: 26),
@@ -336,9 +302,7 @@ class _DeleteVendorAccountPageState
                       decoration: BoxDecoration(
                         color: Colors.white,
                         borderRadius: BorderRadius.circular(20),
-                        border: Border.all(
-                          color: const Color(0xFFEEDFE2),
-                        ),
+                        border: Border.all(color: const Color(0xFFEEDFE2)),
                       ),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -357,28 +321,28 @@ class _DeleteVendorAccountPageState
                             icon: Icons.storefront_outlined,
                             title: 'Vendor profile',
                             description:
-                            'Your vendor account and store information.',
+                                'Your vendor account and store information.',
                           ),
 
                           _warningItem(
                             icon: Icons.checkroom_outlined,
                             title: 'Outfits and accessories',
                             description:
-                            'All your published catalogues and listing details.',
+                                'All your published catalogues and listing details.',
                           ),
 
                           _warningItem(
                             icon: Icons.image_outlined,
                             title: 'Catalogue images',
                             description:
-                            'Images stored in your vendor catalogue.',
+                                'Images stored in your vendor catalogue.',
                           ),
 
                           _warningItem(
                             icon: Icons.receipt_long_outlined,
                             title: 'Trial requests',
                             description:
-                            'Your active and historical live trial requests '
+                                'Your active and historical live trial requests '
                                 'will be removed.',
                           ),
 
@@ -386,7 +350,7 @@ class _DeleteVendorAccountPageState
                             icon: Icons.card_membership_outlined,
                             title: 'Subscription',
                             description:
-                            'Your vendor subscription records will be removed.',
+                                'Your vendor subscription records will be removed.',
                           ),
                         ],
                       ),
@@ -400,9 +364,7 @@ class _DeleteVendorAccountPageState
                       decoration: BoxDecoration(
                         color: const Color(0xFFFFF8EB),
                         borderRadius: BorderRadius.circular(16),
-                        border: Border.all(
-                          color: gold,
-                        ),
+                        border: Border.all(color: gold),
                       ),
                       child: const Row(
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -415,8 +377,7 @@ class _DeleteVendorAccountPageState
                           SizedBox(width: 11),
                           Expanded(
                             child: Column(
-                              crossAxisAlignment:
-                              CrossAxisAlignment.start,
+                              crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Text(
                                   'Payment records are preserved',
@@ -429,8 +390,8 @@ class _DeleteVendorAccountPageState
                                 SizedBox(height: 5),
                                 Text(
                                   'Trial payment and audit details will be '
-                                      'retained in a restricted archive. They '
-                                      'will not be available as live requests.',
+                                  'retained in a restricted archive. They '
+                                  'will not be available as live requests.',
                                   style: TextStyle(
                                     color: textColor,
                                     fontSize: 12,
@@ -460,10 +421,7 @@ class _DeleteVendorAccountPageState
 
                     const Text(
                       'Type DELETE below to continue.',
-                      style: TextStyle(
-                        color: muted,
-                        fontSize: 12,
-                      ),
+                      style: TextStyle(color: muted, fontSize: 12),
                     ),
 
                     const SizedBox(height: 12),
@@ -485,8 +443,7 @@ class _DeleteVendorAccountPageState
                         ),
                         filled: true,
                         fillColor: Colors.white,
-                        contentPadding:
-                        const EdgeInsets.symmetric(
+                        contentPadding: const EdgeInsets.symmetric(
                           horizontal: 16,
                           vertical: 16,
                         ),
@@ -511,9 +468,9 @@ class _DeleteVendorAccountPageState
                         ),
                         suffixIcon: _canDelete
                             ? const Icon(
-                          Icons.check_circle,
-                          color: Colors.green,
-                        )
+                                Icons.check_circle,
+                                color: Colors.green,
+                              )
                             : null,
                       ),
                     ),
@@ -530,8 +487,7 @@ class _DeleteVendorAccountPageState
                             : _showFinalConfirmation,
                         style: ElevatedButton.styleFrom(
                           backgroundColor: danger,
-                          disabledBackgroundColor:
-                          const Color(0xFFD9C7CA),
+                          disabledBackgroundColor: const Color(0xFFD9C7CA),
                           foregroundColor: Colors.white,
                           elevation: 0,
                           shape: RoundedRectangleBorder(
@@ -540,20 +496,20 @@ class _DeleteVendorAccountPageState
                         ),
                         child: _isDeleting
                             ? const SizedBox(
-                          height: 22,
-                          width: 22,
-                          child: CircularProgressIndicator(
-                            color: Colors.white,
-                            strokeWidth: 2.3,
-                          ),
-                        )
+                                height: 22,
+                                width: 22,
+                                child: CircularProgressIndicator(
+                                  color: Colors.white,
+                                  strokeWidth: 2.3,
+                                ),
+                              )
                             : const Text(
-                          'Permanently Delete My Account',
-                          style: TextStyle(
-                            fontSize: 14,
-                            fontWeight: FontWeight.w800,
-                          ),
-                        ),
+                                'Permanently Delete My Account',
+                                style: TextStyle(
+                                  fontSize: 14,
+                                  fontWeight: FontWeight.w800,
+                                ),
+                              ),
                       ),
                     ),
 
@@ -595,9 +551,7 @@ class _DeleteVendorAccountPageState
                         child: Column(
                           mainAxisSize: MainAxisSize.min,
                           children: [
-                            CircularProgressIndicator(
-                              color: burgundy,
-                            ),
+                            CircularProgressIndicator(color: burgundy),
                             SizedBox(height: 14),
                             Text(
                               'Deleting your account...',
@@ -609,10 +563,7 @@ class _DeleteVendorAccountPageState
                             SizedBox(height: 5),
                             Text(
                               'Please do not close the app.',
-                              style: TextStyle(
-                                color: muted,
-                                fontSize: 12,
-                              ),
+                              style: TextStyle(color: muted, fontSize: 12),
                             ),
                           ],
                         ),

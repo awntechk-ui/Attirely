@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 
 import '../../../app_colors.dart';
@@ -6,7 +5,6 @@ import '../../../app_colors.dart';
 class WhyRentSection extends StatelessWidget {
   const WhyRentSection({super.key});
 
-  
   static const Color pale = Color(0xFFF7EAED);
   static const Color muted = Color(0xFF806B70);
 
@@ -59,8 +57,7 @@ class WhyRentSection extends StatelessWidget {
             shrinkWrap: true,
             physics: const NeverScrollableScrollPhysics(),
             itemCount: benefits.length,
-            gridDelegate:
-            const SliverGridDelegateWithFixedCrossAxisCount(
+            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
               crossAxisCount: 2,
               crossAxisSpacing: 11,
               mainAxisSpacing: 11,

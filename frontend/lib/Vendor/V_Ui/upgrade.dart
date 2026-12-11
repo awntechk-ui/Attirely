@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import '../../app_colors.dart';
 import '../../app_routes.dart';
@@ -16,16 +15,10 @@ class Upgrade extends StatefulWidget {
 class _UpgradeState extends State<Upgrade> {
   late final UpgradeLogic logic;
 
-
-
   static const LinearGradient topGradient = LinearGradient(
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
-    colors: [
-      Color(0xFF4C1026),
-      Color(0xFF64172F),
-      Color(0xFF4C1026),
-    ],
+    colors: [Color(0xFF4C1026), Color(0xFF64172F), Color(0xFF4C1026)],
   );
 
   bool currentExpanded = true;
@@ -114,22 +107,16 @@ class _UpgradeState extends State<Upgrade> {
                   parent: BouncingScrollPhysics(),
                 ),
                 slivers: [
-                  SliverToBoxAdapter(
-                    child: _buildHero(),
-                  ),
+                  SliverToBoxAdapter(child: _buildHero()),
 
                   SliverToBoxAdapter(
                     child: Padding(
-                      padding: const EdgeInsets.fromLTRB(
-                        19, 23, 19, 10,
-                      ),
+                      padding: const EdgeInsets.fromLTRB(19, 23, 19, 10),
                       child: _buildCurrentPlan(),
                     ),
                   ),
 
-                  SliverToBoxAdapter(
-                    child: _buildSectionHeading(),
-                  ),
+                  SliverToBoxAdapter(child: _buildSectionHeading()),
 
                   if (logic.isLoading && logic.plans.isEmpty)
                     const SliverFillRemaining(
@@ -140,42 +127,31 @@ class _UpgradeState extends State<Upgrade> {
                         ),
                       ),
                     )
-                  else if (logic.errorMessage != null &&
-                      logic.plans.isEmpty)
+                  else if (logic.errorMessage != null && logic.plans.isEmpty)
                     SliverFillRemaining(
                       hasScrollBody: false,
                       child: _buildError(),
                     )
                   else if (logic.plans.isEmpty)
-                      const SliverFillRemaining(
-                        hasScrollBody: false,
-                        child: Center(
-                          child: Text('No plans available currently.'),
-                        ),
-                      )
-                    else
-                      SliverPadding(
-                        padding: const EdgeInsets.fromLTRB(
-                          18, 12, 18, 25,
-                        ),
-                        sliver: SliverList(
-                          delegate: SliverChildBuilderDelegate(
-                                (context, index) {
-                              final plan = logic.plans[index];
-
-                              return _animatedPlanCard(
-                                plan,
-                                index,
-                              );
-                            },
-                            childCount: logic.plans.length,
-                          ),
-                        ),
+                    const SliverFillRemaining(
+                      hasScrollBody: false,
+                      child: Center(
+                        child: Text('No plans available currently.'),
                       ),
+                    )
+                  else
+                    SliverPadding(
+                      padding: const EdgeInsets.fromLTRB(18, 12, 18, 25),
+                      sliver: SliverList(
+                        delegate: SliverChildBuilderDelegate((context, index) {
+                          final plan = logic.plans[index];
 
-                  const SliverToBoxAdapter(
-                    child: SizedBox(height: 35),
-                  ),
+                          return _animatedPlanCard(plan, index);
+                        }, childCount: logic.plans.length),
+                      ),
+                    ),
+
+                  const SliverToBoxAdapter(child: SizedBox(height: 35)),
                 ],
               ),
             ),
@@ -230,16 +206,15 @@ class _UpgradeState extends State<Upgrade> {
           ),
 
           Padding(
-            padding: const EdgeInsets.fromLTRB(
-              19, 12, 19, 28,
-            ),
+            padding: const EdgeInsets.fromLTRB(19, 12, 19, 28),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Row(
                   children: [
                     IconButton(
-                      onPressed: logic.isCheckingOut || widget.requiresActivation
+                      onPressed:
+                          logic.isCheckingOut || widget.requiresActivation
                           ? null
                           : () => Navigator.pop(context),
                       icon: const Icon(
@@ -302,7 +277,7 @@ class _UpgradeState extends State<Upgrade> {
 
                 Text(
                   'Discover membership plans designed '
-                      'to elevate your fashion rental business.',
+                  'to elevate your fashion rental business.',
                   style: TextStyle(
                     color: AppColors.cream.withOpacity(0.83),
                     fontSize: 12,
@@ -314,15 +289,9 @@ class _UpgradeState extends State<Upgrade> {
 
                 Row(
                   children: [
-                    _heroTag(
-                      Icons.diamond_outlined,
-                      'Premium plans',
-                    ),
+                    _heroTag(Icons.diamond_outlined, 'Premium plans'),
                     const SizedBox(width: 9),
-                    _heroTag(
-                      Icons.trending_up,
-                      'Business growth',
-                    ),
+                    _heroTag(Icons.trending_up, 'Business growth'),
                   ],
                 ),
               ],
@@ -335,16 +304,11 @@ class _UpgradeState extends State<Upgrade> {
 
   Widget _heroTag(IconData icon, String label) {
     return Container(
-      padding: const EdgeInsets.symmetric(
-        horizontal: 11,
-        vertical: 8,
-      ),
+      padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 8),
       decoration: BoxDecoration(
         color: Colors.white.withOpacity(0.09),
         borderRadius: BorderRadius.circular(25),
-        border: Border.all(
-          color: AppColors.gold.withOpacity(0.35),
-        ),
+        border: Border.all(color: AppColors.gold.withOpacity(0.35)),
       ),
       child: Row(
         children: [
@@ -375,9 +339,7 @@ class _UpgradeState extends State<Upgrade> {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(21),
-        border: Border.all(
-          color: AppColors.gold.withOpacity(0.8),
-        ),
+        border: Border.all(color: AppColors.gold.withOpacity(0.8)),
         boxShadow: [
           BoxShadow(
             color: AppColors.darkBurgundy.withOpacity(0.055),
@@ -417,8 +379,7 @@ class _UpgradeState extends State<Upgrade> {
 
                   Expanded(
                     child: Column(
-                      crossAxisAlignment:
-                      CrossAxisAlignment.start,
+                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         const Text(
                           'YOUR CURRENT PLAN',
@@ -431,8 +392,7 @@ class _UpgradeState extends State<Upgrade> {
                         ),
                         const SizedBox(height: 5),
                         Text(
-                          subscription?['plan_name'] ??
-                              'No active plan',
+                          subscription?['plan_name'] ?? 'No active plan',
                           style: const TextStyle(
                             color: AppColors.darkBurgundy,
                             fontSize: 17,
@@ -444,9 +404,7 @@ class _UpgradeState extends State<Upgrade> {
                     ),
                   ),
 
-                  _statusBadge(
-                    _statusLabel(logic.currentPlanStatus),
-                  ),
+                  _statusBadge(_statusLabel(logic.currentPlanStatus)),
 
                   const SizedBox(width: 5),
 
@@ -468,9 +426,7 @@ class _UpgradeState extends State<Upgrade> {
             crossFadeState: currentExpanded
                 ? CrossFadeState.showSecond
                 : CrossFadeState.showFirst,
-            firstChild: const SizedBox(
-              width: double.infinity,
-            ),
+            firstChild: const SizedBox(width: double.infinity),
             secondChild: _buildCurrentDetails(subscription),
           ),
         ],
@@ -478,18 +434,13 @@ class _UpgradeState extends State<Upgrade> {
     );
   }
 
-  Widget _buildCurrentDetails(
-      Map<String, dynamic>? subscription,
-      ) {
+  Widget _buildCurrentDetails(Map<String, dynamic>? subscription) {
     if (subscription == null) {
       return const Padding(
         padding: EdgeInsets.fromLTRB(17, 0, 17, 18),
         child: Text(
           'No subscription history found. Choose a plan below.',
-          style: TextStyle(
-            color: Colors.black54,
-            fontSize: 11,
-          ),
+          style: TextStyle(color: Colors.black54, fontSize: 11),
         ),
       );
     }
@@ -513,10 +464,7 @@ class _UpgradeState extends State<Upgrade> {
 
           Text(
             subscription['plan_label']?.toString() ?? '',
-            style: const TextStyle(
-              color: Colors.black54,
-              fontSize: 11,
-            ),
+            style: const TextStyle(color: Colors.black54, fontSize: 11),
           ),
 
           const SizedBox(height: 14),
@@ -563,10 +511,7 @@ class _UpgradeState extends State<Upgrade> {
                 subscription['billing_interval'] == 'monthly'
                     ? '/ month'
                     : '/ lifetime',
-                style: const TextStyle(
-                  color: Colors.black45,
-                  fontSize: 10,
-                ),
+                style: const TextStyle(color: Colors.black45, fontSize: 10),
               ),
             ],
           ),
@@ -576,8 +521,8 @@ class _UpgradeState extends State<Upgrade> {
               padding: EdgeInsets.only(top: 12),
               child: Text(
                 'Your subscription has expired. '
-                    'Your existing listings remain visible, '
-                    'but plan-dependent uploads are restricted.',
+                'Your existing listings remain visible, '
+                'but plan-dependent uploads are restricted.',
                 style: TextStyle(
                   color: AppColors.burgundy,
                   fontSize: 11,
@@ -590,11 +535,7 @@ class _UpgradeState extends State<Upgrade> {
     );
   }
 
-  Widget _currentStat(
-      String label,
-      String value,
-      IconData icon,
-      ) {
+  Widget _currentStat(String label, String value, IconData icon) {
     return Row(
       children: [
         Icon(icon, color: AppColors.burgundy, size: 16),
@@ -612,10 +553,7 @@ class _UpgradeState extends State<Upgrade> {
             ),
             Text(
               label,
-              style: const TextStyle(
-                color: Colors.black45,
-                fontSize: 9,
-              ),
+              style: const TextStyle(color: Colors.black45, fontSize: 9),
             ),
           ],
         ),
@@ -627,22 +565,15 @@ class _UpgradeState extends State<Upgrade> {
     final active = status == 'ACTIVE';
 
     return Container(
-      padding: const EdgeInsets.symmetric(
-        horizontal: 9,
-        vertical: 6,
-      ),
+      padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 6),
       decoration: BoxDecoration(
-        color: active
-            ? const Color(0xFFE9F5EC)
-            : const Color(0xFFFFF0E8),
+        color: active ? const Color(0xFFE9F5EC) : const Color(0xFFFFF0E8),
         borderRadius: BorderRadius.circular(20),
       ),
       child: Text(
         status,
         style: TextStyle(
-          color: active
-              ? const Color(0xFF287746)
-              : AppColors.burgundy,
+          color: active ? const Color(0xFF287746) : AppColors.burgundy,
           fontSize: 8,
           fontWeight: FontWeight.w800,
         ),
@@ -682,10 +613,7 @@ class _UpgradeState extends State<Upgrade> {
           const SizedBox(height: 5),
           Text(
             'Explore the possibilities available for your store.',
-            style: TextStyle(
-              color: Colors.brown.shade400,
-              fontSize: 11,
-            ),
+            style: TextStyle(color: Colors.brown.shade400, fontSize: 11),
           ),
         ],
       ),
@@ -696,16 +624,11 @@ class _UpgradeState extends State<Upgrade> {
   // ANIMATED PLAN ENTRANCE
   // =====================================================
 
-  Widget _animatedPlanCard(
-      Map<String, dynamic> plan,
-      int index,
-      ) {
+  Widget _animatedPlanCard(Map<String, dynamic> plan, int index) {
     return TweenAnimationBuilder<double>(
       key: ValueKey(_planId(plan)),
       tween: Tween(begin: 0, end: 1),
-      duration: Duration(
-        milliseconds: 550 + (index * 120),
-      ),
+      duration: Duration(milliseconds: 550 + (index * 120)),
       curve: Curves.easeOutCubic,
       builder: (context, value, child) {
         return Opacity(
@@ -730,8 +653,7 @@ class _UpgradeState extends State<Upgrade> {
   Widget _buildPlanCard(Map<String, dynamic> plan) {
     final id = _planId(plan);
 
-    final selected =
-        logic.selectedPlan?['plan_code'] == plan['plan_code'];
+    final selected = logic.selectedPlan?['plan_code'] == plan['plan_code'];
 
     final current = _isCurrent(plan);
     final comingSoon = logic.isComingSoon(plan);
@@ -739,10 +661,7 @@ class _UpgradeState extends State<Upgrade> {
     final features = _features(plan);
     final expanded = expandedPlans.contains(id);
 
-    final restrictions =
-    Map<String, dynamic>.from(
-      plan['restrictions'] ?? {},
-    );
+    final restrictions = Map<String, dynamic>.from(plan['restrictions'] ?? {});
 
     final images = restrictions['max_images_per_listing'] ?? 0;
     final videos = restrictions['max_videos_per_listing'] ?? 0;
@@ -766,9 +685,7 @@ class _UpgradeState extends State<Upgrade> {
         color: Colors.white,
         borderRadius: BorderRadius.circular(23),
         border: Border.all(
-          color: selected || current
-              ? AppColors.gold
-              : const Color(0xFFECE2DF),
+          color: selected || current ? AppColors.gold : const Color(0xFFECE2DF),
           width: selected || current ? 2 : 1,
         ),
         boxShadow: [
@@ -789,9 +706,7 @@ class _UpgradeState extends State<Upgrade> {
               padding: const EdgeInsets.symmetric(vertical: 8),
               decoration: const BoxDecoration(
                 gradient: topGradient,
-                borderRadius: BorderRadius.vertical(
-                  top: Radius.circular(21),
-                ),
+                borderRadius: BorderRadius.vertical(top: Radius.circular(21)),
               ),
               child: Text(
                 badge.replaceAll('★', '').trim().toUpperCase(),
@@ -824,8 +739,7 @@ class _UpgradeState extends State<Upgrade> {
                       ),
                     ),
 
-                    if (current)
-                      _smallTag('CURRENT PLAN', AppColors.burgundy),
+                    if (current) _smallTag('CURRENT PLAN', AppColors.burgundy),
 
                     if (comingSoon)
                       _smallTag('COMING SOON', AppColors.darkBurgundy),
@@ -945,10 +859,7 @@ class _UpgradeState extends State<Upgrade> {
 
                 const SizedBox(height: 18),
 
-                Divider(
-                  color: AppColors.gold.withOpacity(0.7),
-                  height: 1,
-                ),
+                Divider(color: AppColors.gold.withOpacity(0.7), height: 1),
 
                 InkWell(
                   onTap: () {
@@ -998,12 +909,10 @@ class _UpgradeState extends State<Upgrade> {
                   curve: Curves.easeInOut,
                   child: expanded
                       ? Column(
-                    children: [
-                      ...features.map(
-                            (feature) => _featureRow(feature),
-                      ),
-                    ],
-                  )
+                          children: [
+                            ...features.map((feature) => _featureRow(feature)),
+                          ],
+                        )
                       : const SizedBox(width: double.infinity),
                 ),
 
@@ -1027,22 +936,13 @@ class _UpgradeState extends State<Upgrade> {
   // PLAN METRICS
   // =====================================================
 
-  Widget _planMetric(
-      IconData icon,
-      String value,
-      String label,
-      ) {
+  Widget _planMetric(IconData icon, String value, String label) {
     return Container(
-      padding: const EdgeInsets.symmetric(
-        horizontal: 9,
-        vertical: 12,
-      ),
+      padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 12),
       decoration: BoxDecoration(
         color: AppColors.cream,
         borderRadius: BorderRadius.circular(13),
-        border: Border.all(
-          color: const Color(0xFFF0E8E5),
-        ),
+        border: Border.all(color: const Color(0xFFF0E8E5)),
       ),
       child: Row(
         children: [
@@ -1067,10 +967,7 @@ class _UpgradeState extends State<Upgrade> {
                   label,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
-                    color: Colors.black45,
-                    fontSize: 8,
-                  ),
+                  style: const TextStyle(color: Colors.black45, fontSize: 8),
                 ),
               ],
             ),
@@ -1113,10 +1010,7 @@ class _UpgradeState extends State<Upgrade> {
 
   Widget _smallTag(String label, Color color) {
     return Container(
-      padding: const EdgeInsets.symmetric(
-        horizontal: 8,
-        vertical: 5,
-      ),
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 5),
       decoration: BoxDecoration(
         color: color.withOpacity(0.08),
         borderRadius: BorderRadius.circular(20),
@@ -1156,11 +1050,9 @@ class _UpgradeState extends State<Upgrade> {
             : selected
             ? topGradient
             : const LinearGradient(
-          colors: [AppColors.burgundy, Color(0xFF64172F)],
-        ),
-        color: disabled
-            ? const Color(0xFFF3EFED)
-            : null,
+                colors: [AppColors.burgundy, Color(0xFF64172F)],
+              ),
+        color: disabled ? const Color(0xFFF3EFED) : null,
         borderRadius: BorderRadius.circular(15),
         border: Border.all(
           color: selected ? AppColors.gold : Colors.transparent,
@@ -1192,9 +1084,7 @@ class _UpgradeState extends State<Upgrade> {
                   )
                 else
                   Icon(
-                    selected
-                        ? Icons.check_circle
-                        : Icons.arrow_forward_rounded,
+                    selected ? Icons.check_circle : Icons.arrow_forward_rounded,
                     color: AppColors.cream,
                     size: 16,
                   ),
@@ -1212,9 +1102,7 @@ class _UpgradeState extends State<Upgrade> {
                       ? 'PLAN SELECTED'
                       : 'EXPLORE THIS PLAN',
                   style: TextStyle(
-                    color: disabled
-                        ? Colors.black45
-                        : AppColors.cream,
+                    color: disabled ? Colors.black45 : AppColors.cream,
                     fontSize: 10,
                     letterSpacing: 0.8,
                     fontWeight: FontWeight.w800,
@@ -1298,10 +1186,7 @@ class _UpgradeState extends State<Upgrade> {
                 ),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(13),
-                  side: const BorderSide(
-                    color: AppColors.gold,
-                    width: 1,
-                  ),
+                  side: const BorderSide(color: AppColors.gold, width: 1),
                 ),
               ),
               child: Row(
@@ -1319,10 +1204,7 @@ class _UpgradeState extends State<Upgrade> {
                     ),
                   ),
                   const SizedBox(width: 6),
-                  const Icon(
-                    Icons.arrow_forward_rounded,
-                    size: 15,
-                  ),
+                  const Icon(Icons.arrow_forward_rounded, size: 15),
                 ],
               ),
             ),
@@ -1355,9 +1237,7 @@ class _UpgradeState extends State<Upgrade> {
           padding: const EdgeInsets.fromLTRB(23, 25, 23, 30),
           decoration: const BoxDecoration(
             color: AppColors.cream,
-            borderRadius: BorderRadius.vertical(
-              top: Radius.circular(28),
-            ),
+            borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
           ),
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -1417,7 +1297,7 @@ class _UpgradeState extends State<Upgrade> {
               Text(
                 paid
                     ? '₹$amount for one month. Renew manually.\n'
-                      'Razorpay test mode. No money will be charged.'
+                          'Razorpay test mode. No money will be charged.'
                     : 'Activate this free plan.',
                 textAlign: TextAlign.center,
                 style: const TextStyle(
@@ -1462,10 +1342,7 @@ class _UpgradeState extends State<Upgrade> {
                 },
                 child: const Text(
                   'Go back',
-                  style: TextStyle(
-                    color: AppColors.burgundy,
-                    fontSize: 11,
-                  ),
+                  style: TextStyle(color: AppColors.burgundy, fontSize: 11),
                 ),
               ),
             ],
@@ -1531,10 +1408,7 @@ class _UpgradeState extends State<Upgrade> {
             Text(
               logic.errorMessage ?? '',
               textAlign: TextAlign.center,
-              style: const TextStyle(
-                color: Colors.black54,
-                fontSize: 11,
-              ),
+              style: const TextStyle(color: Colors.black54, fontSize: 11),
             ),
             const SizedBox(height: 17),
             ElevatedButton(

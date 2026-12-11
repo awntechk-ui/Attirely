@@ -1,9 +1,7 @@
-
 import 'package:flutter/material.dart';
 
 import '../../app_colors.dart';
 import '../V_UI_Logic/v_kids_outfit_logic.dart';
-
 
 class VAddKidsOutfitPage extends StatefulWidget {
   const VAddKidsOutfitPage({super.key});
@@ -14,7 +12,6 @@ class VAddKidsOutfitPage extends StatefulWidget {
 
 class _VAddKidsOutfitPageState extends State<VAddKidsOutfitPage> {
   late final VAddKidsOutfitLogic logic;
-
 
   static const border = Color(0xFFE5DCD7);
 
@@ -89,10 +86,7 @@ class _VAddKidsOutfitPageState extends State<VAddKidsOutfitPage> {
                         const SizedBox(height: 15),
 
                         _label('Brand / Designer'),
-                        _field(
-                          logic.brandController,
-                          'E.g. Attirely Kids',
-                        ),
+                        _field(logic.brandController, 'E.g. Attirely Kids'),
 
                         const SizedBox(height: 15),
 
@@ -178,7 +172,7 @@ class _VAddKidsOutfitPageState extends State<VAddKidsOutfitPage> {
                           '${logic.rentalPercentage}%',
                           'Select rental percentage',
                           const ['15%', '20%', '25%'],
-                              (value) {
+                          (value) {
                             if (value != null) {
                               logic.setRentalPercentage(
                                 int.parse(value.replaceAll('%', '')),
@@ -198,15 +192,12 @@ class _VAddKidsOutfitPageState extends State<VAddKidsOutfitPage> {
 
                         const SizedBox(height: 18),
 
-                        _label(
-                          'Security deposit percentage',
-                          required: true,
-                        ),
+                        _label('Security deposit percentage', required: true),
                         _dropdown(
                           '${logic.securityDepositPercentage}%',
                           'Select security deposit percentage',
                           const ['40%', '45%', '50%'],
-                              (value) {
+                          (value) {
                             if (value != null) {
                               logic.setSecurityDepositPercentage(
                                 int.parse(value.replaceAll('%', '')),
@@ -291,10 +282,7 @@ class _VAddKidsOutfitPageState extends State<VAddKidsOutfitPage> {
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(18),
         gradient: const LinearGradient(
-          colors: [
-            Color(0xFF800020),
-            Color(0xFF4E1022),
-          ],
+          colors: [Color(0xFF800020), Color(0xFF4E1022)],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),
@@ -347,11 +335,7 @@ class _VAddKidsOutfitPageState extends State<VAddKidsOutfitPage> {
   }
 
   // Section heading
-  Widget _sectionTitle(
-      String number,
-      String title,
-      String subtitle,
-      ) {
+  Widget _sectionTitle(String number, String title, String subtitle) {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -388,10 +372,7 @@ class _VAddKidsOutfitPageState extends State<VAddKidsOutfitPage> {
               const SizedBox(height: 3),
               Text(
                 subtitle,
-                style: const TextStyle(
-                  fontSize: 11,
-                  color: Colors.black54,
-                ),
+                style: const TextStyle(fontSize: 11, color: Colors.black54),
               ),
             ],
           ),
@@ -429,18 +410,12 @@ class _VAddKidsOutfitPageState extends State<VAddKidsOutfitPage> {
                 SizedBox(height: 9),
                 Text(
                   'Upload kids outfit photos',
-                  style: TextStyle(
-                    fontSize: 13,
-                    fontWeight: FontWeight.w800,
-                  ),
+                  style: TextStyle(fontSize: 13, fontWeight: FontWeight.w800),
                 ),
                 SizedBox(height: 5),
                 Text(
                   'Up to 5 images · JPG or PNG',
-                  style: TextStyle(
-                    fontSize: 10,
-                    color: Colors.black45,
-                  ),
+                  style: TextStyle(fontSize: 10, color: Colors.black45),
                 ),
               ],
             ),
@@ -489,9 +464,7 @@ class _VAddKidsOutfitPageState extends State<VAddKidsOutfitPage> {
                         child: DecoratedBox(
                           decoration: BoxDecoration(
                             color: AppColors.darkBurgundy,
-                            borderRadius: BorderRadius.all(
-                              Radius.circular(4),
-                            ),
+                            borderRadius: BorderRadius.all(Radius.circular(4)),
                           ),
                           child: Padding(
                             padding: EdgeInsets.symmetric(
@@ -548,11 +521,11 @@ class _VAddKidsOutfitPageState extends State<VAddKidsOutfitPage> {
 
   // Text input
   Widget _field(
-      TextEditingController controller,
-      String hint, {
-        int maxLines = 1,
-        TextInputType keyboard = TextInputType.text,
-      }) {
+    TextEditingController controller,
+    String hint, {
+    int maxLines = 1,
+    TextInputType keyboard = TextInputType.text,
+  }) {
     return TextField(
       controller: controller,
       maxLines: maxLines,
@@ -564,11 +537,11 @@ class _VAddKidsOutfitPageState extends State<VAddKidsOutfitPage> {
 
   // Dropdown
   Widget _dropdown(
-      String? value,
-      String hint,
-      List<String> items,
-      ValueChanged<String?> onChanged,
-      ) {
+    String? value,
+    String hint,
+    List<String> items,
+    ValueChanged<String?> onChanged,
+  ) {
     return DropdownButtonFormField<String>(
       initialValue: items.contains(value) ? value : null,
       isExpanded: true,
@@ -576,10 +549,7 @@ class _VAddKidsOutfitPageState extends State<VAddKidsOutfitPage> {
       items: items.map((item) {
         return DropdownMenuItem<String>(
           value: item,
-          child: Text(
-            item,
-            style: const TextStyle(fontSize: 12),
-          ),
+          child: Text(item, style: const TextStyle(fontSize: 12)),
         );
       }).toList(),
       onChanged: onChanged,
@@ -597,10 +567,7 @@ class _VAddKidsOutfitPageState extends State<VAddKidsOutfitPage> {
 
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.symmetric(
-        horizontal: 14,
-        vertical: 13,
-      ),
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 13),
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(12),
@@ -617,11 +584,7 @@ class _VAddKidsOutfitPageState extends State<VAddKidsOutfitPage> {
               color: AppColors.darkBurgundy.withValues(alpha: 0.07),
               borderRadius: BorderRadius.circular(10),
             ),
-            child: Icon(
-              icon,
-              color: AppColors.darkBurgundy,
-              size: 19,
-            ),
+            child: Icon(icon, color: AppColors.darkBurgundy, size: 19),
           ),
           const SizedBox(width: 11),
           Expanded(
@@ -639,10 +602,7 @@ class _VAddKidsOutfitPageState extends State<VAddKidsOutfitPage> {
                 const SizedBox(height: 3),
                 Text(
                   subtitle,
-                  style: const TextStyle(
-                    color: Colors.black54,
-                    fontSize: 10,
-                  ),
+                  style: const TextStyle(color: Colors.black54, fontSize: 10),
                 ),
               ],
             ),
@@ -665,16 +625,10 @@ class _VAddKidsOutfitPageState extends State<VAddKidsOutfitPage> {
   InputDecoration _decoration(String hint) {
     return InputDecoration(
       hintText: hint,
-      hintStyle: const TextStyle(
-        color: Colors.black38,
-        fontSize: 11,
-      ),
+      hintStyle: const TextStyle(color: Colors.black38, fontSize: 11),
       filled: true,
       fillColor: Colors.white,
-      contentPadding: const EdgeInsets.symmetric(
-        horizontal: 13,
-        vertical: 14,
-      ),
+      contentPadding: const EdgeInsets.symmetric(horizontal: 13, vertical: 14),
       border: OutlineInputBorder(
         borderRadius: BorderRadius.circular(12),
         borderSide: const BorderSide(color: border),
@@ -685,10 +639,7 @@ class _VAddKidsOutfitPageState extends State<VAddKidsOutfitPage> {
       ),
       focusedBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(12),
-        borderSide: const BorderSide(
-          color: AppColors.darkBurgundy,
-          width: 1.3,
-        ),
+        borderSide: const BorderSide(color: AppColors.darkBurgundy, width: 1.3),
       ),
     );
   }
@@ -707,35 +658,29 @@ class _VAddKidsOutfitPageState extends State<VAddKidsOutfitPage> {
           elevation: 0,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(13),
-            side: const BorderSide(
-              color: AppColors.gold,
-              width: 1,
-            ),
+            side: const BorderSide(color: AppColors.gold, width: 1),
           ),
         ),
         child: logic.isPublishing
             ? const SizedBox(
-          height: 21,
-          width: 21,
-          child: CircularProgressIndicator(
-            color: Colors.white,
-            strokeWidth: 2,
-          ),
-        )
+                height: 21,
+                width: 21,
+                child: CircularProgressIndicator(
+                  color: Colors.white,
+                  strokeWidth: 2,
+                ),
+              )
             : const Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Icon(Icons.cloud_upload_outlined, size: 17),
-            SizedBox(width: 9),
-            Text(
-              'Publish Kids Outfit',
-              style: TextStyle(
-                fontSize: 14,
-                fontWeight: FontWeight.w800,
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Icon(Icons.cloud_upload_outlined, size: 17),
+                  SizedBox(width: 9),
+                  Text(
+                    'Publish Kids Outfit',
+                    style: TextStyle(fontSize: 14, fontWeight: FontWeight.w800),
+                  ),
+                ],
               ),
-            ),
-          ],
-        ),
       ),
     );
   }
@@ -746,10 +691,7 @@ class _VAddKidsOutfitPageState extends State<VAddKidsOutfitPage> {
 
     if (error != null) {
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(error),
-          behavior: SnackBarBehavior.floating,
-        ),
+        SnackBar(content: Text(error), behavior: SnackBarBehavior.floating),
       );
       return;
     }
@@ -772,9 +714,7 @@ class _VAddKidsOutfitPageState extends State<VAddKidsOutfitPage> {
 
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text(
-            e.toString().replaceFirst('Exception: ', ''),
-          ),
+          content: Text(e.toString().replaceFirst('Exception: ', '')),
           behavior: SnackBarBehavior.floating,
         ),
       );

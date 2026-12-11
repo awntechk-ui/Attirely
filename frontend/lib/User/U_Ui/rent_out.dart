@@ -8,10 +8,7 @@ import 'add_trial_address.dart';
 class RentOutPage extends StatefulWidget {
   final List<Map<String, dynamic>> outfits;
 
-  const RentOutPage({
-    super.key,
-    required this.outfits,
-  });
+  const RentOutPage({super.key, required this.outfits});
 
   @override
   State<RentOutPage> createState() => _RentOutPageState();
@@ -38,14 +35,19 @@ class _RentOutPageState extends State<RentOutPage> {
   bool get coutureCare => logic.coutureCare;
   set coutureCare(bool value) => logic.setCoutureCare(value);
 
+  static const double careFee = RentOutLogic.careFee;
 
-
-  static const double defaultSecurityDeposit = RentOutLogic.defaultSecurityDeposit;
+  static const double defaultSecurityDeposit =
+      RentOutLogic.defaultSecurityDeposit;
 
   @override
   void initState() {
     super.initState();
     logic = RentOutLogic(outfits: widget.outfits);
+    for (final outfit in logic.selectedOutfits) {
+      outfit['rental_days'] = 1;
+    }
+
     _loadAddress();
   }
 
@@ -57,6 +59,11 @@ class _RentOutPageState extends State<RentOutPage> {
     setState(() => logic.setAddress(addressLogic.selectedAddress));
   }
 
+  String _isoDate(DateTime date) =>
+      '${date.year.toString().padLeft(4, '0')}-'
+      '${date.month.toString().padLeft(2, '0')}-'
+      '${date.day.toString().padLeft(2, '0')}';
+
   DateTime _startFor(Map<String, dynamic> outfit) {
     final raw = outfit['rental_start_date']?.toString();
     return DateTime.tryParse(raw ?? '') ??
@@ -65,13 +72,16 @@ class _RentOutPageState extends State<RentOutPage> {
 
   int _daysFor(Map<String, dynamic> outfit) {
     final value = outfit['rental_days'];
-    final parsed = value is num ? value.toInt() : int.tryParse(value?.toString() ?? '');
-    return (parsed == null || parsed < 1) ? 4 : parsed;
+
+    final parsed = value is num
+        ? value.toInt()
+        : int.tryParse(value?.toString() ?? '');
+
+    return (parsed == null || parsed < 1) ? 1 : parsed;
   }
 
   DateTime _returnFor(Map<String, dynamic> outfit) =>
       _startFor(outfit).add(Duration(days: _daysFor(outfit) - 1));
-
 
   Future<void> _changeOutfitDate(int index) async {
     if (index < 0 || index >= selectedOutfits.length) {
@@ -86,9 +96,7 @@ class _RentOutPageState extends State<RentOutPage> {
 
     final selected = await showDatePicker(
       context: context,
-      initialDate: currentDate.isBefore(today)
-          ? today
-          : currentDate,
+      initialDate: currentDate.isBefore(today) ? today : currentDate,
       firstDate: today,
       lastDate: today.add(const Duration(days: 365)),
       builder: (context, child) {
@@ -110,7 +118,6 @@ class _RentOutPageState extends State<RentOutPage> {
 
     setState(() => logic.setStartDate(index, selected));
   }
-
 
   void _setOutfitDuration(int index, int days) {
     if (index < 0 || index >= selectedOutfits.length) {
@@ -186,13 +193,21 @@ class _RentOutPageState extends State<RentOutPage> {
 
   String _date(DateTime date) {
     const months = [
-      'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
-      'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec',
+      'Jan',
+      'Feb',
+      'Mar',
+      'Apr',
+      'May',
+      'Jun',
+      'Jul',
+      'Aug',
+      'Sep',
+      'Oct',
+      'Nov',
+      'Dec',
     ];
 
-    const weekdays = [
-      'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun',
-    ];
+    const weekdays = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 
     return '${weekdays[date.weekday - 1]}, '
         '${months[date.month - 1]} ${date.day}';
@@ -209,8 +224,7 @@ class _RentOutPageState extends State<RentOutPage> {
     ];
 
     return parts
-        .where((part) =>
-    part != null && part.toString().trim().isNotEmpty)
+        .where((part) => part != null && part.toString().trim().isNotEmpty)
         .join(', ');
   }
 
@@ -218,21 +232,14 @@ class _RentOutPageState extends State<RentOutPage> {
     ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar()
       ..showSnackBar(
-        SnackBar(
-          content: Text(message),
-          behavior: SnackBarBehavior.floating,
-        ),
+        SnackBar(content: Text(message), behavior: SnackBarBehavior.floating),
       );
   }
 
-  Future<void> _addAddress({Map<String, dynamic>? address,}) async {
+  Future<void> _addAddress({Map<String, dynamic>? address}) async {
     final result = await Navigator.push<Map<String, dynamic>>(
       context,
-      MaterialPageRoute(
-        builder: (_) => AddTrialAddressPage(
-          address: address,
-        ),
-      ),
+      MaterialPageRoute(builder: (_) => AddTrialAddressPage(address: address)),
     );
 
     if (!mounted || result == null) return;
@@ -248,9 +255,7 @@ class _RentOutPageState extends State<RentOutPage> {
       isScrollControlled: true,
       backgroundColor: Colors.white,
       shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(
-          top: Radius.circular(22),
-        ),
+        borderRadius: BorderRadius.vertical(top: Radius.circular(22)),
       ),
       builder: (sheetContext) {
         return AnimatedBuilder(
@@ -274,9 +279,7 @@ class _RentOutPageState extends State<RentOutPage> {
 
                     if (addressLogic.isLoading)
                       const Center(
-                        child: CircularProgressIndicator(
-                          color: green,
-                        ),
+                        child: CircularProgressIndicator(color: green),
                       )
                     else if (addressLogic.addresses.isEmpty)
                       const Padding(
@@ -290,8 +293,7 @@ class _RentOutPageState extends State<RentOutPage> {
                         final selected =
                             selectedAddress?['id']?.toString() == id;
 
-                        final isDefault =
-                            address['is_default'] == true;
+                        final isDefault = address['is_default'] == true;
 
                         return Container(
                           margin: const EdgeInsets.only(bottom: 10),
@@ -344,14 +346,8 @@ class _RentOutPageState extends State<RentOutPage> {
                               overflow: TextOverflow.ellipsis,
                             ),
                             trailing: selected
-                                ? const Icon(
-                              Icons.check_circle,
-                              color: green,
-                            )
-                                : const Icon(
-                              Icons.chevron_right,
-                              color: muted,
-                            ),
+                                ? const Icon(Icons.check_circle, color: green)
+                                : const Icon(Icons.chevron_right, color: muted),
                           ),
                         );
                       }),
@@ -389,9 +385,11 @@ class _RentOutPageState extends State<RentOutPage> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          _sectionHeading('Dates & Duration for Each Outfit',
-              icon: Icons.calendar_month_outlined,
-              trailing: _smallLabel('SET INDIVIDUALLY')),
+          _sectionHeading(
+            'Dates & Duration for Each Outfit',
+            icon: Icons.calendar_month_outlined,
+            trailing: _smallLabel('SET INDIVIDUALLY'),
+          ),
           const SizedBox(height: 8),
           const Text(
             'Choose a delivery date and rental period separately for every outfit.',
@@ -405,7 +403,9 @@ class _RentOutPageState extends State<RentOutPage> {
             final days = _daysFor(outfit);
             final name = outfit['name']?.toString() ?? 'Outfit ${index + 1}';
             return Container(
-              margin: EdgeInsets.only(bottom: index == selectedOutfits.length - 1 ? 0 : 12),
+              margin: EdgeInsets.only(
+                bottom: index == selectedOutfits.length - 1 ? 0 : 12,
+              ),
               padding: const EdgeInsets.all(12),
               decoration: BoxDecoration(
                 color: const Color(0xFFFAFBF9),
@@ -415,60 +415,145 @@ class _RentOutPageState extends State<RentOutPage> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Row(children: [
-                    Expanded(child: Text(name, maxLines: 1, overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: darkGreen))),
-                    Text(_money(_number(outfit['rental_price']) * days),
-                        style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: darkGreen)),
-                  ]),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: Text(
+                          name,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(
+                            fontSize: 13,
+                            fontWeight: FontWeight.w600,
+                            color: darkGreen,
+                          ),
+                        ),
+                      ),
+                      Text(
+                        _money(_number(outfit['rental_price']) * days),
+                        style: const TextStyle(
+                          fontSize: 12,
+                          fontWeight: FontWeight.w700,
+                          color: darkGreen,
+                        ),
+                      ),
+                    ],
+                  ),
                   const SizedBox(height: 10),
-                  Row(children: [
-                    Expanded(child: OutlinedButton.icon(
-                      onPressed: () => _changeOutfitDate(index),
-                      icon: const Icon(Icons.calendar_today_outlined, size: 14),
-                      label: Text(_date(start), overflow: TextOverflow.ellipsis),
-                      style: OutlinedButton.styleFrom(foregroundColor: darkGreen, side: const BorderSide(color: border),
-                          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 11)),
-                    )),
-                    const SizedBox(width: 9),
-                    Expanded(
-                        child: DropdownButtonFormField<int>(
-                          key: ValueKey(
-                            'duration_${outfit['id'] ?? index}',
+                  Row(
+                    children: [
+                      Expanded(
+                        child: OutlinedButton.icon(
+                          onPressed: () => _changeOutfitDate(index),
+                          icon: const Icon(
+                            Icons.calendar_today_outlined,
+                            size: 14,
                           ),
-                          value: days,
-                          isExpanded: true,
-                          decoration: const InputDecoration(
-                            labelText: 'Duration',
-                            isDense: true,
-                            contentPadding: EdgeInsets.symmetric(
-                              horizontal: 9,
-                              vertical: 10,
+                          label: Text(
+                            _date(start),
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                          style: OutlinedButton.styleFrom(
+                            foregroundColor: darkGreen,
+                            side: const BorderSide(color: border),
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 8,
+                              vertical: 11,
                             ),
-                            border: OutlineInputBorder(),
                           ),
-                          items: durations.map((d) {
-                            return DropdownMenuItem<int>(
-                              value: d,
-                              child: Text('$d days'),
-                            );
-                          }).toList(),
-                          onChanged: (value) {
-                            if (value != null) {
-                              _setOutfitDuration(index, value);
-                            }
-                          },
-                        )
-                    ),
-                  ]),
+                        ),
+                      ),
+                      const SizedBox(width: 9),
+                      Expanded(
+                        child: Container(
+                          height: 48,
+                          padding: const EdgeInsets.symmetric(horizontal: 10),
+                          decoration: BoxDecoration(
+                            color: Colors.white,
+                            borderRadius: BorderRadius.circular(8),
+                            border: Border.all(color: border),
+                          ),
+                          child: Row(
+                            children: [
+                              const Expanded(
+                                child: Text(
+                                  'Duration',
+                                  style: TextStyle(fontSize: 12, color: muted),
+                                ),
+                              ),
+
+                              Text(
+                                '$days ${days == 1 ? 'day' : 'days'}',
+                                style: const TextStyle(
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w700,
+                                  color: darkGreen,
+                                ),
+                              ),
+
+                              const SizedBox(width: 5),
+
+                              Column(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  InkWell(
+                                    onTap: () {
+                                      _setOutfitDuration(index, days + 1);
+                                    },
+                                    child: const Icon(
+                                      Icons.keyboard_arrow_up,
+                                      size: 23,
+                                      color: green,
+                                    ),
+                                  ),
+
+                                  InkWell(
+                                    onTap: days > 1
+                                        ? () {
+                                            _setOutfitDuration(index, days - 1);
+                                          }
+                                        : null,
+                                    child: Icon(
+                                      Icons.keyboard_arrow_down,
+                                      size: 23,
+                                      color: days > 1
+                                          ? green
+                                          : Colors.grey.shade300,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
                   const SizedBox(height: 8),
-                  Row(children: [
-                    const Icon(Icons.local_shipping_outlined, size: 14, color: muted),
-                    const SizedBox(width: 5),
-                    Expanded(child: Text('Return pickup: ${_date(end)}',
-                        style: const TextStyle(fontSize: 10, color: muted))),
-                    Text('$days-day rental', style: const TextStyle(fontSize: 10, color: darkGreen, fontWeight: FontWeight.w600)),
-                  ]),
+                  Row(
+                    children: [
+                      const Icon(
+                        Icons.local_shipping_outlined,
+                        size: 14,
+                        color: muted,
+                      ),
+                      const SizedBox(width: 5),
+                      Expanded(
+                        child: Text(
+                          'Return pickup: ${_date(end)}',
+                          style: const TextStyle(fontSize: 10, color: muted),
+                        ),
+                      ),
+                      Text(
+                        '$days-day rental',
+                        style: const TextStyle(
+                          fontSize: 10,
+                          color: darkGreen,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ],
+                  ),
                 ],
               ),
             );
@@ -525,9 +610,7 @@ class _RentOutPageState extends State<RentOutPage> {
             'Delivery Address',
             icon: Icons.location_on_outlined,
             trailing: TextButton(
-              onPressed: address == null
-                  ? () => _addAddress()
-                  : _chooseAddress,
+              onPressed: address == null ? () => _addAddress() : _chooseAddress,
               child: Text(
                 address == null ? 'ADD' : 'CHANGE',
                 style: const TextStyle(
@@ -554,10 +637,7 @@ class _RentOutPageState extends State<RentOutPage> {
                   const Expanded(
                     child: Text(
                       'Add a delivery address for your rental.',
-                      style: TextStyle(
-                        color: muted,
-                        fontSize: 12,
-                      ),
+                      style: TextStyle(color: muted, fontSize: 12),
                     ),
                   ),
                   TextButton(
@@ -604,8 +684,7 @@ class _RentOutPageState extends State<RentOutPage> {
                           crossAxisAlignment: WrapCrossAlignment.center,
                           children: [
                             Text(
-                              address['full_name']?.toString() ??
-                                  'Customer',
+                              address['full_name']?.toString() ?? 'Customer',
                               style: const TextStyle(
                                 fontSize: 13,
                                 fontWeight: FontWeight.w600,
@@ -637,10 +716,7 @@ class _RentOutPageState extends State<RentOutPage> {
                         const SizedBox(height: 5),
                         Text(
                           '+91 ${address['mobile'] ?? ''}',
-                          style: const TextStyle(
-                            color: muted,
-                            fontSize: 10,
-                          ),
+                          style: const TextStyle(color: muted, fontSize: 10),
                         ),
                       ],
                     ),
@@ -661,11 +737,7 @@ class _RentOutPageState extends State<RentOutPage> {
             ),
             child: const Row(
               children: [
-                Icon(
-                  Icons.bolt,
-                  color: Color(0xFF70541B),
-                  size: 19,
-                ),
+                Icon(Icons.bolt, color: Color(0xFF70541B), size: 19),
                 SizedBox(width: 9),
                 Expanded(
                   child: Column(
@@ -680,10 +752,7 @@ class _RentOutPageState extends State<RentOutPage> {
                       ),
                       Text(
                         '(Complimentary)',
-                        style: TextStyle(
-                          fontSize: 11,
-                          color: darkGreen,
-                        ),
+                        style: TextStyle(fontSize: 11, color: darkGreen),
                       ),
                     ],
                   ),
@@ -736,7 +805,7 @@ class _RentOutPageState extends State<RentOutPage> {
                       SizedBox(height: 4),
                       Text(
                         "Complimentary Fit Guarantee! We'll include "
-                            "an alternate size for eligible pieces at no added fee.",
+                        "an alternate size for eligible pieces at no added fee.",
                         style: TextStyle(
                           color: muted,
                           fontSize: 10,
@@ -816,12 +885,8 @@ class _RentOutPageState extends State<RentOutPage> {
                     const SizedBox(height: 7),
                     const Text(
                       'Cover accidental stains, minor seam tears, '
-                          'beadwork looseness, and zipper mishaps up to ₹5,000.',
-                      style: TextStyle(
-                        fontSize: 11,
-                        color: muted,
-                        height: 1.5,
-                      ),
+                      'beadwork looseness, and zipper mishaps up to ₹5,000.',
+                      style: TextStyle(fontSize: 11, color: muted, height: 1.5),
                     ),
                   ],
                 ),
@@ -850,10 +915,7 @@ class _RentOutPageState extends State<RentOutPage> {
               const Expanded(
                 child: Text(
                   'Peace of Mind Fee',
-                  style: TextStyle(
-                    fontSize: 11,
-                    color: muted,
-                  ),
+                  style: TextStyle(fontSize: 11, color: muted),
                 ),
               ),
               Text(
@@ -876,11 +938,11 @@ class _RentOutPageState extends State<RentOutPage> {
   // ---------------------------------------------------------
 
   Widget _priceRow(
-      String label,
-      String value, {
-        bool bold = false,
-        String? subtitle,
-      }) {
+    String label,
+    String value, {
+    bool bold = false,
+    String? subtitle,
+  }) {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 6),
       child: Row(
@@ -894,8 +956,7 @@ class _RentOutPageState extends State<RentOutPage> {
                   label,
                   style: TextStyle(
                     fontSize: bold ? 14 : 11,
-                    fontWeight:
-                    bold ? FontWeight.w700 : FontWeight.normal,
+                    fontWeight: bold ? FontWeight.w700 : FontWeight.normal,
                     color: Colors.black87,
                   ),
                 ),
@@ -903,10 +964,7 @@ class _RentOutPageState extends State<RentOutPage> {
                   const SizedBox(height: 3),
                   Text(
                     subtitle,
-                    style: const TextStyle(
-                      fontSize: 9,
-                      color: muted,
-                    ),
+                    style: const TextStyle(fontSize: 9, color: muted),
                   ),
                 ],
               ],
@@ -931,10 +989,7 @@ class _RentOutPageState extends State<RentOutPage> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          _sectionHeading(
-            'Order Summary',
-            icon: Icons.receipt_long_outlined,
-          ),
+          _sectionHeading('Order Summary', icon: Icons.receipt_long_outlined),
           const SizedBox(height: 12),
 
           _priceRow(
@@ -949,35 +1004,22 @@ class _RentOutPageState extends State<RentOutPage> {
           ),
 
           if (coutureCare)
-            _priceRow(
-              'Couture Care™ Damage Protection',
-              _money(careTotal),
-            ),
+            _priceRow('Couture Care™ Damage Protection', _money(careTotal)),
 
           _priceRow(
             'Attirely Platform Fee (${selectedOutfits.length} outfits)',
             _money(platformFee),
           ),
 
-          _priceRow(
-            'White-Glove Delivery & Pickup',
-            'FREE',
-          ),
+          _priceRow('White-Glove Delivery & Pickup', 'FREE'),
 
           const Divider(height: 22, color: border),
 
-          _priceRow(
-            'Total Payable',
-            _money(totalPayable),
-            bold: true,
-          ),
+          _priceRow('Total Payable', _money(totalPayable), bold: true),
 
           const Text(
             'Includes refundable security deposit.',
-            style: TextStyle(
-              fontSize: 10,
-              color: muted,
-            ),
+            style: TextStyle(fontSize: 10, color: muted),
           ),
         ],
       ),
@@ -998,11 +1040,7 @@ class _RentOutPageState extends State<RentOutPage> {
       ),
       child: const Row(
         children: [
-          Icon(
-            Icons.auto_awesome,
-            color: darkGreen,
-            size: 23,
-          ),
+          Icon(Icons.auto_awesome, color: darkGreen, size: 23),
           SizedBox(width: 12),
           Expanded(
             child: Column(
@@ -1010,20 +1048,13 @@ class _RentOutPageState extends State<RentOutPage> {
               children: [
                 Text(
                   'Dedicated Atelier Concierge',
-                  style: TextStyle(
-                    fontSize: 12,
-                    fontWeight: FontWeight.w600,
-                  ),
+                  style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600),
                 ),
                 SizedBox(height: 3),
                 Text(
                   'Your garments arrive professionally steamed '
-                      'in reusable couture garment bags.',
-                  style: TextStyle(
-                    color: muted,
-                    fontSize: 10,
-                    height: 1.4,
-                  ),
+                  'in reusable couture garment bags.',
+                  style: TextStyle(color: muted, fontSize: 10, height: 1.4),
                 ),
               ],
             ),
@@ -1057,19 +1088,12 @@ class _RentOutPageState extends State<RentOutPage> {
           children: [
             const Row(
               children: [
-                Icon(
-                  Icons.lock_outline,
-                  color: darkGreen,
-                  size: 13,
-                ),
+                Icon(Icons.lock_outline, color: darkGreen, size: 13),
                 SizedBox(width: 7),
                 Expanded(
                   child: Text(
                     '100% Refundable Deposit · Free Doorstep Pickup & Cleaning Included',
-                    style: TextStyle(
-                      fontSize: 9,
-                      color: muted,
-                    ),
+                    style: TextStyle(fontSize: 9, color: muted),
                   ),
                 ),
               ],
@@ -1102,10 +1126,7 @@ class _RentOutPageState extends State<RentOutPage> {
                       ),
                       Text(
                         '${_money(securityDeposit)} refundable',
-                        style: const TextStyle(
-                          fontSize: 10,
-                          color: muted,
-                        ),
+                        style: const TextStyle(fontSize: 10, color: muted),
                       ),
                     ],
                   ),
@@ -1138,10 +1159,7 @@ class _RentOutPageState extends State<RentOutPage> {
                             ),
                           ),
                           SizedBox(width: 7),
-                          Icon(
-                            Icons.arrow_forward,
-                            size: 17,
-                          ),
+                          Icon(Icons.arrow_forward, size: 17),
                         ],
                       ),
                     ),
@@ -1186,9 +1204,7 @@ class _RentOutPageState extends State<RentOutPage> {
               _header(),
               Expanded(
                 child: ListView(
-                  padding: const EdgeInsets.fromLTRB(
-                    19, 17, 19, 25,
-                  ),
+                  padding: const EdgeInsets.fromLTRB(19, 17, 19, 25),
                   children: [
                     _wardrobeBag(),
 
@@ -1212,8 +1228,7 @@ class _RentOutPageState extends State<RentOutPage> {
           ),
         ),
       ),
-      bottomNavigationBar:
-      selectedOutfits.isNotEmpty ? _bottomBar() : null,
+      bottomNavigationBar: selectedOutfits.isNotEmpty ? _bottomBar() : null,
     );
   }
 
@@ -1221,7 +1236,10 @@ class _RentOutPageState extends State<RentOutPage> {
   // COMMON UI HELPERS
   // ---------------------------------------------------------
 
-  Widget _card({required Widget child, EdgeInsets padding = const EdgeInsets.all(15),}) {
+  Widget _card({
+    required Widget child,
+    EdgeInsets padding = const EdgeInsets.all(15),
+  }) {
     return Container(
       padding: padding,
       decoration: BoxDecoration(
@@ -1240,11 +1258,7 @@ class _RentOutPageState extends State<RentOutPage> {
     );
   }
 
-  Widget _sectionHeading(
-      String title, {
-        IconData? icon,
-        Widget? trailing,
-      }) {
+  Widget _sectionHeading(String title, {IconData? icon, Widget? trailing}) {
     return Row(
       children: [
         if (icon != null) ...[
@@ -1269,11 +1283,7 @@ class _RentOutPageState extends State<RentOutPage> {
   Widget _smallLabel(String text) {
     return Text(
       text,
-      style: const TextStyle(
-        color: muted,
-        fontSize: 10,
-        letterSpacing: 0.6,
-      ),
+      style: const TextStyle(color: muted, fontSize: 10, letterSpacing: 0.6),
     );
   }
 
@@ -1282,11 +1292,7 @@ class _RentOutPageState extends State<RentOutPage> {
       return Container(
         color: lightGreen,
         alignment: Alignment.center,
-        child: const Icon(
-          Icons.checkroom_outlined,
-          color: green,
-          size: 28,
-        ),
+        child: const Icon(Icons.checkroom_outlined, color: green, size: 28),
       );
     }
 
@@ -1296,10 +1302,7 @@ class _RentOutPageState extends State<RentOutPage> {
       errorBuilder: (_, __, ___) => Container(
         color: lightGreen,
         alignment: Alignment.center,
-        child: const Icon(
-          Icons.broken_image_outlined,
-          color: green,
-        ),
+        child: const Icon(Icons.broken_image_outlined, color: green),
       ),
     );
   }
@@ -1437,10 +1440,14 @@ class _RentOutPageState extends State<RentOutPage> {
               itemBuilder: (context, index) {
                 final outfit = selectedOutfits[index];
                 final name = outfit['name']?.toString() ?? 'Outfit';
-                final brand = outfit['brand']?.toString() ??
-                    outfit['brand_name']?.toString() ?? '';
-                final size = outfit['selected_size']?.toString() ??
-                    outfit['size']?.toString() ?? '';
+                final brand =
+                    outfit['brand']?.toString() ??
+                    outfit['brand_name']?.toString() ??
+                    '';
+                final size =
+                    outfit['selected_size']?.toString() ??
+                    outfit['size']?.toString() ??
+                    '';
                 final dailyRental = _number(outfit['rental_price']);
                 final deposit = _depositFor(outfit);
 
@@ -1473,7 +1480,8 @@ class _RentOutPageState extends State<RentOutPage> {
                               children: [
                                 Expanded(
                                   child: Column(
-                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
                                     children: [
                                       if (brand.isNotEmpty)
                                         Text(
@@ -1505,7 +1513,10 @@ class _RentOutPageState extends State<RentOutPage> {
                                   onTap: () => _removeOutfit(index),
                                   borderRadius: BorderRadius.circular(20),
                                   child: const Padding(
-                                    padding: EdgeInsets.only(left: 5, bottom: 4),
+                                    padding: EdgeInsets.only(
+                                      left: 5,
+                                      bottom: 4,
+                                    ),
                                     child: Icon(
                                       Icons.close,
                                       size: 18,
@@ -1574,7 +1585,6 @@ class _RentOutPageState extends State<RentOutPage> {
       ],
     );
   }
-
 }
 
 class _FreeTag extends StatelessWidget {
@@ -1583,10 +1593,7 @@ class _FreeTag extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.symmetric(
-        horizontal: 7,
-        vertical: 3,
-      ),
+      padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
       decoration: BoxDecoration(
         color: const Color(0xFFFFE3B8),
         borderRadius: BorderRadius.circular(3),

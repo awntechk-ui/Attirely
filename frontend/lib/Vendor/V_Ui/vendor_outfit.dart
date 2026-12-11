@@ -10,7 +10,6 @@ import '../../app_colors.dart';
 import '../../app_routes.dart';
 import '../V_Ui_Logic/vendor_outfit_logic.dart';
 
-
 class VendorOutfit extends StatefulWidget {
   const VendorOutfit({super.key});
 
@@ -20,12 +19,11 @@ class VendorOutfit extends StatefulWidget {
 
 class _VendorOutfitState extends State<VendorOutfit> {
   late final VendorOutfitLogic logic;
-  
+
   static const Color palePink = Color(0xFFF5E8E8);
   static const Color mutedText = Color(0xFF858080);
 
-  static const SystemUiOverlayStyle systemStyle =
-  SystemUiOverlayStyle(
+  static const SystemUiOverlayStyle systemStyle = SystemUiOverlayStyle(
     statusBarColor: AppColors.burgundy,
     statusBarIconBrightness: Brightness.light,
     statusBarBrightness: Brightness.dark,
@@ -81,8 +79,9 @@ class _VendorOutfitState extends State<VendorOutfit> {
 
                       Positioned.fill(
                         child: Container(
-                          color: const Color(0xFFFCF9F6)
-                              .withValues(alpha: 0.90),
+                          color: const Color(
+                            0xFFFCF9F6,
+                          ).withValues(alpha: 0.90),
                         ),
                       ),
 
@@ -107,7 +106,8 @@ class _VendorOutfitState extends State<VendorOutfit> {
 
                               // Space above the shared floating navigation.
                               SizedBox(
-                                height: 145 +
+                                height:
+                                    145 +
                                     MediaQuery.of(context).viewPadding.bottom,
                               ),
                             ],
@@ -134,7 +134,11 @@ class _VendorOutfitState extends State<VendorOutfit> {
       padding: const EdgeInsets.fromLTRB(20, 10, 20, 34),
       decoration: const BoxDecoration(
         gradient: LinearGradient(
-          colors: [AppColors.darkBurgundy, AppColors.burgundy, AppColors.darkBurgundy],
+          colors: [
+            AppColors.darkBurgundy,
+            AppColors.burgundy,
+            AppColors.darkBurgundy,
+          ],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),
@@ -285,15 +289,10 @@ class _VendorOutfitState extends State<VendorOutfit> {
           onTap: onTap,
           borderRadius: BorderRadius.circular(13),
           child: Container(
-            padding: const EdgeInsets.symmetric(
-              horizontal: 7,
-              vertical: 9,
-            ),
+            padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 9),
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(13),
-              border: Border.all(
-                color: AppColors.gold.withValues(alpha: 0.40),
-              ),
+              border: Border.all(color: AppColors.gold.withValues(alpha: 0.40)),
             ),
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
@@ -347,31 +346,23 @@ class _VendorOutfitState extends State<VendorOutfit> {
   // STATISTICS
   // =========================================================
 
-
   Widget _buildStatistics() {
     final isAccessories = logic.showAccessories;
 
-    final total = isAccessories
-        ? logic.accessoryCount
-        : logic.allCount;
+    final total = isAccessories ? logic.accessoryCount : logic.allCount;
 
     final active = isAccessories
         ? logic.availableAccessoryCount
         : logic.availableCount;
 
-    final categories = isAccessories
-        ? _accessoryCategoryCount
-        : _categoryCount;
+    final categories = isAccessories ? _accessoryCategoryCount : _categoryCount;
 
     return Transform.translate(
       offset: const Offset(0, -21),
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 19),
         child: Container(
-          padding: const EdgeInsets.symmetric(
-            horizontal: 10,
-            vertical: 12,
-          ),
+          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 12),
           decoration: BoxDecoration(
             color: Colors.white,
             borderRadius: BorderRadius.circular(30),
@@ -414,7 +405,6 @@ class _VendorOutfitState extends State<VendorOutfit> {
       ),
     );
   }
-
 
   int get _accessoryCategoryCount {
     return logic.accessories
@@ -468,11 +458,7 @@ class _VendorOutfitState extends State<VendorOutfit> {
   }
 
   Widget _statDivider() {
-    return Container(
-      height: 32,
-      width: 1,
-      color: const Color(0xFFF0E9E7),
-    );
+    return Container(height: 32, width: 1, color: const Color(0xFFF0E9E7));
   }
 
   // =========================================================
@@ -490,8 +476,7 @@ class _VendorOutfitState extends State<VendorOutfit> {
         );
       }
 
-      if (logic.accessoriesError != null &&
-          logic.accessories.isEmpty) {
+      if (logic.accessoriesError != null && logic.accessories.isEmpty) {
         return _accessoryErrorContent();
       }
     } else {
@@ -516,7 +501,6 @@ class _VendorOutfitState extends State<VendorOutfit> {
   // POPULATED COLLECTION
   // =========================================================
 
-
   Widget _populatedWardrobeContent() {
     final isAccessories = logic.showAccessories;
 
@@ -524,9 +508,7 @@ class _VendorOutfitState extends State<VendorOutfit> {
         ? logic.filteredAccessories
         : logic.filteredOutfits;
 
-    final totalCount = isAccessories
-        ? logic.accessoryCount
-        : logic.allCount;
+    final totalCount = isAccessories ? logic.accessoryCount : logic.allCount;
 
     return Padding(
       padding: const EdgeInsets.fromLTRB(17, 0, 17, 0),
@@ -596,10 +578,7 @@ class _VendorOutfitState extends State<VendorOutfit> {
             isAccessories
                 ? 'The finishing touches in your collection.'
                 : 'Every piece has a story. Here’s yours.',
-            style: const TextStyle(
-              color: mutedText,
-              fontSize: 10,
-            ),
+            style: const TextStyle(color: mutedText, fontSize: 10),
           ),
 
           const SizedBox(height: 12),
@@ -609,9 +588,7 @@ class _VendorOutfitState extends State<VendorOutfit> {
               padding: const EdgeInsets.symmetric(vertical: 45),
               child: Center(
                 child: Text(
-                  isAccessories
-                      ? 'No accessories found.'
-                      : 'No outfits found.',
+                  isAccessories ? 'No accessories found.' : 'No outfits found.',
                   style: const TextStyle(color: mutedText),
                 ),
               ),
@@ -621,8 +598,7 @@ class _VendorOutfitState extends State<VendorOutfit> {
               shrinkWrap: true,
               physics: const NeverScrollableScrollPhysics(),
               itemCount: items.length,
-              gridDelegate:
-              const SliverGridDelegateWithFixedCrossAxisCount(
+              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
                 crossAxisCount: 2,
                 crossAxisSpacing: 11,
                 mainAxisSpacing: 13,
@@ -682,8 +658,7 @@ class _VendorOutfitState extends State<VendorOutfit> {
 
     final images = accessory['images'];
 
-    String imageUrl =
-    (accessory['cover_image_url'] ?? '').toString();
+    String imageUrl = (accessory['cover_image_url'] ?? '').toString();
 
     if (imageUrl.isEmpty &&
         images is List &&
@@ -716,11 +691,10 @@ class _VendorOutfitState extends State<VendorOutfit> {
               children: [
                 imageUrl.isNotEmpty && imageUrl != 'null'
                     ? Image.network(
-                  imageUrl,
-                  fit: BoxFit.cover,
-                  errorBuilder: (_, __, ___) =>
-                      _imagePlaceholder(),
-                )
+                        imageUrl,
+                        fit: BoxFit.cover,
+                        errorBuilder: (_, __, ___) => _imagePlaceholder(),
+                      )
                     : _imagePlaceholder(),
 
                 Positioned(
@@ -733,10 +707,7 @@ class _VendorOutfitState extends State<VendorOutfit> {
                       gradient: LinearGradient(
                         begin: Alignment.topCenter,
                         end: Alignment.bottomCenter,
-                        colors: [
-                          Colors.transparent,
-                          Color(0xCC000000),
-                        ],
+                        colors: [Colors.transparent, Color(0xCC000000)],
                       ),
                     ),
                     child: Text(
@@ -814,10 +785,7 @@ class _VendorOutfitState extends State<VendorOutfit> {
                     const SizedBox(width: 3),
                     const Text(
                       '/ rental',
-                      style: TextStyle(
-                        color: mutedText,
-                        fontSize: 9,
-                      ),
+                      style: TextStyle(color: mutedText, fontSize: 9),
                     ),
                   ],
                 ),
@@ -827,14 +795,10 @@ class _VendorOutfitState extends State<VendorOutfit> {
                 Align(
                   alignment: Alignment.centerRight,
                   child: TextButton.icon(
-                    onPressed: () => _editAccessory(
-                      (accessory['id'] ?? '').toString(),
-                    ),
+                    onPressed: () =>
+                        _editAccessory((accessory['id'] ?? '').toString()),
                     icon: const Icon(Icons.edit_outlined, size: 13),
-                    label: const Text(
-                      'Edit',
-                      style: TextStyle(fontSize: 10),
-                    ),
+                    label: const Text('Edit', style: TextStyle(fontSize: 10)),
                     style: TextButton.styleFrom(
                       foregroundColor: AppColors.burgundy,
                       padding: EdgeInsets.zero,
@@ -853,10 +817,7 @@ class _VendorOutfitState extends State<VendorOutfit> {
 
   Widget _accessoryErrorContent() {
     return Padding(
-      padding: const EdgeInsets.symmetric(
-        horizontal: 25,
-        vertical: 65,
-      ),
+      padding: const EdgeInsets.symmetric(horizontal: 25, vertical: 65),
       child: Column(
         children: [
           const Icon(
@@ -868,10 +829,7 @@ class _VendorOutfitState extends State<VendorOutfit> {
           Text(
             logic.accessoriesError ?? 'Unable to load accessories.',
             textAlign: TextAlign.center,
-            style: const TextStyle(
-              color: mutedText,
-              fontSize: 12,
-            ),
+            style: const TextStyle(color: mutedText, fontSize: 12),
           ),
           const SizedBox(height: 15),
           ElevatedButton(
@@ -887,7 +845,6 @@ class _VendorOutfitState extends State<VendorOutfit> {
     );
   }
 
-
   // =========================================================
   // OUTFIT CARD
   // =========================================================
@@ -901,8 +858,7 @@ class _VendorOutfitState extends State<VendorOutfit> {
 
     final images = outfit['images'];
 
-    String imageUrl =
-    (outfit['cover_image_url'] ?? '').toString();
+    String imageUrl = (outfit['cover_image_url'] ?? '').toString();
 
     if (imageUrl.isEmpty &&
         images is List &&
@@ -935,11 +891,10 @@ class _VendorOutfitState extends State<VendorOutfit> {
               children: [
                 imageUrl.isNotEmpty && imageUrl != 'null'
                     ? Image.network(
-                  imageUrl,
-                  fit: BoxFit.cover,
-                  errorBuilder: (_, __, ___) =>
-                      _imagePlaceholder(),
-                )
+                        imageUrl,
+                        fit: BoxFit.cover,
+                        errorBuilder: (_, __, ___) => _imagePlaceholder(),
+                      )
                     : _imagePlaceholder(),
 
                 Positioned(
@@ -952,10 +907,7 @@ class _VendorOutfitState extends State<VendorOutfit> {
                       gradient: LinearGradient(
                         begin: Alignment.topCenter,
                         end: Alignment.bottomCenter,
-                        colors: [
-                          Colors.transparent,
-                          Color(0xCC000000),
-                        ],
+                        colors: [Colors.transparent, Color(0xCC000000)],
                       ),
                     ),
                     child: Text(
@@ -1034,10 +986,7 @@ class _VendorOutfitState extends State<VendorOutfit> {
                     const SizedBox(width: 3),
                     const Text(
                       '/ rental',
-                      style: TextStyle(
-                        color: mutedText,
-                        fontSize: 9,
-                      ),
+                      style: TextStyle(color: mutedText, fontSize: 9),
                     ),
                   ],
                 ),
@@ -1049,10 +998,7 @@ class _VendorOutfitState extends State<VendorOutfit> {
                         'Size ${_displaySize(outfit)}',
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
-                          color: mutedText,
-                          fontSize: 9,
-                        ),
+                        style: const TextStyle(color: mutedText, fontSize: 9),
                       ),
                     ),
                     InkWell(
@@ -1139,10 +1085,7 @@ class _VendorOutfitState extends State<VendorOutfit> {
   Widget _thankYouMessage() {
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.symmetric(
-        horizontal: 15,
-        vertical: 18,
-      ),
+      padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 18),
       decoration: BoxDecoration(
         color: palePink,
         borderRadius: BorderRadius.circular(17),
@@ -1165,13 +1108,9 @@ class _VendorOutfitState extends State<VendorOutfit> {
           SizedBox(height: 7),
           Text(
             'Every outfit you share creates a new story. '
-                'Thank you for being part of ours.',
+            'Thank you for being part of ours.',
             textAlign: TextAlign.center,
-            style: TextStyle(
-              color: mutedText,
-              fontSize: 10,
-              height: 1.5,
-            ),
+            style: TextStyle(color: mutedText, fontSize: 10, height: 1.5),
           ),
         ],
       ),
@@ -1184,10 +1123,7 @@ class _VendorOutfitState extends State<VendorOutfit> {
 
   Widget _errorContent() {
     return Padding(
-      padding: const EdgeInsets.symmetric(
-        horizontal: 25,
-        vertical: 65,
-      ),
+      padding: const EdgeInsets.symmetric(horizontal: 25, vertical: 65),
       child: Column(
         children: [
           const Icon(
@@ -1199,10 +1135,7 @@ class _VendorOutfitState extends State<VendorOutfit> {
           Text(
             logic.error ?? 'Unable to load outfits.',
             textAlign: TextAlign.center,
-            style: const TextStyle(
-              color: mutedText,
-              fontSize: 12,
-            ),
+            style: const TextStyle(color: mutedText, fontSize: 12),
           ),
           const SizedBox(height: 15),
           ElevatedButton(
@@ -1222,10 +1155,9 @@ class _VendorOutfitState extends State<VendorOutfit> {
   // NAVIGATION
   // =========================================================
 
-
-
   Future<bool> _checkOutfitLimit() async {
-    if (logic.isLoading || logic.isLoadingPlanLimits ||
+    if (logic.isLoading ||
+        logic.isLoadingPlanLimits ||
         !logic.planLimitsLoaded) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
@@ -1260,10 +1192,9 @@ class _VendorOutfitState extends State<VendorOutfit> {
     return true;
   }
 
-
-
   Future<bool> _checkAccessoryLimit() async {
-    if (logic.isLoadingAccessories || logic.isLoadingPlanLimits ||
+    if (logic.isLoadingAccessories ||
+        logic.isLoadingPlanLimits ||
         !logic.planLimitsLoaded) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
@@ -1290,15 +1221,12 @@ class _VendorOutfitState extends State<VendorOutfit> {
     return true;
   }
 
-
   Future<void> _openWomen() async {
     if (!await _checkOutfitLimit()) return;
 
     await Navigator.push(
       context,
-      MaterialPageRoute(
-        builder: (context) => const VAddWomenOutfit(),
-      ),
+      MaterialPageRoute(builder: (context) => const VAddWomenOutfit()),
     );
 
     if (mounted) {
@@ -1311,9 +1239,7 @@ class _VendorOutfitState extends State<VendorOutfit> {
 
     await Navigator.push(
       context,
-      MaterialPageRoute(
-        builder: (_) => const VAddMenOutfitPage(),
-      ),
+      MaterialPageRoute(builder: (_) => const VAddMenOutfitPage()),
     );
 
     if (mounted) logic.loadCollections();
@@ -1324,9 +1250,7 @@ class _VendorOutfitState extends State<VendorOutfit> {
 
     await Navigator.push(
       context,
-      MaterialPageRoute(
-        builder: (_) => const VendorAddAccessoriesPage(),
-      ),
+      MaterialPageRoute(builder: (_) => const VendorAddAccessoriesPage()),
     );
 
     if (mounted) logic.loadCollections();
@@ -1337,25 +1261,24 @@ class _VendorOutfitState extends State<VendorOutfit> {
 
     await Navigator.push(
       context,
-      MaterialPageRoute(
-        builder: (_) => const VAddKidsOutfitPage(),
-      ),
+      MaterialPageRoute(builder: (_) => const VAddKidsOutfitPage()),
     );
 
     if (mounted) logic.loadCollections();
   }
 
   void _showPlanLimitDialog({required bool isAccessory}) {
-    final int currentCount =
-    isAccessory ? logic.accessoryCount : logic.allCount;
+    final int currentCount = isAccessory
+        ? logic.accessoryCount
+        : logic.allCount;
 
-    final int? limit =
-    isAccessory ? logic.accessoriesLimit : logic.outfitsLimit;
+    final int? limit = isAccessory
+        ? logic.accessoriesLimit
+        : logic.outfitsLimit;
 
     final bool hasPlan = logic.hasActiveSubscription;
 
-    final String category =
-    isAccessory ? 'accessories' : 'outfits';
+    final String category = isAccessory ? 'accessories' : 'outfits';
 
     final String limitText = limit?.toString() ?? 'your plan limit';
 
@@ -1369,10 +1292,7 @@ class _VendorOutfitState extends State<VendorOutfit> {
             decoration: BoxDecoration(
               color: AppColors.darkBurgundy,
               borderRadius: BorderRadius.circular(22),
-              border: Border.all(
-                color: AppColors.gold,
-                width: 1.5,
-              ),
+              border: Border.all(color: AppColors.gold, width: 1.5),
             ),
             child: Column(
               mainAxisSize: MainAxisSize.min,
@@ -1428,10 +1348,7 @@ class _VendorOutfitState extends State<VendorOutfit> {
                   child: OutlinedButton(
                     style: OutlinedButton.styleFrom(
                       foregroundColor: AppColors.gold,
-                      side: const BorderSide(
-                        color: AppColors.gold,
-                        width: 1.4,
-                      ),
+                      side: const BorderSide(color: AppColors.gold, width: 1.4),
                       padding: const EdgeInsets.symmetric(vertical: 14),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(12),
@@ -1442,9 +1359,7 @@ class _VendorOutfitState extends State<VendorOutfit> {
 
                       Navigator.push(
                         context,
-                        MaterialPageRoute(
-                          builder: (_) => const Upgrade(),
-                        ),
+                        MaterialPageRoute(builder: (_) => const Upgrade()),
                       );
                     },
                     child: const Text(
@@ -1463,9 +1378,7 @@ class _VendorOutfitState extends State<VendorOutfit> {
                   onPressed: () => Navigator.pop(dialogContext),
                   child: const Text(
                     'Maybe Later',
-                    style: TextStyle(
-                      color: Colors.white70,
-                    ),
+                    style: TextStyle(color: Colors.white70),
                   ),
                 ),
               ],
@@ -1476,33 +1389,27 @@ class _VendorOutfitState extends State<VendorOutfit> {
     );
   }
 
-
   Future<void> _editOutfit(String id) async {
     if (id.isEmpty) return;
 
     final updated = await Navigator.pushNamed(
       context,
       AppRoutes.editListing,
-      arguments: {
-        'listingId': id,
-        'listingType': 'outfit',
-      },
+      arguments: {'listingId': id, 'listingType': 'outfit'},
     );
 
     if (updated == true && mounted) {
       logic.loadCollections();
     }
   }
+
   Future<void> _editAccessory(String id) async {
     if (id.isEmpty) return;
 
     final updated = await Navigator.pushNamed(
       context,
       AppRoutes.editListing,
-      arguments: {
-        'listingId': id,
-        'listingType': 'accessory',
-      },
+      arguments: {'listingId': id, 'listingType': 'accessory'},
     );
 
     if (updated == true && mounted) {

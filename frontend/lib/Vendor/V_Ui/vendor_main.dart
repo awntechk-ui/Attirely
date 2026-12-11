@@ -18,7 +18,6 @@ class _VendorMainState extends State<VendorMain> {
 
   late final List<Widget> _pages;
 
-
   @override
   void initState() {
     super.initState();
@@ -57,17 +56,11 @@ class _VendorMainState extends State<VendorMain> {
             'assets/images/vendor_background.png',
             fit: BoxFit.cover,
             errorBuilder: (context, error, stackTrace) {
-              return const ColoredBox(
-                color: Color(0xFFF8E8DF),
-              );
+              return const ColoredBox(color: Color(0xFFF8E8DF));
             },
           ),
 
-          IndexedStack(
-            index: _currentIndex,
-            children: _pages,
-          ),
-
+          IndexedStack(index: _currentIndex, children: _pages),
 
           Positioned(
             left: 16,
@@ -86,7 +79,6 @@ class _VendorMainState extends State<VendorMain> {
     );
   }
 
-
   // =============================================================
   // FLOATING NAVIGATION BAR
   // =============================================================
@@ -100,9 +92,7 @@ class _VendorMainState extends State<VendorMain> {
 
         borderRadius: BorderRadius.circular(24),
 
-        border: Border.all(
-          color: AppColors.darkBurgundy.withOpacity(0.08),
-        ),
+        border: Border.all(color: AppColors.darkBurgundy.withOpacity(0.08)),
 
         boxShadow: [
           BoxShadow(
@@ -120,7 +110,6 @@ class _VendorMainState extends State<VendorMain> {
 
         child: Row(
           children: [
-
             _navItem(
               index: 0,
               icon: Icons.dashboard_outlined,
@@ -148,8 +137,6 @@ class _VendorMainState extends State<VendorMain> {
               selectedIcon: Icons.shopping_bag_rounded,
               label: 'Bookings',
             ),
-
-
           ],
         ),
       ),
@@ -180,7 +167,6 @@ class _VendorMainState extends State<VendorMain> {
           mainAxisAlignment: MainAxisAlignment.center,
 
           children: [
-
             Icon(
               selected ? selectedIcon : icon,
               size: 22,
@@ -200,9 +186,7 @@ class _VendorMainState extends State<VendorMain> {
               style: TextStyle(
                 fontSize: 9.5,
 
-                fontWeight: selected
-                    ? FontWeight.w700
-                    : FontWeight.w500,
+                fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
 
                 color: selected
                     ? AppColors.darkBurgundy

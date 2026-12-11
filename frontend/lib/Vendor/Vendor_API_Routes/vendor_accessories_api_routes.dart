@@ -74,9 +74,7 @@ class VendorAccessoryApiRoutes {
         await http.MultipartFile.fromPath(
           'photos',
           photo.path,
-          contentType: mimeType != null
-              ? _parseMimeType(mimeType)
-              : null,
+          contentType: mimeType != null ? _parseMimeType(mimeType) : null,
         ),
       );
     }
@@ -117,9 +115,7 @@ class VendorAccessoryApiRoutes {
     required String accessToken,
     required String accessoryId,
   }) async {
-    final uri = Uri.parse(
-      '${AppConfig.baseUrl}$_basePath/$accessoryId',
-    );
+    final uri = Uri.parse('${AppConfig.baseUrl}$_basePath/$accessoryId');
 
     final response = await http.get(
       uri,
@@ -153,9 +149,7 @@ class VendorAccessoryApiRoutes {
         'Authorization': 'Bearer $accessToken',
         'Content-Type': 'application/json',
       },
-      body: jsonEncode({
-        'is_available': isAvailable,
-      }),
+      body: jsonEncode({'is_available': isAvailable}),
     );
 
     return _decodeResponse(response);
@@ -184,9 +178,7 @@ class VendorAccessoryApiRoutes {
     required List<String> keepImageIds,
     required List<File> newPhotos,
   }) async {
-    final uri = Uri.parse(
-      '${AppConfig.baseUrl}$_basePath/$accessoryId',
-    );
+    final uri = Uri.parse('${AppConfig.baseUrl}$_basePath/$accessoryId');
 
     final request = http.MultipartRequest('PATCH', uri);
 
@@ -216,9 +208,7 @@ class VendorAccessoryApiRoutes {
         await http.MultipartFile.fromPath(
           'photos',
           photo.path,
-          contentType: mimeType != null
-              ? _parseMimeType(mimeType)
-              : null,
+          contentType: mimeType != null ? _parseMimeType(mimeType) : null,
         ),
       );
     }
@@ -243,9 +233,7 @@ class VendorAccessoryApiRoutes {
   // RESPONSE DECODER
   // --------------------------------------------------
 
-  static Map<String, dynamic> _decodeResponse(
-      http.Response response,
-      ) {
+  static Map<String, dynamic> _decodeResponse(http.Response response) {
     final dynamic decoded;
 
     try {
@@ -267,7 +255,8 @@ class VendorAccessoryApiRoutes {
     String message = 'Request failed (${response.statusCode}).';
 
     if (decoded is Map<String, dynamic>) {
-      message = decoded['detail']?.toString() ??
+      message =
+          decoded['detail']?.toString() ??
           decoded['message']?.toString() ??
           message;
     }

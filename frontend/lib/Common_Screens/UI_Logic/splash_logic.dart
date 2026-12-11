@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 
 import '../../app_routes.dart';
@@ -7,19 +6,14 @@ import '../session_manager.dart';
 import '../transitions/fade.dart';
 
 class SplashLogic {
-
   // =========================================================
   // CHECK SESSION
   // =========================================================
 
-  Future<void> checkSession(
-      BuildContext context,
-      ) async {
-
+  Future<void> checkSession(BuildContext context) async {
     print('SPLASH CHECK SESSION STARTED');
 
     try {
-
       // -------------------------------------------------------
       // LOAD TOKEN SAVED ON DEVICE
       // -------------------------------------------------------
@@ -28,7 +22,7 @@ class SplashLogic {
 
       print(
         'SAVED TOKEN EXISTS: '
-            '${accessToken != null && accessToken.isNotEmpty}',
+        '${accessToken != null && accessToken.isNotEmpty}',
       );
 
       // -------------------------------------------------------
@@ -36,7 +30,6 @@ class SplashLogic {
       // -------------------------------------------------------
 
       if (accessToken == null || accessToken.isEmpty) {
-
         _goToLogin(context);
         return;
       }
@@ -56,7 +49,7 @@ class SplashLogic {
       final response = await AuthApiRoutes.validateSession(
         accessToken: accessToken,
         role: savedRole,
-      );  
+      );
 
       // -------------------------------------------------------
       // READ ROLE
@@ -73,14 +66,11 @@ class SplashLogic {
       // -------------------------------------------------------
 
       if (role == 'user') {
-
         if (!context.mounted) return;
 
         Navigator.pushReplacement(
           context,
-          createFadeRoute(
-            AppRoutes.routes[AppRoutes.userMain]!(context),
-          ),
+          createFadeRoute(AppRoutes.routes[AppRoutes.userMain]!(context)),
         );
 
         return;
@@ -91,14 +81,11 @@ class SplashLogic {
       // -------------------------------------------------------
 
       if (role == 'vendor') {
-
         if (!context.mounted) return;
 
         Navigator.pushReplacement(
           context,
-          createFadeRoute(
-            AppRoutes.routes[AppRoutes.vendorMain]!(context),
-          ),
+          createFadeRoute(AppRoutes.routes[AppRoutes.vendorMain]!(context)),
         );
 
         return;
@@ -109,9 +96,7 @@ class SplashLogic {
       // -------------------------------------------------------
 
       throw Exception('Unknown account role');
-
     } catch (e) {
-
       // -------------------------------------------------------
       // INVALID SESSION / PROFILE PROBLEM
       // -------------------------------------------------------
@@ -126,22 +111,16 @@ class SplashLogic {
     }
   }
 
-
   // =========================================================
   // GO TO LOGIN WITH FADE TRANSITION
   // =========================================================
 
-  void _goToLogin(
-      BuildContext context,
-      ) {
-
+  void _goToLogin(BuildContext context) {
     if (!context.mounted) return;
 
     Navigator.pushReplacement(
       context,
-      createFadeRoute(
-        AppRoutes.routes[AppRoutes.login]!(context),
-      ),
+      createFadeRoute(AppRoutes.routes[AppRoutes.login]!(context)),
     );
   }
 }

@@ -1,9 +1,8 @@
-
 import 'package:flutter/material.dart';
 
 import '../../app_colors.dart';
+import '../../core/app_dimensions.dart';
 import '../UI_Logic/add_kid_outfit_logic.dart';
-
 
 class AddKidsOutfitPage extends StatefulWidget {
   const AddKidsOutfitPage({super.key});
@@ -14,7 +13,6 @@ class AddKidsOutfitPage extends StatefulWidget {
 
 class _AddKidsOutfitPageState extends State<AddKidsOutfitPage> {
   late final AddKidsOutfitLogic logic;
-
 
   @override
   void initState() {
@@ -42,13 +40,18 @@ class _AddKidsOutfitPageState extends State<AddKidsOutfitPage> {
                 Expanded(
                   child: SingleChildScrollView(
                     physics: const BouncingScrollPhysics(),
-                    padding: const EdgeInsets.fromLTRB(19, 10, 19, 30),
+                    padding: EdgeInsets.fromLTRB(
+                      AppDimensions.kidsPageHorizontalPadding,
+                      AppDimensions.kidsPageTopPadding,
+                      AppDimensions.kidsPageHorizontalPadding,
+                      AppDimensions.kidsPageBottomPadding,
+                    ),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         _hero(),
 
-                        const SizedBox(height: 25),
+                        SizedBox(height: AppDimensions.kidsHeroSectionGap),
 
                         _sectionTitle(
                           '01',
@@ -56,10 +59,10 @@ class _AddKidsOutfitPageState extends State<AddKidsOutfitPage> {
                           'Upload clear pictures of the outfit',
                         ),
 
-                        const SizedBox(height: 13),
+                        SizedBox(height: AppDimensions.kidsSectionContentGap),
                         _photoPicker(),
 
-                        const SizedBox(height: 27),
+                        SizedBox(height: AppDimensions.kidsSectionGap),
 
                         _sectionTitle(
                           '02',
@@ -67,7 +70,7 @@ class _AddKidsOutfitPageState extends State<AddKidsOutfitPage> {
                           'Tell us about this little look',
                         ),
 
-                        const SizedBox(height: 15),
+                        SizedBox(height: AppDimensions.kidsSectionContentGap),
 
                         _label('Outfit name', required: true),
                         _field(
@@ -75,7 +78,7 @@ class _AddKidsOutfitPageState extends State<AddKidsOutfitPage> {
                           'E.g. Floral princess frock',
                         ),
 
-                        const SizedBox(height: 15),
+                        SizedBox(height: AppDimensions.kidsFieldGap),
 
                         _label('Description', required: true),
                         _field(
@@ -84,15 +87,12 @@ class _AddKidsOutfitPageState extends State<AddKidsOutfitPage> {
                           maxLines: 4,
                         ),
 
-                        const SizedBox(height: 15),
+                        SizedBox(height: AppDimensions.kidsFieldGap),
 
                         _label('Brand / Designer'),
-                        _field(
-                          logic.brandController,
-                          'E.g. Attirely Kids',
-                        ),
+                        _field(logic.brandController, 'E.g. Attirely Kids'),
 
-                        const SizedBox(height: 15),
+                        SizedBox(height: AppDimensions.kidsFieldGap),
 
                         _label('Collection for', required: true),
                         _dropdown(
@@ -102,7 +102,7 @@ class _AddKidsOutfitPageState extends State<AddKidsOutfitPage> {
                           logic.setGender,
                         ),
 
-                        const SizedBox(height: 15),
+                        SizedBox(height: AppDimensions.kidsFieldGap),
 
                         _label('Age group', required: true),
                         _dropdown(
@@ -112,7 +112,7 @@ class _AddKidsOutfitPageState extends State<AddKidsOutfitPage> {
                           logic.setAge,
                         ),
 
-                        const SizedBox(height: 15),
+                        SizedBox(height: AppDimensions.kidsFieldGap),
 
                         _label('Style category', required: true),
                         _dropdown(
@@ -122,7 +122,7 @@ class _AddKidsOutfitPageState extends State<AddKidsOutfitPage> {
                           logic.setCategory,
                         ),
 
-                        const SizedBox(height: 15),
+                        SizedBox(height: AppDimensions.kidsFieldGap),
 
                         _label('Occasion', required: true),
                         _dropdown(
@@ -132,7 +132,7 @@ class _AddKidsOutfitPageState extends State<AddKidsOutfitPage> {
                           logic.setOccasion,
                         ),
 
-                        const SizedBox(height: 15),
+                        SizedBox(height: AppDimensions.kidsFieldGap),
 
                         _label('Material'),
                         _dropdown(
@@ -142,7 +142,7 @@ class _AddKidsOutfitPageState extends State<AddKidsOutfitPage> {
                           logic.setMaterial,
                         ),
 
-                        const SizedBox(height: 15),
+                        SizedBox(height: AppDimensions.kidsFieldGap),
 
                         _label('Available size', required: true),
                         _dropdown(
@@ -152,7 +152,7 @@ class _AddKidsOutfitPageState extends State<AddKidsOutfitPage> {
                           logic.setSize,
                         ),
 
-                        const SizedBox(height: 27),
+                        SizedBox(height: AppDimensions.kidsSectionGap),
 
                         _sectionTitle(
                           '03',
@@ -160,7 +160,7 @@ class _AddKidsOutfitPageState extends State<AddKidsOutfitPage> {
                           'Set the rental price and refundable deposit',
                         ),
 
-                        const SizedBox(height: 15),
+                        SizedBox(height: AppDimensions.kidsSectionContentGap),
 
                         _label('Rental price (₹)', required: true),
                         _field(
@@ -169,7 +169,7 @@ class _AddKidsOutfitPageState extends State<AddKidsOutfitPage> {
                           keyboard: TextInputType.number,
                         ),
 
-                        const SizedBox(height: 15),
+                        SizedBox(height: AppDimensions.kidsFieldGap),
 
                         _label('MRP (₹)'),
                         _field(
@@ -178,7 +178,7 @@ class _AddKidsOutfitPageState extends State<AddKidsOutfitPage> {
                           keyboard: TextInputType.number,
                         ),
 
-                        const SizedBox(height: 15),
+                        SizedBox(height: AppDimensions.kidsFieldGap),
 
                         _label(
                           'Refundable security deposit (₹)',
@@ -190,18 +190,18 @@ class _AddKidsOutfitPageState extends State<AddKidsOutfitPage> {
                           keyboard: TextInputType.number,
                         ),
 
-                        const SizedBox(height: 28),
+                        SizedBox(height: AppDimensions.kidsPublishTopGap),
 
                         _publishButton(),
 
-                        const SizedBox(height: 12),
+                        SizedBox(height: AppDimensions.kidsFooterTopGap),
 
-                        const Center(
+                        Center(
                           child: Text(
                             'Attirely Kids Collection',
                             style: TextStyle(
                               color: Colors.black45,
-                              fontSize: 10,
+                              fontSize: AppDimensions.kidsFooterFontSize,
                             ),
                           ),
                         ),
@@ -220,30 +220,40 @@ class _AddKidsOutfitPageState extends State<AddKidsOutfitPage> {
   // Top navigation
   Widget _topBar() {
     return Padding(
-      padding: const EdgeInsets.fromLTRB(8, 7, 17, 7),
+      padding: EdgeInsets.fromLTRB(
+        AppDimensions.kidsTopBarLeftPadding,
+        AppDimensions.kidsTopBarVerticalPadding,
+        AppDimensions.kidsTopBarRightPadding,
+        AppDimensions.kidsTopBarVerticalPadding,
+      ),
       child: Row(
         children: [
           IconButton(
             onPressed: () => Navigator.pop(context),
-            icon: const Icon(
+            padding: EdgeInsets.zero,
+            constraints: BoxConstraints(
+              minWidth: AppDimensions.kidsTopBarIconButtonSize,
+              minHeight: AppDimensions.kidsTopBarIconButtonSize,
+            ),
+            icon: Icon(
               Icons.arrow_back_ios_new,
               color: AppColors.darkBurgundy,
-              size: 19,
+              size: AppDimensions.kidsTopBarIconSize,
             ),
           ),
-          const Expanded(
+          Expanded(
             child: Center(
               child: Text(
                 'Add Kids Outfit',
                 style: TextStyle(
                   color: AppColors.darkBurgundy,
-                  fontSize: 17,
+                  fontSize: AppDimensions.kidsTopBarTitleSize,
                   fontWeight: FontWeight.w800,
                 ),
               ),
             ),
           ),
-          const SizedBox(width: 48),
+          SizedBox(width: AppDimensions.kidsTopBarTrailingSpace),
         ],
       ),
     );
@@ -253,21 +263,18 @@ class _AddKidsOutfitPageState extends State<AddKidsOutfitPage> {
   Widget _hero() {
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.all(19),
+      padding: EdgeInsets.all(AppDimensions.kidsHeroPadding),
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(AppDimensions.kidsHeroRadius),
         gradient: const LinearGradient(
-          colors: [
-            Color(0xFF800020),
-            Color(0xFF4E1022),
-          ],
+          colors: [Color(0xFF800020), Color(0xFF4E1022)],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),
       ),
       child: Row(
         children: [
-          const Expanded(
+          Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -275,37 +282,37 @@ class _AddKidsOutfitPageState extends State<AddKidsOutfitPage> {
                   'THE LITTLE EDIT',
                   style: TextStyle(
                     color: AppColors.gold,
-                    fontSize: 10,
-                    letterSpacing: 1.8,
+                    fontSize: AppDimensions.kidsHeroEyebrowSize,
+                    letterSpacing: AppDimensions.kidsHeroLetterSpacing,
                     fontWeight: FontWeight.w800,
                   ),
                 ),
-                SizedBox(height: 8),
+                SizedBox(height: AppDimensions.kidsHeroTextGap),
                 Text(
                   'Little outfits.\nBig memories.',
                   style: TextStyle(
                     color: Colors.white,
-                    fontSize: 23,
+                    fontSize: AppDimensions.kidsHeroTitleSize,
                     height: 1.15,
                     fontWeight: FontWeight.w700,
                   ),
                 ),
-                SizedBox(height: 7),
+                SizedBox(height: AppDimensions.kidsHeroSubtitleGap),
                 Text(
                   'Beautiful looks for every little celebration.',
                   style: TextStyle(
                     color: Colors.white70,
-                    fontSize: 10,
+                    fontSize: AppDimensions.kidsHeroSubtitleSize,
                     height: 1.4,
                   ),
                 ),
               ],
             ),
           ),
-          const Icon(
+          Icon(
             Icons.child_care_outlined,
             color: AppColors.gold,
-            size: 52,
+            size: AppDimensions.kidsHeroIconSize,
           ),
         ],
       ),
@@ -313,49 +320,47 @@ class _AddKidsOutfitPageState extends State<AddKidsOutfitPage> {
   }
 
   // Section heading
-  Widget _sectionTitle(
-      String number,
-      String title,
-      String subtitle,
-      ) {
+  Widget _sectionTitle(String number, String title, String subtitle) {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Container(
-          width: 31,
-          height: 31,
+          width: AppDimensions.kidsSectionNumberSize,
+          height: AppDimensions.kidsSectionNumberSize,
           alignment: Alignment.center,
           decoration: BoxDecoration(
             color: AppColors.darkBurgundy.withValues(alpha: 0.08),
-            borderRadius: BorderRadius.circular(9),
+            borderRadius: BorderRadius.circular(
+              AppDimensions.kidsSectionNumberRadius,
+            ),
           ),
           child: Text(
             number,
-            style: const TextStyle(
+            style: TextStyle(
               color: AppColors.darkBurgundy,
               fontWeight: FontWeight.w800,
-              fontSize: 11,
+              fontSize: AppDimensions.kidsSectionNumberFontSize,
             ),
           ),
         ),
-        const SizedBox(width: 10),
+        SizedBox(width: AppDimensions.kidsSectionNumberTextGap),
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
                 title,
-                style: const TextStyle(
-                  fontSize: 16,
+                style: TextStyle(
+                  fontSize: AppDimensions.kidsSectionTitleSize,
                   fontWeight: FontWeight.w800,
-                  color: Color(0xFF292323),
+                  color: const Color(0xFF292323),
                 ),
               ),
-              const SizedBox(height: 3),
+              SizedBox(height: AppDimensions.kidsSectionSubtitleGap),
               Text(
                 subtitle,
-                style: const TextStyle(
-                  fontSize: 11,
+                style: TextStyle(
+                  fontSize: AppDimensions.kidsSectionSubtitleSize,
                   color: Colors.black54,
                 ),
               ),
@@ -375,36 +380,40 @@ class _AddKidsOutfitPageState extends State<AddKidsOutfitPage> {
           onTap: logic.photos.length < AddKidsOutfitLogic.maxPhotos
               ? logic.pickPhotos
               : null,
-          borderRadius: BorderRadius.circular(14),
+          borderRadius: BorderRadius.circular(
+            AppDimensions.kidsPhotoUploadRadius,
+          ),
           child: Container(
-            height: 130,
+            height: AppDimensions.kidsPhotoUploadHeight,
             width: double.infinity,
             decoration: BoxDecoration(
               color: Colors.white,
-              borderRadius: BorderRadius.circular(14),
+              borderRadius: BorderRadius.circular(
+                AppDimensions.kidsPhotoUploadRadius,
+              ),
               border: Border.all(color: AppColors.gold),
             ),
-            child: const Column(
+            child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 Icon(
                   Icons.add_photo_alternate_outlined,
                   color: AppColors.darkBurgundy,
-                  size: 32,
+                  size: AppDimensions.kidsPhotoUploadIconSize,
                 ),
-                SizedBox(height: 9),
+                SizedBox(height: AppDimensions.kidsPhotoUploadIconGap),
                 Text(
                   'Upload kids outfit photos',
                   style: TextStyle(
-                    fontSize: 13,
+                    fontSize: AppDimensions.kidsPhotoUploadTitleSize,
                     fontWeight: FontWeight.w800,
                   ),
                 ),
-                SizedBox(height: 5),
+                SizedBox(height: AppDimensions.kidsPhotoUploadTextGap),
                 Text(
                   'Up to 5 images · JPG or PNG',
                   style: TextStyle(
-                    fontSize: 10,
+                    fontSize: AppDimensions.kidsPhotoUploadSubtitleSize,
                     color: Colors.black45,
                   ),
                 ),
@@ -413,62 +422,66 @@ class _AddKidsOutfitPageState extends State<AddKidsOutfitPage> {
           ),
         ),
         if (logic.photos.isNotEmpty) ...[
-          const SizedBox(height: 12),
+          SizedBox(height: AppDimensions.kidsPhotoListTopGap),
           SizedBox(
-            height: 88,
+            height: AppDimensions.kidsPhotoListHeight,
             child: ListView.separated(
               scrollDirection: Axis.horizontal,
               itemCount: logic.photos.length,
-              separatorBuilder: (_, __) => const SizedBox(width: 9),
+              separatorBuilder: (_, __) =>
+                  SizedBox(width: AppDimensions.kidsPhotoListGap),
               itemBuilder: (_, index) {
                 return Stack(
                   children: [
                     ClipRRect(
-                      borderRadius: BorderRadius.circular(10),
+                      borderRadius: BorderRadius.circular(
+                        AppDimensions.kidsPhotoThumbnailRadius,
+                      ),
                       child: Image.file(
                         logic.photos[index],
-                        width: 82,
-                        height: 82,
+                        width: AppDimensions.kidsPhotoThumbnailSize,
+                        height: AppDimensions.kidsPhotoThumbnailSize,
                         fit: BoxFit.cover,
                       ),
                     ),
                     Positioned(
-                      right: 2,
-                      top: 2,
+                      right: AppDimensions.kidsPhotoRemoveOffset,
+                      top: AppDimensions.kidsPhotoRemoveOffset,
                       child: GestureDetector(
                         onTap: () => logic.removePhoto(index),
-                        child: const CircleAvatar(
-                          radius: 10,
+                        child: CircleAvatar(
+                          radius: AppDimensions.kidsPhotoRemoveRadius,
                           backgroundColor: Colors.black54,
                           child: Icon(
                             Icons.close,
-                            size: 12,
+                            size: AppDimensions.kidsPhotoRemoveIconSize,
                             color: Colors.white,
                           ),
                         ),
                       ),
                     ),
                     if (index == 0)
-                      const Positioned(
-                        left: 4,
-                        bottom: 4,
+                      Positioned(
+                        left: AppDimensions.kidsCoverLeftOffset,
+                        bottom: AppDimensions.kidsCoverBottomOffset,
                         child: DecoratedBox(
                           decoration: BoxDecoration(
                             color: AppColors.darkBurgundy,
-                            borderRadius: BorderRadius.all(
-                              Radius.circular(4),
+                            borderRadius: BorderRadius.circular(
+                              AppDimensions.kidsCoverRadius,
                             ),
                           ),
                           child: Padding(
                             padding: EdgeInsets.symmetric(
-                              horizontal: 5,
-                              vertical: 2,
+                              horizontal:
+                                  AppDimensions.kidsCoverHorizontalPadding,
+                              vertical: AppDimensions.kidsCoverVerticalPadding,
                             ),
                             child: Text(
                               'COVER',
                               style: TextStyle(
                                 color: Colors.white,
-                                fontSize: 8,
+                                fontSize: AppDimensions.kidsCoverFontSize,
                                 fontWeight: FontWeight.w700,
                               ),
                             ),
@@ -488,22 +501,23 @@ class _AddKidsOutfitPageState extends State<AddKidsOutfitPage> {
   // Field label
   Widget _label(String value, {bool required = false}) {
     return Padding(
-      padding: const EdgeInsets.only(bottom: 7),
+      padding: EdgeInsets.only(bottom: AppDimensions.kidsLabelBottomGap),
       child: Row(
         children: [
           Text(
             value,
-            style: const TextStyle(
-              color: Color(0xFF292323),
-              fontSize: 12,
+            style: TextStyle(
+              color: const Color(0xFF292323),
+              fontSize: AppDimensions.kidsLabelFontSize,
               fontWeight: FontWeight.w700,
             ),
           ),
           if (required)
-            const Text(
+            Text(
               ' *',
               style: TextStyle(
                 color: AppColors.darkBurgundy,
+                fontSize: AppDimensions.kidsRequiredMarkFontSize,
                 fontWeight: FontWeight.w800,
               ),
             ),
@@ -514,27 +528,27 @@ class _AddKidsOutfitPageState extends State<AddKidsOutfitPage> {
 
   // Text input
   Widget _field(
-      TextEditingController controller,
-      String hint, {
-        int maxLines = 1,
-        TextInputType keyboard = TextInputType.text,
-      }) {
+    TextEditingController controller,
+    String hint, {
+    int maxLines = 1,
+    TextInputType keyboard = TextInputType.text,
+  }) {
     return TextField(
       controller: controller,
       maxLines: maxLines,
       keyboardType: keyboard,
-      style: const TextStyle(fontSize: 12),
+      style: TextStyle(fontSize: AppDimensions.kidsInputFontSize),
       decoration: _decoration(hint),
     );
   }
 
   // Dropdown
   Widget _dropdown(
-      String? value,
-      String hint,
-      List<String> items,
-      ValueChanged<String?> onChanged,
-      ) {
+    String? value,
+    String hint,
+    List<String> items,
+    ValueChanged<String?> onChanged,
+  ) {
     return DropdownButtonFormField<String>(
       initialValue: items.contains(value) ? value : null,
       isExpanded: true,
@@ -544,7 +558,7 @@ class _AddKidsOutfitPageState extends State<AddKidsOutfitPage> {
           value: item,
           child: Text(
             item,
-            style: const TextStyle(fontSize: 12),
+            style: TextStyle(fontSize: AppDimensions.kidsInputFontSize),
           ),
         );
       }).toList(),
@@ -556,29 +570,29 @@ class _AddKidsOutfitPageState extends State<AddKidsOutfitPage> {
   InputDecoration _decoration(String hint) {
     return InputDecoration(
       hintText: hint,
-      hintStyle: const TextStyle(
+      hintStyle: TextStyle(
         color: Colors.black38,
-        fontSize: 11,
+        fontSize: AppDimensions.kidsHintFontSize,
       ),
       filled: true,
       fillColor: Colors.white,
-      contentPadding: const EdgeInsets.symmetric(
-        horizontal: 13,
-        vertical: 14,
+      contentPadding: EdgeInsets.symmetric(
+        horizontal: AppDimensions.kidsInputHorizontalPadding,
+        vertical: AppDimensions.kidsInputVerticalPadding,
       ),
       border: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(AppDimensions.kidsInputRadius),
         borderSide: const BorderSide(color: AppColors.gold),
       ),
       enabledBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(AppDimensions.kidsInputRadius),
         borderSide: const BorderSide(color: AppColors.gold),
       ),
       focusedBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(12),
-        borderSide: const BorderSide(
+        borderRadius: BorderRadius.circular(AppDimensions.kidsInputRadius),
+        borderSide: BorderSide(
           color: AppColors.darkBurgundy,
-          width: 1.3,
+          width: AppDimensions.kidsInputFocusedBorderWidth,
         ),
       ),
     );
@@ -588,7 +602,7 @@ class _AddKidsOutfitPageState extends State<AddKidsOutfitPage> {
   Widget _publishButton() {
     return SizedBox(
       width: double.infinity,
-      height: 53,
+      height: AppDimensions.kidsPublishButtonHeight,
       child: ElevatedButton(
         onPressed: logic.isPublishing ? null : _publish,
         style: ElevatedButton.styleFrom(
@@ -597,36 +611,41 @@ class _AddKidsOutfitPageState extends State<AddKidsOutfitPage> {
           disabledBackgroundColor: AppColors.darkBurgundy.withOpacity(0.6),
           elevation: 0,
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(13),
-            side: const BorderSide(
+            borderRadius: BorderRadius.circular(
+              AppDimensions.kidsPublishButtonRadius,
+            ),
+            side: BorderSide(
               color: AppColors.gold,
-              width: 1,
+              width: AppDimensions.kidsPublishButtonBorderWidth,
             ),
           ),
         ),
         child: logic.isPublishing
-            ? const SizedBox(
-          height: 21,
-          width: 21,
-          child: CircularProgressIndicator(
-            color: Colors.white,
-            strokeWidth: 2,
-          ),
-        )
-            : const Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Icon(Icons.cloud_upload_outlined, size: 17),
-            SizedBox(width: 9),
-            Text(
-              'Publish Kids Outfit',
-              style: TextStyle(
-                fontSize: 14,
-                fontWeight: FontWeight.w800,
+            ? SizedBox(
+                height: AppDimensions.kidsLoaderSize,
+                width: AppDimensions.kidsLoaderSize,
+                child: CircularProgressIndicator(
+                  color: Colors.white,
+                  strokeWidth: AppDimensions.kidsLoaderStrokeWidth,
+                ),
+              )
+            : Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Icon(
+                    Icons.cloud_upload_outlined,
+                    size: AppDimensions.kidsPublishIconSize,
+                  ),
+                  SizedBox(width: AppDimensions.kidsPublishIconTextGap),
+                  Text(
+                    'Publish Kids Outfit',
+                    style: TextStyle(
+                      fontSize: AppDimensions.kidsPublishButtonFontSize,
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
+                ],
               ),
-            ),
-          ],
-        ),
       ),
     );
   }
@@ -637,10 +656,7 @@ class _AddKidsOutfitPageState extends State<AddKidsOutfitPage> {
 
     if (error != null) {
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(error),
-          behavior: SnackBarBehavior.floating,
-        ),
+        SnackBar(content: Text(error), behavior: SnackBarBehavior.floating),
       );
       return;
     }
@@ -663,9 +679,7 @@ class _AddKidsOutfitPageState extends State<AddKidsOutfitPage> {
 
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text(
-            e.toString().replaceFirst('Exception: ', ''),
-          ),
+          content: Text(e.toString().replaceFirst('Exception: ', '')),
           behavior: SnackBarBehavior.floating,
         ),
       );
